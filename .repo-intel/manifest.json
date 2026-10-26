@@ -37,11 +37,11 @@
     ]
   },
   "sourceState": {
-    "commit": "56b72a9e18d0f05eeb85f6218da46d35fcc2529e",
+    "commit": "1b20727c9018ad25b55ba4050e419fc73b35198c",
     "branch": "fix/typo-vocabulary-bootstrap",
     "dirty": false,
-    "generatedForCommit": "56b72a9e18d0f05eeb85f6218da46d35fcc2529e",
-    "sourceFingerprint": "12ad622119a35dbfc3885c25ee21bd659f26a02303597af72ed8070bbae5208c"
+    "generatedForCommit": "1b20727c9018ad25b55ba4050e419fc73b35198c",
+    "sourceFingerprint": "2fa73e1a1cf3c72b970c9512715bb2428e81e68a9652ab75307808543101df54"
   },
   "policy": {
     "profile": "basic",
@@ -53,7 +53,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-10-25T15:10:10.681425Z",
+  "generatedAt": "2026-10-26T05:39:40.290259Z",
   "toolRuns": [
     {
       "id": "repomix.basic",
