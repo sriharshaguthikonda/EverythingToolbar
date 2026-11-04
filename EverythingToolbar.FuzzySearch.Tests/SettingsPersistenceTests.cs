@@ -36,6 +36,31 @@ namespace EverythingToolbar.FuzzySearch.Tests
             return SettingsProxy.Create(new ConfigurationBuilder<IToolbarSettings>().UseIniFile(_iniPath).Build());
         }
 
+        [Fact]
+        public void ExpandedWindowPlacement_PersistsRoundTrip()
+        {
+            File.WriteAllText(
+                _iniPath,
+                "ExpandedWindowPlacement=100,-40,1100,700\nIsExpandedWindowMaximized=true\n"
+            );
+
+            var settings = Load();
+
+            Assert.Equal("100,-40,1100,700", settings.ExpandedWindowPlacement);
+            Assert.True(settings.IsExpandedWindowMaximized);
+        }
+
+        [Fact]
+        public void ExpandedWindowPlacement_Missing_FallsBackToDefaults()
+        {
+            File.WriteAllText(_iniPath, "IsTrayIconEnabled=true\n");
+
+            var settings = Load();
+
+            Assert.Equal("", settings.ExpandedWindowPlacement);
+            Assert.False(settings.IsExpandedWindowMaximized);
+        }
+
         [Theory]
         [InlineData(1)]
         [InlineData(2)]

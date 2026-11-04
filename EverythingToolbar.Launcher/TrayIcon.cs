@@ -11,7 +11,7 @@ namespace EverythingToolbar.Launcher
         private readonly TrayIconHost _notifyIcon;
         private Win32Icon? _iconSource;
 
-        public TrayIcon(Action onOpenSettings, Action onQuit)
+        public TrayIcon(Action onOpenSettings, Action onOpenSearchWindow, Action onQuit)
         {
             _notifyIcon = new TrayIconHost
             {
@@ -21,6 +21,11 @@ namespace EverythingToolbar.Launcher
                 IsVisible = false,
                 Menu = new TrayMenu
                 {
+                    new TrayMenuItem
+                    {
+                        Header = Resources.ContextMenuOpenSearchWindow,
+                        Command = new TrayCommand(_ => Dispatch(onOpenSearchWindow)),
+                    },
                     new TrayMenuItem
                     {
                         Header = Resources.ContextMenuSettings,

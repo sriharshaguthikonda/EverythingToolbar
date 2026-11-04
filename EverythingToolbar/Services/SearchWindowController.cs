@@ -211,13 +211,28 @@ namespace EverythingToolbar.Services
 
         private void ShowExpandedInternal()
         {
-            if (_expandedWindow == null)
+            if (_expandedWindow is { IsVisible: true })
             {
-                _expandedWindow = Ioc.Default.GetRequiredService<ExpandedSearchWindow>();
-                _expandedWindow.Closed += OnExpandedWindowClosed;
+                // A request while the full window is open focuses it (restoring a minimized
+                // window first) instead of stacking duplicates — one reliable full window.
+                if (_expandedWindow.WindowState == System.Windows.WindowState.Minimized)
+                    _expandedWindow.WindowState = System.Windows.WindowState.Normal;
+                _expandedWindow.Activate();
+                _expandedWindow.FocusSearchBox();
+                return;
             }
 
+            if (_expandedWindow != null)
+                _expandedWindow.Closed -= OnExpandedWindowClosed;
+
+            // Transient registration: a closed window can never be re-shown, so every open
+            // builds a fresh instance carrying the (re)loaded tab state.
+            _expandedWindow = Ioc.Default.GetRequiredService<ExpandedSearchWindow>();
+            _expandedWindow.Closed += OnExpandedWindowClosed;
+
             _expandedWindow.Show();
+            if (_expandedWindow.WindowState == System.Windows.WindowState.Minimized)
+                _expandedWindow.WindowState = System.Windows.WindowState.Normal;
             _expandedWindow.Activate();
             _expandedWindow.FocusSearchBox();
         }

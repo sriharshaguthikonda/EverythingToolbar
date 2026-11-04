@@ -3,10 +3,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
+using EverythingToolbar.App;
 using EverythingToolbar.Controls;
 using EverythingToolbar.Helpers;
+using EverythingToolbar.Services;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.WindowsAndMessaging;
@@ -19,8 +22,10 @@ namespace EverythingToolbar.Launcher
     {
         private const string ToggleEventName = "EverythingToolbarToggleEvent";
         private const string StartSetupAssistantEventName = "StartSetupAssistantEvent";
+        private const string ShowExpandedEventName = "EverythingToolbarShowExpandedEvent";
         private const string MutexName = "EverythingToolbar.Launcher";
         private static TrayIcon? TrayIcon;
+        private static bool _pendingOpenSearchWindow;
 
         private class LauncherWindow : Window
         {
@@ -75,6 +80,18 @@ namespace EverythingToolbar.Launcher
                 }
 
                 StartToggleListener();
+
+                // "EverythingToolbar Search" entry point (Start-menu shortcut or --window CLI):
+                // the first instance opens the full window after startup; the background startup
+                // mode (logon autostart) simply never sets the flag.
+                if (_pendingOpenSearchWindow)
+                {
+                    _pendingOpenSearchWindow = false;
+                    Dispatcher?.BeginInvoke(
+                        () => _controller.ShowExpanded(),
+                        DispatcherPriority.ApplicationIdle
+                    );
+                }
 
                 _settings.PropertyChanged += async (_, e) =>
                 {
@@ -228,6 +245,18 @@ namespace EverythingToolbar.Launcher
                     },
                     TaskCreationOptions.LongRunning
                 );
+                Task.Factory.StartNew(
+                    () =>
+                    {
+                        var wh = new EventWaitHandle(false, EventResetMode.AutoReset, ShowExpandedEventName);
+                        while (true)
+                        {
+                            wh.WaitOne();
+                            _controller.ShowExpanded();
+                        }
+                    },
+                    TaskCreationOptions.LongRunning
+                );
             }
 
             private void ToggleWindow()
@@ -291,20 +320,31 @@ namespace EverythingToolbar.Launcher
                     );
 
                     var app = new Application();
-                    using var trayIcon = new TrayIcon(OpenSettingsWindow, app.Shutdown);
+                    _pendingOpenSearchWindow = LaunchRequest.Parse(args) == LaunchAction.OpenSearchWindow;
+                    using var trayIcon = new TrayIcon(
+                        OpenSettingsWindow,
+                        () => Ioc.Default.GetRequiredService<SearchWindowController>().ShowExpanded(),
+                        app.Shutdown
+                    );
                     app.Run(new LauncherWindow(trayIcon));
                 }
                 else
                 {
                     try
                     {
-                        if (args.Length > 0 && args[0] == "--run-setup-assistant")
+                        // Single-instance forwarding: route the parsed action to the running
+                        // instance through its named event.
+                        switch (LaunchRequest.Parse(args))
                         {
-                            EventWaitHandle.OpenExisting(StartSetupAssistantEventName).Set();
-                        }
-                        else
-                        {
-                            EventWaitHandle.OpenExisting(ToggleEventName).Set();
+                            case LaunchAction.ShowSetupAssistant:
+                                EventWaitHandle.OpenExisting(StartSetupAssistantEventName).Set();
+                                break;
+                            case LaunchAction.OpenSearchWindow:
+                                EventWaitHandle.OpenExisting(ShowExpandedEventName).Set();
+                                break;
+                            default:
+                                EventWaitHandle.OpenExisting(ToggleEventName).Set();
+                                break;
                         }
                     }
                     catch (Exception ex)

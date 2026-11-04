@@ -288,6 +288,48 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.Equal(2, manager.Tabs.Count);
         }
 
+        [Fact]
+        public void CyclePrevious_WrapsFromFirstToLast()
+        {
+            var (state, filters, _) = CreateSearchState();
+            var manager = CreateManager(state, filters);
+            manager.NewTab();
+            manager.NewTab();
+            manager.NewTab();
+            manager.SwitchTo(0);
+
+            manager.CyclePrevious();
+
+            Assert.Equal(2, manager.ActiveIndex);
+        }
+
+        [Fact]
+        public void CyclePrevious_FromLaterTab_GoesToPrevious()
+        {
+            var (state, filters, _) = CreateSearchState();
+            var manager = CreateManager(state, filters);
+            manager.NewTab();
+            manager.NewTab();
+            manager.NewTab();
+            manager.SwitchTo(2);
+
+            manager.CyclePrevious();
+
+            Assert.Equal(1, manager.ActiveIndex);
+        }
+
+        [Fact]
+        public void CyclePrevious_SingleTab_StaysPut()
+        {
+            var (state, filters, _) = CreateSearchState();
+            var manager = CreateManager(state, filters);
+            manager.NewTab();
+
+            manager.CyclePrevious();
+
+            Assert.Equal(0, manager.ActiveIndex);
+        }
+
         private sealed class StubFilterNames : IFilterNames
         {
             public string All => "All";

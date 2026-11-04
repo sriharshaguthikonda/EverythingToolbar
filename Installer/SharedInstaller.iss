@@ -51,6 +51,9 @@ Root: HKCR; Subkey: "EverythingToolbar.Deskband.Server\CLSID"; ValueType: string
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Check: IsLauncherSelected
+; Dedicated desktop-window entry point ("EverythingToolbar Search"): opens the full search window
+; via the single-instance forwarding path; the taskbar launcher shortcut above stays unchanged.
+Name: "{autoprograms}\{#MyAppName} Search"; Filename: "{app}\{#MyAppExeName}"; Parameters: "--window"; Comment: "Open the full EverythingToolbar search window"; Check: IsLauncherSelected
 
 [UninstallDelete]
 ; Removing the installation directory is done in case some files were not removed by the uninstaller

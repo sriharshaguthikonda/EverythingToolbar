@@ -121,6 +121,13 @@ namespace EverythingToolbar.App.Search
                 SwitchTo((ActiveIndex + 1) % Tabs.Count);
         }
 
+        /// <summary>Cycles to the previous tab (wrapping around), like Ctrl+Shift+Tab in browsers.</summary>
+        public void CyclePrevious()
+        {
+            if (Tabs.Count > 1)
+                SwitchTo((ActiveIndex - 1 + Tabs.Count) % Tabs.Count);
+        }
+
         /// <summary>
         /// Replaces the whole tab set (used by session restore). Takes ownership of the given
         /// tab instances — callers pass fresh deep copies (never live tabs or a stored session's

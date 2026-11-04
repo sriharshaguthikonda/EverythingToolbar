@@ -17,7 +17,26 @@
       FocusVisualStyle="{x:Null}"
       ItemsSource="{Binding FilterProvider.VisibleFilters}"
       SelectedIndex="-1"
-      SelectionChanged="OnTabItemSelected" />
+      SelectionChanged="OnTabItemSelected">
+      <!--
+        Tab headers must bind Filter.Name explicitly: Filter has no ToString override, so the
+        WPF default renders the raw type name (visible once the Everything-filters import
+        populates VisibleFilters).
+      -->
+      <TabControl.ItemContainerStyle>
+        <Style TargetType="TabItem">
+          <Setter Property="Header" Value="{Binding Name}" />
+        </Style>
+      </TabControl.ItemContainerStyle>
+      <!--
+        The tabs are buttons only (selection is reset to -1 after every click), so the
+        auto-generated content area must render nothing — otherwise the selected Filter
+        object falls back to ToString() and the raw type name shows below the headers.
+      -->
+      <TabControl.ContentTemplate>
+        <DataTemplate />
+      </TabControl.ContentTemplate>
+    </TabControl>
 
     <ComboBox
       Name="ComboBox"

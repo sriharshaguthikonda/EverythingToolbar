@@ -192,4 +192,7 @@
   <data name="TaskbarWindowDisabledTrayEnabledTitle" xml:space="preserve">
     <value>Tray icon enabled</value>
   </data>
+  <data name="ContextMenuOpenSearchWindow" xml:space="preserve">
+    <value>Open Search Window</value>
+  </data>
 </root>

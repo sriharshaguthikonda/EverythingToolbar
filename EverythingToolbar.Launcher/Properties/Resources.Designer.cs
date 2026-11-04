@@ -76,6 +76,15 @@ namespace EverythingToolbar.Launcher.Properties {
                 return ResourceManager.GetString("ContextMenuSettings", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open Search Window.
+        /// </summary>
+        public static string ContextMenuOpenSearchWindow {
+            get {
+                return ResourceManager.GetString("ContextMenuOpenSearchWindow", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Choose how to open EverythingToolbar.

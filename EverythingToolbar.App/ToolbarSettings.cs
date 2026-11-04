@@ -211,5 +211,11 @@ namespace EverythingToolbar.App
 
         [Option(DefaultValue = true)]
         bool IsTypeNameColumnVisible { get; set; }
+
+        [Option(DefaultValue = "")]
+        string ExpandedWindowPlacement { get; set; }
+
+        [Option(DefaultValue = false)]
+        bool IsExpandedWindowMaximized { get; set; }
     }
 }

@@ -42,12 +42,33 @@ namespace EverythingToolbar
         private readonly App.Search.EverythingSearchLauncher _everythingLauncher =
             Ioc.Default.GetRequiredService<App.Search.EverythingSearchLauncher>();
         private CancellationTokenSource? _exportCts;
+        private readonly DispatcherTimer _placementSaveTimer;
 
         public ExpandedSearchWindow()
         {
             InitializeComponent();
+            RestoreSavedPlacement();
+
+            // Debounced live save: the maximized flag and normal bounds persist even when the
+            // app is later killed (or the window's closed-time save is skipped), not only on a
+            // graceful close.
+            _placementSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            _placementSaveTimer.Tick += (_, _) =>
+            {
+                _placementSaveTimer.Stop();
+                SavePlacement();
+            };
+            StateChanged += (_, _) => SchedulePlacementSave();
+            LocationChanged += (_, _) => SchedulePlacementSave();
+
             Loaded += OnWindowLoaded;
             Closed += OnWindowClosed;
+        }
+
+        private void SchedulePlacementSave()
+        {
+            _placementSaveTimer.Stop();
+            _placementSaveTimer.Start();
         }
 
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
@@ -71,8 +92,54 @@ namespace EverythingToolbar
 
         private void OnWindowClosed(object? sender, EventArgs e)
         {
+            _placementSaveTimer.Stop();
+            SavePlacement();
             _bookmarkStore.Bookmarks.CollectionChanged -= OnBookmarksCollectionChanged;
             _tabManager.Save();
+        }
+
+        /// <summary>
+        /// Applies the persisted placement before the window is shown. Bounds are stored as a
+        /// "left,top,width,height" string and clamped to the CURRENT virtual screen so a monitor
+        /// disconnect or DPI change can never restore the window off-screen; the maximized state
+        /// is stored separately so the normal bounds stay intact underneath a maximized session.
+        /// </summary>
+        private void RestoreSavedPlacement()
+        {
+            if (!App.Search.WindowPlacementStore.TryParse(_settings.ExpandedWindowPlacement, out var stored))
+                return;
+
+            var clamped = App.Search.WindowPlacementStore.ClampToVirtualScreen(
+                stored,
+                (int)SystemParameters.VirtualScreenLeft,
+                (int)SystemParameters.VirtualScreenTop,
+                (int)SystemParameters.VirtualScreenWidth,
+                (int)SystemParameters.VirtualScreenHeight
+            );
+
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = clamped.Left;
+            Top = clamped.Top;
+            Width = clamped.Width;
+            Height = clamped.Height;
+
+            if (_settings.IsExpandedWindowMaximized)
+                WindowState = WindowState.Maximized;
+        }
+
+        private void SavePlacement()
+        {
+            // Store the normal bounds (RestoreBounds keeps the pre-maximize rect) so a maximized
+            // session restores maximized with its previous size intact underneath.
+            var bounds =
+                WindowState == WindowState.Normal ? new Rect(Left, Top, ActualWidth, ActualHeight) : RestoreBounds;
+            if (bounds.Width < 1 || bounds.Height < 1)
+                return;
+
+            _settings.ExpandedWindowPlacement = App.Search.WindowPlacementStore.Format(
+                new App.Search.WindowPlacement((int)bounds.Left, (int)bounds.Top, (int)bounds.Width, (int)bounds.Height)
+            );
+            _settings.IsExpandedWindowMaximized = WindowState == WindowState.Maximized;
         }
 
         public void FocusSearchBox()
@@ -156,6 +223,13 @@ namespace EverythingToolbar
                 return;
             }
 
+            if (modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.Tab)
+            {
+                _tabManager.CyclePrevious();
+                e.Handled = true;
+                return;
+            }
+
             if (modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.E)
             {
                 _controller.ToggleExpanded();
@@ -203,6 +277,7 @@ namespace EverythingToolbar
         {
             PreviewPane.Visibility =
                 PreviewPane.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+            PreviewSplitter.Visibility = PreviewPane.Visibility;
         }
 
         private void OnEditSubmenuOpened(object sender, RoutedEventArgs e)
@@ -429,12 +504,6 @@ namespace EverythingToolbar
             FocusSearchBox();
         }
 
-        private void OnNewWindowClick(object sender, RoutedEventArgs e)
-        {
-            var window = new ExpandedSearchWindow();
-            window.Show();
-        }
-
         private void OnNewTabClick(object sender, RoutedEventArgs e)
         {
             _tabManager.NewTab();
@@ -521,6 +590,7 @@ namespace EverythingToolbar
         private void ApplyFolderSidebarVisibility(bool visible)
         {
             FolderSidebar.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+            SidebarSplitter.Visibility = FolderSidebar.Visibility;
             SidebarColumn.Width = visible ? new GridLength(240) : new GridLength(0);
             FolderSidebarMenuItem.IsChecked = visible;
         }

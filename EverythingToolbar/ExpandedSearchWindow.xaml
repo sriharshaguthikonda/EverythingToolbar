@@ -13,8 +13,8 @@
   Title="EverythingToolbar Search"
   Width="1100"
   Height="700"
-  MinWidth="900"
-  MinHeight="600"
+  MinWidth="720"
+  MinHeight="480"
   d:DesignHeight="600"
   d:DesignWidth="900"
   Background="{DynamicResource ApplicationBackgroundBrush}"
@@ -50,11 +50,6 @@
           Click="OnCloseTabClick"
           Header="Close Tab"
           InputGestureText="Ctrl+W" />
-        <Separator />
-        <MenuItem
-          Click="OnNewWindowClick"
-          Header="New Window"
-          InputGestureText="Ctrl+Shift+E" />
         <Separator />
         <MenuItem
           x:Name="SessionsMenu"
@@ -388,17 +383,39 @@
     <Grid Grid.Row="4" Margin="8 8 8 0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition x:Name="SidebarColumn" Width="240" />
+        <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <controls:FolderSidebarView
         x:Name="FolderSidebar"
         Grid.Column="0"
         Visibility="Collapsed" />
-      <controls:SearchResultsDataView x:Name="ResultsView" Grid.Column="1" />
+      <!--
+        Splitters use PreviousAndNext so dragging explicitly resizes the pane column and the
+        results column; the splitter itself is only visible while its pane is visible
+        (ApplyFolderSidebarVisibility / TogglePreview keep them in sync).
+      -->
+      <GridSplitter
+        x:Name="SidebarSplitter"
+        Grid.Column="1"
+        Width="6"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        ResizeBehavior="PreviousAndNext"
+        Visibility="Collapsed" />
+      <controls:SearchResultsDataView x:Name="ResultsView" Grid.Column="2" />
+      <GridSplitter
+        x:Name="PreviewSplitter"
+        Grid.Column="3"
+        Width="6"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        ResizeBehavior="PreviousAndNext" />
       <controls:SearchResultPreviewPane
         x:Name="PreviewPane"
-        Grid.Column="2"
+        Grid.Column="4"
         Width="380"
         Margin="8 0 0 0"
         SelectedResult="{Binding ElementName=ResultsView, Path=SelectedResult}" />
