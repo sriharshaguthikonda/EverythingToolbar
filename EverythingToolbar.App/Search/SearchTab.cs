@@ -29,8 +29,8 @@ namespace EverythingToolbar.App.Search
         public bool IsSortDescending { get; set; }
 
         /// <summary>
-        /// Session-only secondary/tertiary sorts captured from SearchState (max 2, applied after
-        /// the primary sort). Never persisted to settings; carried across tab switches only.
+        /// Secondary/tertiary sorts captured from SearchState (max 2, applied after the primary
+        /// sort). Stored with tabs and named sessions, independently of startup settings.
         /// </summary>
         public List<(SortBy SortBy, bool Descending)>? SecondarySorts { get; set; }
 

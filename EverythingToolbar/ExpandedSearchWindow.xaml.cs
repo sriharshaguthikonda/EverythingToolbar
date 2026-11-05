@@ -246,15 +246,15 @@ namespace EverythingToolbar
                         e.Handled = true;
                         return;
                     case Key.W:
-                        _settings.IsMatchWholeWord = !_settings.IsMatchWholeWord;
+                        _searchState.IsMatchWholeWord = !_searchState.IsMatchWholeWord;
                         e.Handled = true;
                         return;
                     case Key.U:
-                        _settings.IsMatchPath = !_settings.IsMatchPath;
+                        _searchState.IsMatchPath = !_searchState.IsMatchPath;
                         e.Handled = true;
                         return;
                     case Key.R:
-                        _settings.IsRegExEnabled = !_settings.IsRegExEnabled;
+                        _searchState.IsRegExEnabled = !_searchState.IsRegExEnabled;
                         e.Handled = true;
                         return;
                 }
@@ -269,7 +269,10 @@ namespace EverythingToolbar
                 return;
             }
 
-            if (_commands.TranslateResultsGesture(e.Key, e.SystemKey, modifiers, fromSearchBox: true))
+            if (
+                SearchBox.IsKeyboardFocusWithin
+                && _commands.TranslateResultsGesture(e.Key, e.SystemKey, modifiers, fromSearchBox: true)
+            )
                 e.Handled = true;
         }
 
@@ -671,22 +674,22 @@ namespace EverythingToolbar
 
         private void OnToggleMatchCaseClick(object sender, RoutedEventArgs e)
         {
-            _settings.IsMatchCase = !_settings.IsMatchCase;
+            _searchState.IsMatchCase = !_searchState.IsMatchCase;
         }
 
         private void OnToggleMatchWholeWordClick(object sender, RoutedEventArgs e)
         {
-            _settings.IsMatchWholeWord = !_settings.IsMatchWholeWord;
+            _searchState.IsMatchWholeWord = !_searchState.IsMatchWholeWord;
         }
 
         private void OnToggleMatchPathClick(object sender, RoutedEventArgs e)
         {
-            _settings.IsMatchPath = !_settings.IsMatchPath;
+            _searchState.IsMatchPath = !_searchState.IsMatchPath;
         }
 
         private void OnToggleRegexClick(object sender, RoutedEventArgs e)
         {
-            _settings.IsRegExEnabled = !_settings.IsRegExEnabled;
+            _searchState.IsRegExEnabled = !_searchState.IsRegExEnabled;
         }
 
         private void OnBookmarksSubmenuOpened(object sender, RoutedEventArgs e)
@@ -1100,28 +1103,6 @@ namespace EverythingToolbar
         private void OnAboutClick(object sender, RoutedEventArgs e)
         {
             MessageBox.Show(this, $"EverythingToolbar\n{RepoUrl}", "About EverythingToolbar");
-        }
-
-        private void OnChipClick(object sender, MouseButtonEventArgs e)
-        {
-            if (e.ClickCount != 2)
-                return;
-
-            switch ((sender as FrameworkElement)?.Tag as string)
-            {
-                case "Case":
-                    _settings.IsMatchCase = !_settings.IsMatchCase;
-                    break;
-                case "Word":
-                    _settings.IsMatchWholeWord = !_settings.IsMatchWholeWord;
-                    break;
-                case "Path":
-                    _settings.IsMatchPath = !_settings.IsMatchPath;
-                    break;
-                case "Regex":
-                    _settings.IsRegExEnabled = !_settings.IsRegExEnabled;
-                    break;
-            }
         }
     }
 }

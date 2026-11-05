@@ -89,6 +89,7 @@ namespace EverythingToolbar.App.Search
                                 IsIgnoreWhitespace = tabDto.IsIgnoreWhitespace,
                                 IsRegExEnabled = tabDto.IsRegExEnabled,
                                 IsHideResultOmissions = tabDto.IsHideResultOmissions,
+                                SecondarySorts = SearchTabStore.RestoreSecondarySorts(tabDto.SecondarySorts),
                             }
                         );
                     }
@@ -181,7 +182,8 @@ namespace EverythingToolbar.App.Search
                                     t.IsIgnorePunctuation,
                                     t.IsIgnoreWhitespace,
                                     t.IsRegExEnabled,
-                                    t.IsHideResultOmissions
+                                    t.IsHideResultOmissions,
+                                    SearchTabStore.CaptureSecondarySorts(t.SecondarySorts)
                                 ))
                                 .ToList()
                         ))

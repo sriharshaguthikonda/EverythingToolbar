@@ -108,6 +108,41 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void SessionFlagToggle_PreservesRestoredFlagsAndDefaults()
+        {
+            var (state, _, settings) = CreateSearchState();
+            var tab = state.CaptureSnapshot();
+            tab.IsMatchCase = true;
+            tab.IsRegExEnabled = true;
+            state.RestoreSnapshot(tab);
+
+            state.IsMatchWholeWord = !state.IsMatchWholeWord;
+
+            Assert.True(state.IsMatchCase);
+            Assert.True(state.IsRegExEnabled);
+            Assert.True(state.IsMatchWholeWord);
+            Assert.False(settings.IsMatchCase);
+            Assert.False(settings.IsRegExEnabled);
+            Assert.False(settings.IsMatchWholeWord);
+        }
+
+        [Fact]
+        public void SettingsFlagChange_DoesNotOverwriteUnrelatedRestoredFlags()
+        {
+            var (state, _, settings) = CreateSearchState();
+            var tab = state.CaptureSnapshot();
+            tab.IsMatchCase = true;
+            tab.IsRegExEnabled = true;
+            state.RestoreSnapshot(tab);
+
+            settings.IsMatchPath = true;
+
+            Assert.True(state.IsMatchPath);
+            Assert.True(state.IsMatchCase);
+            Assert.True(state.IsRegExEnabled);
+        }
+
+        [Fact]
         public void SettingsChanges_FlowIntoSearchStateFlags()
         {
             var (state, _, settings) = CreateSearchState();
@@ -225,6 +260,39 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.Equal(0, manager.ActiveIndex);
             Assert.Equal("second", manager.Tabs[0].SearchTerm);
             Assert.Equal("second", state.SearchTerm);
+        }
+
+        [Fact]
+        public void SaveThenLoad_PreservesSecondaryAndTertiarySorts()
+        {
+            var (state, filters, _) = CreateSearchState();
+            var manager = CreateManager(state, filters);
+            manager.Load();
+            state.SetSecondarySort(0, SortBy.Size, true);
+            state.SetSecondarySort(1, SortBy.Path, false);
+            manager.Save();
+
+            var (restoredState, restoredFilters, _) = CreateSearchState();
+            CreateManager(restoredState, restoredFilters).Load();
+
+            Assert.Equal(new[] { (SortBy.Size, true), (SortBy.Path, false) }, restoredState.SecondarySorts);
+        }
+
+        [Fact]
+        public void Load_LegacyTabsWithoutSecondarySortsStillWorks()
+        {
+            File.WriteAllText(
+                _tabsPath,
+                "{\"Version\":1,\"ActiveIndex\":0,\"Tabs\":[{\"SearchTerm\":\"legacy\",\"SortBy\":0,\"IsMatchCase\":true}]}"
+            );
+            var (state, filters, _) = CreateSearchState();
+            var manager = CreateManager(state, filters);
+
+            manager.Load();
+
+            Assert.Equal("legacy", state.SearchTerm);
+            Assert.True(state.IsMatchCase);
+            Assert.Null(state.SecondarySorts);
         }
 
         [Fact]

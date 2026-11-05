@@ -74,3 +74,37 @@ saturation_note: >
   (SymSpell, Fastenshtein), SIMD matchers (frizbee), Everything wrappers (EverythingToolbar, es.exe CLI,
   Everything SDK samples). No found implementation adds typo-tolerant fallback while preserving
   Everything as the raw-first engine. Stop rule met 2026-09-29.
+
+preview_host_20261105:
+  schema_version: 1
+  capability: registered-windows-preview-host
+  verified: '2026-11-05'
+  recheck_after: '2026-12-05'
+  build_decision: adapt-existing-host-patterns-pending-local-run
+  discarded_non_200: 1
+  candidates:
+    - url: https://github.com/Lertaro/Lertaro
+      http_status: 200
+      license: MIT
+      code_inspected: true
+      decision: adapt-wpf-host-and-sta-pattern
+    - url: https://github.com/mgaffigan/Rmg.Windows.ShellControls
+      http_status: 200
+      license: MIT
+      code_inspected: true
+      decision: reference-shell-association-and-com-lifecycle
+    - url: https://github.com/smourier/ShellBat
+      http_status: 200
+      license: MIT
+      code_inspected: false
+      decision: recheck-before-source-reuse
+    - url: https://github.com/dahall/Vanara
+      http_status: 200
+      license: MIT
+      code_inspected: false
+      decision: existing-interop-sufficient-recheck-if-scope-expands
+    - url: https://github.com/microsoft/PowerToys
+      http_status: 200
+      license: MIT
+      code_inspected: false
+      decision: handler-contract-reference-not-drop-in-host

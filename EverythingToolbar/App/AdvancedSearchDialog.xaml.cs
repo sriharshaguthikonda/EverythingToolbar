@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -9,18 +8,19 @@ namespace EverythingToolbar.App
     /// 1.5 query string via <see cref="AdvancedSearchQuery.Compose"/> and assigns it to
     /// SearchState.SearchTerm, which rebuilds the search session in whichever window is
     /// active (self-contained syntax, works in the popup and the expanded window alike).
-    /// Size fields are plain bytes; non-numeric size text is treated as an empty field
-    /// (the composer does not validate content). Search stays disabled while every field
-    /// is empty; Clear empties all fields; Esc (IsCancel) closes without searching.
+    /// Validates size units and range order before searching. Clear empties all fields;
+    /// Esc (IsCancel) closes without searching.
     /// </summary>
     public partial class AdvancedSearchDialog : Window
     {
         private readonly SearchState _searchState;
+        private bool _initialized;
 
         public AdvancedSearchDialog(SearchState searchState)
         {
             InitializeComponent();
             _searchState = searchState;
+            _initialized = true;
             UpdateSearchEnabled();
         }
 
@@ -31,8 +31,8 @@ namespace EverythingToolbar.App
                 Filename: NullIfEmpty(FilenameBox.Text),
                 PathContains: NullIfEmpty(PathBox.Text),
                 Extension: NullIfEmpty(ExtensionBox.Text),
-                SizeMinBytes: ParseBytes(SizeMinBox.Text),
-                SizeMaxBytes: ParseBytes(SizeMaxBox.Text),
+                SizeMinBytes: ParseBytes(SizeMinBox.Text, SizeMinUnit.SelectedIndex),
+                SizeMaxBytes: ParseBytes(SizeMaxBox.Text, SizeMaxUnit.SelectedIndex),
                 DateModifiedFrom: DateModifiedFromPicker.SelectedDate,
                 DateModifiedTo: DateModifiedToPicker.SelectedDate,
                 DateCreatedFrom: DateCreatedFromPicker.SelectedDate,
@@ -51,24 +51,31 @@ namespace EverythingToolbar.App
             UpdateSearchEnabled();
         }
 
+        private void OnSizeUnitChanged(object sender, SelectionChangedEventArgs e) => UpdateSearchEnabled();
+
         private void UpdateSearchEnabled()
         {
-            var fields = CollectFields();
-            SearchButton.IsEnabled =
-                fields.Filename is not null
-                || fields.PathContains is not null
-                || fields.Extension is not null
-                || fields.SizeMinBytes is not null
-                || fields.SizeMaxBytes is not null
-                || fields.DateModifiedFrom is not null
-                || fields.DateModifiedTo is not null
-                || fields.DateCreatedFrom is not null
-                || fields.DateCreatedTo is not null
-                || fields.Attributes is not null;
+            if (!_initialized)
+                return;
+            var error = ValidateFields();
+            ValidationMessage.Text = error ?? "";
+            SearchButton.IsEnabled = error is null && AdvancedSearchQuery.Compose(CollectFields()) is not null;
+        }
+
+        private string? ValidateFields()
+        {
+            if (!AdvancedSearchQuery.TryParseSize(SizeMinBox.Text, UnitMultiplier(SizeMinUnit.SelectedIndex), out _))
+                return "Minimum size must be non-negative, fit in 64-bit bytes, and resolve to whole bytes.";
+            if (!AdvancedSearchQuery.TryParseSize(SizeMaxBox.Text, UnitMultiplier(SizeMaxUnit.SelectedIndex), out _))
+                return "Maximum size must be non-negative, fit in 64-bit bytes, and resolve to whole bytes.";
+            return AdvancedSearchQuery.GetValidationError(CollectFields());
         }
 
         private void OnSearchClick(object sender, RoutedEventArgs e)
         {
+            UpdateSearchEnabled();
+            if (!SearchButton.IsEnabled)
+                return;
             var query = AdvancedSearchQuery.Compose(CollectFields());
             System.Diagnostics.Debug.Assert(query is not null, "Search is disabled while all fields are empty.");
             if (query is null)
@@ -85,6 +92,8 @@ namespace EverythingToolbar.App
             ExtensionBox.Text = "";
             SizeMinBox.Text = "";
             SizeMaxBox.Text = "";
+            SizeMinUnit.SelectedIndex = 0;
+            SizeMaxUnit.SelectedIndex = 0;
             AttributesBox.Text = "";
             DateModifiedFromPicker.SelectedDate = null;
             DateModifiedToPicker.SelectedDate = null;
@@ -100,11 +109,16 @@ namespace EverythingToolbar.App
             return trimmed.Length == 0 ? null : trimmed;
         }
 
-        private static long? ParseBytes(string text)
-        {
-            return long.TryParse(text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var bytes)
-                ? bytes
-                : null;
-        }
+        private static long UnitMultiplier(int selectedIndex) =>
+            selectedIndex switch
+            {
+                1 => 1024L,
+                2 => 1024L * 1024,
+                3 => 1024L * 1024 * 1024,
+                _ => 1L,
+            };
+
+        private static long? ParseBytes(string text, int unitIndex) =>
+            AdvancedSearchQuery.TryParseSize(text, UnitMultiplier(unitIndex), out var bytes) ? bytes : null;
     }
 }

@@ -418,6 +418,7 @@
         Grid.Column="4"
         Width="380"
         Margin="8 0 0 0"
+        AllowNativePreview="True"
         SelectedResult="{Binding ElementName=ResultsView, Path=SelectedResult}" />
     </Grid>
 
@@ -482,77 +483,47 @@
         </StackPanel>
         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
           <StackPanel.Resources>
-            <Style x:Key="ChipStyle" TargetType="TextBlock">
+            <Style x:Key="ChipStyle" TargetType="ToggleButton">
               <Setter Property="Margin" Value="6 0 0 0" />
-              <Setter Property="Opacity" Value="0.4" />
+              <Setter Property="Padding" Value="4 1" />
+              <Setter Property="Background" Value="Transparent" />
+              <Setter Property="BorderThickness" Value="0" />
               <Setter Property="Foreground" Value="{DynamicResource SearchResultPath}" />
               <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter Property="Opacity" Value="0.8" />
+                  <Setter Property="Background" Value="{DynamicResource SearchResultsViewHeaderBackground}" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter Property="Foreground" Value="{DynamicResource SearchResultFileName}" />
+                  <Setter Property="FontWeight" Value="Bold" />
                 </Trigger>
               </Style.Triggers>
             </Style>
           </StackPanel.Resources>
-          <TextBlock
-            MouseLeftButtonDown="OnChipClick"
-            Tag="Case"
-            Text="CASE">
-            <TextBlock.Style>
-              <Style BasedOn="{StaticResource ChipStyle}" TargetType="TextBlock">
-                <Style.Triggers>
-                  <DataTrigger Binding="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsMatchCase}" Value="True">
-                    <Setter Property="Opacity" Value="1" />
-                    <Setter Property="FontWeight" Value="Bold" />
-                  </DataTrigger>
-                </Style.Triggers>
-              </Style>
-            </TextBlock.Style>
-          </TextBlock>
-          <TextBlock
-            MouseLeftButtonDown="OnChipClick"
-            Tag="Word"
-            Text="WORD">
-            <TextBlock.Style>
-              <Style BasedOn="{StaticResource ChipStyle}" TargetType="TextBlock">
-                <Style.Triggers>
-                  <DataTrigger Binding="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsMatchWholeWord}" Value="True">
-                    <Setter Property="Opacity" Value="1" />
-                    <Setter Property="FontWeight" Value="Bold" />
-                  </DataTrigger>
-                </Style.Triggers>
-              </Style>
-            </TextBlock.Style>
-          </TextBlock>
-          <TextBlock
-            MouseLeftButtonDown="OnChipClick"
-            Tag="Path"
-            Text="PATH">
-            <TextBlock.Style>
-              <Style BasedOn="{StaticResource ChipStyle}" TargetType="TextBlock">
-                <Style.Triggers>
-                  <DataTrigger Binding="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsMatchPath}" Value="True">
-                    <Setter Property="Opacity" Value="1" />
-                    <Setter Property="FontWeight" Value="Bold" />
-                  </DataTrigger>
-                </Style.Triggers>
-              </Style>
-            </TextBlock.Style>
-          </TextBlock>
-          <TextBlock
-            MouseLeftButtonDown="OnChipClick"
-            Tag="Regex"
-            Text="REGEX">
-            <TextBlock.Style>
-              <Style BasedOn="{StaticResource ChipStyle}" TargetType="TextBlock">
-                <Style.Triggers>
-                  <DataTrigger Binding="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsRegExEnabled}" Value="True">
-                    <Setter Property="Opacity" Value="1" />
-                    <Setter Property="FontWeight" Value="Bold" />
-                  </DataTrigger>
-                </Style.Triggers>
-              </Style>
-            </TextBlock.Style>
-          </TextBlock>
+          <ToggleButton
+            AutomationProperties.Name="Match case"
+            Content="CASE"
+            IsChecked="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsMatchCase, Mode=TwoWay}"
+            Style="{StaticResource ChipStyle}"
+            ToolTip="Match case" />
+          <ToggleButton
+            AutomationProperties.Name="Match whole word"
+            Content="WORD"
+            IsChecked="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsMatchWholeWord, Mode=TwoWay}"
+            Style="{StaticResource ChipStyle}"
+            ToolTip="Match whole word" />
+          <ToggleButton
+            AutomationProperties.Name="Match path"
+            Content="PATH"
+            IsChecked="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsMatchPath, Mode=TwoWay}"
+            Style="{StaticResource ChipStyle}"
+            ToolTip="Match path" />
+          <ToggleButton
+            AutomationProperties.Name="Regular expressions"
+            Content="REGEX"
+            IsChecked="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsRegExEnabled, Mode=TwoWay}"
+            Style="{StaticResource ChipStyle}"
+            ToolTip="Regular expressions" />
         </StackPanel>
       </Grid>
     </Border>

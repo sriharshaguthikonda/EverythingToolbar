@@ -53,6 +53,14 @@ namespace EverythingToolbar.FuzzySearch.Tests
 
         public class DateCreatedFromNative
         {
+            [Theory]
+            [InlineData(ulong.MaxValue - 1)]
+            [InlineData(long.MaxValue)]
+            public void InvalidFileTimeYieldsNull(ulong fileTime)
+            {
+                Assert.Null(EverythingPipeClient.DateCreatedFromNative(fileTime));
+            }
+
             [Fact]
             public void ValidFileTimeConvertsToUtcLocalDateTime()
             {

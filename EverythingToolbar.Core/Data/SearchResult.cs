@@ -14,7 +14,11 @@ namespace EverythingToolbar.Core.Data
         string? Extension = null,
         string? TypeName = null,
         DateTime? DateCreated = null,
-        uint? Attributes = null
+        uint? Attributes = null,
+        DateTime? DateAccessed = null,
+        DateTime? DateRecentlyChanged = null,
+        DateTime? DateRun = null,
+        uint? RunCount = null
     )
     {
         public string Path => System.IO.Path.GetDirectoryName(FullPathAndFileName) ?? "";
@@ -47,5 +51,10 @@ namespace EverythingToolbar.Core.Data
         // Format in code rather than a XAML StringFormat: bindings format with the element's
         // Language (fixed en-US), not the thread culture the other date columns use.
         public string HumanReadableDateCreated => DateCreated?.ToString("g") ?? string.Empty;
+        public string HumanReadableDateAccessed => DateAccessed?.ToString("g") ?? string.Empty;
+        public string HumanReadableDateRecentlyChanged => DateRecentlyChanged?.ToString("g") ?? string.Empty;
+        public string HumanReadableDateRun => DateRun?.ToString("g") ?? string.Empty;
+        public string HumanReadableAttributes =>
+            Attributes is { } value ? ((System.IO.FileAttributes)value).ToString() : string.Empty;
     }
 }

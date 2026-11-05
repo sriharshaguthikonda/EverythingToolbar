@@ -48,10 +48,11 @@ namespace EverythingToolbar.App.Search
                 args += " -select \"" + filenameToHighlight + "\"";
             args += " -sort \"" + searchState.EffectiveSortBy.ToCliName() + "\"";
             args += searchState.EffectiveIsSortDescending ? " -sort-descending" : " -sort-ascending";
-            args += searchState.IsMatchCase ? " -case" : " -nocase";
-            args += searchState.IsMatchPath ? " -matchpath" : " -nomatchpath";
-            args += searchState.IsMatchWholeWord && !searchState.IsRegExEnabled ? " -ww" : " -noww";
-            args += searchState.IsRegExEnabled ? " -regex" : " -noregex";
+            args += EverythingLauncherArguments.BuildAdditionalSortArguments(searchState.SecondarySorts);
+            args += searchState.IsMatchCase ? " -case" : " -no-case";
+            args += searchState.IsMatchPath ? " -match-path" : " -no-match-path";
+            args += searchState.IsMatchWholeWord && !searchState.IsRegExEnabled ? " -ww" : " -no-ww";
+            args += searchState.IsRegExEnabled ? " -regex" : " -no-regex";
             args += " -s \"" + searchTerm.Replace("\"", "\"\"") + "\"";
 
             Logger.Debug("Showing in Everything with args: " + args);

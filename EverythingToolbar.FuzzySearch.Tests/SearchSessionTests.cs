@@ -81,6 +81,20 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void NamedSessionRoundTrip_PreservesSecondarySorts()
+        {
+            var tab = MakeTab("sorted");
+            tab.SecondarySorts = new() { (SortBy.DateModified, true), (SortBy.Name, false) };
+            var store = CreateStore();
+            store.Save("sorts", new SearchSessionSnapshot("sorts", new[] { tab }, 0));
+
+            var restored = CreateStore();
+            restored.Load();
+
+            Assert.Equal(tab.SecondarySorts, Assert.Single(Assert.Single(restored.Sessions).Tabs).SecondarySorts);
+        }
+
+        [Fact]
         public void Save_SameNameDifferentCase_Replaces()
         {
             var store = CreateStore();

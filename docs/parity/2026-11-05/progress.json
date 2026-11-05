@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-05",
+  "status": "in_progress",
+  "branch": "feat/standalone-window",
+  "baselineCommit": "4c6142f0c488a8ca833fa8aea0671f33aa60c14f",
+  "pushAuthorized": false,
+  "productionReplacementAuthorized": false,
+  "tests": {
+    "ordinary": {
+      "passed": 566,
+      "failed": 0,
+      "log": "artifacts/parity-session-checkpoint-tests-20261105.log"
+    },
+    "live": {
+      "passed": 4,
+      "failed": 0,
+      "log": "artifacts/parity-live-corrected-20261105.log"
+    },
+    "xaml": {
+      "passed": 80,
+      "total": 80
+    },
+    "releaseBuild": "Passed final session-lifetime refresh in verification worktree; existing warnings remain"
+  },
+  "featureCounts": {
+    "FULL": 1,
+    "PARTIAL": 39,
+    "MISSING": 5,
+    "DELEGATED": 8,
+    "BLOCKED": 2
+  },
+  "activeDelegates": [],
+  "acceptedPatches": [
+    {
+      "id": "I1R",
+      "agent": "Ornith",
+      "scope": "SearchState local flags and individual default propagation",
+      "workerSeconds": 107,
+      "rootVerified": true
+    },
+    {
+      "id": "I2",
+      "agent": "Ornith",
+      "scope": "AdvancedSearchQuery size parsing/range validation",
+      "workerSeconds": 45,
+      "rootVerified": true
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-ornith-20261105",
+      "branch": "codex/parity-ornith-20261105",
+      "owner": "Ornith; no git writes"
+    },
+    {
+      "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-verify-20261105",
+      "branch": "codex/parity-verify-20261105",
+      "owner": "Root build verification; not production"
+    }
+  ],
+  "blockers": [
+    "Z Code project_token_login_failed; no Flash work ran",
+    "Owner toolbar UI identity mismatch; generated fixture window works",
+    "High contrast/DPI/multiple monitor and full UI acceptance outstanding"
+  ],
+  "next": [
+    "Finalize current local checkpoint",
+    "Independent preview lifecycle review",
+    "Bound thumbnail extraction backlog",
+    "Contrast resources",
+    "Independent window scopes",
+    "Missing sidebar/view/import controls"
+  ],
+  "preservation": [
+    "Owner .serena/",
+    "Owner docs/migration/",
+    "Existing settings/index/service",
+    "Running owner launcher"
+  ]
+}

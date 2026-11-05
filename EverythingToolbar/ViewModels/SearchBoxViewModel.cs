@@ -11,6 +11,7 @@ namespace EverythingToolbar.ViewModels
         private readonly IEverythingClient _everythingClient;
 
         public ISettings Settings { get; }
+        public SearchState State => _searchState;
         public bool IsEverything15Supported => _everythingClient.GetEverythingVersion().Minor >= 5;
 
         public SearchBoxViewModel(

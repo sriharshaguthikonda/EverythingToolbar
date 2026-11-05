@@ -30,7 +30,11 @@ namespace EverythingToolbar.Platform.Search
         private const uint PropertyIdTypeName = 4;
         private const uint PropertyIdDateModified = 5;
         private const uint PropertyIdDateCreated = 6;
+        private const uint PropertyIdDateAccessed = 7;
         private const uint PropertyIdAttributes = 8;
+        private const uint PropertyIdDateRecentlyChanged = 9;
+        private const uint PropertyIdRunCount = 10;
+        private const uint PropertyIdDateRun = 11;
         private const uint PropertyIdPathAndName = 240;
 
         private readonly object _gate = new();
@@ -308,6 +312,10 @@ namespace EverythingToolbar.Platform.Search
                 Everything3_AddSearchPropertyRequest(searchState, PropertyIdTypeName);
                 Everything3_AddSearchPropertyRequest(searchState, PropertyIdDateCreated);
                 Everything3_AddSearchPropertyRequest(searchState, PropertyIdAttributes);
+                Everything3_AddSearchPropertyRequest(searchState, PropertyIdDateAccessed);
+                Everything3_AddSearchPropertyRequest(searchState, PropertyIdDateRecentlyChanged);
+                Everything3_AddSearchPropertyRequest(searchState, PropertyIdRunCount);
+                Everything3_AddSearchPropertyRequest(searchState, PropertyIdDateRun);
                 Everything3_SetSearchViewportOffset(searchState, offset);
                 Everything3_SetSearchViewportCount(searchState, (nuint)pageSize);
 
@@ -358,6 +366,12 @@ namespace EverythingToolbar.Platform.Search
                 var typeName = TextFromNativeLength(typeNameLength, PathBufferLength, () => new string(buffer));
                 var dateCreated = DateCreatedFromNative(Everything3_GetResultDateCreated(_resultList, i));
                 var attributes = AttributesFromNative(Everything3_GetResultAttributes(_resultList, i));
+                var dateAccessed = DateCreatedFromNative(Everything3_GetResultDateAccessed(_resultList, i));
+                var dateRecentlyChanged = DateCreatedFromNative(
+                    Everything3_GetResultDateRecentlyChanged(_resultList, i)
+                );
+                var dateRun = DateCreatedFromNative(Everything3_GetResultDateRun(_resultList, i));
+                var runCount = Everything3_GetResultRunCount(_resultList, i);
 
                 results.Add(
                     new SearchResult(
@@ -370,7 +384,11 @@ namespace EverythingToolbar.Platform.Search
                         extension,
                         typeName,
                         dateCreated,
-                        attributes
+                        attributes,
+                        dateAccessed,
+                        dateRecentlyChanged,
+                        dateRun,
+                        runCount == uint.MaxValue ? null : runCount
                     )
                 );
             }
@@ -430,7 +448,18 @@ namespace EverythingToolbar.Platform.Search
             if (fileTime == ulong.MaxValue || fileTime == 0)
                 return null;
 
-            return DateTime.FromFileTime((long)fileTime);
+            try
+            {
+                return DateTime.FromFileTime(checked((long)fileTime));
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                return null;
+            }
+            catch (OverflowException)
+            {
+                return null;
+            }
         }
 
         /// <summary>
@@ -635,6 +664,18 @@ namespace EverythingToolbar.Platform.Search
 
         [DllImport("Everything3.dll")]
         private static extern uint Everything3_GetResultAttributes(IntPtr resultList, nuint resultIndex);
+
+        [DllImport("Everything3.dll")]
+        private static extern ulong Everything3_GetResultDateAccessed(IntPtr resultList, nuint resultIndex);
+
+        [DllImport("Everything3.dll")]
+        private static extern ulong Everything3_GetResultDateRecentlyChanged(IntPtr resultList, nuint resultIndex);
+
+        [DllImport("Everything3.dll")]
+        private static extern ulong Everything3_GetResultDateRun(IntPtr resultList, nuint resultIndex);
+
+        [DllImport("Everything3.dll")]
+        private static extern uint Everything3_GetResultRunCount(IntPtr resultList, nuint resultIndex);
 
         [DllImport("Everything3.dll")]
         private static extern bool Everything3_IsFolderResult(IntPtr resultList, nuint resultIndex);

@@ -7,8 +7,8 @@ namespace EverythingToolbar.Core.Search
     /// <summary>
     /// Raw user input for the Advanced Search dialog. Every field is optional; null and
     /// empty/whitespace-only strings are treated the same (the field contributes nothing).
-    /// Sizes are plain BYTES at this boundary (v1 decision: emitted as size:&gt;=N /
-    /// size:&lt;=N with no unit suffix — unit selection kb/mb/gb is a later concern). Dates
+    /// Sizes are plain BYTES at this boundary, converted precisely from dialog units and
+    /// emitted as size:&gt;=N / size:&lt;=N with no unit suffix. Dates
     /// are dates only (time-of-day is ignored, formatted as invariant yyyy-MM-dd).
     /// </summary>
     public sealed record AdvancedSearchFields(
@@ -66,6 +66,49 @@ namespace EverythingToolbar.Core.Search
                 terms.Add("attrib:" + attributes);
 
             return terms.Count == 0 ? null : string.Join(" ", terms);
+        }
+
+        public static bool TryParseSize(string? text, long multiplier, out long? bytes)
+        {
+            bytes = null;
+            if (multiplier <= 0)
+                return false;
+            if (string.IsNullOrWhiteSpace(text))
+                return true;
+            if (
+                !decimal.TryParse(
+                    text.Trim(),
+                    NumberStyles.AllowDecimalPoint,
+                    CultureInfo.InvariantCulture,
+                    out var value
+                )
+            )
+                return false;
+            try
+            {
+                var scaled = checked(value * multiplier);
+                if (scaled < 0 || scaled > long.MaxValue || decimal.Truncate(scaled) != scaled)
+                    return false;
+                bytes = (long)scaled;
+                return true;
+            }
+            catch (OverflowException)
+            {
+                return false;
+            }
+        }
+
+        public static string? GetValidationError(AdvancedSearchFields fields)
+        {
+            if (fields.SizeMinBytes < 0 || fields.SizeMaxBytes < 0)
+                return "Sizes cannot be negative.";
+            if (fields.SizeMinBytes > fields.SizeMaxBytes)
+                return "Minimum size must not exceed maximum size.";
+            if (fields.DateModifiedFrom?.Date > fields.DateModifiedTo?.Date)
+                return "Modified from date must not follow the to date.";
+            if (fields.DateCreatedFrom?.Date > fields.DateCreatedTo?.Date)
+                return "Created from date must not follow the to date.";
+            return null;
         }
 
         private static void AddDateRange(List<string> terms, string prefix, DateTime? from, DateTime? to)

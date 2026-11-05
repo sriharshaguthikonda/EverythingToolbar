@@ -38,37 +38,35 @@
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
 
-      <TextBlock
+      <Label
         Grid.Row="0"
-        Grid.Column="0"
         Grid.ColumnSpan="3"
-        Margin="0 0 0 4"
-        Foreground="{DynamicResource SearchResultFileName}"
-        Text="Filename:" />
+        Padding="0"
+        Content="_Filename:"
+        Target="{Binding ElementName=FilenameBox}" />
       <TextBox
         x:Name="FilenameBox"
         Grid.Row="0"
         Grid.Column="0"
         Grid.ColumnSpan="3"
         Height="28"
-        Margin="0 0 0 8"
+        Margin="0 24 0 8"
         VerticalContentAlignment="Center"
         TextChanged="OnFieldTextChanged" />
 
-      <TextBlock
+      <Label
         Grid.Row="1"
-        Grid.Column="0"
         Grid.ColumnSpan="3"
-        Margin="0 0 0 4"
-        Foreground="{DynamicResource SearchResultFileName}"
-        Text="Path contains:" />
+        Padding="0"
+        Content="_Path contains:"
+        Target="{Binding ElementName=PathBox}" />
       <TextBox
         x:Name="PathBox"
         Grid.Row="1"
         Grid.Column="0"
         Grid.ColumnSpan="3"
         Height="28"
-        Margin="0 0 0 8"
+        Margin="0 24 0 8"
         VerticalContentAlignment="Center"
         TextChanged="OnFieldTextChanged" />
 
@@ -108,12 +106,29 @@
         <TextBlock
           Margin="0 0 0 4"
           Foreground="{DynamicResource SearchResultFileName}"
-          Text="Size min (bytes):" />
-        <TextBox
-          x:Name="SizeMinBox"
-          Height="28"
-          VerticalContentAlignment="Center"
-          TextChanged="OnFieldTextChanged" />
+          Text="Minimum size:" />
+        <DockPanel>
+          <ComboBox
+            x:Name="SizeMinUnit"
+            Width="78"
+            Margin="4 0 0 0"
+            AutomationProperties.Name="Minimum size unit"
+            DockPanel.Dock="Right"
+            SelectedIndex="0"
+            SelectionChanged="OnSizeUnitChanged">
+            <ComboBoxItem Content="bytes" />
+            <ComboBoxItem Content="KiB" />
+            <ComboBoxItem Content="MiB" />
+            <ComboBoxItem Content="GiB" />
+          </ComboBox>
+          <TextBox
+            x:Name="SizeMinBox"
+            Height="28"
+            VerticalContentAlignment="Center"
+            AutomationProperties.Name="Minimum size"
+            TextChanged="OnFieldTextChanged"
+            ToolTip="Non-negative number; use a decimal point for fractions." />
+        </DockPanel>
       </StackPanel>
       <StackPanel
         Grid.Row="3"
@@ -122,12 +137,29 @@
         <TextBlock
           Margin="0 0 0 4"
           Foreground="{DynamicResource SearchResultFileName}"
-          Text="Size max (bytes):" />
-        <TextBox
-          x:Name="SizeMaxBox"
-          Height="28"
-          VerticalContentAlignment="Center"
-          TextChanged="OnFieldTextChanged" />
+          Text="Maximum size:" />
+        <DockPanel>
+          <ComboBox
+            x:Name="SizeMaxUnit"
+            Width="78"
+            Margin="4 0 0 0"
+            AutomationProperties.Name="Maximum size unit"
+            DockPanel.Dock="Right"
+            SelectedIndex="0"
+            SelectionChanged="OnSizeUnitChanged">
+            <ComboBoxItem Content="bytes" />
+            <ComboBoxItem Content="KiB" />
+            <ComboBoxItem Content="MiB" />
+            <ComboBoxItem Content="GiB" />
+          </ComboBox>
+          <TextBox
+            x:Name="SizeMaxBox"
+            Height="28"
+            VerticalContentAlignment="Center"
+            AutomationProperties.Name="Maximum size"
+            TextChanged="OnFieldTextChanged"
+            ToolTip="Non-negative number; use a decimal point for fractions." />
+        </DockPanel>
       </StackPanel>
 
       <StackPanel
@@ -166,6 +198,13 @@
         <DatePicker x:Name="DateCreatedToPicker" SelectedDateChanged="OnFieldDateChanged" />
       </StackPanel>
     </Grid>
+
+    <TextBlock
+      x:Name="ValidationMessage"
+      Margin="0 8 0 0"
+      AutomationProperties.LiveSetting="Polite"
+      Foreground="{DynamicResource SearchResultFileName}"
+      TextWrapping="Wrap" />
 
     <StackPanel
       Margin="0 16 0 0"

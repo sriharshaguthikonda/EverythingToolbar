@@ -187,6 +187,7 @@ namespace EverythingToolbar.App.Search
                         IsIgnoreWhitespace = tabDto.IsIgnoreWhitespace,
                         IsRegExEnabled = tabDto.IsRegExEnabled,
                         IsHideResultOmissions = tabDto.IsHideResultOmissions,
+                        SecondarySorts = SearchTabStore.RestoreSecondarySorts(tabDto.SecondarySorts),
                     }
                 );
             }
@@ -218,7 +219,8 @@ namespace EverythingToolbar.App.Search
                         t.IsIgnorePunctuation,
                         t.IsIgnoreWhitespace,
                         t.IsRegExEnabled,
-                        t.IsHideResultOmissions
+                        t.IsHideResultOmissions,
+                        SearchTabStore.CaptureSecondarySorts(t.SecondarySorts)
                     ))
                     .ToList()
             );
@@ -277,6 +279,8 @@ namespace EverythingToolbar.App.Search
     /// <summary>Versioned tabs.json layout with atomic tmp+move writes; any read failure reads as absent.</summary>
     public static class SearchTabStore
     {
+        public sealed record SortDto(SortBy SortBy, bool Descending);
+
         public sealed record TabsFileDto(int Version, int ActiveIndex, List<TabDto> Tabs);
 
         public sealed record TabDto(
@@ -294,8 +298,23 @@ namespace EverythingToolbar.App.Search
             bool IsIgnorePunctuation,
             bool IsIgnoreWhitespace,
             bool IsRegExEnabled,
-            bool IsHideResultOmissions
+            bool IsHideResultOmissions,
+            List<SortDto>? SecondarySorts = null
         );
+
+        public static List<SortDto>? CaptureSecondarySorts(IReadOnlyList<(SortBy SortBy, bool Descending)>? sorts) =>
+            sorts
+                ?.Where(s => Enum.IsDefined(s.SortBy))
+                .Take(SearchState.MaxSecondarySorts)
+                .Select(s => new SortDto(s.SortBy, s.Descending))
+                .ToList();
+
+        public static List<(SortBy SortBy, bool Descending)>? RestoreSecondarySorts(IReadOnlyList<SortDto>? sorts) =>
+            sorts
+                ?.Where(s => s is not null && Enum.IsDefined(s.SortBy))
+                .Take(SearchState.MaxSecondarySorts)
+                .Select(s => (s.SortBy, s.Descending))
+                .ToList();
 
         /// <summary>Null when the file is absent, unreadable, corrupt or schema-incompatible.</summary>
         public static TabsFileDto? Load(string path)

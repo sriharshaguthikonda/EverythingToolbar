@@ -212,6 +212,21 @@ namespace EverythingToolbar.App
         [Option(DefaultValue = true)]
         bool IsTypeNameColumnVisible { get; set; }
 
+        [Option(DefaultValue = false)]
+        bool IsAttributesColumnVisible { get; set; }
+
+        [Option(DefaultValue = false)]
+        bool IsDateAccessedColumnVisible { get; set; }
+
+        [Option(DefaultValue = false)]
+        bool IsDateRecentlyChangedColumnVisible { get; set; }
+
+        [Option(DefaultValue = false)]
+        bool IsDateRunColumnVisible { get; set; }
+
+        [Option(DefaultValue = false)]
+        bool IsRunCountColumnVisible { get; set; }
+
         [Option(DefaultValue = "")]
         string ExpandedWindowPlacement { get; set; }
 

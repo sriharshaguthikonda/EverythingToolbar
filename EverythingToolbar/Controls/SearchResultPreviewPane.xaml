@@ -5,6 +5,7 @@
   xmlns:b="clr-namespace:EverythingToolbar.Behaviors"
   xmlns:c="clr-namespace:EverythingToolbar.Converters"
   xmlns:properties="clr-namespace:EverythingToolbar.Properties"
+  xmlns:shell="clr-namespace:EverythingToolbar.Platform.Shell;assembly=EverythingToolbar.Platform"
   x:Name="Root">
   <Border
     Margin="{DynamicResource SearchResultPreviewPaneMargin}"
@@ -13,13 +14,46 @@
     BorderThickness="0"
     CornerRadius="{DynamicResource SearchResultPreviewPaneCornerRadius}">
     <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid Height="230" Margin="18 12 18 0">
+        <Grid.Style>
+          <Style TargetType="Grid">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+              <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                  <Condition Binding="{Binding ElementName=Root, Path=AllowNativePreview}" Value="True" />
+                  <Condition Binding="{Binding ElementName=Root, Path=HasSelection}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Visibility" Value="Visible" />
+              </MultiDataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Grid.Style>
+        <Image
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          b:ResultIcon.PreviewResult="{Binding ElementName=Root, Path=SelectedResult}"
+          RenderOptions.BitmapScalingMode="Fant"
+          Stretch="Uniform"
+          StretchDirection="DownOnly"
+          Visibility="{Binding ElementName=NativePreview, Path=IsPreviewAvailable, Converter={c:InvertedBoolToVisibilityConverter}}" />
+        <shell:RegisteredPreviewHost
+          x:Name="NativePreview"
+          AutomationProperties.Name="File preview"
+          Visibility="{Binding ElementName=Root, Path=AllowNativePreview, Converter={c:BoolToVisibilityConverter}}" />
+      </Grid>
       <ScrollViewer
+        Grid.Row="1"
         Padding="18"
         HorizontalScrollBarVisibility="Disabled"
         VerticalScrollBarVisibility="Auto">
         <Grid>
           <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" MinHeight="92" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -29,6 +63,7 @@
 
           <Image
             Grid.Row="0"
+            MinHeight="92"
             MaxWidth="{Binding RelativeSource={RelativeSource AncestorType={x:Type Grid}}, Path=ActualWidth}"
             MaxHeight="280"
             HorizontalAlignment="Center"
@@ -36,8 +71,18 @@
             b:ResultIcon.PreviewResult="{Binding ElementName=Root, Path=SelectedResult}"
             RenderOptions.BitmapScalingMode="Fant"
             Stretch="Uniform"
-            StretchDirection="DownOnly"
-            Visibility="{Binding ElementName=Root, Path=HasSelection, Converter={c:BoolToVisibilityConverter}}" />
+            StretchDirection="DownOnly">
+            <Image.Style>
+              <Style TargetType="Image">
+                <Setter Property="Visibility" Value="{Binding ElementName=Root, Path=HasSelection, Converter={c:BoolToVisibilityConverter}}" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding ElementName=Root, Path=AllowNativePreview}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Image.Style>
+          </Image>
 
           <TextBlock
             Grid.Row="1"

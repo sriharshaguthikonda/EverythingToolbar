@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Input;
 using EverythingToolbar.Core.Data;
 
@@ -68,22 +68,22 @@ namespace EverythingToolbar.Search
 
             if (modifiers == ModifierKeys.Control && key == Key.I)
             {
-                _settings.IsMatchCase = !_settings.IsMatchCase;
+                _searchState.IsMatchCase = !_searchState.IsMatchCase;
                 return true;
             }
             if (modifiers == ModifierKeys.Control && key == Key.B)
             {
-                _settings.IsMatchWholeWord = !_settings.IsMatchWholeWord;
+                _searchState.IsMatchWholeWord = !_searchState.IsMatchWholeWord;
                 return true;
             }
             if (modifiers == ModifierKeys.Control && key == Key.U)
             {
-                _settings.IsMatchPath = !_settings.IsMatchPath;
+                _searchState.IsMatchPath = !_searchState.IsMatchPath;
                 return true;
             }
             if (modifiers == ModifierKeys.Control && key == Key.R)
             {
-                _settings.IsRegExEnabled = !_settings.IsRegExEnabled;
+                _searchState.IsRegExEnabled = !_searchState.IsRegExEnabled;
                 return true;
             }
 

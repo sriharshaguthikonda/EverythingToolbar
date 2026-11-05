@@ -6,6 +6,64 @@ namespace EverythingToolbar.FuzzySearch.Tests
 {
     public class AdvancedSearchQueryTests
     {
+        [Theory]
+        [InlineData(null, 1L, null)]
+        [InlineData(" ", 1024L, null)]
+        [InlineData("0", 1L, 0L)]
+        [InlineData("1.5", 1024L, 1536L)]
+        [InlineData("0.5", 1048576L, 524288L)]
+        [InlineData("9223372036854775807", 1L, long.MaxValue)]
+        public void SizeInput_ConvertsUnitsWithoutLosingPrecision(string? input, long multiplier, long? expected)
+        {
+            Assert.True(AdvancedSearchQuery.TryParseSize(input, multiplier, out var bytes));
+            Assert.Equal(expected, bytes);
+        }
+
+        [Theory]
+        [InlineData("-1", 1L)]
+        [InlineData("NaN", 1L)]
+        [InlineData("1,5", 1024L)]
+        [InlineData("1.1", 1L)]
+        [InlineData("9223372036854775808", 1L)]
+        [InlineData("99999999999999999999999999999", 1073741824L)]
+        [InlineData("79228162514264337593543950335", 1073741824L)]
+        [InlineData("1", 0L)]
+        public void SizeInput_RejectsMalformedFractionalBytesAndOverflow(string input, long multiplier)
+        {
+            Assert.False(AdvancedSearchQuery.TryParseSize(input, multiplier, out var bytes));
+            Assert.Null(bytes);
+        }
+
+        [Fact]
+        public void Validation_RejectsReversedRangesAndNegativeSizes()
+        {
+            Assert.NotNull(AdvancedSearchQuery.GetValidationError(new AdvancedSearchFields(SizeMinBytes: -1)));
+            Assert.NotNull(AdvancedSearchQuery.GetValidationError(new AdvancedSearchFields(SizeMaxBytes: -1)));
+            Assert.NotNull(
+                AdvancedSearchQuery.GetValidationError(new AdvancedSearchFields(SizeMinBytes: 2, SizeMaxBytes: 1))
+            );
+            Assert.NotNull(
+                AdvancedSearchQuery.GetValidationError(
+                    new AdvancedSearchFields(
+                        DateModifiedFrom: new DateTime(2026, 11, 5),
+                        DateModifiedTo: new DateTime(2026, 11, 4)
+                    )
+                )
+            );
+            Assert.NotNull(
+                AdvancedSearchQuery.GetValidationError(
+                    new AdvancedSearchFields(
+                        DateCreatedFrom: new DateTime(2026, 11, 5),
+                        DateCreatedTo: new DateTime(2026, 11, 4)
+                    )
+                )
+            );
+            Assert.Null(
+                AdvancedSearchQuery.GetValidationError(new AdvancedSearchFields(SizeMinBytes: 1, SizeMaxBytes: 1))
+            );
+            Assert.Null(AdvancedSearchQuery.GetValidationError(new AdvancedSearchFields()));
+        }
+
         private static string Compose(AdvancedSearchFields fields)
         {
             return AdvancedSearchQuery.Compose(fields)!;

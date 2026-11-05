@@ -28,6 +28,21 @@ namespace EverythingToolbar.Controls
             new PropertyMetadata(null, OnSelectedResultChanged)
         );
 
+        public static readonly DependencyProperty AllowNativePreviewProperty = DependencyProperty.Register(
+            nameof(AllowNativePreview),
+            typeof(bool),
+            typeof(SearchResultPreviewPane),
+            new PropertyMetadata(false, (d, _) => ((SearchResultPreviewPane)d).RefreshNativePreview())
+        );
+
+        public bool AllowNativePreview
+        {
+            get => (bool)GetValue(AllowNativePreviewProperty);
+            set => SetValue(AllowNativePreviewProperty, value);
+        }
+
+        private Window? _owner;
+
         public static readonly DependencyProperty HasSelectionProperty = DependencyProperty.Register(
             nameof(HasSelection),
             typeof(bool),
@@ -91,7 +106,7 @@ namespace EverythingToolbar.Controls
         public SearchResultPreviewPane()
         {
             InitializeComponent();
-            _viewModel.Settings.PropertyChanged += OnToolbarSettingsPropertyChanged;
+            Loaded += OnLoaded;
             Unloaded += OnUnloaded;
         }
 
@@ -104,7 +119,40 @@ namespace EverythingToolbar.Controls
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
             _viewModel.Settings.PropertyChanged -= OnToolbarSettingsPropertyChanged;
-            Unloaded -= OnUnloaded;
+            NativePreview.FilePath = null;
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            _viewModel.Settings.PropertyChanged -= OnToolbarSettingsPropertyChanged;
+            _viewModel.Settings.PropertyChanged += OnToolbarSettingsPropertyChanged;
+            var owner = Window.GetWindow(this);
+            if (!ReferenceEquals(owner, _owner))
+            {
+                if (_owner != null)
+                    _owner.Closed -= OnOwnerClosed;
+                _owner = owner;
+                if (_owner != null)
+                    _owner.Closed += OnOwnerClosed;
+            }
+            RefreshNativePreview();
+        }
+
+        private void OnOwnerClosed(object? sender, EventArgs e)
+        {
+            NativePreview.Dispose();
+            if (_owner != null)
+                _owner.Closed -= OnOwnerClosed;
+            _owner = null;
+        }
+
+        private void RefreshNativePreview()
+        {
+            if (NativePreview != null)
+                NativePreview.FilePath =
+                    AllowNativePreview && IsLoaded && SelectedResult?.IsFile == true
+                        ? SelectedResult.FullPathAndFileName
+                        : null;
         }
 
         private void OnToolbarSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -116,6 +164,7 @@ namespace EverythingToolbar.Controls
         private void RefreshActions()
         {
             HasSelection = SelectedResult != null;
+            RefreshNativePreview();
             PreviewActions.Clear();
 
             if (SelectedResult == null)

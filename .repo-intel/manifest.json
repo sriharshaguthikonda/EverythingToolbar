@@ -4,7 +4,7 @@
     "id": "EverythingToolbar",
     "root": ".",
     "remoteUrl": "https://github.com/sriharshaguthikonda/EverythingToolbar.git",
-    "defaultBranch": "fix/typo-vocabulary-bootstrap",
+    "defaultBranch": "feat/standalone-window",
     "localPaths": [
       ".config",
       ".csharpierignore",
@@ -37,11 +37,12 @@
     ]
   },
   "sourceState": {
-    "commit": "1b20727c9018ad25b55ba4050e419fc73b35198c",
-    "branch": "fix/typo-vocabulary-bootstrap",
-    "dirty": false,
-    "generatedForCommit": "1b20727c9018ad25b55ba4050e419fc73b35198c",
-    "sourceFingerprint": "2fa73e1a1cf3c72b970c9512715bb2428e81e68a9652ab75307808543101df54"
+    "commit": "4c6142f0c488a8ca833fa8aea0671f33aa60c14f",
+    "branch": "feat/standalone-window",
+    "dirty": true,
+    "generatedForCommit": "4c6142f0c488a8ca833fa8aea0671f33aa60c14f",
+    "sourceFingerprint": "b5cdf6d0096a9120455105bca3abfb52efe666e41830ebae3e55b20ab0d85cb3",
+    "dirtyReason": "uncommitted changes in EverythingToolbar.App/Search/EverythingLauncherArguments.cs, EverythingToolbar.App/Search/EverythingSearchLauncher.cs, EverythingToolbar.App/Search/SearchSessionStore.cs (+44 more)"
   },
   "policy": {
     "profile": "basic",
@@ -53,7 +54,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-10-26T05:39:40.290259Z",
+  "generatedAt": "2026-11-05T09:55:09.619627Z",
   "toolRuns": [
     {
       "id": "repomix.basic",
@@ -116,7 +117,7 @@
     "level3": "symbols",
     "level4": "fullExport"
   },
-  "staleness": "current",
+  "staleness": "dirty",
   "security": {
     "ignorePolicy": ".repo-map-ignore",
     "secretScanStatus": "skipped",

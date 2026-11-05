@@ -63,6 +63,11 @@ namespace EverythingToolbar.Controls
                 [ColumnDateCreated] = SortBy.DateCreated,
                 [ColumnExtension] = SortBy.Extension,
                 [ColumnTypeName] = SortBy.TypeName,
+                [ColumnAttributes] = SortBy.Attributes,
+                [ColumnDateAccessed] = SortBy.DateAccessed,
+                [ColumnDateRecentlyChanged] = SortBy.DateRecentlyChanged,
+                [ColumnDateRun] = SortBy.DateRun,
+                [ColumnRunCount] = SortBy.RunCount,
             };
 
             ResultsListView.AddHandler(GridViewColumnHeader.ClickEvent, new RoutedEventHandler(OnColumnHeaderClick));
@@ -78,6 +83,14 @@ namespace EverythingToolbar.Controls
                 [ColumnDateCreated] = new ColumnVisibilityState("Date Created", savedWidth: ColumnDateCreated.Width),
                 [ColumnExtension] = new ColumnVisibilityState("Ext", savedWidth: ColumnExtension.Width),
                 [ColumnTypeName] = new ColumnVisibilityState("Type", savedWidth: ColumnTypeName.Width),
+                [ColumnAttributes] = new ColumnVisibilityState("Attributes", savedWidth: ColumnAttributes.Width),
+                [ColumnDateAccessed] = new ColumnVisibilityState("Date Accessed", savedWidth: ColumnDateAccessed.Width),
+                [ColumnDateRecentlyChanged] = new ColumnVisibilityState(
+                    "Date Recently Changed",
+                    savedWidth: ColumnDateRecentlyChanged.Width
+                ),
+                [ColumnDateRun] = new ColumnVisibilityState("Date Run", savedWidth: ColumnDateRun.Width),
+                [ColumnRunCount] = new ColumnVisibilityState("Run Count", savedWidth: ColumnRunCount.Width),
             };
 
             foreach (var pair in _columnVisibility)
@@ -87,10 +100,14 @@ namespace EverythingToolbar.Controls
                 gridView.ColumnHeaderContextMenu = BuildHeaderContextMenu();
 
             _detailsView = ResultsListView.View;
+            _detailsPanel = ResultsListView.ItemsPanel;
+            _detailsItemTemplate = ResultsListView.ItemTemplate;
         }
 
         /// <summary>The Details (full GridView) presentation, restored when Thumbnails is turned off.</summary>
         private ViewBase? _detailsView;
+        private readonly ItemsPanelTemplate _detailsPanel;
+        private readonly DataTemplate? _detailsItemTemplate;
 
         /// <summary>
         /// View mode only changes presentation: selection, sort state, context menu, drag and edit
@@ -98,9 +115,26 @@ namespace EverythingToolbar.Controls
         /// </summary>
         private void ApplyViewMode()
         {
-            var view = _settings.IsThumbnailsView ? (ViewBase)FindResource("ThumbnailsView") : _detailsView;
-            if (view != null && !ReferenceEquals(ResultsListView.View, view))
-                ResultsListView.View = view;
+            // Retain the same selector and handlers; only the layout and item template change.
+            var thumbnails = _settings.IsThumbnailsView;
+            if (thumbnails)
+            {
+                ResultsListView.View = null;
+                ResultsListView.ItemTemplate = (DataTemplate)FindResource("ThumbnailTileCellTemplate");
+                ResultsListView.ItemsPanel = (ItemsPanelTemplate)FindResource("ThumbnailItemsPanel");
+            }
+            else
+            {
+                ResultsListView.ItemsPanel = _detailsPanel;
+                ResultsListView.ItemTemplate = _detailsItemTemplate;
+                ResultsListView.View = _detailsView;
+            }
+            ScrollViewer.SetHorizontalScrollBarVisibility(
+                ResultsListView,
+                thumbnails ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto
+            );
+            if (ResultsListView.SelectedItem != null)
+                ResultsListView.ScrollIntoView(ResultsListView.SelectedItem);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -238,6 +272,16 @@ namespace EverythingToolbar.Controls
                 return _settings.IsExtensionColumnVisible;
             if (column == ColumnTypeName)
                 return _settings.IsTypeNameColumnVisible;
+            if (column == ColumnAttributes)
+                return _settings.IsAttributesColumnVisible;
+            if (column == ColumnDateAccessed)
+                return _settings.IsDateAccessedColumnVisible;
+            if (column == ColumnDateRecentlyChanged)
+                return _settings.IsDateRecentlyChangedColumnVisible;
+            if (column == ColumnDateRun)
+                return _settings.IsDateRunColumnVisible;
+            if (column == ColumnRunCount)
+                return _settings.IsRunCountColumnVisible;
             return true;
         }
 
@@ -255,6 +299,16 @@ namespace EverythingToolbar.Controls
                 _settings.IsExtensionColumnVisible = value;
             else if (column == ColumnTypeName)
                 _settings.IsTypeNameColumnVisible = value;
+            else if (column == ColumnAttributes)
+                _settings.IsAttributesColumnVisible = value;
+            else if (column == ColumnDateAccessed)
+                _settings.IsDateAccessedColumnVisible = value;
+            else if (column == ColumnDateRecentlyChanged)
+                _settings.IsDateRecentlyChangedColumnVisible = value;
+            else if (column == ColumnDateRun)
+                _settings.IsDateRunColumnVisible = value;
+            else if (column == ColumnRunCount)
+                _settings.IsRunCountColumnVisible = value;
         }
 
         private void UpdateSortGlyphs()
@@ -295,6 +349,22 @@ namespace EverythingToolbar.Controls
             }
 
             if (TryHandleEditGesture(e))
+                return;
+
+            // ListView's spatial navigation understands the wrap panel and extended selection.
+            // The shared search-box commands move by one result, which is wrong for grid rows.
+            if (
+                _settings.IsThumbnailsView
+                && e.Key
+                    is Key.Up
+                        or Key.Down
+                        or Key.Left
+                        or Key.Right
+                        or Key.PageUp
+                        or Key.PageDown
+                        or Key.Home
+                        or Key.End
+            )
                 return;
 
             if (_commands.TranslateResultsGesture(e.Key, e.SystemKey, Keyboard.Modifiers, fromSearchBox: false))

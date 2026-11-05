@@ -20,10 +20,9 @@ namespace EverythingToolbar.App.Search
             : IsSortDescending;
 
         // Per-tab match flags: SearchState owns these (carried through tab snapshots). The
-        // settings ini keeps only the user's defaults, read at construction and re-applied when
-        // settings change — the compact popup (SearchBox/SettingsControl) and the expanded
-        // window's Search menu bind/toggle ISettings directly, so their changes flow IN here via
-        // OnSettingsChanged. Setters never write back to settings, so tab switches
+        // settings ini keeps defaults read at construction. Search controls update this state;
+        // a settings change updates only its corresponding flag. Setters never write back to
+        // settings, so toggles and tab switches
         // (RestoreSnapshot) stay side-effect-free with respect to the persisted ini.
         private bool _isMatchCase;
         private bool _isMatchPath;
@@ -39,61 +38,61 @@ namespace EverythingToolbar.App.Search
         public bool IsMatchCase
         {
             get => _isMatchCase;
-            private set => SetProperty(ref _isMatchCase, value);
+            set => SetProperty(ref _isMatchCase, value);
         }
 
         public bool IsMatchPath
         {
             get => _isMatchPath;
-            private set => SetProperty(ref _isMatchPath, value);
+            set => SetProperty(ref _isMatchPath, value);
         }
 
         public bool IsMatchWholeWord
         {
             get => _isMatchWholeWord;
-            private set => SetProperty(ref _isMatchWholeWord, value);
+            set => SetProperty(ref _isMatchWholeWord, value);
         }
 
         public bool IsMatchDiacritics
         {
             get => _isMatchDiacritics;
-            private set => SetProperty(ref _isMatchDiacritics, value);
+            set => SetProperty(ref _isMatchDiacritics, value);
         }
 
         public bool IsMatchPrefix
         {
             get => _isMatchPrefix;
-            private set => SetProperty(ref _isMatchPrefix, value);
+            set => SetProperty(ref _isMatchPrefix, value);
         }
 
         public bool IsMatchSuffix
         {
             get => _isMatchSuffix;
-            private set => SetProperty(ref _isMatchSuffix, value);
+            set => SetProperty(ref _isMatchSuffix, value);
         }
 
         public bool IsIgnorePunctuation
         {
             get => _isIgnorePunctuation;
-            private set => SetProperty(ref _isIgnorePunctuation, value);
+            set => SetProperty(ref _isIgnorePunctuation, value);
         }
 
         public bool IsIgnoreWhitespace
         {
             get => _isIgnoreWhitespace;
-            private set => SetProperty(ref _isIgnoreWhitespace, value);
+            set => SetProperty(ref _isIgnoreWhitespace, value);
         }
 
         public bool IsRegExEnabled
         {
             get => _isRegExEnabled;
-            private set => SetProperty(ref _isRegExEnabled, value);
+            set => SetProperty(ref _isRegExEnabled, value);
         }
 
         public bool IsHideResultOmissions
         {
             get => _isHideResultOmissions;
-            private set => SetProperty(ref _isHideResultOmissions, value);
+            set => SetProperty(ref _isHideResultOmissions, value);
         }
 
         private bool _useSettingsSortKey;
@@ -102,9 +101,8 @@ namespace EverythingToolbar.App.Search
         /// <summary>Everything 1.5 caps multi-sort at a primary plus two additional sorts.</summary>
         public const int MaxSecondarySorts = 2;
 
-        // Session-only secondary/tertiary sorts (applied after the primary sort). Deliberately
-        // NOT persisted to settings (settings ini is schema v1: a single primary sort); they live
-        // only in tab snapshots for the current session.
+        // Secondary/tertiary sorts are stored in tab snapshots and named sessions, independently
+        // of the single primary-sort defaults in settings.ini.
         private List<(SortBy SortBy, bool Descending)>? _secondarySorts;
 
         public IReadOnlyList<(SortBy SortBy, bool Descending)>? SecondarySorts => _secondarySorts;
@@ -453,16 +451,34 @@ namespace EverythingToolbar.App.Search
             switch (e.PropertyName)
             {
                 case nameof(ISettings.IsMatchCase):
+                    IsMatchCase = _settings.IsMatchCase;
+                    break;
                 case nameof(ISettings.IsMatchPath):
+                    IsMatchPath = _settings.IsMatchPath;
+                    break;
                 case nameof(ISettings.IsMatchWholeWord):
+                    IsMatchWholeWord = _settings.IsMatchWholeWord;
+                    break;
                 case nameof(ISettings.IsMatchDiacritics):
+                    IsMatchDiacritics = _settings.IsMatchDiacritics;
+                    break;
                 case nameof(ISettings.IsMatchPrefix):
+                    IsMatchPrefix = _settings.IsMatchPrefix;
+                    break;
                 case nameof(ISettings.IsMatchSuffix):
+                    IsMatchSuffix = _settings.IsMatchSuffix;
+                    break;
                 case nameof(ISettings.IsIgnorePunctuation):
+                    IsIgnorePunctuation = _settings.IsIgnorePunctuation;
+                    break;
                 case nameof(ISettings.IsIgnoreWhitespace):
+                    IsIgnoreWhitespace = _settings.IsIgnoreWhitespace;
+                    break;
                 case nameof(ISettings.IsRegExEnabled):
+                    IsRegExEnabled = _settings.IsRegExEnabled;
+                    break;
                 case nameof(ISettings.IsHideResultOmissions):
-                    ApplyFlagsFrom(_settings);
+                    IsHideResultOmissions = _settings.IsHideResultOmissions;
                     break;
                 case nameof(ISettings.SortBy):
                     OnPropertyChanged(nameof(SortBy));

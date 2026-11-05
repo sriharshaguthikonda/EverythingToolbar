@@ -14,105 +14,82 @@
   Unloaded="OnUnloaded"
   mc:Ignorable="d">
   <UserControl.Resources>
-    <!--
-      Themed column headers: the default Aero2 chrome is a light gradient that clashes with
-      the dark theme. Colors come from the per-profile theme dictionaries.
-    -->
-    <Style TargetType="GridViewColumnHeader">
-      <Setter Property="Background" Value="{DynamicResource SearchResultsViewHeaderBackground}" />
-      <Setter Property="Foreground" Value="{DynamicResource SearchResultsViewHeaderForeground}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource SearchResultsViewHeaderBorderBrush}" />
-      <Setter Property="BorderThickness" Value="0 0 1 1" />
-      <Setter Property="Padding" Value="6 4 6 4" />
-      <Setter Property="HorizontalContentAlignment" Value="Left" />
-    </Style>
-    <DataTemplate x:Key="NameCellTemplate">
-      <StackPanel Orientation="Horizontal">
-        <Image
-          Width="16"
-          Height="16"
-          VerticalAlignment="Center"
-          b:ResultIcon.Result="{Binding Mode=OneTime}" />
-        <TextBlock
-          Margin="6 0 0 0"
-          VerticalAlignment="Center"
-          h:HighlightedText.Source="{Binding HighlightedFileName, Mode=OneTime}"
-          Foreground="{DynamicResource SearchResultFileName}"
-          TextTrimming="CharacterEllipsis"
-          ToolTip="{Binding FileName, Mode=OneTime}" />
-      </StackPanel>
-    </DataTemplate>
-    <DataTemplate x:Key="PathCellTemplate">
-      <TextBlock
-        VerticalAlignment="Center"
-        h:HighlightedText.Source="{Binding HighlightedPath, Mode=OneTime}"
-        Foreground="{DynamicResource SearchResultPath}"
-        TextTrimming="CharacterEllipsis"
-        ToolTip="{Binding Path, Mode=OneTime}" />
-    </DataTemplate>
-    <DataTemplate x:Key="SizeCellTemplate">
-      <TextBlock
-        VerticalAlignment="Center"
-        Foreground="{DynamicResource SearchResultFileSize}"
-        Text="{Binding HumanReadableFileSize, Mode=OneTime}" />
-    </DataTemplate>
-    <DataTemplate x:Key="DateModifiedCellTemplate">
-      <TextBlock
-        VerticalAlignment="Center"
-        Foreground="{DynamicResource SearchResultDateModified}"
-        Text="{Binding HumanReadableDateModified, Mode=OneTime}" />
-    </DataTemplate>
-    <DataTemplate x:Key="DateCreatedCellTemplate">
-      <TextBlock
-        VerticalAlignment="Center"
-        Foreground="{DynamicResource SearchResultDateModified}"
-        Text="{Binding HumanReadableDateCreated, Mode=OneTime}" />
-    </DataTemplate>
-    <DataTemplate x:Key="ExtensionCellTemplate">
-      <TextBlock
-        VerticalAlignment="Center"
-        Foreground="{DynamicResource SearchResultPath}"
-        Text="{Binding Extension, Mode=OneTime, TargetNullValue=''}" />
-    </DataTemplate>
-    <DataTemplate x:Key="TypeNameCellTemplate">
-      <TextBlock
-        VerticalAlignment="Center"
-        Foreground="{DynamicResource SearchResultPath}"
-        Text="{Binding TypeName, Mode=OneTime}" />
-    </DataTemplate>
-    <!--
-      Thumbnails mode tile: 48px shell thumbnail (async, icon fallback) with name + path.
-      Single-column large-icon rows keep the ListView's row virtualization intact; a true
-      multi-column virtualizing thumbnail grid is deferred (needs a custom virtualizing panel).
-    -->
-    <DataTemplate x:Key="ThumbnailTileCellTemplate">
-      <StackPanel Margin="4" Orientation="Horizontal">
-        <Image
-          Width="48"
-          Height="48"
-          VerticalAlignment="Center"
-          b:ResultThumbnail.Result="{Binding Mode=OneTime}" />
-        <StackPanel Margin="10 0 0 0" VerticalAlignment="Center">
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/EverythingToolbar;component/Styles/ThumbnailResults.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!--
+        Themed column headers: the default Aero2 chrome is a light gradient that clashes with
+        the dark theme. Colors come from the per-profile theme dictionaries.
+      -->
+      <Style TargetType="GridViewColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource SearchResultsViewHeaderBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource SearchResultsViewHeaderForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SearchResultsViewHeaderBorderBrush}" />
+        <Setter Property="BorderThickness" Value="0 0 1 1" />
+        <Setter Property="Padding" Value="6 4 6 4" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+      </Style>
+      <DataTemplate x:Key="NameCellTemplate">
+        <StackPanel Orientation="Horizontal">
+          <Image
+            Width="16"
+            Height="16"
+            VerticalAlignment="Center"
+            b:ResultIcon.Result="{Binding Mode=OneTime}" />
           <TextBlock
+            Margin="6 0 0 0"
+            VerticalAlignment="Center"
             h:HighlightedText.Source="{Binding HighlightedFileName, Mode=OneTime}"
             Foreground="{DynamicResource SearchResultFileName}"
             TextTrimming="CharacterEllipsis"
             ToolTip="{Binding FileName, Mode=OneTime}" />
-          <TextBlock
-            h:HighlightedText.Source="{Binding HighlightedPath, Mode=OneTime}"
-            Foreground="{DynamicResource SearchResultPath}"
-            TextTrimming="CharacterEllipsis"
-            ToolTip="{Binding Path, Mode=OneTime}" />
         </StackPanel>
-      </StackPanel>
-    </DataTemplate>
-    <!--  Alternate ListView.View swapped in by the code-behind when IsThumbnailsView is set.  -->
-    <GridView x:Key="ThumbnailsView">
-      <GridViewColumn
-        Width="420"
-        CellTemplate="{StaticResource ThumbnailTileCellTemplate}"
-        Header="Results" />
-    </GridView>
+      </DataTemplate>
+      <DataTemplate x:Key="PathCellTemplate">
+        <TextBlock
+          VerticalAlignment="Center"
+          h:HighlightedText.Source="{Binding HighlightedPath, Mode=OneTime}"
+          Foreground="{DynamicResource SearchResultPath}"
+          TextTrimming="CharacterEllipsis"
+          ToolTip="{Binding Path, Mode=OneTime}" />
+      </DataTemplate>
+      <DataTemplate x:Key="SizeCellTemplate">
+        <TextBlock
+          VerticalAlignment="Center"
+          Foreground="{DynamicResource SearchResultFileSize}"
+          Text="{Binding HumanReadableFileSize, Mode=OneTime}" />
+      </DataTemplate>
+      <DataTemplate x:Key="DateModifiedCellTemplate">
+        <TextBlock
+          VerticalAlignment="Center"
+          Foreground="{DynamicResource SearchResultDateModified}"
+          Text="{Binding HumanReadableDateModified, Mode=OneTime}" />
+      </DataTemplate>
+      <DataTemplate x:Key="DateCreatedCellTemplate">
+        <TextBlock
+          VerticalAlignment="Center"
+          Foreground="{DynamicResource SearchResultDateModified}"
+          Text="{Binding HumanReadableDateCreated, Mode=OneTime}" />
+      </DataTemplate>
+      <DataTemplate x:Key="ExtensionCellTemplate">
+        <TextBlock
+          VerticalAlignment="Center"
+          Foreground="{DynamicResource SearchResultPath}"
+          Text="{Binding Extension, Mode=OneTime, TargetNullValue=''}" />
+      </DataTemplate>
+      <DataTemplate x:Key="TypeNameCellTemplate">
+        <TextBlock
+          VerticalAlignment="Center"
+          Foreground="{DynamicResource SearchResultPath}"
+          Text="{Binding TypeName, Mode=OneTime}" />
+      </DataTemplate>
+      <Style x:Key="PropertyCellStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource SearchResultPath}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      </Style>
+    </ResourceDictionary>
   </UserControl.Resources>
 
   <ListView
@@ -177,6 +154,56 @@
           Width="140"
           CellTemplate="{StaticResource TypeNameCellTemplate}"
           Header="Type" />
+        <GridViewColumn
+          x:Name="ColumnAttributes"
+          Width="140"
+          Header="Attributes">
+          <GridViewColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock Style="{StaticResource PropertyCellStyle}" Text="{Binding HumanReadableAttributes, Mode=OneTime}" />
+            </DataTemplate>
+          </GridViewColumn.CellTemplate>
+        </GridViewColumn>
+        <GridViewColumn
+          x:Name="ColumnDateAccessed"
+          Width="150"
+          Header="Date Accessed">
+          <GridViewColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock Style="{StaticResource PropertyCellStyle}" Text="{Binding HumanReadableDateAccessed, Mode=OneTime}" />
+            </DataTemplate>
+          </GridViewColumn.CellTemplate>
+        </GridViewColumn>
+        <GridViewColumn
+          x:Name="ColumnDateRecentlyChanged"
+          Width="150"
+          Header="Date Recently Changed">
+          <GridViewColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock Style="{StaticResource PropertyCellStyle}" Text="{Binding HumanReadableDateRecentlyChanged, Mode=OneTime}" />
+            </DataTemplate>
+          </GridViewColumn.CellTemplate>
+        </GridViewColumn>
+        <GridViewColumn
+          x:Name="ColumnDateRun"
+          Width="150"
+          Header="Date Run">
+          <GridViewColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock Style="{StaticResource PropertyCellStyle}" Text="{Binding HumanReadableDateRun, Mode=OneTime}" />
+            </DataTemplate>
+          </GridViewColumn.CellTemplate>
+        </GridViewColumn>
+        <GridViewColumn
+          x:Name="ColumnRunCount"
+          Width="90"
+          Header="Run Count">
+          <GridViewColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock Style="{StaticResource PropertyCellStyle}" Text="{Binding RunCount, Mode=OneTime}" />
+            </DataTemplate>
+          </GridViewColumn.CellTemplate>
+        </GridViewColumn>
       </GridView>
     </ListView.View>
   </ListView>

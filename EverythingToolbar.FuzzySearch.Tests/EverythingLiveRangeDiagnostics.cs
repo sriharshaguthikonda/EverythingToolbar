@@ -1,6 +1,8 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Threading;
 using EverythingToolbar.Core.Data;
 using EverythingToolbar.Core.Search;
 using EverythingToolbar.Platform.Search;
@@ -10,7 +12,7 @@ using Xunit.Abstractions;
 namespace EverythingToolbar.FuzzySearch.Tests
 {
     /// <summary>
-    /// Diagnostic-only live probe (LIVE_EVERYTHING=1, elevated): isolates why QueryRangeSync can
+    /// Diagnostic-only live probe (LIVE_EVERYTHING=1): isolates why QueryRangeSync can
     /// return zero rows while the count for the same query is non-zero. Runs the production
     /// search configuration step by step against the real SDK3 pipe and prints total count,
     /// viewport count and last error for each variant. No product code is changed by this test.
@@ -36,7 +38,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
         {
             if (Environment.GetEnvironmentVariable("LIVE_EVERYTHING") is null)
             {
-                _output.WriteLine("Skipped: set LIVE_EVERYTHING=1 with Everything 1.5a running.");
+                _output.WriteLine("Skipped: set LIVE_EVERYTHING=1 with Everything 1.5 Beta running.");
                 return;
             }
 
@@ -48,31 +50,46 @@ namespace EverythingToolbar.FuzzySearch.Tests
             try
             {
                 var pipeClient = new EverythingPipeClient();
-                Assert.True(pipeClient.TryConnect(), "pipe must be reachable (run elevated)");
+                Assert.True(pipeClient.TryConnect(), "the intended Everything pipe must be reachable");
                 _output.WriteLine("Everything version: " + pipeClient.GetEverythingVersion());
 
-                var query = new SearchQuery("path:\"" + testDir + "\"", SortBy.Name, false, false, false, false, false);
+                // path: also matches the generated directory itself. Target its immediate files
+                // so the expected count measures the two fixtures rather than three objects.
+                var fixtureQuery = "file: parent:\"" + testDir + "\"";
+                var query = new SearchQuery(fixtureQuery, SortBy.Name, false, false, false, false, false);
 
                 var count = pipeClient.QueryCountSync(query, 256, default);
+                var indexingWait = Stopwatch.StartNew();
+                while (count < 2 && indexingWait.Elapsed < TimeSpan.FromSeconds(10))
+                {
+                    Thread.Sleep(100);
+                    count = pipeClient.QueryCountSync(query, 256, default);
+                }
                 var rows = pipeClient.QueryRangeSync(query, 0, 256, default);
                 _output.WriteLine($"[PROBE] production path: count={count} rangeRows={rows.Count}");
 
                 // Variant A: minimal request - no sort, single property request.
-                Raw("A no-sort minimal", "path:\"" + testDir + "\"", withSort: false, fullRequests: false);
+                Raw("A no-sort minimal", fixtureQuery, withSort: false, fullRequests: false);
 
                 // Variant B: production sort added.
-                Raw("B no-sort? sort-only", "path:\"" + testDir + "\"", withSort: true, fullRequests: false);
+                Raw("B no-sort? sort-only", fixtureQuery, withSort: true, fullRequests: false);
 
                 // Variant C: full production property requests.
-                Raw("C full production", "path:\"" + testDir + "\"", withSort: true, fullRequests: true);
+                Raw("C full production", fixtureQuery, withSort: true, fullRequests: true);
 
                 // Variant D: plain text query without path syntax.
                 Raw("D plain text", "ProbeAlpha", withSort: true, fullRequests: true);
 
                 // Variant E: bigger viewport request.
-                Raw("E viewport 16", "path:\"" + testDir + "\"", withSort: true, fullRequests: true, viewport: 16);
+                Raw("E viewport 16", fixtureQuery, withSort: true, fullRequests: true, viewport: 16);
 
-                Assert.True(count > 0, "exact query must find the probe files");
+                Assert.Equal(2, count);
+                Assert.Equal(2, rows.Count);
+                Assert.All(rows, row => Assert.Equal(testDir, row.Path));
+                foreach (var row in rows)
+                    _output.WriteLine(
+                        $"[PROPERTIES] {row.FileName}: attributes={row.Attributes}, accessed={row.DateAccessed.HasValue}, recentlyChanged={row.DateRecentlyChanged.HasValue}, runDate={row.DateRun.HasValue}, runCount={row.RunCount}"
+                    );
             }
             finally
             {
@@ -83,7 +100,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
         private void Raw(string label, string searchText, bool withSort, bool fullRequests, int viewport = 256)
         {
             // Same connection order as the production pipe client: default instance first,
-            // then the alpha instance the installed 1.5a build exposes.
+            // then the historical named instance for compatibility. No instance is reconfigured.
             var client = Everything3_ConnectW(null);
             if (client == IntPtr.Zero)
             {

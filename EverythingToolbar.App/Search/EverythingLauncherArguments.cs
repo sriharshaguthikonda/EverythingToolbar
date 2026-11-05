@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using EverythingToolbar.Core.Data;
 
 namespace EverythingToolbar.App.Search
 {
@@ -16,6 +18,20 @@ namespace EverythingToolbar.App.Search
         public static IReadOnlyList<string> BuildRenameArguments(IReadOnlyList<string> paths)
         {
             return paths.Select(Quote).ToList();
+        }
+
+        /// <summary>Documented Everything 1.5 secondary/tertiary sort switches.</summary>
+        public static string BuildAdditionalSortArguments(IReadOnlyList<(SortBy SortBy, bool Descending)>? sorts)
+        {
+            var args = new StringBuilder();
+            for (var i = 0; i < System.Math.Min(sorts?.Count ?? 0, SearchState.MaxSecondarySorts); i++)
+            {
+                var slot = i == 0 ? "secondary" : "tertiary";
+                var sort = sorts![i];
+                args.Append($" -{slot}-sort {Quote(sort.SortBy.ToCliName())}");
+                args.Append(sort.Descending ? $" -{slot}-sort-descending" : $" -{slot}-sort-ascending");
+            }
+            return args.ToString();
         }
 
         private static string Quote(string path)

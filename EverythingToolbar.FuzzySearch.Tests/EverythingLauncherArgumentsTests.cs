@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using EverythingToolbar.App.Search;
+using EverythingToolbar.Core.Data;
 using Xunit;
 
 namespace EverythingToolbar.FuzzySearch.Tests
@@ -28,6 +29,24 @@ namespace EverythingToolbar.FuzzySearch.Tests
             var args = EverythingLauncherArguments.BuildRenameArguments(new List<string> { @"C:\a""b.txt" });
 
             Assert.Equal(new[] { "\"C:\\a\"\"b.txt\"" }, args);
+        }
+
+        [Fact]
+        public void AdditionalSortArguments_PreserveSlotsAndDirections()
+        {
+            Assert.Equal(
+                " -secondary-sort \"Date Modified\" -secondary-sort-descending -tertiary-sort \"Path\" -tertiary-sort-ascending",
+                EverythingLauncherArguments.BuildAdditionalSortArguments(
+                    new[] { (SortBy.DateModified, true), (SortBy.Path, false) }
+                )
+            );
+            Assert.Equal("", EverythingLauncherArguments.BuildAdditionalSortArguments(null));
+            Assert.Equal(
+                " -secondary-sort \"Name\" -secondary-sort-ascending -tertiary-sort \"Size\" -tertiary-sort-descending",
+                EverythingLauncherArguments.BuildAdditionalSortArguments(
+                    new[] { (SortBy.Name, false), (SortBy.Size, true), (SortBy.Path, true) }
+                )
+            );
         }
 
         [Fact]
