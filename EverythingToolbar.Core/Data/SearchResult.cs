@@ -25,7 +25,10 @@ namespace EverythingToolbar.Core.Data
         {
             get
             {
-                if (!IsFile || FileSize < 0)
+                // Everything 1.5 reports folder sizes when folder-size indexing is on; show them
+                // like the native UI instead of gating on IsFile. Zero-size folders and unknown
+                // (non-positive) sizes stay blank, while 0-byte files still render "0 B".
+                if (!IsFile && FileSize <= 0)
                     return string.Empty;
 
                 return FileSizeFormatter.GetHumanReadableFileSize(FileSize);
