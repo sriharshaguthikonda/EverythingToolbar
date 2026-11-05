@@ -43,6 +43,9 @@
   <SolidColorBrush x:Key="SearchResultsViewBackground" Color="Transparent" />
   <SolidColorBrush x:Key="TabBarBottomBorder" Color="Transparent" />
   <SolidColorBrush x:Key="SearchResultsViewSpinner" Color="#ffffff" />
+  <SolidColorBrush x:Key="SearchResultsViewHeaderBackground" Color="#2f2f2f" />
+  <SolidColorBrush x:Key="SearchResultsViewHeaderForeground" Color="#f0f0f0" />
+  <SolidColorBrush x:Key="SearchResultsViewHeaderBorderBrush" Color="#3d3d3d" />
 
   <SolidColorBrush x:Key="TabBackground" Color="#11ffffff" />
   <SolidColorBrush x:Key="TabBackgroundHover" Color="#19ffffff" />

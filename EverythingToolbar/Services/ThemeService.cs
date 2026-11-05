@@ -217,15 +217,22 @@ namespace EverythingToolbar.Services
             switch (registration.Surface)
             {
                 case ThemedSurface.AppWindow:
+                    // WPF-UI base first so its brushes resolve, then the custom app layers on top.
                     ApplicationThemeManager.Apply(root);
+                    ApplyCustomLayers(registration, root, systemTheme, includeTaskbarAccent: false);
                     break;
                 case ThemedSurface.TaskbarSurface:
-                    ApplyCustomLayers(registration, root, systemTheme);
+                    ApplyCustomLayers(registration, root, systemTheme, includeTaskbarAccent: true);
                     break;
             }
         }
 
-        private void ApplyCustomLayers(Registration registration, FrameworkElement root, Theme systemTheme)
+        private void ApplyCustomLayers(
+            Registration registration,
+            FrameworkElement root,
+            Theme systemTheme,
+            bool includeTaskbarAccent
+        )
         {
             foreach (var dict in registration.AddedDictionaries)
                 root.Resources.MergedDictionaries.Remove(dict);
@@ -235,13 +242,31 @@ namespace EverythingToolbar.Services
 
             AddWpfUiBase(registration, root, systemTheme);
 
-            AddResource(registration, root, $"Themes/{profile}/{(systemTheme == Theme.Light ? "Light" : "Dark")}.xaml");
+            foreach (var path in GetCustomLayerPaths(profile, systemTheme))
+                AddResource(registration, root, path);
 
-            AddResource(registration, root, $"Themes/{profile}/Controls.xaml");
+            // Both surfaces merge the computed background dictionary: the expanded desktop window's
+            // Menu / bookmark bar / status bar bind SearchWindowBackground (with translucent chrome
+            // colors), and AcrylicWindowBackgroundFallback / SearchResultsViewHeader stay consistent.
+            // The accent tint (taskbar color prevalence) and AccentColor only apply to the compact
+            // popup, whose visuals must not change.
+            AddSearchWindowBackground(registration, root, systemTheme, profile, includeTaskbarAccent);
 
-            AddAccentColor(registration, root, systemTheme);
+            if (includeTaskbarAccent)
+                AddAccentColor(registration, root, systemTheme);
+        }
 
-            AddSearchWindowBackground(registration, root, systemTheme, profile);
+        /// <summary>
+        /// The custom app-layer resource dictionaries that must be merged for a given surface.
+        /// Shared by both surfaces so the expanded desktop window resolves the same custom brushes
+        /// as the compact popup; the taskbar popup additionally gets the accent-driven background
+        /// layers (see <c>includeTaskbarAccent</c>). Pure function of the profile + theme, so it is
+        /// unit-testable without a WPF dispatcher.
+        /// </summary>
+        public static IReadOnlyList<string> GetCustomLayerPaths(string profile, Theme systemTheme)
+        {
+            var variant = systemTheme == Theme.Light ? "Light" : "Dark";
+            return new[] { $"Themes/{profile}/{variant}.xaml", $"Themes/{profile}/Controls.xaml" };
         }
 
         private static void AddWpfUiBase(Registration registration, FrameworkElement root, Theme theme)
@@ -295,10 +320,11 @@ namespace EverythingToolbar.Services
             Registration registration,
             FrameworkElement root,
             Theme systemTheme,
-            string profile
+            string profile,
+            bool allowAccent
         )
         {
-            var brush = GetSearchWindowBackgroundBrush(systemTheme, profile);
+            var brush = GetSearchWindowBackgroundBrush(systemTheme, profile, allowAccent);
             var resDict = new ResourceDictionary
             {
                 ["SearchWindowBackground"] = brush,
@@ -371,7 +397,7 @@ namespace EverythingToolbar.Services
             return null;
         }
 
-        private SolidColorBrush GetSearchWindowBackgroundBrush(Theme systemTheme, string profile)
+        private SolidColorBrush GetSearchWindowBackgroundBrush(Theme systemTheme, string profile, bool allowAccent)
         {
             if (string.Equals(_settings.SearchWindowBackground, "Custom", StringComparison.OrdinalIgnoreCase))
             {
@@ -389,7 +415,7 @@ namespace EverythingToolbar.Services
                 return profile == "Win11" ? Win11LightBackgroundBrush : Win10LightBackgroundBrush;
             }
 
-            if (IsTaskbarAccentColorEnabled(systemTheme))
+            if (allowAccent && IsTaskbarAccentColorEnabled(systemTheme))
             {
                 var accentColor = GetTaskbarAccentColor();
                 if (accentColor.HasValue)

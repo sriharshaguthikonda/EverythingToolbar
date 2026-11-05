@@ -40,5 +40,9 @@ namespace EverythingToolbar.Core.Data
                 return DateTime.FromFileTime(dateModified).ToString("g");
             }
         }
+
+        // Format in code rather than a XAML StringFormat: bindings format with the element's
+        // Language (fixed en-US), not the thread culture the other date columns use.
+        public string HumanReadableDateCreated => DateCreated?.ToString("g") ?? string.Empty;
     }
 }

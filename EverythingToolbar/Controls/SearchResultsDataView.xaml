@@ -14,6 +14,18 @@
   Unloaded="OnUnloaded"
   mc:Ignorable="d">
   <UserControl.Resources>
+    <!--
+      Themed column headers: the default Aero2 chrome is a light gradient that clashes with
+      the dark theme. Colors come from the per-profile theme dictionaries.
+    -->
+    <Style TargetType="GridViewColumnHeader">
+      <Setter Property="Background" Value="{DynamicResource SearchResultsViewHeaderBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource SearchResultsViewHeaderForeground}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchResultsViewHeaderBorderBrush}" />
+      <Setter Property="BorderThickness" Value="0 0 1 1" />
+      <Setter Property="Padding" Value="6 4 6 4" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
     <DataTemplate x:Key="NameCellTemplate">
       <StackPanel Orientation="Horizontal">
         <Image
@@ -54,7 +66,7 @@
       <TextBlock
         VerticalAlignment="Center"
         Foreground="{DynamicResource SearchResultDateModified}"
-        Text="{Binding DateCreated, Mode=OneTime, TargetNullValue=''}" />
+        Text="{Binding HumanReadableDateCreated, Mode=OneTime}" />
     </DataTemplate>
     <DataTemplate x:Key="ExtensionCellTemplate">
       <TextBlock
