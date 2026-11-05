@@ -60,6 +60,31 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void ExplicitSortAndSnapshotRestore_LeavePersistedDefaultsUnchanged()
+        {
+            var (state, _, settings) = CreateSearchState();
+            var defaultSort = settings.SortBy;
+            var defaultDirection = settings.IsSortDescending;
+            state.SetSort(SortBy.Size, true);
+            Assert.Equal(defaultSort, settings.SortBy);
+            Assert.Equal(defaultDirection, settings.IsSortDescending);
+            var snapshot = state.CaptureSnapshot();
+            state.SetSort(SortBy.Path, false);
+            state.RestoreSnapshot(snapshot);
+            Assert.Equal(SortBy.Size, state.EffectiveSortBy);
+            Assert.True(state.EffectiveIsSortDescending);
+            Assert.Equal(defaultSort, settings.SortBy);
+            Assert.Equal(defaultDirection, settings.IsSortDescending);
+            settings.SortBy = (int)SortBy.DateModified;
+            settings.IsSortDescending = false;
+            Assert.Equal(SortBy.Size, state.EffectiveSortBy);
+            Assert.True(state.EffectiveIsSortDescending);
+            state.ResetSort();
+            Assert.Equal(SortBy.DateModified, state.EffectiveSortBy);
+            Assert.False(state.EffectiveIsSortDescending);
+        }
+
+        [Fact]
         public void SnapshotRoundTrip_RestoresSameSearchQuery()
         {
             var (state, filters, settings) = CreateSearchState();

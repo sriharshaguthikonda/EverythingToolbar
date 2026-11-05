@@ -11,9 +11,11 @@ namespace EverythingToolbar.App.Search
         [ObservableProperty]
         private string _searchTerm = "";
 
-        public SortBy SortBy => (SortBy)_settings.SortBy;
+        private SortBy? _localSortBy;
+        private bool? _localSortDescending;
+        public SortBy SortBy => _localSortBy ?? (SortBy)_settings.SortBy;
         public SortBy EffectiveSortBy => _useSettingsSortKey ? SortBy : Filter.SortBy ?? SortBy;
-        public bool IsSortDescending => _settings.IsSortDescending;
+        public bool IsSortDescending => _localSortDescending ?? _settings.IsSortDescending;
         public bool EffectiveIsSortDescending =>
             _useSettingsSortDirection ? IsSortDescending
             : Filter.SortBy is not null ? Filter.SortDescending
@@ -193,8 +195,8 @@ namespace EverythingToolbar.App.Search
         {
             UseSettingsSortKey();
             UseSettingsSortDirection();
-            _settings.SortBy = (int)sortBy;
-            _settings.IsSortDescending = descending;
+            _localSortBy = sortBy;
+            _localSortDescending = descending;
             OnPropertyChanged(nameof(SortBy));
             OnPropertyChanged(nameof(IsSortDescending));
             OnPropertyChanged(nameof(EffectiveSortBy));
@@ -204,8 +206,12 @@ namespace EverythingToolbar.App.Search
         /// <summary>Clears the explicit sort override and falls back to the filter/settings defaults.</summary>
         public void ResetSort()
         {
+            _localSortBy = null;
+            _localSortDescending = null;
             _useSettingsSortKey = false;
             _useSettingsSortDirection = false;
+            OnPropertyChanged(nameof(SortBy));
+            OnPropertyChanged(nameof(IsSortDescending));
             OnPropertyChanged(nameof(EffectiveSortBy));
             OnPropertyChanged(nameof(EffectiveIsSortDescending));
         }

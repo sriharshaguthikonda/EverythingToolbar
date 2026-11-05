@@ -32,18 +32,19 @@ namespace EverythingToolbar.ViewModels
         {
             int[] fastSortExceptions = [4, 8];
             if (
-                _everythingClient.GetIsFastSort((SortBy)index, Settings.IsSortDescending)
+                _everythingClient.GetIsFastSort((SortBy)index, _searchState.EffectiveIsSortDescending)
                 || fastSortExceptions.Contains(index)
             )
             {
-                Settings.SortBy = index;
+                _searchState.SetSort((SortBy)index, _searchState.EffectiveIsSortDescending);
                 return true;
             }
 
             return false;
         }
 
-        public void SetSortDescending(bool descending) => Settings.IsSortDescending = descending;
+        public void SetSortDescending(bool descending) =>
+            _searchState.SetSort(_searchState.EffectiveSortBy, descending);
 
         public void TogglePreviewPane() => Settings.IsPreviewPaneEnabled = !Settings.IsPreviewPaneEnabled;
     }

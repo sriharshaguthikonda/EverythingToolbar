@@ -48,24 +48,17 @@ namespace EverythingToolbar.Controls
                     )
                     .ShowDialogAsync();
             }
-            else
-            {
-                _viewModel.SearchState.UseSettingsSortKey();
-            }
-
             SelectSortType();
         }
 
         private void OnSortAscendingClicked(object sender, RoutedEventArgs e)
         {
-            _viewModel.SearchState.UseSettingsSortDirection();
             _viewModel.SetSortDescending(false);
             SelectSortType();
         }
 
         private void OnSortDescendingClicked(object sender, RoutedEventArgs e)
         {
-            _viewModel.SearchState.UseSettingsSortDirection();
             _viewModel.SetSortDescending(true);
             SelectSortType();
         }
