@@ -27,5 +27,6 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="EverythingToolbar.Core.Search" />
+    <InternalsVisibleTo Include="EverythingToolbar.FuzzySearch.Tests" />
   </ItemGroup>
 </Project>

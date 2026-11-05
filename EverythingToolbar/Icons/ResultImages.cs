@@ -89,8 +89,8 @@ namespace EverythingToolbar.Icons
 
         /// <summary>
         /// Kicks off the one-shot async thumbnail load (48 logical px) for the Thumbnails view.
-        /// Runs on the thread pool via the shell thumbnail service and falls back to the cached
-        /// extension icon when no thumbnail exists; the PropertyChanged raised from the worker
+        /// Uses the bounded shell thumbnail service and immediately shows the cached extension
+        /// icon while extraction is queued; the PropertyChanged raised from the worker
         /// thread is fine because every published ImageSource is frozen.
         /// </summary>
         public void EnsureThumbnailLoading()
@@ -99,22 +99,19 @@ namespace EverythingToolbar.Icons
                 return;
             _thumbnailLoadStarted = true;
 
-            const int ThumbnailPixelSize = 48;
             var path = _result.FullPathAndFileName;
+            Thumbnail = IconProvider.GetImage(path, _result.IsFile, 48);
+            _ = LoadThumbnailAsync(path);
+        }
 
-            Task.Run(async () =>
-            {
-                ImageSource? image = await Platform
-                    .Shell.ThumbnailProvider.Instance.GetThumbnailAsync(path, ThumbnailPixelSize)
-                    .ConfigureAwait(false);
+        private async Task LoadThumbnailAsync(string path)
+        {
+            ImageSource? image = await Platform
+                .Shell.ThumbnailProvider.Instance.GetThumbnailAsync(path, 48)
+                .ConfigureAwait(false);
 
-                // No thumbnail (or extraction failed): reuse the details-view icon pipeline so
-                // the row still shows a meaningful image.
-                image ??= IconProvider.GetImage(path, _result.IsFile, ThumbnailPixelSize);
-
-                if (image != null)
-                    Thumbnail = image;
-            });
+            if (image != null)
+                Thumbnail = image;
         }
 
         public void EnsureIconLoading()

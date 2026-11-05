@@ -33,6 +33,7 @@ namespace EverythingToolbar.Platform.Shell
     public sealed class ThumbnailCache
     {
         private readonly ConcurrentDictionary<(string Path, int PixelSize), BitmapSource> _items = new();
+        private readonly object _writeGate = new();
         private readonly int _capacity;
 
         public ThumbnailCache(int capacity = 500)
@@ -60,11 +61,13 @@ namespace EverythingToolbar.Platform.Shell
             if (string.IsNullOrEmpty(path) || pixelSize < 1 || image == null)
                 return;
 
-            var key = (path, pixelSize);
-            if (_items.Count >= _capacity && !_items.ContainsKey(key))
-                EvictOne();
-
-            _items[key] = image;
+            lock (_writeGate)
+            {
+                var key = (path, pixelSize);
+                if (_items.Count >= _capacity && !_items.ContainsKey(key))
+                    EvictOne();
+                _items[key] = image;
+            }
         }
 
         /// <summary>Evicts one arbitrary entry (first key observed) to make room under the cap.</summary>
@@ -90,6 +93,19 @@ namespace EverythingToolbar.Platform.Shell
         public static ThumbnailProvider Instance { get; } = new();
 
         private readonly ThumbnailCache _cache = new(500);
+        private readonly SemaphoreSlim _admission = new(130, 130);
+        private readonly SemaphoreSlim _extraction = new(2, 2);
+        private readonly Func<string, int, BitmapSource?> _extract;
+
+        public ThumbnailProvider()
+        {
+            _extract = GetThumbnail;
+        }
+
+        internal ThumbnailProvider(Func<string, int, BitmapSource?> extract)
+        {
+            _extract = extract;
+        }
 
         public async Task<BitmapSource?> GetThumbnailAsync(
             string path,
@@ -103,7 +119,27 @@ namespace EverythingToolbar.Platform.Shell
             if (_cache.TryGet(path, pixelSize, out var cached))
                 return cached;
 
-            return await Task.Run(() => GetThumbnail(path, pixelSize), cancellationToken).ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+            // Two shell calls plus 128 asynchronously waiting requests. Overflow keeps the
+            // caller's cheap icon; it must not create another task or block the UI thread.
+            if (!_admission.Wait(0))
+                return null;
+            try
+            {
+                await _extraction.WaitAsync(cancellationToken).ConfigureAwait(false);
+                try
+                {
+                    return await Task.Run(() => _extract(path, pixelSize), cancellationToken).ConfigureAwait(false);
+                }
+                finally
+                {
+                    _extraction.Release();
+                }
+            }
+            finally
+            {
+                _admission.Release();
+            }
         }
 
         /// <summary>Blocking extraction; thread-pool only. Null on any failure (UI falls back to icons).</summary>

@@ -1,5 +1,8 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Config.Net;
@@ -21,6 +24,80 @@ namespace EverythingToolbar.FuzzySearch.Tests
             var image = BitmapSource.Create(4, 4, 96, 96, PixelFormats.Bgra32, null, new byte[4 * 4 * 4], 4 * 4);
             image.Freeze();
             return image;
+        }
+
+        [Fact]
+        public async Task BurstExtraction_BoundsActiveWorkAndBacklog_WithoutBlockingCaller()
+        {
+            using var release = new ManualResetEventSlim();
+            using var started = new CountdownEvent(2);
+            var calls = 0;
+            var provider = new ThumbnailProvider(
+                (_, _) =>
+                {
+                    if (Interlocked.Increment(ref calls) <= 2)
+                        started.Signal();
+                    Assert.True(release.Wait(TimeSpan.FromSeconds(10)));
+                    return null;
+                }
+            );
+            try
+            {
+                var admitted = Enumerable
+                    .Range(0, 130)
+                    .Select(i => provider.GetThumbnailAsync($"fixture-{i}", 48))
+                    .ToArray();
+                Assert.True(started.Wait(TimeSpan.FromSeconds(5)));
+                Assert.Equal(2, Volatile.Read(ref calls));
+                var overflow = provider.GetThumbnailAsync("overflow", 48);
+                Assert.True(overflow.IsCompletedSuccessfully);
+                Assert.Null(await overflow);
+                release.Set();
+                await Task.WhenAll(admitted).WaitAsync(TimeSpan.FromSeconds(10));
+                Assert.Equal(130, calls);
+                await provider.GetThumbnailAsync("after-drain", 48);
+                Assert.Equal(131, calls);
+            }
+            finally
+            {
+                release.Set();
+            }
+        }
+
+        [Fact]
+        public async Task CancelledQueuedExtraction_ReleasesAdmissionWithoutCallingShell()
+        {
+            using var release = new ManualResetEventSlim();
+            using var started = new CountdownEvent(2);
+            var calls = 0;
+            var provider = new ThumbnailProvider(
+                (_, _) =>
+                {
+                    if (Interlocked.Increment(ref calls) <= 2)
+                        started.Signal();
+                    Assert.True(release.Wait(TimeSpan.FromSeconds(10)));
+                    return null;
+                }
+            );
+            try
+            {
+                var first = provider.GetThumbnailAsync("first", 48);
+                var second = provider.GetThumbnailAsync("second", 48);
+                Assert.True(started.Wait(TimeSpan.FromSeconds(5)));
+                using var cancellation = new CancellationTokenSource();
+                var queued = provider.GetThumbnailAsync("cancelled", 48, cancellation.Token);
+                cancellation.Cancel();
+                await Assert.ThrowsAnyAsync<OperationCanceledException>(() => queued);
+                release.Set();
+                await Task.WhenAll(first, second);
+                Assert.Equal(2, calls);
+                await provider.GetThumbnailAsync("after-cancel", 48);
+                Assert.Equal(3, calls);
+            }
+            finally
+            {
+                release.Set();
+            }
         }
 
         [Fact]
