@@ -1,22 +1,29 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using CommunityToolkit.Mvvm.DependencyInjection;
+using EverythingToolbar.Markup;
 using EverythingToolbar.Settings;
 using EverythingToolbar.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
     public partial class SettingsControl
     {
-        private readonly SettingsControlViewModel _viewModel =
-            Ioc.Default.GetRequiredService<SettingsControlViewModel>();
+        private SettingsControlViewModel _viewModel = null!;
 
         public SettingsControl()
         {
             InitializeComponent();
-            DataContext = _viewModel;
+            Loaded += OnLoaded;
+        }
 
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            _viewModel ??= WindowServiceContext
+                .GetRequiredProvider(this)
+                .GetRequiredService<SettingsControlViewModel>();
+            DataContext = _viewModel;
             SelectSortType();
         }
 

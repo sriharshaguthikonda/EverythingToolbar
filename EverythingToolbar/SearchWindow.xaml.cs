@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using EverythingToolbar.Controls;
+using EverythingToolbar.Markup;
 using EverythingToolbar.ViewModels;
 using Windows.Win32;
 using Windows.Win32.Foundation;
@@ -32,11 +33,16 @@ namespace EverythingToolbar
         private readonly SearchWindowController _controller;
         private readonly SearchWindowAnimator _animator;
 
-        public SearchWindow(SearchWindowViewModel viewModel, SearchWindowController controller)
+        public SearchWindow(
+            IServiceProvider ownerServices,
+            SearchWindowViewModel viewModel,
+            SearchWindowController controller
+        )
             : base(viewModel.ThemeService, viewModel.WindowsPolicy)
         {
             _viewModel = viewModel;
             _controller = controller;
+            WindowServiceContext.SetProvider(this, ownerServices);
             InitializeComponent();
 
             _animator = new SearchWindowAnimator(

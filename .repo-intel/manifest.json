@@ -37,12 +37,12 @@
     ]
   },
   "sourceState": {
-    "commit": "89895285161aa09dafa05d5e09e6d5038e011a93",
+    "commit": "5f6b6cc53d20319add6ab04c52fa1f00c66d7d51",
     "branch": "feat/standalone-window",
     "dirty": true,
-    "generatedForCommit": "89895285161aa09dafa05d5e09e6d5038e011a93",
-    "sourceFingerprint": "143ea1c49926a4b0b8185d33fdb9d18514f8280d8ba1cb11e2e0674732c81b88",
-    "dirtyReason": "uncommitted changes in EverythingToolbar.App/Search/SearchBookmark.cs, EverythingToolbar.App/Search/SearchBookmarkStore.cs, EverythingToolbar.App/ToolbarSettings.cs (+25 more)"
+    "generatedForCommit": "5f6b6cc53d20319add6ab04c52fa1f00c66d7d51",
+    "sourceFingerprint": "acf31af6e7d5e9c3052f42fd479284d9b4920ae4bbafd13b6ff0ddb420a64e2f",
+    "dirtyReason": "uncommitted changes in EverythingToolbar.App/Search/SearchSession.cs, EverythingToolbar.App/Search/SearchState.cs, EverythingToolbar.App/Search/SearchTabManager.cs (+49 more)"
   },
   "policy": {
     "profile": "basic",
@@ -54,7 +54,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-11-06T12:30:16.372255Z",
+  "generatedAt": "2026-11-06T18:02:26.635619Z",
   "toolRuns": [
     {
       "id": "repomix.basic",

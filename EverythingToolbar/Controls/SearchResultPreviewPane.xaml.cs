@@ -3,16 +3,16 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using CommunityToolkit.Mvvm.DependencyInjection;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Markup;
 using EverythingToolbar.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
     public partial class SearchResultPreviewPane
     {
-        private readonly SearchResultPreviewPaneViewModel _viewModel =
-            Ioc.Default.GetRequiredService<SearchResultPreviewPaneViewModel>();
+        private SearchResultPreviewPaneViewModel? _viewModel;
 
         public sealed class PreviewActionItem
         {
@@ -118,12 +118,16 @@ namespace EverythingToolbar.Controls
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
-            _viewModel.Settings.PropertyChanged -= OnToolbarSettingsPropertyChanged;
+            if (_viewModel != null)
+                _viewModel.Settings.PropertyChanged -= OnToolbarSettingsPropertyChanged;
             NativePreview.FilePath = null;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            _viewModel ??= WindowServiceContext
+                .GetRequiredProvider(this)
+                .GetRequiredService<SearchResultPreviewPaneViewModel>();
             _viewModel.Settings.PropertyChanged -= OnToolbarSettingsPropertyChanged;
             _viewModel.Settings.PropertyChanged += OnToolbarSettingsPropertyChanged;
             var owner = Window.GetWindow(this);
@@ -136,6 +140,7 @@ namespace EverythingToolbar.Controls
                     _owner.Closed += OnOwnerClosed;
             }
             RefreshNativePreview();
+            RefreshActions();
         }
 
         private void OnOwnerClosed(object? sender, EventArgs e)
@@ -175,6 +180,9 @@ namespace EverythingToolbar.Controls
                 return;
             }
 
+            if (_viewModel == null)
+                return;
+
             UpdateFileInfoVisibility();
 
             AddAction(Properties.Resources.ContextMenuOpen, "\uE8A5", _viewModel.Open);
@@ -186,7 +194,7 @@ namespace EverythingToolbar.Controls
 
         private void UpdateFileInfoVisibility()
         {
-            var template = _viewModel.Settings.ItemTemplate ?? "";
+            var template = _viewModel?.Settings.ItemTemplate ?? "";
             bool isDetailed =
                 template.Equals("NormalDetailed", StringComparison.OrdinalIgnoreCase)
                 || template.Equals("CompactDetailed", StringComparison.OrdinalIgnoreCase);

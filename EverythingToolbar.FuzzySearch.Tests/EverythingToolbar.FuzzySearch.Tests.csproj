@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Library</OutputType>
+    <UseWPF>true</UseWPF>
     <RootNamespace>EverythingToolbar.FuzzySearch.Tests</RootNamespace>
     <SignAssembly>false</SignAssembly>
     <IsPackable>false</IsPackable>

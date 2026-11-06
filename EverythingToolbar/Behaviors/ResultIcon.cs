@@ -3,6 +3,8 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using EverythingToolbar.Core.Data;
 using EverythingToolbar.Icons;
+using EverythingToolbar.Markup;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Behaviors
 {
@@ -41,12 +43,34 @@ namespace EverythingToolbar.Behaviors
 
             if (e.NewValue is not SearchResult result)
             {
+                image.Loaded -= OnResultImageLoaded;
                 BindingOperations.ClearBinding(image, Image.SourceProperty);
                 return;
             }
 
+            if (image.IsLoaded)
+                ApplyResultIcon(image, result);
+            else
+            {
+                image.Loaded -= OnResultImageLoaded;
+                image.Loaded += OnResultImageLoaded;
+            }
+        }
+
+        private static void OnResultImageLoaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Image image || GetResult(image) is not { } result)
+                return;
+
+            image.Loaded -= OnResultImageLoaded;
+            ApplyResultIcon(image, result);
+        }
+
+        private static void ApplyResultIcon(Image image, SearchResult result)
+        {
+            var settings = WindowServiceContext.GetRequiredProvider(image).GetRequiredService<ISettings>();
             var images = ResultImageCache.Get(result);
-            images.EnsureIconLoading();
+            images.EnsureIconLoading(settings.IsThumbnailsEnabled);
             BindingOperations.SetBinding(
                 image,
                 Image.SourceProperty,

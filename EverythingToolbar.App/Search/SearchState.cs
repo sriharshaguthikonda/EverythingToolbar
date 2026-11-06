@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -6,7 +7,7 @@ using EverythingToolbar.Core.Search;
 
 namespace EverythingToolbar.App.Search
 {
-    public sealed partial class SearchState : ObservableObject
+    public sealed partial class SearchState : ObservableObject, IDisposable
     {
         [ObservableProperty]
         private string _searchTerm = "";
@@ -128,6 +129,11 @@ namespace EverythingToolbar.App.Search
         private readonly FilterProvider _filterProvider;
         private readonly ISettings _settings;
         private readonly IEverythingClient _everythingClient;
+        private bool _disposed;
+        private int _disposeCount;
+
+        internal bool IsDisposed => _disposed;
+        internal int DisposeCount => _disposeCount;
 
         public SearchState(
             SearchHistory history,
@@ -146,6 +152,16 @@ namespace EverythingToolbar.App.Search
             ApplyFlagsFrom(_settings);
 
             _settings.PropertyChanged += OnSettingsChanged;
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+
+            _disposed = true;
+            _disposeCount++;
+            _settings.PropertyChanged -= OnSettingsChanged;
         }
 
         public void Reset()

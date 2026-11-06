@@ -6,7 +6,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Windows;
-using CommunityToolkit.Mvvm.DependencyInjection;
+using EverythingToolbar.Markup;
+using Microsoft.Extensions.DependencyInjection;
 using NLog;
 
 namespace EverythingToolbar.Controls
@@ -19,7 +20,7 @@ namespace EverythingToolbar.Controls
         private static readonly string LatestReleaseApiUrl =
             "https://api.github.com/repos/srwi/EverythingToolbar/releases/latest";
         private static readonly string LatestReleaseUrl = "https://github.com/srwi/EverythingToolbar/releases/latest";
-        private readonly ISettings _settings = Ioc.Default.GetRequiredService<ISettings>();
+        private ISettings _settings = null!;
 
         static UpdateBanner()
         {
@@ -59,6 +60,7 @@ namespace EverythingToolbar.Controls
         {
             try
             {
+                _settings = WindowServiceContext.GetRequiredProvider(this).GetRequiredService<ISettings>();
                 if (!_settings.IsUpdateNotificationsEnabled)
                     return;
 

@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.DependencyInjection;
+using EverythingToolbar.Markup;
 using EverythingToolbar.ViewModels;
 
 namespace EverythingToolbar.Controls
@@ -68,6 +69,7 @@ namespace EverythingToolbar.Controls
 
         public ToolbarControl()
         {
+            WindowServiceContext.SetProvider(this, AppServices.PrimaryServices);
             InitializeComponent();
 
             Loaded += OnLoaded;

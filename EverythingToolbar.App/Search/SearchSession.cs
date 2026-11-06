@@ -20,7 +20,12 @@ namespace EverythingToolbar.App.Search
 
         private VirtualizingCollection<SearchResult>? _collection;
         private bool _started;
+        private bool _disposed;
+        private int _disposeCount;
         private SearchQuery _lastQuery = new("", default, false, false, false, false, false);
+
+        internal bool IsDisposed => _disposed;
+        internal int DisposeCount => _disposeCount;
 
         public SearchSession(
             SearchState searchState,
@@ -251,6 +256,11 @@ namespace EverythingToolbar.App.Search
 
         public void Dispose()
         {
+            if (_disposed)
+                return;
+
+            _disposed = true;
+            _disposeCount++;
             ReleaseCollection();
             _searchState.PropertyChanged -= OnSearchStateChanged;
         }

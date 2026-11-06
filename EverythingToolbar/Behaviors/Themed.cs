@@ -1,13 +1,14 @@
 using System.Windows;
 using CommunityToolkit.Mvvm.DependencyInjection;
+using EverythingToolbar.Markup;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Xaml.Behaviors;
 
 namespace EverythingToolbar.Behaviors
 {
     public class Themed : Behavior<FrameworkElement>
     {
-        // Service-locator reach: behaviors cannot be constructor-injected from XAML.
-        private static readonly ThemeService ThemeService = Ioc.Default.GetRequiredService<ThemeService>();
+        private ThemeService? _themeService;
 
         public ThemedSurface Surface { get; set; } = ThemedSurface.AppWindow;
 
@@ -24,12 +25,20 @@ namespace EverythingToolbar.Behaviors
         protected override void OnDetaching()
         {
             AssociatedObject.Loaded -= OnLoaded;
-            ThemeService.Unregister(AssociatedObject);
+            if (_themeService != null)
+                _themeService.Unregister(AssociatedObject);
+            _themeService = null;
             base.OnDetaching();
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) => Register();
 
-        private void Register() => ThemeService.Register(AssociatedObject, Surface);
+        private void Register()
+        {
+            _themeService ??= WindowServiceContext.FindProvider(AssociatedObject) is { } ownerServices
+                ? ownerServices.GetRequiredService<ThemeService>()
+                : (WindowServiceContext.GetSharedServiceProvider() ?? Ioc.Default).GetRequiredService<ThemeService>();
+            _themeService.Register(AssociatedObject, Surface);
+        }
     }
 }

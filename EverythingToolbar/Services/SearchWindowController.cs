@@ -1,7 +1,13 @@
 using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Windows;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.DependencyInjection;
+using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.DependencyInjection;
 using NLog;
 
 namespace EverythingToolbar.Services
@@ -17,6 +23,10 @@ namespace EverythingToolbar.Services
 
         private const double DebounceMs = 500;
         private static readonly ILogger Logger = ToolbarLogger.GetLogger<SearchWindowController>();
+        private readonly IServiceProvider _primaryServices;
+        private readonly IServiceScopeFactory _scopeFactory;
+        private readonly Dictionary<Window, Action> _focusSelectedByWindow = new();
+        private readonly ConcurrentDictionary<ExpandedSearchWindow, IServiceScope> _independentWindowScopes = new();
 
         private SearchWindow? _window;
         private WindowState _state = WindowState.Hidden;
@@ -26,7 +36,16 @@ namespace EverythingToolbar.Services
 
         private Func<bool>? _toolbarBoxIsFocused;
         private Action? _toolbarBoxFocus;
-        private Action? _focusSelectedResult;
+        private Window? _activeResultsWindow;
+        private RelayCommand? _openNewExpandedWindowCommand;
+        private int _disposeStarted;
+        private volatile bool _disposed;
+
+        public SearchWindowController(PrimaryWindowServices primaryServices, IServiceScopeFactory scopeFactory)
+        {
+            _primaryServices = primaryServices.Provider;
+            _scopeFactory = scopeFactory;
+        }
 
         public event EventHandler? Showing;
         public event EventHandler? Hiding;
@@ -42,7 +61,7 @@ namespace EverythingToolbar.Services
             {
                 if (_window == null)
                 {
-                    _window = Ioc.Default.GetRequiredService<SearchWindow>();
+                    _window = _primaryServices.GetRequiredService<SearchWindow>();
                     _window.Activated += OnWindowActivated;
                     _window.Deactivated += OnWindowDeactivated;
                     _window.Showing += OnWindowShowing;
@@ -117,7 +136,21 @@ namespace EverythingToolbar.Services
                     _toolbarBoxFocus?.Invoke();
             });
 
-        public void FocusSelectedResult() => RunOnUi(() => _focusSelectedResult?.Invoke());
+        public void FocusSelectedResult() =>
+            RunOnUi(() =>
+            {
+                if (
+                    _activeResultsWindow != null
+                    && _focusSelectedByWindow.TryGetValue(_activeResultsWindow, out var activeFocus)
+                )
+                {
+                    activeFocus();
+                    return;
+                }
+
+                if (_window != null && _focusSelectedByWindow.TryGetValue(_window, out var primaryFocus))
+                    primaryFocus();
+            });
 
         public void PreWarm() => RunOnUi(() => Window.PreWarm());
 
@@ -160,18 +193,18 @@ namespace EverythingToolbar.Services
             _toolbarBoxFocus = null;
         }
 
-        public void RegisterResultsList(Action focusSelected)
+        public void RegisterResultsList(Window owner, Action focusSelected)
         {
-            if (_focusSelectedResult != null)
-                Logger.Warn("A results list is already registered; overwriting.");
-
-            _focusSelectedResult = focusSelected;
+            _focusSelectedByWindow[owner] = focusSelected;
         }
 
-        public void UnregisterResultsList(Action focusSelected)
+        public void UnregisterResultsList(Window owner, Action focusSelected)
         {
-            if (ReferenceEquals(_focusSelectedResult, focusSelected))
-                _focusSelectedResult = null;
+            if (
+                _focusSelectedByWindow.TryGetValue(owner, out var registered)
+                && ReferenceEquals(registered, focusSelected)
+            )
+                _focusSelectedByWindow.Remove(owner);
         }
 
         private void ShowInternal(bool atCursor)
@@ -227,7 +260,11 @@ namespace EverythingToolbar.Services
 
             // Transient registration: a closed window can never be re-shown, so every open
             // builds a fresh instance carrying the (re)loaded tab state.
-            _expandedWindow = Ioc.Default.GetRequiredService<ExpandedSearchWindow>();
+            _expandedWindow = ActivatorUtilities.CreateInstance<ExpandedSearchWindow>(
+                _primaryServices,
+                new ExpandedWindowOptions(PersistTabsSnapshot: true, PersistWindowPlacement: true)
+            );
+            AttachExpandedWindow(_expandedWindow);
             _expandedWindow.Closed += OnExpandedWindowClosed;
 
             _expandedWindow.Show();
@@ -235,6 +272,61 @@ namespace EverythingToolbar.Services
                 _expandedWindow.WindowState = System.Windows.WindowState.Normal;
             _expandedWindow.Activate();
             _expandedWindow.FocusSearchBox();
+        }
+
+        /// <summary>Opens an independent expanded search window with its own scoped search state.</summary>
+        public void OpenNewExpandedWindow() => RunOnUi(OpenNewExpandedWindowInternal);
+
+        public RelayCommand OpenNewExpandedWindowCommand =>
+            _openNewExpandedWindowCommand ??= new RelayCommand(OpenNewExpandedWindow);
+
+        private void OpenNewExpandedWindowInternal()
+        {
+            if (_disposed)
+                return;
+
+            var scope = _scopeFactory.CreateScope();
+            ExpandedSearchWindow? window = null;
+            var registered = false;
+            try
+            {
+                window = ActivatorUtilities.CreateInstance<ExpandedSearchWindow>(
+                    scope.ServiceProvider,
+                    new ExpandedWindowOptions(PersistTabsSnapshot: false, PersistWindowPlacement: false)
+                );
+                if (!_independentWindowScopes.TryAdd(window, scope))
+                    throw new InvalidOperationException("The independent window is already registered.");
+                registered = true;
+                if (_disposed)
+                {
+                    if (_independentWindowScopes.TryRemove(window, out var canceledScope))
+                        canceledScope.Dispose();
+                    return;
+                }
+                AttachExpandedWindow(window);
+                window.Closed += OnIndependentExpandedWindowClosed;
+                ShowAndActivateExpandedWindow(window);
+            }
+            catch
+            {
+                var ownsScope = !registered || (window != null && _independentWindowScopes.TryRemove(window, out _));
+                try
+                {
+                    if (window != null)
+                    {
+                        window.Closed -= OnIndependentExpandedWindowClosed;
+                        DetachExpandedWindow(window);
+                        if (window.IsVisible)
+                            window.Close();
+                    }
+                }
+                finally
+                {
+                    if (ownsScope)
+                        scope.Dispose();
+                }
+                throw;
+            }
         }
 
         private void ToggleExpandedInternal()
@@ -247,9 +339,193 @@ namespace EverythingToolbar.Services
 
         private void OnExpandedWindowClosed(object? sender, EventArgs e)
         {
-            if (_expandedWindow != null)
-                _expandedWindow.Closed -= OnExpandedWindowClosed;
-            _expandedWindow = null;
+            if (sender is not ExpandedSearchWindow window)
+                return;
+
+            window.Closed -= OnExpandedWindowClosed;
+            DetachExpandedWindow(window);
+            if (ReferenceEquals(_expandedWindow, window))
+                _expandedWindow = null;
+        }
+
+        private void OnIndependentExpandedWindowClosed(object? sender, EventArgs e)
+        {
+            if (sender is not ExpandedSearchWindow window)
+                return;
+
+            window.Closed -= OnIndependentExpandedWindowClosed;
+            DetachExpandedWindow(window);
+            if (_independentWindowScopes.TryRemove(window, out var scope))
+                scope.Dispose();
+        }
+
+        private static void ShowAndActivateExpandedWindow(ExpandedSearchWindow window)
+        {
+            window.Show();
+            if (window.WindowState == System.Windows.WindowState.Minimized)
+                window.WindowState = System.Windows.WindowState.Normal;
+            window.Activate();
+            window.FocusSearchBox();
+        }
+
+        private void AttachExpandedWindow(ExpandedSearchWindow window)
+        {
+            window.Activated += OnExpandedWindowActivated;
+            window.Deactivated += OnExpandedWindowDeactivated;
+        }
+
+        private void DetachExpandedWindow(ExpandedSearchWindow window)
+        {
+            window.Activated -= OnExpandedWindowActivated;
+            window.Deactivated -= OnExpandedWindowDeactivated;
+            _focusSelectedByWindow.Remove(window);
+            if (ReferenceEquals(_activeResultsWindow, window))
+                _activeResultsWindow = null;
+        }
+
+        private void OnExpandedWindowActivated(object? sender, EventArgs e)
+        {
+            if (sender is Window window)
+                _activeResultsWindow = window;
+        }
+
+        private void OnExpandedWindowDeactivated(object? sender, EventArgs e)
+        {
+            if (ReferenceEquals(_activeResultsWindow, sender))
+                _activeResultsWindow = null;
+        }
+
+        /// <summary>Closes independent windows so their scopes are disposed before the root provider.</summary>
+        public void DisposeOwnedWindowScopes()
+        {
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher != null && !dispatcher.CheckAccess())
+            {
+                if (!dispatcher.HasShutdownStarted && !dispatcher.HasShutdownFinished)
+                {
+                    try
+                    {
+                        dispatcher.Invoke(
+                            new Action(() => DisposeOwnedWindowScopesCore(closeWindows: true)),
+                            DispatcherPriority.Send,
+                            CancellationToken.None,
+                            TimeSpan.FromSeconds(2)
+                        );
+                        return;
+                    }
+                    catch (TimeoutException)
+                    {
+                        Logger.Warn("UI dispatcher did not close search windows before the shutdown timeout.");
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        Logger.Debug("UI dispatcher stopped while search windows were shutting down.");
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        Logger.Debug("UI dispatcher canceled the search-window shutdown operation.");
+                    }
+                }
+
+                DisposeOwnedWindowScopesCore(closeWindows: false);
+                return;
+            }
+
+            DisposeOwnedWindowScopesCore(closeWindows: true);
+        }
+
+        private void DisposeOwnedWindowScopesCore(bool closeWindows)
+        {
+            if (Interlocked.Exchange(ref _disposeStarted, 1) != 0)
+                return;
+
+            _disposed = true;
+            if (!closeWindows)
+            {
+                // The UI thread may be busy: only atomically claim scopes here, never touch WPF windows.
+                foreach (var entry in _independentWindowScopes)
+                {
+                    if (_independentWindowScopes.TryRemove(entry.Key, out var scope))
+                    {
+                        try
+                        {
+                            scope.Dispose();
+                        }
+                        catch (Exception exception)
+                        {
+                            Logger.Error(exception, "Could not dispose an independent search scope.");
+                        }
+                    }
+                }
+                return;
+            }
+            foreach (var (window, _) in _independentWindowScopes.ToArray())
+            {
+                if (!_independentWindowScopes.TryRemove(window, out var claimedScope))
+                    continue;
+                try
+                {
+                    window.Closed -= OnIndependentExpandedWindowClosed;
+                    DetachExpandedWindow(window);
+                    if (closeWindows)
+                        window.Close();
+                }
+                catch (Exception exception)
+                {
+                    Logger.Warn(exception, "Could not close an independent expanded search window during shutdown.");
+                }
+                finally
+                {
+                    try
+                    {
+                        claimedScope.Dispose();
+                    }
+                    catch (Exception exception)
+                    {
+                        Logger.Error(exception, "Could not dispose an independent expanded search window scope.");
+                    }
+                }
+            }
+
+            if (_expandedWindow is { } primaryExpanded)
+            {
+                primaryExpanded.Closed -= OnExpandedWindowClosed;
+                DetachExpandedWindow(primaryExpanded);
+                if (closeWindows)
+                {
+                    try
+                    {
+                        primaryExpanded.Close();
+                    }
+                    catch (Exception exception)
+                    {
+                        Logger.Warn(exception, "Could not close the primary expanded search window during shutdown.");
+                    }
+                }
+                _expandedWindow = null;
+            }
+
+            if (_window is { } compactWindow)
+            {
+                compactWindow.Activated -= OnWindowActivated;
+                compactWindow.Deactivated -= OnWindowDeactivated;
+                compactWindow.Showing -= OnWindowShowing;
+                compactWindow.Hidden -= OnWindowHidden;
+                if (closeWindows)
+                {
+                    try
+                    {
+                        compactWindow.Close();
+                    }
+                    catch (Exception exception)
+                    {
+                        Logger.Warn(exception, "Could not close the compact search window during shutdown.");
+                    }
+                }
+                _window = null;
+            }
+
+            _focusSelectedByWindow.Clear();
         }
 
         private void SetTemporaryPopupMode(bool value)
@@ -263,6 +539,7 @@ namespace EverythingToolbar.Services
 
         private void OnWindowActivated(object? sender, EventArgs e)
         {
+            _activeResultsWindow = _window;
             ActiveChanged?.Invoke(this, true);
 
             if (IsIconMode)
@@ -271,6 +548,8 @@ namespace EverythingToolbar.Services
 
         private void OnWindowDeactivated(object? sender, EventArgs e)
         {
+            if (ReferenceEquals(_activeResultsWindow, _window))
+                _activeResultsWindow = null;
             ActiveChanged?.Invoke(this, false);
         }
 
@@ -288,7 +567,7 @@ namespace EverythingToolbar.Services
 
         private void RunOnUi(Action action)
         {
-            var dispatcher = Window.Dispatcher;
+            var dispatcher = _window?.Dispatcher ?? Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
             if (dispatcher.CheckAccess())
                 action();
             else

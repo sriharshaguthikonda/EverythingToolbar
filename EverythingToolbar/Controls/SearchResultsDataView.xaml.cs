@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
@@ -7,10 +8,12 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
-using CommunityToolkit.Mvvm.DependencyInjection;
+using System.Windows.Threading;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Markup;
 using EverythingToolbar.Platform.Shell;
 using EverythingToolbar.Search;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
@@ -29,14 +32,15 @@ namespace EverythingToolbar.Controls
             set => SetValue(SelectedResultProperty, value);
         }
 
-        private readonly SearchSession _session = Ioc.Default.GetRequiredService<SearchSession>();
-        private readonly SearchState _searchState = Ioc.Default.GetRequiredService<SearchState>();
-        private readonly SearchCommands _commands = Ioc.Default.GetRequiredService<SearchCommands>();
-        private readonly ShellContextMenuService _shellContextMenu =
-            Ioc.Default.GetRequiredService<ShellContextMenuService>();
-        private readonly Search.EditOperationsController _editOperations =
-            Ioc.Default.GetRequiredService<Search.EditOperationsController>();
-        private readonly ISettings _settings = Ioc.Default.GetRequiredService<ISettings>();
+        private SearchSession _session = null!;
+        private SearchState _searchState = null!;
+        private SearchCommands _commands = null!;
+        private ShellContextMenuService _shellContextMenu = null!;
+        private Search.EditOperationsController _editOperations = null!;
+        private ISettings _settings = null!;
+        private SearchWindowController _controller = null!;
+        private Action? _focusSelectedItem;
+        private Window? _registeredOwner;
 
         /// <summary>
         /// Hideable columns with their width-collapse state, seeded with the designed widths from
@@ -46,6 +50,17 @@ namespace EverythingToolbar.Controls
 
         /// <summary>Designed widths from the XAML, reused by "Reset Columns".</summary>
         private readonly Dictionary<GridViewColumn, double> _defaultColumnWidths = new();
+        private readonly GridViewColumn[] _defaultColumnOrder;
+
+        /// <summary>Stable keys for persisted Details column order and widths.</summary>
+        private readonly Dictionary<GridViewColumn, string> _columnKeys;
+
+        private readonly HashSet<GridViewColumn> _trackedColumnWidths = new();
+        private readonly DependencyPropertyDescriptor? _columnWidthDescriptor =
+            DependencyPropertyDescriptor.FromProperty(GridViewColumn.WidthProperty, typeof(GridViewColumn));
+        private readonly DispatcherTimer _columnLayoutSaveTimer;
+        private GridView? _trackedGridView;
+        private bool _isRestoringColumnLayout;
 
         /// <summary>Press point of an in-progress left-button drag gesture.</summary>
         private Point? _dragStartPoint;
@@ -53,6 +68,10 @@ namespace EverythingToolbar.Controls
         public SearchResultsDataView()
         {
             InitializeComponent();
+
+            _defaultColumnOrder = ResultsListView.View is GridView defaultGridView
+                ? defaultGridView.Columns.ToArray()
+                : Array.Empty<GridViewColumn>();
 
             _columnSortMap = new Dictionary<GridViewColumn, SortBy>
             {
@@ -69,6 +88,24 @@ namespace EverythingToolbar.Controls
                 [ColumnDateRun] = SortBy.DateRun,
                 [ColumnRunCount] = SortBy.RunCount,
             };
+
+            _columnKeys = new Dictionary<GridViewColumn, string>
+            {
+                [ColumnName] = "Name",
+                [ColumnPath] = "Path",
+                [ColumnSize] = "Size",
+                [ColumnDateModified] = "DateModified",
+                [ColumnDateCreated] = "DateCreated",
+                [ColumnExtension] = "Extension",
+                [ColumnTypeName] = "TypeName",
+                [ColumnAttributes] = "Attributes",
+                [ColumnDateAccessed] = "DateAccessed",
+                [ColumnDateRecentlyChanged] = "DateRecentlyChanged",
+                [ColumnDateRun] = "DateRun",
+                [ColumnRunCount] = "RunCount",
+            };
+
+            _columnLayoutSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
 
             ResultsListView.AddHandler(GridViewColumnHeader.ClickEvent, new RoutedEventHandler(OnColumnHeaderClick));
             ResultsListView.SelectionChanged += OnSelectionChanged;
@@ -93,11 +130,8 @@ namespace EverythingToolbar.Controls
                 [ColumnRunCount] = new ColumnVisibilityState("Run Count", savedWidth: ColumnRunCount.Width),
             };
 
-            foreach (var pair in _columnVisibility)
-                _defaultColumnWidths[pair.Key] = pair.Key.Width;
-
-            if (ResultsListView.View is GridView gridView)
-                gridView.ColumnHeaderContextMenu = BuildHeaderContextMenu();
+            foreach (var column in _defaultColumnOrder)
+                _defaultColumnWidths[column] = column.Width;
 
             _detailsView = ResultsListView.View;
             _detailsPanel = ResultsListView.ItemsPanel;
@@ -161,18 +195,63 @@ namespace EverythingToolbar.Controls
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            DetachColumnLayoutTracking(flushPending: true);
+            var services = WindowServiceContext.GetRequiredProvider(this);
+            _session = services.GetRequiredService<SearchSession>();
+            _searchState = services.GetRequiredService<SearchState>();
+            _commands = services.GetRequiredService<SearchCommands>();
+            _shellContextMenu = services.GetRequiredService<ShellContextMenuService>();
+            _editOperations = services.GetRequiredService<Search.EditOperationsController>();
+            _settings = services.GetRequiredService<ISettings>();
+            _controller = services.GetRequiredService<SearchWindowController>();
+            DataContext = _session;
+
+            if (ResultsListView.View is GridView gridView)
+                gridView.ColumnHeaderContextMenu = BuildHeaderContextMenu();
+
+            _searchState.PropertyChanged -= OnSearchStateChanged;
+            _settings.PropertyChanged -= OnSettingsPropertyChanged;
             _searchState.PropertyChanged += OnSearchStateChanged;
             _settings.PropertyChanged += OnSettingsPropertyChanged;
+            _focusSelectedItem ??= FocusSelectedItem;
+            _registeredOwner = Window.GetWindow(this);
+            if (_registeredOwner != null)
+                _controller.RegisterResultsList(_registeredOwner, _focusSelectedItem);
             _session.Start();
+            RestoreColumnLayoutFromSettings();
             ApplyColumnVisibilityFromSettings();
+            AttachColumnLayoutTracking();
             ApplyViewMode();
             UpdateSortGlyphs();
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
+            if (_searchState == null || _settings == null)
+                return;
+
+            DetachColumnLayoutTracking(flushPending: true);
+            if (_focusSelectedItem != null && _registeredOwner != null)
+                _controller.UnregisterResultsList(_registeredOwner, _focusSelectedItem);
+            _registeredOwner = null;
             _searchState.PropertyChanged -= OnSearchStateChanged;
             _settings.PropertyChanged -= OnSettingsPropertyChanged;
+        }
+
+        private void FocusSelectedItem()
+        {
+            Dispatcher.BeginInvoke(
+                new Action(() =>
+                {
+                    var index = ResultsListView.SelectedIndex;
+                    if (
+                        index >= 0
+                        && ResultsListView.ItemContainerGenerator.ContainerFromIndex(index) is ListViewItem container
+                    )
+                        Keyboard.Focus(container);
+                }),
+                DispatcherPriority.Input
+            );
         }
 
         private void OnSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -250,13 +329,53 @@ namespace EverythingToolbar.Controls
 
         private void OnResetColumnsClick(object sender, RoutedEventArgs e)
         {
-            foreach (var pair in _columnVisibility)
+            var wasRestoring = _isRestoringColumnLayout;
+            _isRestoringColumnLayout = true;
+            try
             {
-                SetColumnVisible(pair.Key, true);
-                pair.Key.Width = pair.Value.ResetTo(_defaultColumnWidths[pair.Key]);
+                RestoreDefaultColumnOrder();
+                foreach (var column in _defaultColumnOrder)
+                {
+                    if (_columnVisibility.TryGetValue(column, out var state))
+                    {
+                        SetColumnVisible(column, true);
+                        column.Width = state.ResetTo(_defaultColumnWidths[column]);
+                    }
+                    else
+                    {
+                        column.Width = _defaultColumnWidths[column];
+                    }
+                }
+
+                RefreshHeaderContextMenuCheckedStates();
+            }
+            finally
+            {
+                _isRestoringColumnLayout = wasRestoring;
             }
 
-            RefreshHeaderContextMenuCheckedStates();
+            if (!wasRestoring)
+                ScheduleColumnLayoutSave();
+        }
+
+        private void RestoreDefaultColumnOrder()
+        {
+            if (_detailsView is not GridView gridView)
+                return;
+
+            var currentColumns = gridView.Columns.ToArray();
+            var defaultColumns = new HashSet<GridViewColumn>(_defaultColumnOrder);
+            var restoredColumns = _defaultColumnOrder
+                .Where(currentColumns.Contains)
+                .Concat(currentColumns.Where(column => !defaultColumns.Contains(column)))
+                .ToArray();
+
+            for (var targetIndex = 0; targetIndex < restoredColumns.Length; targetIndex++)
+            {
+                var currentIndex = gridView.Columns.IndexOf(restoredColumns[targetIndex]);
+                if (currentIndex >= 0 && currentIndex != targetIndex)
+                    gridView.Columns.Move(currentIndex, targetIndex);
+            }
         }
 
         private void RefreshHeaderContextMenuCheckedStates()
@@ -275,9 +394,174 @@ namespace EverythingToolbar.Controls
         {
             foreach (var pair in _columnVisibility)
             {
+                var width = pair.Key.Width;
+                if (!ColumnLayoutPersistence.IsValidWidth(width))
+                {
+                    width = ColumnLayoutPersistence.IsValidWidth(pair.Value.SavedWidth)
+                        ? pair.Value.SavedWidth
+                        : _defaultColumnWidths[pair.Key];
+                }
+
+                pair.Value.ResetTo(width);
+                pair.Key.Width = width;
                 var visible = IsColumnVisible(pair.Key);
                 pair.Key.Width = pair.Value.SetVisible(visible, pair.Key.Width);
             }
+        }
+
+        private void RestoreColumnLayoutFromSettings()
+        {
+            if (_detailsView is not GridView gridView)
+                return;
+
+            _isRestoringColumnLayout = true;
+            try
+            {
+                var currentColumns = gridView.Columns.ToArray();
+                var knownColumns = currentColumns.Where(_columnKeys.ContainsKey).ToArray();
+                var knownKeys = knownColumns.Select(column => _columnKeys[column]).ToArray();
+                var restoredKeys = ColumnLayoutPersistence.RestoreOrder(knownKeys, _settings.ResultColumnOrder);
+                var columnsByKey = knownColumns.ToDictionary(
+                    column => _columnKeys[column],
+                    column => column,
+                    StringComparer.Ordinal
+                );
+                var restoredColumns = restoredKeys
+                    .Select(key => columnsByKey[key])
+                    .Concat(currentColumns.Where(column => !_columnKeys.ContainsKey(column)))
+                    .ToArray();
+
+                for (var targetIndex = 0; targetIndex < restoredColumns.Length; targetIndex++)
+                {
+                    var currentIndex = gridView.Columns.IndexOf(restoredColumns[targetIndex]);
+                    if (currentIndex >= 0 && currentIndex != targetIndex)
+                        gridView.Columns.Move(currentIndex, targetIndex);
+                }
+
+                var widths = ColumnLayoutPersistence.ParseWidths(_settings.ResultColumnWidths, knownKeys);
+                foreach (var column in gridView.Columns)
+                {
+                    if (_columnKeys.TryGetValue(column, out var key) && widths.TryGetValue(key, out var width))
+                        column.Width = width;
+                }
+            }
+            finally
+            {
+                _isRestoringColumnLayout = false;
+            }
+        }
+
+        private void AttachColumnLayoutTracking()
+        {
+            if (_detailsView is not GridView gridView)
+                return;
+
+            _trackedGridView = gridView;
+            _trackedGridView.Columns.CollectionChanged += OnGridViewColumnsChanged;
+            _columnLayoutSaveTimer.Tick += OnColumnLayoutSaveTimerTick;
+            RefreshTrackedColumnWidthSubscriptions();
+        }
+
+        private void DetachColumnLayoutTracking(bool flushPending)
+        {
+            var hasPendingSave = _columnLayoutSaveTimer.IsEnabled;
+            _columnLayoutSaveTimer.Stop();
+            if (flushPending && hasPendingSave)
+                PersistColumnLayout();
+
+            if (_trackedGridView != null)
+                _trackedGridView.Columns.CollectionChanged -= OnGridViewColumnsChanged;
+
+            if (_columnWidthDescriptor != null)
+            {
+                foreach (var column in _trackedColumnWidths)
+                    _columnWidthDescriptor.RemoveValueChanged(column, OnColumnWidthChanged);
+            }
+            _trackedColumnWidths.Clear();
+            _trackedGridView = null;
+            _columnLayoutSaveTimer.Tick -= OnColumnLayoutSaveTimerTick;
+        }
+
+        private void RefreshTrackedColumnWidthSubscriptions()
+        {
+            if (_columnWidthDescriptor == null)
+                return;
+
+            foreach (var column in _trackedColumnWidths)
+                _columnWidthDescriptor.RemoveValueChanged(column, OnColumnWidthChanged);
+            _trackedColumnWidths.Clear();
+
+            if (_trackedGridView == null)
+                return;
+
+            foreach (var column in _trackedGridView.Columns)
+            {
+                _columnWidthDescriptor.AddValueChanged(column, OnColumnWidthChanged);
+                _trackedColumnWidths.Add(column);
+            }
+        }
+
+        private void OnGridViewColumnsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            RefreshTrackedColumnWidthSubscriptions();
+            ScheduleColumnLayoutSave();
+        }
+
+        private void OnColumnWidthChanged(object? sender, EventArgs e)
+        {
+            ScheduleColumnLayoutSave();
+        }
+
+        private void ScheduleColumnLayoutSave()
+        {
+            if (_isRestoringColumnLayout || _trackedGridView == null)
+                return;
+
+            _columnLayoutSaveTimer.Stop();
+            _columnLayoutSaveTimer.Start();
+        }
+
+        private void OnColumnLayoutSaveTimerTick(object? sender, EventArgs e)
+        {
+            _columnLayoutSaveTimer.Stop();
+            PersistColumnLayout();
+        }
+
+        private void PersistColumnLayout()
+        {
+            if (_isRestoringColumnLayout || _trackedGridView == null)
+                return;
+
+            var orderedKeys = _trackedGridView
+                .Columns.Where(_columnKeys.ContainsKey)
+                .Select(column => _columnKeys[column]);
+            var widths = new List<KeyValuePair<string, double>>();
+            foreach (var column in _trackedGridView.Columns)
+            {
+                if (!_columnKeys.TryGetValue(column, out var key))
+                    continue;
+
+                var width = column.Width;
+                if (_columnVisibility.TryGetValue(column, out var state))
+                {
+                    if (!IsColumnVisible(column))
+                        width = state.SavedWidth;
+                    else if (
+                        !ColumnLayoutPersistence.IsValidWidth(width)
+                        && ColumnLayoutPersistence.IsValidWidth(state.SavedWidth)
+                    )
+                        width = state.SavedWidth;
+                }
+
+                widths.Add(new KeyValuePair<string, double>(key, width));
+            }
+
+            var orderValue = ColumnLayoutPersistence.SerializeOrder(orderedKeys);
+            var widthsValue = ColumnLayoutPersistence.SerializeWidths(widths);
+            if (!string.Equals(_settings.ResultColumnOrder, orderValue, StringComparison.Ordinal))
+                _settings.ResultColumnOrder = orderValue;
+            if (!string.Equals(_settings.ResultColumnWidths, widthsValue, StringComparison.Ordinal))
+                _settings.ResultColumnWidths = widthsValue;
         }
 
         private bool IsColumnVisible(GridViewColumn column)

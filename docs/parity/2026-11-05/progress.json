@@ -5,12 +5,12 @@
   "branch": "feat/standalone-window",
   "baselineCommit": "4c6142f0c488a8ca833fa8aea0671f33aa60c14f",
   "pushAuthorized": false,
-  "productionReplacementAuthorized": false,
+  "productionReplacementAuthorized": true,
   "tests": {
     "ordinary": {
-      "passed": 590,
+      "passed": 610,
       "failed": 0,
-      "log": "artifacts/parity-integration-20261106.log"
+      "log": "artifacts/parity-installed-final-tests.log"
     },
     "live": {
       "passed": 4,
@@ -21,20 +21,38 @@
       "passed": 83,
       "total": 83
     },
-    "releaseBuild": "Passed current sidebar/views/bookmark integration in verification worktree; existing warnings remain"
+    "releaseBuild": "Installed startup/resource repair build passed in isolated verification worktree; artifacts/parity-real-resources-build.log",
+    "legacyLive": {
+      "passed": 1,
+      "failed": 0,
+      "log": "artifacts/parity-scopes-shell-legacy-live-final-20261106.log",
+      "gate": "LIVE_EVERYTHING_LEGACY=1"
+    },
+    "shellLive": {
+      "passed": 1,
+      "failed": 0,
+      "gate": "LIVE_SHELL_FILE_OPERATIONS=1",
+      "log": "artifacts/parity-scopes-shell-legacy-live-final-20261106.log",
+      "scope": "Generated copy/move/single/batch rename only; no Delete/Undo/clipboard"
+    },
+    "abi": {
+      "passed": 3,
+      "failed": 0,
+      "log": "artifacts/parity-scopes-shell-legacy-live-final-20261106.log"
+    },
+    "csharpier": {
+      "passed": 34,
+      "total": 34
+    }
   },
   "featureCounts": {
     "FULL": 1,
-    "PARTIAL": 42,
-    "MISSING": 2,
+    "PARTIAL": 43,
+    "MISSING": 1,
     "DELEGATED": 8,
     "BLOCKED": 2
   },
-  "activeDelegates": [
-    "window_scopes: explicit DI scopes and WPF acceptance",
-    "result_view_modes: column persistence and lifecycle tests",
-    "bookmark_state: direct SDK2 live fixture"
-  ],
+  "activeDelegates": [],
   "acceptedPatches": [
     {
       "id": "I1R",
@@ -73,6 +91,18 @@
       "implementationExit": 124,
       "validationRetryExit": 0,
       "validationRetrySeconds": 20
+    },
+    {
+      "id": "I6",
+      "agent": "Ornith",
+      "scope": "Exact SDK IFileOperation ABI slot and parameter repair",
+      "workerSeconds": 83,
+      "implementationExit": 0,
+      "turns": 9,
+      "inputTokens": 9022,
+      "outputTokens": 2411,
+      "fifoSeconds": 2,
+      "rootVerified": true
     }
   ],
   "worktrees": [
@@ -100,19 +130,22 @@
       "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-columns-20261106",
       "branch": "codex/column-layout-20261106",
       "owner": "result_view_modes; column persistence; no git writes"
+    },
+    {
+      "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-shellfix-20261106",
+      "branch": "codex/shell-abi-20261106",
+      "owner": "Ornith I6; no git writes"
     }
   ],
   "blockers": [
     "Z Code project_token_login_failed; no Flash work ran",
-    "Owner toolbar UI identity mismatch; generated fixture window works",
+    "Native UI automation cannot activate the owner toolbar window; shortcut keypress/query delivery not yet verified",
     "High contrast/DPI/multiple monitor and full UI acceptance outstanding"
   ],
   "next": [
-    "Integrate column persistence",
-    "Integrate independent window scopes",
-    "Direct SDK2 live acceptance",
-    "Grouping semantics and remaining imports",
-    "Integrated GUI/contrast/DPI acceptance"
+    "Verify physical Ctrl+Alt+F with and without selected text; check Levenshtein query results",
+    "Grouping and native import contract gaps",
+    "Integrated contrast/DPI/reliability/performance acceptance"
   ],
   "preservation": [
     "Owner .serena/",
@@ -122,8 +155,15 @@
   ],
   "stopReason": null,
   "resumeFirst": [
-    "Finish and review column/window patches",
-    "Run explicit SDK2 live fixture",
-    "Refresh full regression, formatting, isolated Release build and repo context"
-  ]
+    "Read latest supervisor/progress and Q&A; inspect dirty state before continuing",
+    "Preserve primary scope and per-window tab ownership",
+    "Finish feasible acceptance gaps without production replacement"
+  ],
+  "deployment": {
+    "authorized": "2026-11-06 user explicitly requested installation and window shortcut",
+    "installedPath": "C:\\Users\\deletable\\AppData\\Local\\Programs\\EverythingToolbar",
+    "backup": "C:/Tools/Search_everything_Levenshtein/backups/toolbar-window-20261106",
+    "launcher": "Running; window displayed live index results",
+    "shortcut": "AHK updated, validated and task restarted; simulated shortcut delivery not verified"
+  }
 }

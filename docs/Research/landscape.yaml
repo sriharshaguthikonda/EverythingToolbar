@@ -148,6 +148,30 @@ window_scope_20261106:
     Empty first GitHub WPF scope query was broadened to wpf dependency-injection;
     low-star results were retained. Reuse existing DI rather than add another container.
 
+native_bookmark_csv_20261106:
+  verified: 2026-11-06
+  recheck_after: 2026-12-06
+  decision: Reuse existing TextFieldParser if native no-change semantics permit; no new parser or completed import claimed.
+  discarded_urls: 2
+  candidates:
+    - name: Microsoft.VisualBasic TextFieldParser
+      url: https://github.com/microsoft/referencesource/blob/main/Microsoft.VisualBasic/runtime/msvbalib/FileIO/TextFieldParser.vb
+      code_inspected: true
+      rationale: Already used by EverythingFilterProvider; processed strings discard quote provenance.
+    - name: NReco CsvReader
+      url: https://raw.githubusercontent.com/nreco/csv/master/src/NReco.Csv/CsvReader.cs
+      code_inspected: true
+      rationale: Private quoted-field state, bounded line buffer and tolerant EOF behavior; no native semantic adapter.
+    - name: KBCsv
+      url: https://github.com/kentcb/KBCsv
+      rationale: General CSV library; no demonstrated advantage over the installed parser for this import.
+    - name: TinyCsvParser
+      url: https://github.com/TinyCsvParser/TinyCsvParser
+      rationale: General CSV mapping; does not establish native bookmark no-change semantics.
+    - name: Sep
+      url: https://github.com/nietras/Sep
+      rationale: Fast SIMD parsing is not the missing native field contract.
+
 paged_grouping_20261106:
   capability: globally-correct-grouping-with-bounded-result-paging
   verified: '2026-11-06'

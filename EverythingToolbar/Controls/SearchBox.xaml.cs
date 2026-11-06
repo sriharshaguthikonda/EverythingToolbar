@@ -4,9 +4,10 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Interop;
-using CommunityToolkit.Mvvm.DependencyInjection;
 using EverythingToolbar.Converters;
+using EverythingToolbar.Markup;
 using EverythingToolbar.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
@@ -111,16 +112,36 @@ namespace EverythingToolbar.Controls
         }
 
         private bool _isInternalTextChange;
-        private readonly SearchBoxViewModel _viewModel = Ioc.Default.GetRequiredService<SearchBoxViewModel>();
+        private SearchBoxViewModel _viewModel = null!;
+        private bool _hasViewModel;
 
         public SearchBox()
         {
             InitializeComponent();
-            DataContext = _viewModel;
+            Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
 
             InputMethod.SetPreferredImeState(this, InputMethodState.DoNotCare);
+        }
 
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            if (!_hasViewModel)
+            {
+                _viewModel = WindowServiceContext.GetRequiredProvider(this).GetRequiredService<SearchBoxViewModel>();
+                DataContext = _viewModel;
+                _hasViewModel = true;
+            }
+
+            _viewModel.Settings.PropertyChanged -= OnSettingsChanged;
             _viewModel.Settings.PropertyChanged += OnSettingsChanged;
+            UpdateQuickTogglesVisibility();
+        }
+
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            if (_hasViewModel)
+                _viewModel.Settings.PropertyChanged -= OnSettingsChanged;
         }
 
         private void OnTextChanged(object sender, TextChangedEventArgs e)
@@ -128,7 +149,7 @@ namespace EverythingToolbar.Controls
             if (_isInternalTextChange)
                 return;
 
-            if (_viewModel.Settings.IsSearchAsYouType)
+            if (_hasViewModel && _viewModel.Settings.IsSearchAsYouType)
             {
                 SearchTerm = TextBox.Text;
             }
@@ -136,6 +157,9 @@ namespace EverythingToolbar.Controls
 
         private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
         {
+            if (!_hasViewModel)
+                return;
+
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.Up)
             {
                 UpdateSearchTerm(_viewModel.PreviousHistoryTerm());
@@ -193,8 +217,11 @@ namespace EverythingToolbar.Controls
 
         private void UpdateQuickTogglesVisibility()
         {
-            QuickToggleButtons.Visibility =
-                _viewModel.Settings.IsShowQuickToggles && ActualWidth > 200 ? Visibility.Visible : Visibility.Collapsed;
+            if (_hasViewModel)
+                QuickToggleButtons.Visibility =
+                    _viewModel.Settings.IsShowQuickToggles && ActualWidth > 200
+                        ? Visibility.Visible
+                        : Visibility.Collapsed;
         }
 
         public new void Focus()
@@ -211,12 +238,13 @@ namespace EverythingToolbar.Controls
         private void OnGotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
             TextBox.SelectAll();
-            _viewModel.NotifySearchBoxFocused();
+            if (_hasViewModel)
+                _viewModel.NotifySearchBoxFocused();
         }
 
         private void OnLostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
-            if (e.NewFocus == null) // New focus outside application
+            if (_hasViewModel && e.NewFocus == null) // New focus outside application
             {
                 _viewModel.NotifyFocusLostToOutside();
             }

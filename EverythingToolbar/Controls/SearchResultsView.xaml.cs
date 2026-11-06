@@ -5,13 +5,16 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
-using CommunityToolkit.Mvvm.DependencyInjection;
+using EverythingToolbar.Converters;
 using EverythingToolbar.Core.Data;
 using EverythingToolbar.Icons;
+using EverythingToolbar.Markup;
 using EverythingToolbar.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
@@ -37,7 +40,8 @@ namespace EverythingToolbar.Controls
         private int? _touchId;
         private readonly DispatcherTimer _busyIndicatorTimer;
         private const int BusyIndicatorDelayMilliseconds = 2000;
-        private readonly SearchResultsViewModel _viewModel = Ioc.Default.GetRequiredService<SearchResultsViewModel>();
+        private SearchResultsViewModel _viewModel = null!;
+        private Window? _registeredOwner;
 
         public SearchResultsView()
         {
@@ -71,6 +75,13 @@ namespace EverythingToolbar.Controls
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            _viewModel = WindowServiceContext.GetRequiredProvider(this).GetRequiredService<SearchResultsViewModel>();
+            SearchResultsListView.DataContext = _viewModel.Session;
+            SearchResultsListView.SetBinding(
+                ItemsControl.ItemTemplateProperty,
+                new Binding("Settings.ItemTemplate") { Source = _viewModel, Converter = new ItemTemplateConverter() }
+            );
+
             _viewModel.Session.PropertyChanged -= OnSessionPropertyChanged;
             _viewModel.Session.PropertyChanged += OnSessionPropertyChanged;
             _viewModel.Session.ResultsReset -= OnResultsReset;
@@ -80,20 +91,26 @@ namespace EverythingToolbar.Controls
 
             // Let keyboard navigation move focus onto the selected item (see SearchCommands.SyncFocusToSelection).
             _focusSelectedItem ??= FocusSelectedItem;
-            _viewModel.RegisterResultsList(_focusSelectedItem);
+            _registeredOwner = Window.GetWindow(this);
+            if (_registeredOwner != null)
+                _viewModel.RegisterResultsList(_registeredOwner, _focusSelectedItem);
 
             _viewModel.Session.AutoSelect();
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
-            if (_focusSelectedItem != null)
-                _viewModel.UnregisterResultsList(_focusSelectedItem);
+            if (_focusSelectedItem != null && _registeredOwner != null)
+                _viewModel.UnregisterResultsList(_registeredOwner, _focusSelectedItem);
+            _registeredOwner = null;
 
             _busyIndicatorTimer.Stop();
 
-            _viewModel.Session.PropertyChanged -= OnSessionPropertyChanged;
-            _viewModel.Session.ResultsReset -= OnResultsReset;
+            if (_viewModel != null)
+            {
+                _viewModel.Session.PropertyChanged -= OnSessionPropertyChanged;
+                _viewModel.Session.ResultsReset -= OnResultsReset;
+            }
         }
 
         private void FocusSelectedItem()
@@ -218,17 +235,21 @@ namespace EverythingToolbar.Controls
 
         private void OnScrollChanged(object sender, ScrollChangedEventArgs e)
         {
+            if (_viewModel is null)
+                return;
             _viewModel.Session.VisiblePageCount = Math.Max(1, (int)e.ViewportHeight);
         }
 
         private void OnScrollBarDragStarted(object sender, DragStartedEventArgs e)
         {
-            _viewModel.Session.IsAsync = false;
+            if (_viewModel is not null)
+                _viewModel.Session.IsAsync = false;
         }
 
         private void OnScrollBarDragCompleted(object sender, DragCompletedEventArgs e)
         {
-            _viewModel.Session.IsAsync = true;
+            if (_viewModel is not null)
+                _viewModel.Session.IsAsync = true;
         }
 
         private void OnPreviewLeftMouseButtonDown(object sender, MouseButtonEventArgs e)

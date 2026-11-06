@@ -1,8 +1,9 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using CommunityToolkit.Mvvm.DependencyInjection;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Markup;
 using EverythingToolbar.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
@@ -31,19 +32,25 @@ namespace EverythingToolbar.Controls
             set => SetValue(SelectedFilterProperty, value);
         }
 
-        private readonly FilterSelectorViewModel _viewModel = Ioc.Default.GetRequiredService<FilterSelectorViewModel>();
+        private FilterSelectorViewModel? _viewModel;
 
         public FilterSelector()
         {
             InitializeComponent();
 
+            Loaded += OnLoaded;
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            _viewModel ??= WindowServiceContext.GetRequiredProvider(this).GetRequiredService<FilterSelectorViewModel>();
             DataContext = _viewModel;
-            Loaded += (_, _) => UpdateSelectedItems();
+            UpdateSelectedItems();
         }
 
         private void UpdateSelectedItems()
         {
-            if (SelectedFilter == null)
+            if (_viewModel is null || SelectedFilter == null)
                 return;
 
             TabControl.SelectionChanged -= OnTabItemSelected;

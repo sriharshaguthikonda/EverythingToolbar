@@ -2,10 +2,12 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using CommunityToolkit.Mvvm.DependencyInjection;
+using EverythingToolbar.Markup;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
@@ -16,8 +18,9 @@ namespace EverythingToolbar.Controls
     /// </summary>
     public partial class FolderSidebarView
     {
-        private readonly SearchState _searchState = Ioc.Default.GetRequiredService<SearchState>();
-        private readonly IEverythingClient _everythingClient = Ioc.Default.GetRequiredService<IEverythingClient>();
+        private SearchState? _searchState;
+        private IEverythingClient? _everythingClient;
+        private CancellationTokenSource? _lifetimeCts;
 
         public FolderSidebarView()
         {
@@ -25,6 +28,24 @@ namespace EverythingToolbar.Controls
 
             FolderTree.AddHandler(TreeViewItem.ExpandedEvent, new RoutedEventHandler(OnItemExpanded));
             FolderTree.ItemsSource = new ObservableCollection<FolderNode>(GetDriveRoots());
+            Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            var services = WindowServiceContext.GetRequiredProvider(this);
+            _searchState = services.GetRequiredService<SearchState>();
+            _everythingClient = services.GetRequiredService<IEverythingClient>();
+            _lifetimeCts?.Dispose();
+            _lifetimeCts = new CancellationTokenSource();
+        }
+
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            _lifetimeCts?.Cancel();
+            _lifetimeCts?.Dispose();
+            _lifetimeCts = null;
         }
 
         private static FolderNode[] GetDriveRoots()
@@ -56,7 +77,8 @@ namespace EverythingToolbar.Controls
                 return;
 
             // Navigate the main results to this folder's contents (no folder: suffix — files count too).
-            _searchState.SearchTerm = FolderQueryFactory.BuildNavigateQuery(node.FullPath).SearchText;
+            if (_searchState != null)
+                _searchState.SearchTerm = FolderQueryFactory.BuildNavigateQuery(node.FullPath).SearchText;
         }
 
         private async void LoadChildren(FolderNode node)
@@ -70,6 +92,13 @@ namespace EverythingToolbar.Controls
             // Stale-result guard: collapse + re-expand while a query is running bumps the
             // generation, so the earlier query's late result is discarded.
             var generation = ++node.LoadGeneration;
+            var cancellationToken = _lifetimeCts?.Token ?? CancellationToken.None;
+            var everythingClient = _everythingClient;
+            if (everythingClient == null)
+            {
+                node.IsLoading = false;
+                return;
+            }
 
             var query = FolderQueryFactory.BuildChildrenQuery(node.FullPath);
             var startIndex = 0;
@@ -78,15 +107,10 @@ namespace EverythingToolbar.Controls
             try
             {
                 var results = await Task.Run(() =>
-                    _everythingClient.QueryRangeSync(
-                        query,
-                        startIndex,
-                        pageSize,
-                        System.Threading.CancellationToken.None
-                    )
+                    everythingClient.QueryRangeSync(query, startIndex, pageSize, cancellationToken)
                 );
 
-                if (generation != node.LoadGeneration || node.IsLoaded)
+                if (cancellationToken.IsCancellationRequested || generation != node.LoadGeneration || node.IsLoaded)
                     return;
 
                 var children = results
@@ -100,6 +124,7 @@ namespace EverythingToolbar.Controls
 
                 node.IsLoaded = true;
             }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
             catch (Exception exception)
             {
                 EverythingToolbar

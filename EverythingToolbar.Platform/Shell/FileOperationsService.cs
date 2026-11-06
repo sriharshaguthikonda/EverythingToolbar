@@ -416,7 +416,7 @@ namespace EverythingToolbar.Platform.Shell
         [Guid("3AD05575-8857-4850-9277-11B85BDB8E09")]
         private class CFileOperation { }
 
-        /// <summary>Minimal IFileOperation vtable; only the members this service calls are usable.</summary>
+        /// <summary>IFileOperation ABI declaration, including unused slots in Windows SDK order.</summary>
         [ComImport]
         [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
         [Guid("947AAB5F-0A5C-4C13-B4D6-4BF7836FC9F8")]
@@ -444,28 +444,34 @@ namespace EverythingToolbar.Platform.Shell
             int SetOwnerWindow(IntPtr hwndOwner);
 
             [PreserveSig]
-            int CopyItem(IntPtr psiItem, IntPtr psiDestinationFolder, IntPtr pszCopyName, IntPtr pfopsItem);
+            int ApplyPropertiesToItem(IntPtr psiItem);
 
             [PreserveSig]
-            int CopyItems(IntPtr ppsiItemArray, IntPtr psiDestinationFolder, IntPtr pfopsItem);
-
-            [PreserveSig]
-            int MoveItem(IntPtr psiItem, IntPtr psiDestinationFolder, IntPtr pszNewName, IntPtr pfopsItem);
-
-            [PreserveSig]
-            int MoveItems(IntPtr ppsiItemArray, IntPtr psiDestinationFolder, IntPtr pfopsItem);
+            int ApplyPropertiesToItems(IntPtr punkItems);
 
             [PreserveSig]
             int RenameItem(IntPtr psiItem, [MarshalAs(UnmanagedType.LPWStr)] string pszNewName, IntPtr pfopsItem);
 
             [PreserveSig]
-            int RenameItems(IntPtr ppsiItemArray, IntPtr pszNewName, IntPtr pfopsItem);
+            int RenameItems(IntPtr ppsiItemArray, IntPtr pszNewName);
+
+            [PreserveSig]
+            int MoveItem(IntPtr psiItem, IntPtr psiDestinationFolder, IntPtr pszNewName, IntPtr pfopsItem);
+
+            [PreserveSig]
+            int MoveItems(IntPtr ppsiItemArray, IntPtr psiDestinationFolder);
+
+            [PreserveSig]
+            int CopyItem(IntPtr psiItem, IntPtr psiDestinationFolder, IntPtr pszCopyName, IntPtr pfopsItem);
+
+            [PreserveSig]
+            int CopyItems(IntPtr ppsiItemArray, IntPtr psiDestinationFolder);
 
             [PreserveSig]
             int DeleteItem(IntPtr psiItem, IntPtr pfopsItem);
 
             [PreserveSig]
-            int DeleteItems(IntPtr ppsiItemArray, IntPtr pfopsItem);
+            int DeleteItems(IntPtr ppsiItemArray);
 
             [PreserveSig]
             int NewItem(

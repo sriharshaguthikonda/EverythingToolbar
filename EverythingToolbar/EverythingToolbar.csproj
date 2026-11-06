@@ -11,6 +11,9 @@
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="EverythingToolbar.FuzzySearch.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Config.Net" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />

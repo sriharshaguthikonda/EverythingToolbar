@@ -51,6 +51,11 @@
           Header="New Tab"
           InputGestureText="Ctrl+T" />
         <MenuItem
+          x:Name="NewWindowMenuItem"
+          Click="OnNewWindowClick"
+          Header="New Window"
+          InputGestureText="Ctrl+N" />
+        <MenuItem
           Click="OnCloseTabClick"
           Header="Close Tab"
           InputGestureText="Ctrl+W" />

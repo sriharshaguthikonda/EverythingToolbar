@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Windows;
 using System.Windows.Input;
 using EverythingToolbar.Core.Data;
 using EverythingToolbar.Search;
@@ -30,9 +31,11 @@ namespace EverythingToolbar.ViewModels
             _commands = commands;
         }
 
-        public void RegisterResultsList(Action focusSelected) => _controller.RegisterResultsList(focusSelected);
+        public void RegisterResultsList(Window owner, Action focusSelected) =>
+            _controller.RegisterResultsList(owner, focusSelected);
 
-        public void UnregisterResultsList(Action focusSelected) => _controller.UnregisterResultsList(focusSelected);
+        public void UnregisterResultsList(Window owner, Action focusSelected) =>
+            _controller.UnregisterResultsList(owner, focusSelected);
 
         public bool IsDoubleClickToOpen => Settings.IsDoubleClickToOpen;
         public bool IsSystemContextMenuDefault => Settings.IsSystemContextMenuDefault;

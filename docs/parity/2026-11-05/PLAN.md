@@ -35,7 +35,7 @@
 - [x] Complete advanced-search units/validation and keyboard accessibility within existing dialog.
 - [x] Reuse an existing virtualizing wrap implementation if licence, source and machine-run gates permit; otherwise document exact blocker and continue independent features.
 - [ ] Address remaining feasible sidebar/property/preview/window gaps in bounded reviewed slices.
-- [ ] Persist Details column widths/order through the existing settings and view, preserving hidden columns and rejecting invalid saved values. Use temporary configuration and WPF layout fixtures; do not touch owner settings.
+- [x] Persist Details column widths/order through the existing settings and view, preserving hidden columns and rejecting invalid saved values. Temporary configuration and real WPF lifecycle fixtures cover restoration, reset, debounce and unload flush; interactive resize/reorder acceptance remains open.
 - [x] Rebuild parity matrix with exact status, evidence, tests, GUI proof, priority, complexity and delegation fields; remove duplicate claims.
 - [x] Run full tests, real SDK3 tests, formatting, XAML and Release x64 build; record actual limitations.
 - [ ] Preserve scoped local commits; refresh repo context; release/rollback and precise handoff.
@@ -46,4 +46,6 @@ Read `progress.json`, `SUPERVISOR.md`, this plan and the canonical parity matrix
 
 ## 2026-11-06 checkpoint
 
-Local commits 9345bfd, bcca150, 90a169e, a584750 and 8989528 preserve earlier slices. The current uncommitted integration adds five result modes, a folders/filters/bookmarks sidebar, full bookmark options and collision-safe rename. Latest ordinary suite: 590 passes; app XAML formatting: 80/80. The isolated Release solution build must be refreshed after this integration. Earlier explicit live: four passes. Independent windows and column persistence are being implemented in isolated worktrees; grouping/import semantics and integrated acceptance remain open. No push or production replacement.
+Local commits 9345bfd, bcca150, 90a169e, a584750, 8989528 and 5f6b6cc preserve the earlier slices, including five result modes, navigation sidebars and full bookmark state. The current integration adds independent window scopes and column persistence. Real WPF acceptance covers deferred owner context, isolated state/tabs, shared backend, disposal and session restore without overwriting primary tabs.json. A generated bookmark-click probe checks dispatcher responsiveness and query isolation.
+
+The first enabled Shell operation fixture exposed a pre-existing fatal COM ABI mismatch. Ornith I6 applied the exact SDK slot repair; root verified the red/green ABI contract and actual copy/move/single/batch rename. Direct SDK2 and automatic initial fallback also pass live. These checks do not establish clipboard, Delete/Undo, conflict/cancel or reconnect acceptance. Generated full-window CUA checks rendered all five views and bookmark navigation; production shortcut, contrast/DPI, performance and broader GUI acceptance remain open. Grouping and native import semantics remain unresolved. See progress.json and SUPERVISOR.md for final counts/build logs. No push or production replacement.

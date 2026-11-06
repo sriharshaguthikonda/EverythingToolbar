@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.DependencyInjection;
 using EverythingToolbar.Core.Data;
 
 namespace EverythingToolbar.Icons
@@ -26,8 +25,6 @@ namespace EverythingToolbar.Icons
             ".ico",
             ".webp",
         };
-
-        private static readonly ISettings Settings = Ioc.Default.GetRequiredService<ISettings>();
 
         private const int IconSize = 16;
         private const int PreviewIconSize = 64;
@@ -114,13 +111,13 @@ namespace EverythingToolbar.Icons
                 Thumbnail = image;
         }
 
-        public void EnsureIconLoading()
+        public void EnsureIconLoading(bool thumbnailsEnabled)
         {
             if (_iconLoadStarted)
                 return;
             _iconLoadStarted = true;
 
-            _useThumbnail = Settings.IsThumbnailsEnabled && IsImageFile;
+            _useThumbnail = thumbnailsEnabled && IsImageFile;
 
             if (ResultImageCache.TryGetRefinedIcon(_result.FullPathAndFileName, _useThumbnail, out var refinedIcon))
             {

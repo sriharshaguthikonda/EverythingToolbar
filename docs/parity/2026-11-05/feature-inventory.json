@@ -3,8 +3,8 @@
   "date": "2026-11-06",
   "counts": {
     "FULL": 1,
-    "PARTIAL": 42,
-    "MISSING": 2,
+    "PARTIAL": 43,
+    "MISSING": 1,
     "DELEGATED": 8,
     "BLOCKED": 2
   },
@@ -27,15 +27,15 @@
       "Area": "Search",
       "Feature": "SDK2 fallback",
       "Native behaviour": "Legacy IPC queries",
-      "Current implementation": "Router and legacy client retained",
+      "Current implementation": "Router retained; direct SDK2 and automatic initial fallback live fixture verified",
       "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar.Platform/Search/EverythingClientRouter.cs",
-      "Missing work": "Forced-legacy live proof",
+      "Missing work": "Disconnect and later reconnect acceptance",
       "Priority": "Medium",
       "Complexity": "M",
-      "Tests": "Feature-specific live acceptance remains required",
-      "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Tests": "LIVE_EVERYTHING_LEGACY=1 passed: six exact paths/sizes, size sorts, case/word/path/regex and automatic fallback after missing SDK3 endpoint",
+      "GUI proof": "Direct and routed backend fixture only",
+      "Delegation": "Native test patch; root review caught three fixture defects and independently ran live"
     },
     {
       "Area": "Search",
@@ -167,15 +167,15 @@
       "Area": "Windows",
       "Feature": "Independent windows",
       "Native behaviour": "Separate state per window",
-      "Current implementation": "Single window; global services",
-      "Status": "MISSING",
+      "Current implementation": "Explicit DI scope and inherited owner context per extra window; primary compact/expanded share their lane",
+      "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar/AppServices.cs; EverythingToolbar/Services/SearchWindowController.cs",
-      "Missing work": "Real window scope, tabs and disposal",
+      "Missing work": "Production shortcuts, multi-window stress and shutdown acceptance",
       "Priority": "High",
       "Complexity": "M",
-      "Tests": "No implementation coverage; acceptance tests required",
-      "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Tests": "Real WPF owner/deferred-view, shared backend, state/tab isolation and close disposal coverage; saved-session disk guard regression",
+      "GUI proof": "Two production expanded windows with generated paths retained separate queries; production backend multi-window acceptance pending",
+      "Delegation": "Native window_scopes implementation; root integration, tests and independent scope_review"
     },
     {
       "Area": "Windows",
@@ -279,15 +279,15 @@
       "Area": "Results",
       "Feature": "Details/column chooser",
       "Native behaviour": "Sortable configurable columns",
-      "Current implementation": "GridView and persisted visibility",
+      "Current implementation": "Persisted visibility, validated stable-key order and invariant widths; debounced saves and reset",
       "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs: ApplyColumnVisibilityFromSettings",
-      "Missing work": "Width/order persistence and GUI proof",
+      "Missing work": "Interactive resize/reorder and DPI acceptance",
       "Priority": "Medium",
       "Complexity": "M",
-      "Tests": "Feature-specific live acceptance remains required",
+      "Tests": "12 pure/settings cases plus real WPF restore, unload flush, hidden widths, reset and reloaded tracking",
       "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Delegation": "Native result_view_modes implementation; root merge and WPF regression"
     },
     {
       "Area": "Results",
@@ -342,7 +342,7 @@
       "Priority": "High",
       "Complexity": "M",
       "Tests": "100000-item real WPF layout; bounded containers, spatial Down, far scroll, resize and selection pass",
-      "GUI proof": "Synthetic WPF runtime proof; production view pending",
+      "GUI proof": "CUA rendered production expanded-window grid with generated files; focus navigation observed, selection change not established",
       "Delegation": "Bounded audit/test or exact edit; independent root review"
     },
     {
@@ -356,7 +356,7 @@
       "Priority": "High",
       "Complexity": "M",
       "Tests": "Five modes persist; real WPF 100000-item layouts retain selection and bound containers",
-      "GUI proof": "Automated WPF fixture only; interactive proof pending",
+      "GUI proof": "CUA rendered all five modes in real expanded windows with generated paths; production scrolling/selection acceptance pending",
       "Delegation": "Native result_view_modes patch; root review and full regression"
     },
     {
@@ -436,11 +436,11 @@
       "Current implementation": "Tabbed folders, filters and bookmarks using existing providers/stores",
       "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar/ExpandedSearchWindow.xaml",
-      "Missing work": "Full-window binding, keyboard and theme acceptance",
+      "Missing work": "Filter activation, keyboard, contrast and production navigation acceptance",
       "Priority": "High",
       "Complexity": "M",
-      "Tests": "XAML compiles; full ordinary suite 590 passes",
-      "GUI proof": "Navigation template fixture only; real store binding pending",
+      "Tests": "Shared stores integrated with scoped views; full regression and WPF owner-context coverage",
+      "GUI proof": "CUA displayed stored generated bookmark in real sidebar and restored it from bookmark bar",
       "Delegation": "Ornith handler-location audit; root implementation/integration"
     },
     {
@@ -461,13 +461,13 @@
       "Area": "Navigation",
       "Feature": "Saved sessions",
       "Native behaviour": "Save tab sets",
-      "Current implementation": "Versioned store; extra sorts now persisted",
+      "Current implementation": "Versioned named store; window-local restores; only primary window writes tabs.json",
       "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar.App/Search/SearchSessionStore.cs",
-      "Missing work": "Autosave policy and restoration GUI proof",
+      "Missing work": "Autosave policy and broader restoration GUI proof",
       "Priority": "Medium",
       "Complexity": "M",
-      "Tests": "Feature-specific live acceptance remains required",
+      "Tests": "WPF menu restore regression preserves primary disk snapshot from an extra window",
       "GUI proof": "Unverified",
       "Delegation": "Bounded audit/test or exact edit; independent root review"
     },
@@ -545,29 +545,29 @@
       "Area": "File operations",
       "Feature": "Single/batch rename",
       "Native behaviour": "Rename with preview",
-      "Current implementation": "Existing dialogs/engine/IFileOperation",
+      "Current implementation": "Existing dialogs/engine; corrected complete IFileOperation COM slot ordering",
       "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar/Search/EditOperationsController.cs: Rename",
-      "Missing work": "Case/conflict/generated-fixture proof",
+      "Missing work": "Case/conflict/cancel and rename-dialog acceptance",
       "Priority": "Medium",
       "Complexity": "M",
-      "Tests": "Feature-specific live acceptance remains required",
+      "Tests": "Three ordinary ABI contract tests and enabled generated-file single/batch rename live pass",
       "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Delegation": "Ornith I6 exact ABI repair; native regression/live fixture; root red/green/live verification"
     },
     {
       "Area": "File operations",
       "Feature": "Copy/cut/paste/move/delete",
       "Native behaviour": "Shell transfers/recycle",
-      "Current implementation": "Existing clipboard/planner/IFileOperation",
+      "Current implementation": "Existing clipboard/planner with corrected IFileOperation COM ABI",
       "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar.Platform/Shell/FileOperationsService.cs: Perform",
-      "Missing work": "Generated-fixture live operations/errors",
+      "Missing work": "Clipboard, recycle/delete, cancellation/conflicts and frontend error reporting",
       "Priority": "Medium",
       "Complexity": "M",
-      "Tests": "Feature-specific live acceptance remains required",
+      "Tests": "Enabled generated-file copy/move live pass; three ordinary ABI tests",
       "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Delegation": "Ornith I6 exact ABI repair; root live verification; no Delete/Undo/clipboard run"
     },
     {
       "Area": "File operations",

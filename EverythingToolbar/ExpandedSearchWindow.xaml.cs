@@ -8,44 +8,59 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using CommunityToolkit.Mvvm.DependencyInjection;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Markup;
 using EverythingToolbar.Search;
+using Microsoft.Extensions.DependencyInjection;
 using NLog;
 
 namespace EverythingToolbar
 {
+    public sealed record ExpandedWindowOptions(bool PersistTabsSnapshot, bool PersistWindowPlacement = true);
+
     public partial class ExpandedSearchWindow : Window
     {
         private const string RepoUrl = "https://github.com/srwi/EverythingToolbar";
 
         private static readonly ILogger Logger = ToolbarLogger.GetLogger<ExpandedSearchWindow>();
 
-        private readonly ISettings _settings = Ioc.Default.GetRequiredService<ISettings>();
-        private readonly SearchCommands _commands = Ioc.Default.GetRequiredService<SearchCommands>();
-        private readonly App.Search.ResultsExportService _exportService =
-            Ioc.Default.GetRequiredService<App.Search.ResultsExportService>();
-        private readonly SearchWindowController _controller = Ioc.Default.GetRequiredService<SearchWindowController>();
-        private readonly App.Search.SearchTabManager _tabManager =
-            Ioc.Default.GetRequiredService<App.Search.SearchTabManager>();
-        private readonly App.Search.SearchBookmarkStore _bookmarkStore =
-            Ioc.Default.GetRequiredService<App.Search.SearchBookmarkStore>();
-        private readonly App.Search.SearchSessionStore _sessionStore =
-            Ioc.Default.GetRequiredService<App.Search.SearchSessionStore>();
-        private readonly App.Search.SearchState _searchState = Ioc.Default.GetRequiredService<App.Search.SearchState>();
-        private readonly App.Services.SearchHistory _searchHistory =
-            Ioc.Default.GetRequiredService<App.Services.SearchHistory>();
-        private readonly EditOperationsController _editOperations =
-            Ioc.Default.GetRequiredService<EditOperationsController>();
-        private readonly App.Services.FilterProvider _filterProvider =
-            Ioc.Default.GetRequiredService<App.Services.FilterProvider>();
-        private readonly App.Search.EverythingSearchLauncher _everythingLauncher =
-            Ioc.Default.GetRequiredService<App.Search.EverythingSearchLauncher>();
+        private readonly bool _persistTabsSnapshot;
+        private readonly bool _persistWindowPlacement;
+        private readonly ISettings _settings;
+        private readonly SearchCommands _commands;
+        private readonly App.Search.ResultsExportService _exportService;
+        private readonly SearchWindowController _controller;
+        private readonly App.Search.SearchTabManager _tabManager;
+        private readonly App.Search.SearchBookmarkStore _bookmarkStore;
+        private readonly App.Search.SearchSessionStore _sessionStore;
+        private readonly App.Search.SearchSession _searchSession;
+        private readonly App.Search.SearchState _searchState;
+        private readonly App.Services.SearchHistory _searchHistory;
+        private readonly EditOperationsController _editOperations;
+        private readonly App.Services.FilterProvider _filterProvider;
+        private readonly App.Search.EverythingSearchLauncher _everythingLauncher;
         private CancellationTokenSource? _exportCts;
         private readonly DispatcherTimer _placementSaveTimer;
 
-        public ExpandedSearchWindow()
+        public ExpandedSearchWindow(IServiceProvider ownerServices, ExpandedWindowOptions options)
         {
+            _persistTabsSnapshot = options.PersistTabsSnapshot;
+            _persistWindowPlacement = options.PersistWindowPlacement;
+            _settings = ownerServices.GetRequiredService<ISettings>();
+            _commands = ownerServices.GetRequiredService<SearchCommands>();
+            _exportService = ownerServices.GetRequiredService<App.Search.ResultsExportService>();
+            _controller = ownerServices.GetRequiredService<SearchWindowController>();
+            _tabManager = ownerServices.GetRequiredService<App.Search.SearchTabManager>();
+            _bookmarkStore = ownerServices.GetRequiredService<App.Search.SearchBookmarkStore>();
+            _sessionStore = ownerServices.GetRequiredService<App.Search.SearchSessionStore>();
+            _searchSession = ownerServices.GetRequiredService<App.Search.SearchSession>();
+            _searchState = ownerServices.GetRequiredService<App.Search.SearchState>();
+            _searchHistory = ownerServices.GetRequiredService<App.Services.SearchHistory>();
+            _editOperations = ownerServices.GetRequiredService<EditOperationsController>();
+            _filterProvider = ownerServices.GetRequiredService<App.Services.FilterProvider>();
+            _everythingLauncher = ownerServices.GetRequiredService<App.Search.EverythingSearchLauncher>();
+
+            WindowServiceContext.SetProvider(this, ownerServices);
             InitializeComponent();
             RestoreSavedPlacement();
 
@@ -67,15 +82,18 @@ namespace EverythingToolbar
 
         private void SchedulePlacementSave()
         {
+            if (!_persistWindowPlacement)
+                return;
+
             _placementSaveTimer.Stop();
             _placementSaveTimer.Start();
         }
 
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
         {
-            // Idempotent: the first expanded window after app start loads tabs.json (single empty
-            // tab on fresh install); later windows share the already-populated manager singleton.
-            _tabManager.Load();
+            // Only the primary lane restores the shared snapshot. Independent windows start with
+            // one empty tab and never replace the primary window's saved tabs.
+            _tabManager.Load(restoreFromDisk: _persistTabsSnapshot);
 
             // Same pattern for bookmarks.json (no-op on later windows).
             _bookmarkStore.Load();
@@ -93,9 +111,10 @@ namespace EverythingToolbar
         private void OnWindowClosed(object? sender, EventArgs e)
         {
             _placementSaveTimer.Stop();
-            SavePlacement();
+            if (_persistWindowPlacement)
+                SavePlacement();
             _bookmarkStore.Bookmarks.CollectionChanged -= OnBookmarksCollectionChanged;
-            _tabManager.Save();
+            _tabManager.Save(persistToDisk: _persistTabsSnapshot);
         }
 
         /// <summary>
@@ -106,6 +125,9 @@ namespace EverythingToolbar
         /// </summary>
         private void RestoreSavedPlacement()
         {
+            if (!_persistWindowPlacement)
+                return;
+
             if (!App.Search.WindowPlacementStore.TryParse(_settings.ExpandedWindowPlacement, out var stored))
                 return;
 
@@ -129,6 +151,9 @@ namespace EverythingToolbar
 
         private void SavePlacement()
         {
+            if (!_persistWindowPlacement)
+                return;
+
             // Store the normal bounds (RestoreBounds keeps the pre-maximize rect) so a maximized
             // session restores maximized with its previous size intact underneath.
             var bounds =
@@ -151,6 +176,12 @@ namespace EverythingToolbar
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)
         {
             var modifiers = Keyboard.Modifiers;
+
+            if (TryHandleNewWindowShortcut(e.Key, modifiers))
+            {
+                e.Handled = true;
+                return;
+            }
 
             if (e.Key == Key.Escape)
             {
@@ -512,6 +543,20 @@ namespace EverythingToolbar
             _tabManager.NewTab();
         }
 
+        private void OnNewWindowClick(object sender, RoutedEventArgs e)
+        {
+            _controller.OpenNewExpandedWindow();
+        }
+
+        internal bool TryHandleNewWindowShortcut(Key key, ModifierKeys modifiers)
+        {
+            if (modifiers != ModifierKeys.Control || key != Key.N)
+                return false;
+
+            _controller.OpenNewExpandedWindow();
+            return true;
+        }
+
         private void OnCloseTabClick(object sender, RoutedEventArgs e)
         {
             CloseActiveTab();
@@ -857,10 +902,10 @@ namespace EverythingToolbar
         private void RestoreSession(App.Search.SearchSessionSnapshot session)
         {
             // Destructive by design (v1, no confirm): the current tab set is replaced by the
-            // session's deep-copied tabs, then persisted so tabs.json matches. The passed tabs
+            // session's deep-copied tabs. Only the primary window persists tabs.json. The passed tabs
             // are fresh copies, so the stored session is never aliased by the manager.
             _tabManager.ReplaceAll(session.CreateRestoreTabs(), session.ActiveIndex);
-            _tabManager.Save();
+            _tabManager.Save(persistToDisk: _persistTabsSnapshot);
         }
 
         private void OnDeleteSessionClick(object sender, RoutedEventArgs e)
@@ -979,7 +1024,7 @@ namespace EverythingToolbar
 
             // The Export dialog picks format + CSV columns first; the SaveFileDialog only asks
             // where to put the already-decided format.
-            var session = Ioc.Default.GetRequiredService<App.Search.SearchSession>();
+            var session = _searchSession;
             var exportDialog = new App.ExportDialog(session.TotalCount) { Owner = this };
             if (exportDialog.ShowDialog() != true)
                 return;

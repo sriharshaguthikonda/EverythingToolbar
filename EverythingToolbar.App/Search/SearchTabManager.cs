@@ -25,7 +25,7 @@ namespace EverythingToolbar.App.Search
     /// If the app were killed mid-typing those secondary flags would persist from the last switch,
     /// which is acceptable for v1.
     /// </summary>
-    public sealed partial class SearchTabManager : ObservableObject
+    public sealed partial class SearchTabManager : ObservableObject, IDisposable
     {
         public const int SchemaVersion = 1;
 
@@ -34,6 +34,7 @@ namespace EverythingToolbar.App.Search
         private readonly string _filePath;
         private bool _loaded;
         private bool _restoring;
+        private bool _disposed;
 
         public ObservableCollection<SearchTab> Tabs { get; } = new();
 
@@ -153,13 +154,13 @@ namespace EverythingToolbar.App.Search
         /// Loads tabs.json once per app run (first expanded-window show). Missing, corrupt or
         /// schema-incompatible files yield a single empty tab.
         /// </summary>
-        public void Load()
+        public void Load(bool restoreFromDisk = true)
         {
             if (_loaded)
                 return;
             _loaded = true;
 
-            var dto = SearchTabStore.Load(_filePath);
+            var dto = restoreFromDisk ? SearchTabStore.Load(_filePath) : null;
             if (dto is null || dto.Tabs.Count == 0)
             {
                 Tabs.Add(new SearchTab());
@@ -197,8 +198,11 @@ namespace EverythingToolbar.App.Search
         }
 
         /// <summary>Snapshots the active SearchState into its tab, then persists tabs.json atomically.</summary>
-        public void Save()
+        public void Save(bool persistToDisk = true)
         {
+            if (!persistToDisk)
+                return;
+
             SnapshotActive();
 
             var dto = new SearchTabStore.TabsFileDto(
@@ -225,6 +229,16 @@ namespace EverythingToolbar.App.Search
                     .ToList()
             );
             SearchTabStore.Save(_filePath, dto);
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+
+            _disposed = true;
+            Tabs.CollectionChanged -= OnTabsChanged;
+            _searchState.PropertyChanged -= OnSearchStateChanged;
         }
 
         private void Activate(int index, SearchTab restoreTab)

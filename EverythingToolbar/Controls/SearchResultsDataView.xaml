@@ -33,7 +33,6 @@
       </Style>
       <Style
         x:Key="ResultItemStyle"
-        BasedOn="{StaticResource {x:Type ListViewItem}}"
         TargetType="ListViewItem">
         <Style.Triggers>
           <MultiDataTrigger>
@@ -114,7 +113,6 @@
     HorizontalContentAlignment="Stretch"
     Background="{DynamicResource SearchResultsViewBackground}"
     BorderThickness="0"
-    DataContext="{Binding Source={markup:Service {x:Type appsearch:SearchSession}}}"
     FocusVisualStyle="{x:Null}"
     IsSynchronizedWithCurrentItem="True"
     IsTextSearchEnabled="False"

@@ -2,7 +2,8 @@
 using System.Diagnostics;
 using System.Reflection;
 using System.Windows;
-using CommunityToolkit.Mvvm.DependencyInjection;
+using EverythingToolbar.Markup;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EverythingToolbar.Controls
 {
@@ -10,7 +11,7 @@ namespace EverythingToolbar.Controls
     {
         private static readonly string DonateUrl = "https://github.com/srwi/EverythingToolbar#-support";
         private static readonly string CurrentVersion = GetCurrentVersion();
-        private readonly ISettings _settings = Ioc.Default.GetRequiredService<ISettings>();
+        private ISettings _settings = null!;
 
         public UpdateSuccessfulBanner()
         {
@@ -44,6 +45,7 @@ namespace EverythingToolbar.Controls
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            _settings = WindowServiceContext.GetRequiredProvider(this).GetRequiredService<ISettings>();
             Banner.Headline = Properties.Resources.UpdateSuccessfulBannerHeader.Replace("{version}", CurrentVersion);
 
             if (ShouldShowUpdateNotification())
