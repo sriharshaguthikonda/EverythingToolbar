@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "date": "2026-11-05",
+  "date": "2026-11-06",
   "status": "in_progress",
   "branch": "feat/standalone-window",
   "baselineCommit": "4c6142f0c488a8ca833fa8aea0671f33aa60c14f",
@@ -8,9 +8,9 @@
   "productionReplacementAuthorized": false,
   "tests": {
     "ordinary": {
-      "passed": 566,
+      "passed": 572,
       "failed": 0,
-      "log": "artifacts/parity-session-checkpoint-tests-20261105.log"
+      "log": "artifacts/parity-contrast-regression-20261106.log"
     },
     "live": {
       "passed": 4,
@@ -18,15 +18,15 @@
       "log": "artifacts/parity-live-corrected-20261105.log"
     },
     "xaml": {
-      "passed": 80,
-      "total": 80
+      "passed": 82,
+      "total": 82
     },
-    "releaseBuild": "Passed final session-lifetime refresh in verification worktree; existing warnings remain"
+    "releaseBuild": "Passed contrast refresh in verification worktree; existing warnings remain"
   },
   "featureCounts": {
     "FULL": 1,
-    "PARTIAL": 39,
-    "MISSING": 5,
+    "PARTIAL": 40,
+    "MISSING": 4,
     "DELEGATED": 8,
     "BLOCKED": 2
   },
@@ -45,6 +45,20 @@
       "scope": "AdvancedSearchQuery size parsing/range validation",
       "workerSeconds": 45,
       "rootVerified": true
+    },
+    {
+      "rootVerified": true,
+      "id": "I3",
+      "agent": "Ornith",
+      "workerSeconds": 59,
+      "scope": "SearchState local primary sort overrides"
+    },
+    {
+      "rootVerified": true,
+      "id": "I4",
+      "agent": "Ornith",
+      "workerSeconds": 156,
+      "scope": "Bounded ThemeService observation/layer edits; root replaced broken dependency theme loading"
     }
   ],
   "worktrees": [
@@ -65,12 +79,11 @@
     "High contrast/DPI/multiple monitor and full UI acceptance outstanding"
   ],
   "next": [
-    "Finalize current local checkpoint",
-    "Independent preview lifecycle review",
-    "Bound thumbnail extraction backlog",
-    "Contrast resources",
+    "Filter/bookmark sidebars",
+    "List and icon view modes",
     "Independent window scopes",
-    "Missing sidebar/view/import controls"
+    "Grouping semantics and remaining imports",
+    "Integrated GUI/contrast/DPI acceptance"
   ],
   "preservation": [
     "Owner .serena/",

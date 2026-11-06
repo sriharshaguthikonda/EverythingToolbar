@@ -4,7 +4,7 @@ Rebuilt 2026-11-05 from source and explicit evidence. [Canonical inventory](pari
 
 FULL applies to the stated evidenced scope. PARTIAL includes implemented features lacking acceptance. MISSING denotes frontend work. DELEGATED means native backend ownership, not an active coding agent. BLOCKED identifies an acceptance constraint. Ordinary tests do not establish environment-gated live or GUI proof.
 
-Counts: FULL **1**, PARTIAL **39**, MISSING **5**, DELEGATED **8**, BLOCKED **2**; total **55**. **Not release-ready.**
+Counts: FULL **1**, PARTIAL **40**, MISSING **4**, DELEGATED **8**, BLOCKED **2**; total **55**. **Not release-ready.**
 
 Native references: [using Everything](https://www.voidtools.com/support/everything/using_everything/), [searching](https://www.voidtools.com/support/everything/searching/), [results](https://www.voidtools.com/support/everything/results/), [options](https://www.voidtools.com/support/everything/options/), [1.5 features](https://www.voidtools.com/everything-1.5/), and vendored SDK3 header. Capability summaries do not assert that every native configuration was exercised locally.
 
@@ -34,7 +34,7 @@ Native references: [using Everything](https://www.voidtools.com/support/everythi
 | Taskbar/shortcut | Compact popup activation | Existing taskbar and external toolbar-first shortcut | BLOCKED | EverythingToolbar/Services/SearchWindowController.cs | UI helper owner-window identity mismatch; actual shortcut delivery unverified | Critical | M | Acceptance remains blocked; regressions do not prove this feature | Blocked: owner-toolbar identity mismatch | Bounded audit/test or exact edit; independent root review |
 | Keyboard/accessibility | Accelerators and navigation | Commands, accessible flag buttons and spatial grid keys | PARTIAL | EverythingToolbar/Controls/SearchResultsDataView.xaml.cs: OnListKeyDown | Full key map, screen reader and preview forwarding | Medium | M | Feature-specific live acceptance remains required | Unverified | Bounded audit/test or exact edit; independent root review |
 | Light/dark | Readable themed surfaces | Prior custom theme-layer repair retained | PARTIAL | EverythingToolbar/Services/ThemeService.cs: ApplyCustomLayers | Fresh popup/settings/menu/selection/theme-switch proof | Critical | M | Feature-specific live acceptance remains required | Historical light/dark images inspected; fresh full-window proof pending | Bounded audit/test or exact edit; independent root review |
-| High contrast | Windows contrast colors | Fixed custom palette currently | MISSING | EverythingToolbar/Services/ThemeService.cs: ApplyTo | System color overlay and change observation | High | M | No implementation coverage; acceptance tests required | Unverified | Bounded audit/test or exact edit; independent root review |
+| High contrast | Windows contrast colors | System-color overlays, contrast change observation and acrylic suppression | PARTIAL | EverythingToolbar/Services/ThemeService.cs: ApplyTo | Actual OS switching and integrated visual acceptance | High | M | 3 new cases pass; every contrast resource materialized; custom four-profile coverage and foreground/background pairs checked | Actual contrast toggle, focus/selection and popup acceptance pending | Bounded audit/test or exact edit; independent root review |
 | DPI/multiple monitors | Layout at differing scales | Existing WPF/placement support | BLOCKED | EverythingToolbar.App/Search/WindowPlacementStore.cs | 100/125/150 percent and multiple-monitor proof | Medium | M | Acceptance remains blocked; regressions do not prove this feature | Unverified | Bounded audit/test or exact edit; independent root review |
 
 ## Results
@@ -100,6 +100,6 @@ Native references: [using Everything](https://www.voidtools.com/support/everythi
 
 ## Checkpoint evidence
 
-Baseline ordinary suite: 537 passed. Current suite: 566 passed, zero failed. Explicit live category: four passed (intended Beta paging, typo/exact/syntax safety and TXT/RTF preview lifecycle). Diagnostics corrected an indexing wait race and directory-inclusive path matching with bounded wait and file/parent fixtures. XAML formatting: 80/80. Release x64 solution build passed in a separate worktree with existing warnings; final scoped refresh after preview coalescing remains required.
+Baseline ordinary suite: 537 passed. Current suite: 572 passed, zero failed. Explicit live category: four passed (intended Beta paging, typo/exact/syntax safety and TXT/RTF preview lifecycle). Diagnostics corrected an indexing wait race and directory-inclusive path matching with bounded wait and file/parent fixtures. XAML formatting: 82/82. Release x64 solution build passed in a separate worktree with existing warnings; final contrast refresh passed.
 
 [Fresh fixture RTF preview](parity/2026-11-05/evidence/registered-rtf-preview.png) proves that preview only. Earlier theme/folder-size images are historical. An obscured screenshot was rejected and not saved. [Supervisor ledger](parity/2026-11-05/SUPERVISOR.md), [plan](parity/2026-11-05/PLAN.md), and [progress](parity/2026-11-05/progress.json) track continuation. No push, merge or production replacement is authorized.

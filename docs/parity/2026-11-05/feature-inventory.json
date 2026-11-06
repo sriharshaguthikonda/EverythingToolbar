@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "date": "2026-11-05",
+  "date": "2026-11-06",
   "counts": {
     "FULL": 1,
-    "PARTIAL": 39,
-    "MISSING": 5,
+    "PARTIAL": 40,
+    "MISSING": 4,
     "DELEGATED": 8,
     "BLOCKED": 2
   },
@@ -251,14 +251,14 @@
       "Area": "Windows",
       "Feature": "High contrast",
       "Native behaviour": "Windows contrast colors",
-      "Current implementation": "Fixed custom palette currently",
-      "Status": "MISSING",
+      "Current implementation": "System-color overlays, contrast change observation and acrylic suppression",
+      "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar/Services/ThemeService.cs: ApplyTo",
-      "Missing work": "System color overlay and change observation",
+      "Missing work": "Actual OS switching and integrated visual acceptance",
       "Priority": "High",
       "Complexity": "M",
-      "Tests": "No implementation coverage; acceptance tests required",
-      "GUI proof": "Unverified",
+      "Tests": "3 new cases pass; every contrast resource materialized; four-profile custom coverage and button/text pairs",
+      "GUI proof": "Actual contrast toggle, focus/selection and popup acceptance pending",
       "Delegation": "Bounded audit/test or exact edit; independent root review"
     },
     {

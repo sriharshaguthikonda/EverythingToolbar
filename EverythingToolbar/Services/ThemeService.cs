@@ -42,6 +42,16 @@ namespace EverythingToolbar.Services
 
     public sealed class ThemeService : IDisposable
     {
+        public static readonly DependencyProperty IsHighContrastProperty = DependencyProperty.RegisterAttached(
+            "IsHighContrast",
+            typeof(bool),
+            typeof(ThemeService),
+            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits)
+        );
+
+        public static bool GetIsHighContrast(DependencyObject element) =>
+            (bool)element.GetValue(IsHighContrastProperty);
+
         private const string PersonalizeSubKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
 
         private static readonly ILogger Logger = ToolbarLogger.GetLogger<ThemeService>();
@@ -84,6 +94,7 @@ namespace EverythingToolbar.Services
         private readonly Dispatcher _dispatcher;
         private readonly List<Registration> _registrations = new();
         private int _applyScheduled;
+        private ResourceDictionary? _globalContrastResources;
 
         public event EventHandler<ThemeChangedEventArgs>? ThemeChanged;
 
@@ -107,6 +118,7 @@ namespace EverythingToolbar.Services
             _personalizeWatcher.Changed += ScheduleApply;
 
             _settings.PropertyChanged += OnSettingsChanged;
+            SystemParameters.StaticPropertyChanged += OnSystemParametersChanged;
         }
 
         public Theme GetEffectiveTheme(ThemeFlavor flavor)
@@ -153,6 +165,8 @@ namespace EverythingToolbar.Services
                     _registrations.RemoveAt(i);
             }
         }
+
+        private void OnSystemParametersChanged(object? sender, PropertyChangedEventArgs e) => ScheduleApply();
 
         private void OnColorValuesChanged(UISettings sender, object args) => ScheduleApply();
 
@@ -206,19 +220,44 @@ namespace EverythingToolbar.Services
             ThemeChanged?.Invoke(this, new ThemeChangedEventArgs { SystemTheme = systemTheme, AppTheme = appTheme });
         }
 
-        private static void ApplyGlobalWpfUiTheme(Theme appTheme) =>
-            ApplicationThemeManager.Apply(appTheme == Theme.Light ? ApplicationTheme.Light : ApplicationTheme.Dark);
+        public static ApplicationTheme GetApplicationTheme(Theme theme, bool highContrast) =>
+            // WPF-UI 4.0.3 exposes HighContrast but ships no HighContrast.xaml. Use a valid
+            // base and replace its colors explicitly rather than following that broken URI.
+            highContrast ? ApplicationTheme.Light
+            : theme == Theme.Light ? ApplicationTheme.Light
+            : ApplicationTheme.Dark;
+
+        private void ApplyGlobalWpfUiTheme(Theme appTheme)
+        {
+            if (_globalContrastResources != null && Application.Current != null)
+                Application.Current.Resources.MergedDictionaries.Remove(_globalContrastResources);
+            _globalContrastResources = null;
+            ApplicationThemeManager.Apply(GetApplicationTheme(appTheme, SystemParameters.HighContrast));
+            if (SystemParameters.HighContrast && Application.Current != null)
+            {
+                _globalContrastResources = CreateContrastPalette();
+                Application.Current.Resources.MergedDictionaries.Add(_globalContrastResources);
+            }
+        }
+
+        public static ResourceDictionary CreateContrastPalette() =>
+            (ResourceDictionary)
+                Application.LoadComponent(
+                    new Uri("/EverythingToolbar;component/Themes/HighContrastWpfUi.xaml", UriKind.Relative)
+                );
 
         private void ApplyTo(Registration registration, Theme systemTheme)
         {
             if (!registration.Root.TryGetTarget(out var root))
                 return;
 
+            root.SetValue(IsHighContrastProperty, SystemParameters.HighContrast);
+
             switch (registration.Surface)
             {
                 case ThemedSurface.AppWindow:
-                    // WPF-UI base first so its brushes resolve, then the custom app layers on top.
-                    ApplicationThemeManager.Apply(root);
+                    // Own the base dictionaries below. Apply(root) copies every application
+                    // dictionary, including source-less palettes, and duplicates them on reapply.
                     ApplyCustomLayers(registration, root, systemTheme, includeTaskbarAccent: false);
                     break;
                 case ThemedSurface.TaskbarSurface:
@@ -242,8 +281,11 @@ namespace EverythingToolbar.Services
 
             AddWpfUiBase(registration, root, systemTheme);
 
-            foreach (var path in GetCustomLayerPaths(profile, systemTheme))
+            foreach (var path in GetCustomLayerPaths(profile, systemTheme, SystemParameters.HighContrast))
                 AddResource(registration, root, path);
+
+            if (SystemParameters.HighContrast)
+                return;
 
             // Both surfaces merge the computed background dictionary: the expanded desktop window's
             // Menu / bookmark bar / status bar bind SearchWindowBackground (with translucent chrome
@@ -263,15 +305,26 @@ namespace EverythingToolbar.Services
         /// layers (see <c>includeTaskbarAccent</c>). Pure function of the profile + theme, so it is
         /// unit-testable without a WPF dispatcher.
         /// </summary>
-        public static IReadOnlyList<string> GetCustomLayerPaths(string profile, Theme systemTheme)
+        public static IReadOnlyList<string> GetCustomLayerPaths(
+            string profile,
+            Theme systemTheme,
+            bool highContrast = false
+        )
         {
             var variant = systemTheme == Theme.Light ? "Light" : "Dark";
-            return new[] { $"Themes/{profile}/{variant}.xaml", $"Themes/{profile}/Controls.xaml" };
+            return highContrast
+                ? new[]
+                {
+                    $"Themes/{profile}/{variant}.xaml",
+                    $"Themes/{profile}/Controls.xaml",
+                    "Themes/HighContrast.xaml",
+                }
+                : new[] { $"Themes/{profile}/{variant}.xaml", $"Themes/{profile}/Controls.xaml" };
         }
 
         private static void AddWpfUiBase(Registration registration, FrameworkElement root, Theme theme)
         {
-            var applicationTheme = theme == Theme.Light ? ApplicationTheme.Light : ApplicationTheme.Dark;
+            var applicationTheme = GetApplicationTheme(theme, SystemParameters.HighContrast);
 
             var controlsDictionary = new ControlsDictionary();
             var themesDictionary = new ThemesDictionary { Theme = applicationTheme };
@@ -281,6 +334,12 @@ namespace EverythingToolbar.Services
 
             registration.AddedDictionaries.Add(controlsDictionary);
             registration.AddedDictionaries.Add(themesDictionary);
+            if (SystemParameters.HighContrast)
+            {
+                var palette = CreateContrastPalette();
+                root.Resources.MergedDictionaries.Add(palette);
+                registration.AddedDictionaries.Add(palette);
+            }
         }
 
         private static void AddResource(Registration registration, FrameworkElement root, string relativePath)
@@ -438,6 +497,7 @@ namespace EverythingToolbar.Services
         public void Dispose()
         {
             _settings.PropertyChanged -= OnSettingsChanged;
+            SystemParameters.StaticPropertyChanged -= OnSystemParametersChanged;
             if (_uiSettings != null)
                 _uiSettings.ColorValuesChanged -= OnColorValuesChanged;
             _personalizeWatcher?.Dispose();

@@ -9,6 +9,7 @@
   xmlns:markup="clr-namespace:EverythingToolbar.Markup"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:properties="clr-namespace:EverythingToolbar.Properties"
+  xmlns:services="clr-namespace:EverythingToolbar.Services"
   d:DesignHeight="300"
   d:DesignWidth="300"
   Loaded="OnLoaded"
@@ -110,6 +111,15 @@
                   </MultiTrigger.Conditions>
                   <Setter Property="Background" Value="{DynamicResource SearchResultBackgroundActive}" />
                 </MultiTrigger>
+                <MultiDataTrigger>
+                  <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=(services:ThemeService.IsHighContrast)}" Value="True" />
+                    <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                  </MultiDataTrigger.Conditions>
+                  <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+                  <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                  <Setter Property="BorderThickness" Value="2" />
+                </MultiDataTrigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
           </Setter.Value>

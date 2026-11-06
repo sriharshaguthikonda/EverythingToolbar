@@ -1,4 +1,5 @@
 using EverythingToolbar.Services;
+using Wpf.Ui.Appearance;
 using Xunit;
 
 namespace EverythingToolbar.FuzzySearch.Tests
@@ -9,6 +10,21 @@ namespace EverythingToolbar.FuzzySearch.Tests
     /// </summary>
     public class ThemeServiceCustomLayerPathTests
     {
+        [Theory]
+        [InlineData("Win10", Theme.Light)]
+        [InlineData("Win11", Theme.Dark)]
+        public void HighContrastOverridesCustomLayersAndWpfUiTheme(string profile, Theme theme)
+        {
+            var paths = ThemeService.GetCustomLayerPaths(profile, theme, highContrast: true);
+            Assert.Equal(3, paths.Count);
+            Assert.Equal("Themes/HighContrast.xaml", paths[2]);
+            Assert.Equal(ApplicationTheme.Light, ThemeService.GetApplicationTheme(theme, true));
+            Assert.Equal(
+                theme == Theme.Light ? ApplicationTheme.Light : ApplicationTheme.Dark,
+                ThemeService.GetApplicationTheme(theme, false)
+            );
+        }
+
         [Fact]
         public void Win11DarkSelectsWin11DarkVariant()
         {

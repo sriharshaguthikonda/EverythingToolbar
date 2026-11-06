@@ -8,6 +8,7 @@
   xmlns:h="clr-namespace:EverythingToolbar.Helpers"
   xmlns:markup="clr-namespace:EverythingToolbar.Markup"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:services="clr-namespace:EverythingToolbar.Services"
   d:DesignHeight="300"
   d:DesignWidth="600"
   Loaded="OnLoaded"
@@ -29,6 +30,22 @@
         <Setter Property="BorderThickness" Value="0 0 1 1" />
         <Setter Property="Padding" Value="6 4 6 4" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
+      </Style>
+      <Style
+        x:Key="ResultItemStyle"
+        BasedOn="{StaticResource {x:Type ListViewItem}}"
+        TargetType="ListViewItem">
+        <Style.Triggers>
+          <MultiDataTrigger>
+            <MultiDataTrigger.Conditions>
+              <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=(services:ThemeService.IsHighContrast)}" Value="True" />
+              <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+            </MultiDataTrigger.Conditions>
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+            <Setter Property="BorderThickness" Value="2" />
+          </MultiDataTrigger>
+        </Style.Triggers>
       </Style>
       <DataTemplate x:Key="NameCellTemplate">
         <StackPanel Orientation="Horizontal">
@@ -101,6 +118,7 @@
     FocusVisualStyle="{x:Null}"
     IsSynchronizedWithCurrentItem="True"
     IsTextSearchEnabled="False"
+    ItemContainerStyle="{StaticResource ResultItemStyle}"
     ItemsSource="{Binding Results}"
     MouseRightButtonUp="OnListRightButtonUp"
     PreviewKeyDown="OnListKeyDown"

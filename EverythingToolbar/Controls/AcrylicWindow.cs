@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -150,7 +150,8 @@ namespace EverythingToolbar.Controls
 
         private void OnThemeChanged(object? sender, ThemeChangedEventArgs e)
         {
-            if (!SystemSettings.IsWindowsTransparencyEnabled())
+            ApplyAcrylicEffect();
+            if (SystemParameters.HighContrast || !SystemSettings.IsWindowsTransparencyEnabled())
                 UpdateBackgroundColor();
         }
 
@@ -184,18 +185,20 @@ namespace EverythingToolbar.Controls
 
         private void ApplyAcrylicEffect()
         {
-            if (!IsAcrylicEnabled)
+            if (!IsAcrylicEnabled && !SystemParameters.HighContrast)
                 return;
 
             var hwndSource = PresentationSource.FromVisual(this) as HwndSource;
-            if (hwndSource?.Handle == IntPtr.Zero)
+            if (hwndSource == null || hwndSource.Handle == IntPtr.Zero)
                 return;
 
             var handle = hwndSource!.Handle;
 
             var accentPolicy = new AccentPolicy
             {
-                AccentState = AccentState.EnableAcrylicBlurBehind,
+                AccentState = SystemParameters.HighContrast
+                    ? AccentState.Disabled
+                    : AccentState.EnableAcrylicBlurBehind,
                 AccentFlags = ShowAccentBorder ? AccentFlags.AllBorder : AccentFlags.None,
                 GradientColor = CreateColorInteger(AcrylicGradientColor),
                 AnimationId = 0,
@@ -213,8 +216,9 @@ namespace EverythingToolbar.Controls
                     DataSize = (uint)Marshal.SizeOf<AccentPolicy>(),
                 };
 
-                hwndSource.CompositionTarget!.BackgroundColor = SystemSettings.IsWindowsTransparencyEnabled()
-                    ? Colors.Transparent
+                hwndSource.CompositionTarget!.BackgroundColor =
+                    SystemParameters.HighContrast ? SystemColors.WindowColor
+                    : SystemSettings.IsWindowsTransparencyEnabled() ? Colors.Transparent
                     : GetThemeBackgroundColor();
 
                 var margins = default(MARGINS);
@@ -246,7 +250,7 @@ namespace EverythingToolbar.Controls
         private void ApplyWindowCorner()
         {
             var hwndSource = PresentationSource.FromVisual(this) as HwndSource;
-            if (hwndSource?.Handle == IntPtr.Zero)
+            if (hwndSource == null || hwndSource.Handle == IntPtr.Zero)
                 return;
 
             var handle = hwndSource!.Handle;
