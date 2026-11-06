@@ -30,15 +30,19 @@
 - [ ] Audit A/B: search pipeline, cancellation, flags, window/tab/session ownership (Ornith).
 - [ ] Audit C/D/E: result views, navigation, bookmarks, imports and shell operations (Ornith, serial).
 - [ ] Audit F/G: compare official Beta inventory, backend ownership, reliability and performance (root + Ornith review).
-- [ ] Fix live range diagnostic indexing race, verify the full live category.
-- [ ] Implement verified search/tab persistence gaps; add failing tests before changes.
-- [ ] Complete advanced-search units/validation and keyboard accessibility within existing dialog.
-- [ ] Reuse an existing virtualizing wrap implementation if licence, source and machine-run gates permit; otherwise document exact blocker and continue independent features.
+- [x] Fix live range diagnostic indexing race, verify the full live category.
+- [x] Implement verified search/tab persistence gaps; add failing tests before changes.
+- [x] Complete advanced-search units/validation and keyboard accessibility within existing dialog.
+- [x] Reuse an existing virtualizing wrap implementation if licence, source and machine-run gates permit; otherwise document exact blocker and continue independent features.
 - [ ] Address remaining feasible sidebar/property/preview/window gaps in bounded reviewed slices.
-- [ ] Rebuild parity matrix with exact status, evidence, tests, GUI proof, priority, complexity and delegation fields; remove duplicate claims.
-- [ ] Run full tests, real SDK3 tests, formatting, XAML and Release x64 build; record actual limitations.
+- [x] Rebuild parity matrix with exact status, evidence, tests, GUI proof, priority, complexity and delegation fields; remove duplicate claims.
+- [x] Run full tests, real SDK3 tests, formatting, XAML and Release x64 build; record actual limitations.
 - [ ] Preserve scoped local commits; refresh repo context; release/rollback and precise handoff.
 
 ## Resume
 
 Read `progress.json`, `SUPERVISOR.md`, this plan and the canonical parity matrix. Check `git status`, `git worktree list`, running processes and delegate ledger before writing. Never infer that a prior delegate is still running. Rerun checks after integrating changes.
+
+## 2026-11-06 checkpoint
+
+Local commits 9345bfd, bcca150, 90a169e and a584750 preserve the completed slices. Contrast resources and thumbnail admission are implemented with regression coverage; independent windows, navigation sidebars, additional views, grouping and integrated acceptance remain active. Latest checks: 572 ordinary passes, 82 XAML passes, isolated Release x64 build passes. Earlier explicit live: four passes. No push or production replacement.
