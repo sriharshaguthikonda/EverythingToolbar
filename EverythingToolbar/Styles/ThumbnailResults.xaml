@@ -11,6 +11,76 @@
       Orientation="Vertical"
       SpacingMode="None" />
   </ItemsPanelTemplate>
+  <ItemsPanelTemplate x:Key="SmallIconsItemsPanel">
+    <ui:VirtualizingWrapPanel
+      ItemSize="168,42"
+      Orientation="Vertical"
+      SpacingMode="None" />
+  </ItemsPanelTemplate>
+  <ItemsPanelTemplate x:Key="LargeIconsItemsPanel">
+    <ui:VirtualizingWrapPanel
+      ItemSize="152,112"
+      Orientation="Vertical"
+      SpacingMode="None" />
+  </ItemsPanelTemplate>
+  <DataTemplate x:Key="ListItemTemplate">
+    <Grid MinHeight="28">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="24" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Image
+        Grid.Column="0"
+        Width="16"
+        Height="16"
+        VerticalAlignment="Center"
+        b:ResultIcon.Result="{Binding Mode=OneTime}" />
+      <TextBlock
+        Grid.Column="1"
+        VerticalAlignment="Center"
+        h:HighlightedText.Source="{Binding HighlightedFileName}"
+        Foreground="{DynamicResource SearchResultFileName}"
+        TextTrimming="CharacterEllipsis"
+        ToolTip="{Binding FileName}" />
+    </Grid>
+  </DataTemplate>
+  <DataTemplate x:Key="SmallIconItemTemplate">
+    <StackPanel
+      Width="160"
+      Margin="4"
+      Orientation="Horizontal">
+      <Image
+        Width="16"
+        Height="16"
+        VerticalAlignment="Center"
+        b:ResultIcon.Result="{Binding Mode=OneTime}" />
+      <TextBlock
+        Width="132"
+        Margin="6 0 0 0"
+        VerticalAlignment="Center"
+        h:HighlightedText.Source="{Binding HighlightedFileName}"
+        Foreground="{DynamicResource SearchResultFileName}"
+        TextTrimming="CharacterEllipsis"
+        ToolTip="{Binding FileName}" />
+    </StackPanel>
+  </DataTemplate>
+  <DataTemplate x:Key="LargeIconItemTemplate">
+    <StackPanel Width="136" Margin="4">
+      <Image
+        Width="48"
+        Height="48"
+        HorizontalAlignment="Center"
+        b:ResultIcon.Result="{Binding Mode=OneTime}" />
+      <TextBlock
+        Margin="0 4 0 0"
+        HorizontalAlignment="Stretch"
+        h:HighlightedText.Source="{Binding HighlightedFileName}"
+        Foreground="{DynamicResource SearchResultFileName}"
+        TextAlignment="Center"
+        TextTrimming="CharacterEllipsis"
+        ToolTip="{Binding FileName}" />
+    </StackPanel>
+  </DataTemplate>
   <DataTemplate x:Key="ThumbnailTileCellTemplate">
     <StackPanel Width="160" Margin="4">
       <Image

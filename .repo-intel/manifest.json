@@ -37,12 +37,12 @@
     ]
   },
   "sourceState": {
-    "commit": "90a169e449fb5f97172169c9014c92d57f1dd403",
+    "commit": "89895285161aa09dafa05d5e09e6d5038e011a93",
     "branch": "feat/standalone-window",
     "dirty": true,
-    "generatedForCommit": "90a169e449fb5f97172169c9014c92d57f1dd403",
-    "sourceFingerprint": "5aceb0574d34b9c51ad970d42c908d84cb0e890feb5287a47ce386bc924a87af",
-    "dirtyReason": "uncommitted changes in EverythingToolbar.FuzzySearch.Tests/ThemeServiceCustomLayerPathTests.cs, EverythingToolbar/Controls/AcrylicWindow.cs, EverythingToolbar/Controls/SearchResultsDataView.xaml (+13 more)"
+    "generatedForCommit": "89895285161aa09dafa05d5e09e6d5038e011a93",
+    "sourceFingerprint": "143ea1c49926a4b0b8185d33fdb9d18514f8280d8ba1cb11e2e0674732c81b88",
+    "dirtyReason": "uncommitted changes in EverythingToolbar.App/Search/SearchBookmark.cs, EverythingToolbar.App/Search/SearchBookmarkStore.cs, EverythingToolbar.App/ToolbarSettings.cs (+25 more)"
   },
   "policy": {
     "profile": "basic",
@@ -54,7 +54,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-11-06T06:44:29.098777Z",
+  "generatedAt": "2026-11-06T12:30:16.372255Z",
   "toolRuns": [
     {
       "id": "repomix.basic",

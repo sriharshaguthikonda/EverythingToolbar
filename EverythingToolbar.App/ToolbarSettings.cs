@@ -1,3 +1,4 @@
+using System;
 using Config.Net;
 using EverythingToolbar.Core.Data;
 
@@ -103,6 +104,9 @@ namespace EverythingToolbar.App
 
         [Option(DefaultValue = false)]
         bool IsThumbnailsView { get; set; }
+
+        [Option(DefaultValue = "")]
+        string ResultViewMode { get; set; }
 
         [Option(DefaultValue = false)]
         bool IsSystemContextMenuDefault { get; set; }
@@ -232,5 +236,41 @@ namespace EverythingToolbar.App
 
         [Option(DefaultValue = false)]
         bool IsExpandedWindowMaximized { get; set; }
+    }
+
+    public enum SearchResultsViewMode
+    {
+        Details,
+        List,
+        SmallIcons,
+        LargeIcons,
+        Thumbnails,
+    }
+
+    /// <summary>Reads and writes the named result view while keeping old thumbnail settings usable.</summary>
+    public static class ResultViewModeSettings
+    {
+        public static SearchResultsViewMode GetMode(IToolbarSettings settings)
+        {
+            ArgumentNullException.ThrowIfNull(settings);
+
+            if (
+                Enum.TryParse(settings.ResultViewMode, ignoreCase: true, out SearchResultsViewMode mode)
+                && Enum.IsDefined(mode)
+            )
+                return mode;
+
+            return settings.IsThumbnailsView ? SearchResultsViewMode.Thumbnails : SearchResultsViewMode.Details;
+        }
+
+        public static void SetMode(ISettings settings, SearchResultsViewMode mode)
+        {
+            ArgumentNullException.ThrowIfNull(settings);
+            if (!Enum.IsDefined(mode))
+                throw new ArgumentOutOfRangeException(nameof(mode));
+
+            settings.ResultViewMode = mode.ToString();
+            settings.IsThumbnailsView = mode == SearchResultsViewMode.Thumbnails;
+        }
     }
 }

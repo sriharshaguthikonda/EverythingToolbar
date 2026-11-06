@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using EverythingToolbar.App.Helpers;
 using EverythingToolbar.Core.Data;
 
@@ -60,7 +61,8 @@ namespace EverythingToolbar.App.Search
                         bookmarkDto.SearchTerm ?? "",
                         bookmarkDto.FilterName,
                         bookmarkDto.SortBy,
-                        bookmarkDto.IsSortDescending
+                        bookmarkDto.IsSortDescending,
+                        bookmarkDto.Options
                     )
                 );
             }
@@ -79,7 +81,8 @@ namespace EverythingToolbar.App.Search
                             b.SearchTerm,
                             b.FilterName,
                             b.SortBy,
-                            b.IsSortDescending
+                            b.IsSortDescending,
+                            b.Options
                         ))
                         .ToList()
                 )
@@ -93,6 +96,36 @@ namespace EverythingToolbar.App.Search
         /// </summary>
         public void Add(string name, string searchTerm, string? filterName, SortBy sortBy, bool isSortDescending)
         {
+            Add(name, searchTerm, filterName, sortBy, isSortDescending, options: null);
+        }
+
+        /// <summary>
+        /// Captures a bookmark from the current SearchState, including its effective sort, local
+        /// match flags, and secondary/tertiary sorts. The state and its settings defaults are not
+        /// modified.
+        /// </summary>
+        public void AddFromCurrentState(string name, SearchState searchState)
+        {
+            var snapshot = searchState.CaptureSnapshot();
+            Add(
+                name,
+                snapshot.SearchTerm,
+                snapshot.Filter?.Name,
+                snapshot.SortBy,
+                snapshot.IsSortDescending,
+                SearchBookmarkOptions.Capture(snapshot)
+            );
+        }
+
+        private void Add(
+            string name,
+            string searchTerm,
+            string? filterName,
+            SortBy sortBy,
+            bool isSortDescending,
+            SearchBookmarkOptions? options
+        )
+        {
             var trimmedName = (name ?? "").Trim();
             if (trimmedName.Length == 0)
                 return;
@@ -101,8 +134,33 @@ namespace EverythingToolbar.App.Search
             if (existing is not null)
                 Bookmarks.Remove(existing);
 
-            InsertSorted(new SearchBookmark(trimmedName, searchTerm ?? "", filterName, sortBy, isSortDescending));
+            InsertSorted(
+                new SearchBookmark(trimmedName, searchTerm ?? "", filterName, sortBy, isSortDescending, options)
+            );
             Save();
+        }
+
+        /// <summary>
+        /// Renames a bookmark by its current name (case-insensitive), preserving its query, filter and
+        /// sort contents. The new name is trimmed; blank targets fail. A different existing bookmark
+        /// already using the target name (case-insensitive) fails without changing anything. On success
+        /// the collection stays alphabetically sorted and the store is saved.
+        /// </summary>
+        public bool Rename(string? currentName, string? newName)
+        {
+            var trimmedName = (newName ?? "").Trim();
+            var existing = Find((currentName ?? "").Trim());
+            if (trimmedName.Length == 0 || existing is null)
+                return false;
+
+            var collision = Find(trimmedName);
+            if (collision is not null && !ReferenceEquals(collision, existing))
+                return false;
+
+            Bookmarks.Remove(existing);
+            InsertSorted(existing with { Name = trimmedName });
+            Save();
+            return true;
         }
 
         /// <summary>Removes the bookmark with the given name (case-insensitive). False if absent.</summary>
@@ -144,7 +202,9 @@ namespace EverythingToolbar.App.Search
             string SearchTerm,
             string? FilterName,
             SortBy SortBy,
-            bool IsSortDescending
+            bool IsSortDescending,
+            [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+                SearchBookmarkOptions? Options = null
         );
 
         /// <summary>Null when the file is absent, unreadable, corrupt or schema-incompatible.</summary>

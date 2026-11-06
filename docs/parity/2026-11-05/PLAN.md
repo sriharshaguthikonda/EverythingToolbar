@@ -35,6 +35,7 @@
 - [x] Complete advanced-search units/validation and keyboard accessibility within existing dialog.
 - [x] Reuse an existing virtualizing wrap implementation if licence, source and machine-run gates permit; otherwise document exact blocker and continue independent features.
 - [ ] Address remaining feasible sidebar/property/preview/window gaps in bounded reviewed slices.
+- [ ] Persist Details column widths/order through the existing settings and view, preserving hidden columns and rejecting invalid saved values. Use temporary configuration and WPF layout fixtures; do not touch owner settings.
 - [x] Rebuild parity matrix with exact status, evidence, tests, GUI proof, priority, complexity and delegation fields; remove duplicate claims.
 - [x] Run full tests, real SDK3 tests, formatting, XAML and Release x64 build; record actual limitations.
 - [ ] Preserve scoped local commits; refresh repo context; release/rollback and precise handoff.
@@ -45,4 +46,4 @@ Read `progress.json`, `SUPERVISOR.md`, this plan and the canonical parity matrix
 
 ## 2026-11-06 checkpoint
 
-Local commits 9345bfd, bcca150, 90a169e and a584750 preserve the completed slices. Contrast resources and thumbnail admission are implemented with regression coverage; independent windows, navigation sidebars, additional views, grouping and integrated acceptance remain active. Latest checks: 572 ordinary passes, 82 XAML passes, isolated Release x64 build passes. Earlier explicit live: four passes. No push or production replacement.
+Local commits 9345bfd, bcca150, 90a169e, a584750 and 8989528 preserve earlier slices. The current uncommitted integration adds five result modes, a folders/filters/bookmarks sidebar, full bookmark options and collision-safe rename. Latest ordinary suite: 590 passes; app XAML formatting: 80/80. The isolated Release solution build must be refreshed after this integration. Earlier explicit live: four passes. Independent windows and column persistence are being implemented in isolated worktrees; grouping/import semantics and integrated acceptance remain open. No push or production replacement.

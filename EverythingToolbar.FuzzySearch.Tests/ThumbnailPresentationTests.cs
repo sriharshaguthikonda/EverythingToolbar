@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
+using EverythingToolbar.App;
 using Xunit;
 
 namespace EverythingToolbar.FuzzySearch.Tests
@@ -83,6 +84,135 @@ namespace EverythingToolbar.FuzzySearch.Tests
             });
         }
 
+        [Fact]
+        public void ResultViews_PreserveSelectionAndBoundRealizationAcrossLayouts()
+        {
+            RunSta(() =>
+            {
+                var resources = LoadPresentation();
+                var list = new ListView
+                {
+                    ItemsSource = Enumerable.Range(0, 100_000).ToArray(),
+                    SelectionMode = SelectionMode.Extended,
+                };
+                var detailsPanel = list.ItemsPanel;
+                var detailsTemplate = list.ItemTemplate;
+                var detailsView = new GridView();
+                ScrollViewer.SetCanContentScroll(list, true);
+                VirtualizingPanel.SetIsVirtualizing(list, true);
+                VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
+                using var host = new LayoutHost(list);
+                list.SelectedIndex = 20;
+
+                foreach (var mode in Enum.GetValues<SearchResultsViewMode>())
+                {
+                    ApplyTestPresentation(list, resources, detailsPanel, detailsTemplate, detailsView, mode);
+                    list.ScrollIntoView(list.SelectedItem);
+                    Layout(list);
+
+                    Assert.Equal(20, list.SelectedIndex);
+                    Assert.InRange(GetRealizedContainerCount(list, mode), 1, 300);
+                    if (
+                        mode
+                        is SearchResultsViewMode.SmallIcons
+                            or SearchResultsViewMode.LargeIcons
+                            or SearchResultsViewMode.Thumbnails
+                    )
+                        AssertWrapGeometry(list, mode);
+                }
+            });
+        }
+
+        private static void ApplyTestPresentation(
+            ListView list,
+            ResourceDictionary resources,
+            ItemsPanelTemplate detailsPanel,
+            DataTemplate? detailsTemplate,
+            GridView detailsView,
+            SearchResultsViewMode mode
+        )
+        {
+            if (mode == SearchResultsViewMode.Details)
+            {
+                list.ItemsPanel = detailsPanel;
+                list.ItemTemplate = detailsTemplate;
+                list.View = detailsView;
+                ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Auto);
+                return;
+            }
+
+            list.View = null;
+            switch (mode)
+            {
+                case SearchResultsViewMode.List:
+                    list.ItemsPanel = detailsPanel;
+                    list.ItemTemplate = (DataTemplate)resources["ListItemTemplate"];
+                    ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Auto);
+                    break;
+                case SearchResultsViewMode.SmallIcons:
+                    list.ItemsPanel = (ItemsPanelTemplate)resources["SmallIconsItemsPanel"];
+                    list.ItemTemplate = (DataTemplate)resources["SmallIconItemTemplate"];
+                    ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
+                    break;
+                case SearchResultsViewMode.LargeIcons:
+                    list.ItemsPanel = (ItemsPanelTemplate)resources["LargeIconsItemsPanel"];
+                    list.ItemTemplate = (DataTemplate)resources["LargeIconItemTemplate"];
+                    ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
+                    break;
+                case SearchResultsViewMode.Thumbnails:
+                    list.ItemsPanel = (ItemsPanelTemplate)resources["ThumbnailItemsPanel"];
+                    list.ItemTemplate = (DataTemplate)resources["ThumbnailTileCellTemplate"];
+                    ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
+                    break;
+            }
+        }
+
+        private static int GetRealizedContainerCount(ListView list, SearchResultsViewMode mode)
+        {
+            return
+                mode
+                    is SearchResultsViewMode.SmallIcons
+                        or SearchResultsViewMode.LargeIcons
+                        or SearchResultsViewMode.Thumbnails
+                ? FindPanel(list)!.Children.Count
+                : FindStackPanel(list)!.Children.Count;
+        }
+
+        private static void AssertWrapGeometry(ListView list, SearchResultsViewMode mode)
+        {
+            var panel = FindPanel(list)!;
+            var itemSizeProperty = panel.GetType().GetProperty("ItemSize");
+            Assert.NotNull(itemSizeProperty);
+            var itemSize = Assert.IsType<Size>(itemSizeProperty!.GetValue(panel));
+            var expectedSize = mode switch
+            {
+                SearchResultsViewMode.SmallIcons => new Size(168, 42),
+                SearchResultsViewMode.LargeIcons => new Size(152, 112),
+                _ => new Size(176, 104),
+            };
+            Assert.Equal(expectedSize, itemSize);
+
+            var positions = panel
+                .Children.OfType<FrameworkElement>()
+                .Select(element => element.TranslatePoint(new Point(), list))
+                .ToArray();
+            var xOffsets = positions
+                .Select(position => Math.Round(position.X, 1))
+                .Distinct()
+                .OrderBy(value => value)
+                .ToArray();
+            var yOffsets = positions
+                .Select(position => Math.Round(position.Y, 1))
+                .Distinct()
+                .OrderBy(value => value)
+                .ToArray();
+
+            Assert.True(xOffsets.Length > 1, $"{mode} items should wrap into multiple columns");
+            Assert.True(yOffsets.Length > 1, $"{mode} items should wrap into multiple rows");
+            Assert.InRange(xOffsets[1] - xOffsets[0], itemSize.Width - 1, itemSize.Width + 1);
+            Assert.InRange(yOffsets[1] - yOffsets[0], itemSize.Height - 1, itemSize.Height + 1);
+        }
+
         private static ResourceDictionary LoadPresentation() =>
             (ResourceDictionary)
                 Application.LoadComponent(
@@ -107,6 +237,19 @@ namespace EverythingToolbar.FuzzySearch.Tests
             for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
             {
                 var found = FindPanel(VisualTreeHelper.GetChild(root, i));
+                if (found != null)
+                    return found;
+            }
+            return null;
+        }
+
+        private static VirtualizingStackPanel? FindStackPanel(DependencyObject root)
+        {
+            if (root is VirtualizingStackPanel panel)
+                return panel;
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var found = FindStackPanel(VisualTreeHelper.GetChild(root, i));
                 if (found != null)
                     return found;
             }

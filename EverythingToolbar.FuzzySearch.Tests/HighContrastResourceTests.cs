@@ -47,6 +47,18 @@ namespace EverythingToolbar.FuzzySearch.Tests
                         SystemColors.GrayTextColor,
                         ((SolidColorBrush)palette["TextFillColorDisabledBrush"]).Color
                     );
+                    Assert.Equal(
+                        SystemColors.HighlightColor,
+                        ((SolidColorBrush)palette["AccentFillColorDefaultBrush"]).Color
+                    );
+                    Assert.Equal(
+                        SystemColors.HighlightTextColor,
+                        ((SolidColorBrush)palette["TextOnAccentFillColorPrimaryBrush"]).Color
+                    );
+                    Assert.Equal(
+                        SystemColors.HighlightTextColor,
+                        ((SolidColorBrush)palette["ToggleButtonForegroundChecked"]).Color
+                    );
                     foreach (DictionaryEntry entry in palette)
                         Assert.NotNull(entry.Value); // Materialize every deferred entry, including forward references.
                     foreach (var profile in new[] { "Win10/Light", "Win10/Dark", "Win11/Light", "Win11/Dark" })

@@ -39,10 +39,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
         [Fact]
         public void ExpandedWindowPlacement_PersistsRoundTrip()
         {
-            File.WriteAllText(
-                _iniPath,
-                "ExpandedWindowPlacement=100,-40,1100,700\nIsExpandedWindowMaximized=true\n"
-            );
+            File.WriteAllText(_iniPath, "ExpandedWindowPlacement=100,-40,1100,700\nIsExpandedWindowMaximized=true\n");
 
             var settings = Load();
 
@@ -187,6 +184,45 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.False(settings.IsSearchAsYouType);
             Assert.True(settings.IsTypoTolerantSearchEnabled);
             Assert.Equal(6, settings.TypoMaxDictionaryEditDistance);
+        }
+
+        [Theory]
+        [InlineData(SearchResultsViewMode.Details)]
+        [InlineData(SearchResultsViewMode.List)]
+        [InlineData(SearchResultsViewMode.SmallIcons)]
+        [InlineData(SearchResultsViewMode.LargeIcons)]
+        [InlineData(SearchResultsViewMode.Thumbnails)]
+        public void ResultViewMode_PersistsNamedModeAndSynchronizesLegacyFlag(SearchResultsViewMode mode)
+        {
+            var settings = Load();
+
+            ResultViewModeSettings.SetMode(settings, mode);
+
+            var reloaded = Load();
+            Assert.Equal(mode.ToString(), reloaded.ResultViewMode);
+            Assert.Equal(mode, ResultViewModeSettings.GetMode(reloaded));
+            Assert.Equal(mode == SearchResultsViewMode.Thumbnails, reloaded.IsThumbnailsView);
+        }
+
+        [Theory]
+        [InlineData(true, SearchResultsViewMode.Thumbnails)]
+        [InlineData(false, SearchResultsViewMode.Details)]
+        public void MissingResultViewMode_MapsLegacyThumbnailFlag(bool legacyThumbnails, SearchResultsViewMode expected)
+        {
+            File.WriteAllText(_iniPath, "IsThumbnailsView=" + legacyThumbnails.ToString().ToLowerInvariant() + "\n");
+
+            var settings = Load();
+
+            Assert.Equal("", settings.ResultViewMode);
+            Assert.Equal(expected, ResultViewModeSettings.GetMode(settings));
+        }
+
+        [Fact]
+        public void ExplicitResultViewMode_WinsOverLegacyFlag()
+        {
+            File.WriteAllText(_iniPath, "ResultViewMode=SmallIcons\nIsThumbnailsView=true\n");
+
+            Assert.Equal(SearchResultsViewMode.SmallIcons, ResultViewModeSettings.GetMode(Load()));
         }
     }
 }

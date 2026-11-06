@@ -8,9 +8,9 @@
   "productionReplacementAuthorized": false,
   "tests": {
     "ordinary": {
-      "passed": 572,
+      "passed": 590,
       "failed": 0,
-      "log": "artifacts/parity-contrast-regression-20261106.log"
+      "log": "artifacts/parity-integration-20261106.log"
     },
     "live": {
       "passed": 4,
@@ -18,19 +18,23 @@
       "log": "artifacts/parity-live-corrected-20261105.log"
     },
     "xaml": {
-      "passed": 82,
-      "total": 82
+      "passed": 83,
+      "total": 83
     },
-    "releaseBuild": "Passed contrast refresh in verification worktree; existing warnings remain"
+    "releaseBuild": "Passed current sidebar/views/bookmark integration in verification worktree; existing warnings remain"
   },
   "featureCounts": {
     "FULL": 1,
-    "PARTIAL": 40,
-    "MISSING": 4,
+    "PARTIAL": 42,
+    "MISSING": 2,
     "DELEGATED": 8,
     "BLOCKED": 2
   },
-  "activeDelegates": [],
+  "activeDelegates": [
+    "window_scopes: explicit DI scopes and WPF acceptance",
+    "result_view_modes: column persistence and lifecycle tests",
+    "bookmark_state: direct SDK2 live fixture"
+  ],
   "acceptedPatches": [
     {
       "id": "I1R",
@@ -59,6 +63,16 @@
       "agent": "Ornith",
       "workerSeconds": 156,
       "scope": "Bounded ThemeService observation/layer edits; root replaced broken dependency theme loading"
+    },
+    {
+      "id": "I5",
+      "agent": "Ornith",
+      "scope": "Collision-safe bookmark rename preserving immutable contents",
+      "workerSeconds": 180,
+      "rootVerified": true,
+      "implementationExit": 124,
+      "validationRetryExit": 0,
+      "validationRetrySeconds": 20
     }
   ],
   "worktrees": [
@@ -71,6 +85,21 @@
       "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-verify-20261105",
       "branch": "codex/parity-verify-20261105",
       "owner": "Root build verification; not production"
+    },
+    {
+      "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-bookmarks-20261106",
+      "branch": "codex/bookmark-state-20261106",
+      "owner": "bookmark_state; no git writes"
+    },
+    {
+      "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-scopes-20261106",
+      "branch": "codex/window-scopes-20261106",
+      "owner": "window_scopes; no git writes"
+    },
+    {
+      "path": "C:/Tools/Search_everything_Levenshtein/EverythingToolbar-columns-20261106",
+      "branch": "codex/column-layout-20261106",
+      "owner": "result_view_modes; column persistence; no git writes"
     }
   ],
   "blockers": [
@@ -79,9 +108,9 @@
     "High contrast/DPI/multiple monitor and full UI acceptance outstanding"
   ],
   "next": [
-    "Filter/bookmark sidebars",
-    "List and icon view modes",
-    "Independent window scopes",
+    "Integrate column persistence",
+    "Integrate independent window scopes",
+    "Direct SDK2 live acceptance",
     "Grouping semantics and remaining imports",
     "Integrated GUI/contrast/DPI acceptance"
   ],
@@ -90,5 +119,11 @@
     "Owner docs/migration/",
     "Existing settings/index/service",
     "Running owner launcher"
+  ],
+  "stopReason": null,
+  "resumeFirst": [
+    "Finish and review column/window patches",
+    "Run explicit SDK2 live fixture",
+    "Refresh full regression, formatting, isolated Release build and repo context"
   ]
 }

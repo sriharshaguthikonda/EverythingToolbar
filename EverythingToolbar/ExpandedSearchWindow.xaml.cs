@@ -558,25 +558,28 @@ namespace EverythingToolbar
                 StatusBar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
         }
 
-        // View > Details / Thumbnails radio pair (Everything-1.5 parity): both items are checkable
-        // and kept mutually exclusive by hand since WPF MenuItems do not group. The setting is the
-        // source of truth; SearchResultsDataView listens for changes and swaps its presentation.
-        private void OnDetailsViewClick(object sender, RoutedEventArgs e)
+        // WPF checkable MenuItems are not grouped, so keep the five result views mutually exclusive here.
+        private void OnResultViewClick(object sender, RoutedEventArgs e)
         {
-            _settings.IsThumbnailsView = false;
-            ApplyViewMenuChecks();
-        }
+            if (
+                sender is not MenuItem { Tag: string modeName }
+                || !Enum.TryParse(modeName, ignoreCase: true, out App.SearchResultsViewMode mode)
+                || !Enum.IsDefined(mode)
+            )
+                return;
 
-        private void OnThumbnailsViewClick(object sender, RoutedEventArgs e)
-        {
-            _settings.IsThumbnailsView = true;
+            App.ResultViewModeSettings.SetMode(_settings, mode);
             ApplyViewMenuChecks();
         }
 
         private void ApplyViewMenuChecks()
         {
-            DetailsViewMenuItem.IsChecked = !_settings.IsThumbnailsView;
-            ThumbnailsViewMenuItem.IsChecked = _settings.IsThumbnailsView;
+            var selected = App.ResultViewModeSettings.GetMode(_settings);
+            DetailsViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.Details;
+            ListViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.List;
+            SmallIconsViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.SmallIcons;
+            LargeIconsViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.LargeIcons;
+            ThumbnailsViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.Thumbnails;
         }
 
         private void OnToggleFolderSidebarClick(object sender, RoutedEventArgs e)
@@ -592,8 +595,8 @@ namespace EverythingToolbar
 
         private void ApplyFolderSidebarVisibility(bool visible)
         {
-            FolderSidebar.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-            SidebarSplitter.Visibility = FolderSidebar.Visibility;
+            NavigationSidebar.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+            SidebarSplitter.Visibility = NavigationSidebar.Visibility;
             SidebarColumn.Width = visible ? new GridLength(240) : new GridLength(0);
             FolderSidebarMenuItem.IsChecked = visible;
         }
@@ -660,16 +663,14 @@ namespace EverythingToolbar
             if (dialog.ShowDialog() != true)
                 return;
 
-            // Add replaces by name; a genuine rename (new name differs) also removes the old
-            // entry so the bookmark is moved rather than duplicated.
-            _bookmarkStore.Remove(bookmark.Name);
-            _bookmarkStore.Add(
-                dialog.BookmarkName,
-                bookmark.SearchTerm,
-                bookmark.FilterName,
-                bookmark.SortBy,
-                bookmark.IsSortDescending
-            );
+            if (!_bookmarkStore.Rename(bookmark.Name, dialog.BookmarkName))
+                MessageBox.Show(
+                    this,
+                    "The bookmark could not be renamed. Use a name that is not already in use.",
+                    "Rename Bookmark",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information
+                );
         }
 
         private void OnToggleMatchCaseClick(object sender, RoutedEventArgs e)
@@ -749,13 +750,7 @@ namespace EverythingToolbar
             if (dialog.ShowDialog() != true)
                 return;
 
-            _bookmarkStore.Add(
-                dialog.BookmarkName,
-                _searchState.SearchTerm,
-                _searchState.Filter?.Name,
-                _searchState.EffectiveSortBy,
-                _searchState.EffectiveIsSortDescending
-            );
+            _bookmarkStore.AddFromCurrentState(dialog.BookmarkName, _searchState);
         }
 
         private void OnBookmarkClick(object sender, RoutedEventArgs e)
@@ -768,14 +763,14 @@ namespace EverythingToolbar
 
         private void RunBookmark(App.Search.SearchBookmark bookmark)
         {
-            // Plain property sets + SetSort only (never RestoreSnapshot): bookmarks must not
-            // touch the match flags. A filter name that no longer resolves degrades silently
-            // to no filter (the default "All" filter).
+            // Older bookmarks leave local flags untouched; new ones restore their captured
+            // options. A missing filter falls back to the default filter.
             _searchState.SearchTerm = bookmark.SearchTerm;
             _searchState.Filter =
                 _filterProvider.Filters.FirstOrDefault(f => f.Name == bookmark.FilterName)
                 ?? _filterProvider.Filters[0];
             _searchState.SetSort(bookmark.SortBy, bookmark.IsSortDescending);
+            bookmark.ApplyOptionsTo(_searchState);
 
             FocusSearchBox();
         }

@@ -3,8 +3,8 @@
   "date": "2026-11-06",
   "counts": {
     "FULL": 1,
-    "PARTIAL": 40,
-    "MISSING": 4,
+    "PARTIAL": 42,
+    "MISSING": 2,
     "DELEGATED": 8,
     "BLOCKED": 2
   },
@@ -349,15 +349,15 @@
       "Area": "Results",
       "Feature": "List/small/large icons",
       "Native behaviour": "Alternative view modes",
-      "Current implementation": "Details and fixed-size thumbnails only",
-      "Status": "MISSING",
+      "Current implementation": "Details, list, small icons, large icons and thumbnails on the existing selector",
+      "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs: ApplyViewMode",
-      "Missing work": "More templates and size controls",
+      "Missing work": "Production scrolling, keyboard and visual acceptance",
       "Priority": "High",
       "Complexity": "M",
-      "Tests": "No implementation coverage; acceptance tests required",
-      "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Tests": "Five modes persist; real WPF 100000-item layouts retain selection and bound containers",
+      "GUI proof": "Automated WPF fixture only; interactive proof pending",
+      "Delegation": "Native result_view_modes patch; root review and full regression"
     },
     {
       "Area": "Results",
@@ -433,29 +433,29 @@
       "Area": "Navigation",
       "Feature": "Filter/bookmark sidebars",
       "Native behaviour": "Dedicated navigation panes",
-      "Current implementation": "Selector/bar exist; dedicated sidebars absent",
-      "Status": "MISSING",
+      "Current implementation": "Tabbed folders, filters and bookmarks using existing providers/stores",
+      "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar/ExpandedSearchWindow.xaml",
-      "Missing work": "Reuse stores/providers for sidebar sections",
+      "Missing work": "Full-window binding, keyboard and theme acceptance",
       "Priority": "High",
       "Complexity": "M",
-      "Tests": "No implementation coverage; acceptance tests required",
-      "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Tests": "XAML compiles; full ordinary suite 590 passes",
+      "GUI proof": "Navigation template fixture only; real store binding pending",
+      "Delegation": "Ornith handler-location audit; root implementation/integration"
     },
     {
       "Area": "Navigation",
       "Feature": "Bookmarks/bar",
       "Native behaviour": "Saved search menu/bar",
-      "Current implementation": "Existing store/menu/bar",
+      "Current implementation": "Full local flags and extra-sort capture, legacy compatibility, collision-safe rename",
       "Status": "PARTIAL",
       "Source evidence": "EverythingToolbar.App/Search/SearchBookmarkStore.cs",
-      "Missing work": "Organize/edit/full flags and GUI proof",
+      "Missing work": "Native bookmark import and integrated menu/bar/sidebar acceptance",
       "Priority": "Medium",
       "Complexity": "M",
-      "Tests": "Feature-specific live acceptance remains required",
+      "Tests": "20 bookmark store cases pass, including capture/restore/default isolation and rename reload",
       "GUI proof": "Unverified",
-      "Delegation": "Bounded audit/test or exact edit; independent root review"
+      "Delegation": "Native bookmark-state patch and Ornith rename patch; root review/tests/UI integration"
     },
     {
       "Area": "Navigation",

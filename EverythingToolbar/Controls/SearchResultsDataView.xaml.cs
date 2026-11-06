@@ -104,7 +104,7 @@ namespace EverythingToolbar.Controls
             _detailsItemTemplate = ResultsListView.ItemTemplate;
         }
 
-        /// <summary>The Details (full GridView) presentation, restored when Thumbnails is turned off.</summary>
+        /// <summary>The Details (full GridView) presentation, restored after a non-details view.</summary>
         private ViewBase? _detailsView;
         private readonly ItemsPanelTemplate _detailsPanel;
         private readonly DataTemplate? _detailsItemTemplate;
@@ -116,22 +116,44 @@ namespace EverythingToolbar.Controls
         private void ApplyViewMode()
         {
             // Retain the same selector and handlers; only the layout and item template change.
-            var thumbnails = _settings.IsThumbnailsView;
-            if (thumbnails)
+            var mode = ResultViewModeSettings.GetMode(_settings);
+            switch (mode)
             {
-                ResultsListView.View = null;
-                ResultsListView.ItemTemplate = (DataTemplate)FindResource("ThumbnailTileCellTemplate");
-                ResultsListView.ItemsPanel = (ItemsPanelTemplate)FindResource("ThumbnailItemsPanel");
+                case SearchResultsViewMode.Details:
+                    ResultsListView.ItemsPanel = _detailsPanel;
+                    ResultsListView.ItemTemplate = _detailsItemTemplate;
+                    ResultsListView.View = _detailsView;
+                    break;
+                case SearchResultsViewMode.List:
+                    ResultsListView.View = null;
+                    ResultsListView.ItemsPanel = _detailsPanel;
+                    ResultsListView.ItemTemplate = (DataTemplate)FindResource("ListItemTemplate");
+                    break;
+                case SearchResultsViewMode.SmallIcons:
+                    ResultsListView.View = null;
+                    ResultsListView.ItemTemplate = (DataTemplate)FindResource("SmallIconItemTemplate");
+                    ResultsListView.ItemsPanel = (ItemsPanelTemplate)FindResource("SmallIconsItemsPanel");
+                    break;
+                case SearchResultsViewMode.LargeIcons:
+                    ResultsListView.View = null;
+                    ResultsListView.ItemTemplate = (DataTemplate)FindResource("LargeIconItemTemplate");
+                    ResultsListView.ItemsPanel = (ItemsPanelTemplate)FindResource("LargeIconsItemsPanel");
+                    break;
+                case SearchResultsViewMode.Thumbnails:
+                    ResultsListView.View = null;
+                    ResultsListView.ItemTemplate = (DataTemplate)FindResource("ThumbnailTileCellTemplate");
+                    ResultsListView.ItemsPanel = (ItemsPanelTemplate)FindResource("ThumbnailItemsPanel");
+                    break;
             }
-            else
-            {
-                ResultsListView.ItemsPanel = _detailsPanel;
-                ResultsListView.ItemTemplate = _detailsItemTemplate;
-                ResultsListView.View = _detailsView;
-            }
+
+            var usesWrapPanel =
+                mode
+                is SearchResultsViewMode.SmallIcons
+                    or SearchResultsViewMode.LargeIcons
+                    or SearchResultsViewMode.Thumbnails;
             ScrollViewer.SetHorizontalScrollBarVisibility(
                 ResultsListView,
-                thumbnails ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto
+                usesWrapPanel ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto
             );
             if (ResultsListView.SelectedItem != null)
                 ResultsListView.ScrollIntoView(ResultsListView.SelectedItem);
@@ -155,7 +177,7 @@ namespace EverythingToolbar.Controls
 
         private void OnSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName is nameof(ISettings.IsThumbnailsView))
+            if (e.PropertyName is nameof(ISettings.ResultViewMode) or nameof(ISettings.IsThumbnailsView))
                 ApplyViewMode();
         }
 
@@ -353,8 +375,13 @@ namespace EverythingToolbar.Controls
 
             // ListView's spatial navigation understands the wrap panel and extended selection.
             // The shared search-box commands move by one result, which is wrong for grid rows.
+            var isGridView =
+                ResultViewModeSettings.GetMode(_settings)
+                is SearchResultsViewMode.SmallIcons
+                    or SearchResultsViewMode.LargeIcons
+                    or SearchResultsViewMode.Thumbnails;
             if (
-                _settings.IsThumbnailsView
+                isGridView
                 && e.Key
                     is Key.Up
                         or Key.Down

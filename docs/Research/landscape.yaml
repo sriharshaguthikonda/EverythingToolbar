@@ -108,3 +108,79 @@ preview_host_20261105:
       license: MIT
       code_inspected: false
       decision: handler-contract-reference-not-drop-in-host
+
+window_scope_20261106:
+  capability: independent-wpf-window-state-and-disposal
+  verified: '2026-11-06'
+  recheck_after: '2026-12-06'
+  discarded_non_200: 1
+  build_decision: reuse-existing-microsoft-di-scopes-pending-local-acceptance
+  candidates:
+    - url: https://raw.githubusercontent.com/dotnet/runtime/main/src/libraries/Microsoft.Extensions.DependencyInjection/src/ServiceLookup/ServiceProviderEngineScope.cs
+      http_status: 200
+      license: MIT
+      code_inspected: true
+      decision: reuse-existing-package-explicit-per-window-scope
+    - url: https://raw.githubusercontent.com/PrismLibrary/Prism/master/src/Wpf/Prism.Wpf/Navigation/Regions/RegionManager.cs
+      http_status: 200
+      license: other
+      code_inspected: true
+      decision: reference-local-region-context-no-new-framework
+    - url: https://raw.githubusercontent.com/Caliburn-Micro/Caliburn.Micro/master/src/Caliburn.Micro.Core/SimpleContainer.cs
+      http_status: 200
+      license: MIT
+      code_inspected: true
+      decision: child-container-pattern-requires-container-replacement
+    - url: https://raw.githubusercontent.com/reactiveui/ReactiveUI/main/src/ReactiveUI.Shared/Routing/RoutingState.cs
+      http_status: 200
+      license: MIT
+      code_inspected: false
+      decision: screen-owned-navigation-state-would-add-unneeded-routing-framework
+    - url: https://raw.githubusercontent.com/autofac/Autofac/develop/src/Autofac/Features/OwnedInstances/Owned.cs
+      http_status: 200
+      license: MIT
+      code_inspected: false
+      decision: owned-lifetime-pattern-already-supported-by-installed-di
+  saturation_note: >
+    Distinct vocabulary rounds covered WPF dependency injection, window scopes,
+    scoped regions, child containers, screen routing, and owned lifetimes. No additional
+    class needed beyond explicit ownership, inherited late-view context and disposal.
+    Empty first GitHub WPF scope query was broadened to wpf dependency-injection;
+    low-star results were retained. Reuse existing DI rather than add another container.
+
+paged_grouping_20261106:
+  capability: globally-correct-grouping-with-bounded-result-paging
+  verified: '2026-11-06'
+  recheck_after: '2026-12-06'
+  discarded_non_200: 0
+  build_decision: reuse-backend-sort-and-existing-paging-pending-local-run
+  candidates:
+    - url: https://raw.githubusercontent.com/dotnet/wpf/main/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Data/ListCollectionView.cs
+      http_status: 200
+      license: MIT
+      code_inspected: true
+      decision: reject-eager-PrepareGroups-over-virtual-result-source
+    - url: https://raw.githubusercontent.com/stewienj/SwordfishCollections/master/Swordfish.NET.CollectionsV3/VirtualizingCollection.cs
+      http_status: 200
+      license: source-header-MS-PL-repository-CC0
+      code_inspected: true
+      decision: page-collection-does-not-supply-global-group-metadata-existing-paging-sufficient
+    - url: https://raw.githubusercontent.com/reactivemarbles/DynamicData/main/src/DynamicData/Cache/Internal/GroupOn.cs
+      http_status: 200
+      license: MIT
+      code_inspected: true
+      decision: materialized-item-and-group-caches-do-not-discover-unrequested-pages
+    - url: https://raw.githubusercontent.com/lvaleriu/Virtualization/master/DataVirtualization/VirtualizingCollection.cs
+      http_status: 200
+      license: not-established
+      code_inspected: false
+      decision: existing-paging-sufficient-no-source-reuse
+    - url: https://raw.githubusercontent.com/bstollnitz/old-wpf-blog/master/64-DataVirtualizationFilteringSorting/DVFilterSort/DataVirtualization/VirtualizingCollection.cs
+      http_status: 200
+      license: MIT-repository-check-file-before-reuse
+      code_inspected: false
+      decision: filtering-sorting-example-not-a-proven-global-group-contract
+  saturation_note: >
+    Framework grouping, observable grouping and page-backed collection vocabulary
+    yielded eager group caches or existing paging patterns. No new class supplies
+    Everything group counts/ranks. See docs/parity/2026-11-05/GROUPING.md.

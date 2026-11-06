@@ -3,6 +3,7 @@
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:appsearch="clr-namespace:EverythingToolbar.App.Search;assembly=EverythingToolbar.App"
+  xmlns:appservices="clr-namespace:EverythingToolbar.App.Services;assembly=EverythingToolbar.App"
   xmlns:b="clr-namespace:EverythingToolbar.Behaviors"
   xmlns:c="clr-namespace:EverythingToolbar.Converters"
   xmlns:controls="clr-namespace:EverythingToolbar.Controls"
@@ -23,6 +24,9 @@
   UseLayoutRounding="True"
   WindowStartupLocation="CenterScreen"
   mc:Ignorable="d">
+  <Window.Resources>
+    <ResourceDictionary Source="/EverythingToolbar;component/Styles/NavigationSidebar.xaml" />
+  </Window.Resources>
   <i:Interaction.Behaviors>
     <b:Themed Surface="AppWindow" />
   </i:Interaction.Behaviors>
@@ -123,7 +127,7 @@
         <MenuItem
           x:Name="FolderSidebarMenuItem"
           Click="OnToggleFolderSidebarClick"
-          Header="Toggle Folder Sidebar"
+          Header="Toggle Navigation Sidebar"
           InputGestureText="Ctrl+B"
           IsCheckable="True" />
         <MenuItem
@@ -139,14 +143,34 @@
         <Separator />
         <MenuItem
           x:Name="DetailsViewMenuItem"
-          Click="OnDetailsViewClick"
+          Click="OnResultViewClick"
           Header="Details"
-          IsCheckable="True" />
+          IsCheckable="True"
+          Tag="Details" />
+        <MenuItem
+          x:Name="ListViewMenuItem"
+          Click="OnResultViewClick"
+          Header="List"
+          IsCheckable="True"
+          Tag="List" />
+        <MenuItem
+          x:Name="SmallIconsViewMenuItem"
+          Click="OnResultViewClick"
+          Header="Small icons"
+          IsCheckable="True"
+          Tag="SmallIcons" />
+        <MenuItem
+          x:Name="LargeIconsViewMenuItem"
+          Click="OnResultViewClick"
+          Header="Large icons"
+          IsCheckable="True"
+          Tag="LargeIcons" />
         <MenuItem
           x:Name="ThumbnailsViewMenuItem"
-          Click="OnThumbnailsViewClick"
+          Click="OnResultViewClick"
           Header="Thumbnails"
-          IsCheckable="True" />
+          IsCheckable="True"
+          Tag="Thumbnails" />
       </MenuItem>
       <MenuItem Header="Search">
         <MenuItem
@@ -388,10 +412,60 @@
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
-      <controls:FolderSidebarView
-        x:Name="FolderSidebar"
+      <TabControl
+        x:Name="NavigationSidebar"
         Grid.Column="0"
-        Visibility="Collapsed" />
+        AutomationProperties.Name="Navigation sidebar"
+        Background="{DynamicResource SearchResultsViewBackground}"
+        Foreground="{DynamicResource SearchResultFileName}"
+        Style="{StaticResource NavigationSidebar}"
+        Visibility="Collapsed">
+        <TabItem Header="Folders">
+          <controls:FolderSidebarView x:Name="FolderSidebar" />
+        </TabItem>
+        <TabItem Header="Filters">
+          <ListBox
+            AutomationProperties.Name="Search filters"
+            Background="{DynamicResource SearchResultsViewBackground}"
+            BorderThickness="0"
+            DisplayMemberPath="Name"
+            Foreground="{DynamicResource SearchResultFileName}"
+            ItemsSource="{Binding Source={markup:Service {x:Type appservices:FilterProvider}}, Path=Filters}"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            SelectedItem="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=Filter, Mode=TwoWay}" />
+        </TabItem>
+        <TabItem Header="Bookmarks">
+          <DockPanel>
+            <Button
+              Margin="4"
+              Click="OnAddBookmarkClick"
+              Content="Add Bookmark…"
+              DockPanel.Dock="Bottom" />
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding Source={markup:Service {x:Type appsearch:SearchBookmarkStore}}, Path=Bookmarks}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button
+                      Margin="2"
+                      Padding="6 4"
+                      HorizontalContentAlignment="Left"
+                      Click="OnBookmarkBarButtonClick"
+                      Content="{Binding Name}"
+                      ToolTipOpening="OnBookmarkBarButtonToolTipOpening">
+                      <Button.ContextMenu>
+                        <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                          <MenuItem Click="OnBookmarkBarRemoveClick" Header="Remove Bookmark" />
+                          <MenuItem Click="OnBookmarkBarRenameClick" Header="Rename Bookmark…" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </DockPanel>
+        </TabItem>
+      </TabControl>
       <!--
         Splitters use PreviousAndNext so dragging explicitly resizes the pane column and the
         results column; the splitter itself is only visible while its pane is visible

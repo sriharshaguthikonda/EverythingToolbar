@@ -1,4 +1,4 @@
-<!--  Adapted from WPF-UI 4.0.3 HCWhite.xaml (MIT; upstream notice below). System colors replace the fixed palette; brush references use Windows dynamic resource keys.  -->
+﻿<!--  Adapted from WPF-UI 4.0.3 HCWhite.xaml (MIT; upstream notice below). System colors replace the fixed palette; brush references use Windows dynamic resource keys.  -->
 <!--
   This Source Code Form is subject to the terms of the MIT License.
   If a copy of the MIT was not distributed with this file, You can obtain one at https://opensource.org/licenses/MIT.
@@ -42,9 +42,9 @@
   <SolidColorBrush x:Key="TextPlaceholderColorBrush" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}" />
   <SolidColorBrush x:Key="TextFillColorInverseBrush" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}" />
   <SolidColorBrush x:Key="AccentTextFillColorDisabledBrush" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}" />
-  <SolidColorBrush x:Key="TextOnAccentFillColorSelectedTextBrush" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}" />
-  <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}" />
-  <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}" />
+  <SolidColorBrush x:Key="TextOnAccentFillColorSelectedTextBrush" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}" />
+  <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}" />
+  <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}" />
   <SolidColorBrush x:Key="TextOnAccentFillColorDisabledBrush" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}" />
   <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
   <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
@@ -441,7 +441,7 @@
   <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}" />
   <SolidColorBrush x:Key="ToggleButtonForeground" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}" />
   <SolidColorBrush x:Key="ToggleButtonForegroundPressed" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}" />
-  <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
+  <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}" />
   <SolidColorBrush x:Key="ToggleButtonForegroundDisabled" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}" />
   <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}" />
   <SolidColorBrush x:Key="ToggleButtonForegroundCheckedDisabled" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}" />
@@ -491,9 +491,9 @@
   <x:Static x:Key="TextPlaceholderColor" Member="SystemColors.GrayTextColor" />
   <x:Static x:Key="TextFillColorInverse" Member="SystemColors.WindowTextColor" />
   <x:Static x:Key="AccentTextFillColorDisabled" Member="SystemColors.GrayTextColor" />
-  <x:Static x:Key="TextOnAccentFillColorSelectedText" Member="SystemColors.WindowTextColor" />
-  <x:Static x:Key="TextOnAccentFillColorPrimary" Member="SystemColors.WindowTextColor" />
-  <x:Static x:Key="TextOnAccentFillColorSecondary" Member="SystemColors.WindowTextColor" />
+  <x:Static x:Key="TextOnAccentFillColorSelectedText" Member="SystemColors.HighlightTextColor" />
+  <x:Static x:Key="TextOnAccentFillColorPrimary" Member="SystemColors.HighlightTextColor" />
+  <x:Static x:Key="TextOnAccentFillColorSecondary" Member="SystemColors.HighlightTextColor" />
   <x:Static x:Key="TextOnAccentFillColorDisabled" Member="SystemColors.GrayTextColor" />
   <x:Static x:Key="ControlFillColorDefault" Member="SystemColors.WindowColor" />
   <x:Static x:Key="ControlFillColorSecondary" Member="SystemColors.WindowColor" />
@@ -569,4 +569,11 @@
   <x:Static x:Key="SystemFillColorNeutralBackground" Member="SystemColors.WindowColor" />
   <x:Static x:Key="SystemFillColorSolidAttentionBackground" Member="SystemColors.WindowColor" />
   <x:Static x:Key="SystemFillColorSolidNeutralBackground" Member="SystemColors.WindowColor" />
+  <!--  Accent resources are normally generated outside the theme dictionary. Override those too.  -->
+  <x:Static x:Key="AccentFillColorDefault" Member="SystemColors.HighlightColor" />
+  <x:Static x:Key="AccentFillColorSecondary" Member="SystemColors.HighlightColor" />
+  <x:Static x:Key="AccentFillColorTertiary" Member="SystemColors.HighlightColor" />
+  <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}" />
+  <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}" />
+  <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}" />
 </ResourceDictionary>
