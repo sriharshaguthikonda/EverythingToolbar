@@ -201,6 +201,9 @@
   <data name="MessageBoxErrorTitle" xml:space="preserve">
     <value>Error</value>
   </data>
+  <data name="MessageBoxFileOperationNeedsAttention" xml:space="preserve">
+    <value>The file operation needs attention.</value>
+  </data>
   <data name="MessageBoxFailedToCopyFile" xml:space="preserve">
     <value>Failed to copy file.</value>
   </data>

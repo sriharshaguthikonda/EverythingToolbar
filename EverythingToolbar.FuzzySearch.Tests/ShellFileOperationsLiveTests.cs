@@ -123,7 +123,9 @@ namespace EverythingToolbar.FuzzySearch.Tests
 
             var service = new FileOperationsService();
 
-            service.CopyTo(new[] { copySource }, copyDestination);
+            var copyResult = service.CopyTo(new[] { copySource }, copyDestination);
+            Assert.Equal(FileOperationStatus.ShellCompleted, copyResult.Status);
+            Assert.False(copyResult.NeedsAttention);
             AssertFileContents(copySource, copyContents, "CopyTo source");
             AssertFileContents(
                 Path.Combine(copyDestination, Path.GetFileName(copySource)),
@@ -131,7 +133,9 @@ namespace EverythingToolbar.FuzzySearch.Tests
                 "CopyTo destination"
             );
 
-            service.MoveTo(new[] { moveSource }, moveDestination);
+            var moveResult = service.MoveTo(new[] { moveSource }, moveDestination);
+            Assert.Equal(FileOperationStatus.ShellCompleted, moveResult.Status);
+            Assert.False(moveResult.NeedsAttention);
             Assert.False(File.Exists(moveSource), $"MoveTo left the source file in place: '{moveSource}'.");
             AssertFileContents(
                 Path.Combine(moveDestination, Path.GetFileName(moveSource)),
@@ -140,7 +144,9 @@ namespace EverythingToolbar.FuzzySearch.Tests
             );
 
             const string singleRenameNewName = "single-after.txt";
-            service.Rename(singleRenameSource, singleRenameNewName);
+            var renameResult = service.Rename(singleRenameSource, singleRenameNewName);
+            Assert.Equal(FileOperationStatus.ShellCompleted, renameResult.Status);
+            Assert.False(renameResult.NeedsAttention);
             Assert.False(
                 File.Exists(singleRenameSource),
                 $"Rename left the old file in place: '{singleRenameSource}'."

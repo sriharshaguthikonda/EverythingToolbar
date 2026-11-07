@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Core.Platform;
 using EverythingToolbar.Platform.Shell;
 using NLog;
 
@@ -15,11 +16,13 @@ namespace EverythingToolbar.Search
     {
         private static readonly ILogger Logger = ToolbarLogger.GetLogger<EditOperationsController>();
 
-        private readonly FileOperationsService _fileOperations;
+        private readonly IFileOperationsService _fileOperations;
+        private readonly INotifier _notifier;
 
-        public EditOperationsController(FileOperationsService fileOperations)
+        public EditOperationsController(IFileOperationsService fileOperations, INotifier notifier)
         {
-            _fileOperations = fileOperations;
+            _fileOperations = fileOperations ?? throw new ArgumentNullException(nameof(fileOperations));
+            _notifier = notifier ?? throw new ArgumentNullException(nameof(notifier));
         }
 
         /// <summary>Marks the selected results as cut on the clipboard (paste moves them).</summary>
@@ -64,9 +67,9 @@ namespace EverythingToolbar.Search
                 isCut ? "move" : "copy"
             );
             if (isCut)
-                _fileOperations.MoveTo(files, plan.DestinationFolder);
+                ReportIfNeeded(_fileOperations.MoveTo(files, plan.DestinationFolder));
             else
-                _fileOperations.CopyTo(files, plan.DestinationFolder);
+                ReportIfNeeded(_fileOperations.CopyTo(files, plan.DestinationFolder));
         }
 
         /// <summary>Copies the selected file names to the text clipboard, one per line.</summary>
@@ -105,7 +108,7 @@ namespace EverythingToolbar.Search
                 return;
 
             Logger.Info("Deleting {0} item(s) to the recycle bin.", paths.Count);
-            _fileOperations.Delete(paths);
+            ReportIfNeeded(_fileOperations.Delete(paths));
         }
 
         /// <summary>
@@ -129,7 +132,23 @@ namespace EverythingToolbar.Search
                 return;
 
             Logger.Info("Renaming {0} to {1}.", fullPath, dialog.NewFileName);
-            _fileOperations.Rename(fullPath, dialog.NewFileName);
+            ReportIfNeeded(_fileOperations.Rename(fullPath, dialog.NewFileName));
+        }
+
+        private void ReportIfNeeded(FileOperationResult result)
+        {
+            if (result.NeedsAttention)
+            {
+                Logger.Warn(
+                    "File operation requires attention: status={0}, queued={1}/{2}, stopped={3}, issues={4}.",
+                    result.Status,
+                    result.QueuedCount,
+                    result.RequestedCount,
+                    result.OperationsAborted,
+                    result.Issues.Count
+                );
+                _notifier.ShowError("MessageBoxFileOperationNeedsAttention", result.GetUserDetails());
+            }
         }
 
         /// <summary>Whether Cut/Copy/Delete are enabled for the current selection.</summary>

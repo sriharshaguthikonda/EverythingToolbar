@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Core.Platform;
 using EverythingToolbar.Platform.Shell;
 using NLog;
 
@@ -19,9 +20,9 @@ namespace EverythingToolbar.App
     /// <see cref="BatchRenameEngine.Plan"/>, recomputed on a background thread with a 250 ms
     /// debounce and marshalled back to the UI (generation-checked, so stale plans are dropped).
     /// Nothing touches the filesystem until Rename is clicked; then the effective changes
-    /// (name changed, no error) are handed to <see cref="FileOperationsService.RenameMany"/>
-    /// as one shell IFileOperation batch. The dialog closes only on success — shell conflict
-    /// dialogs surface natively and a failed/aborted batch keeps the dialog open.
+    /// (name changed, no error) are handed to <see cref="FileOperationsService.RenameManyWithOutcome"/>
+    /// as one shell IFileOperation batch. A failed attempt that may have changed files closes
+    /// the dialog and warns the user, avoiding a retry from stale source paths.
     /// "Enumerate items" sets <see cref="BatchRenameOptions.CounterFormat"/> to
     /// "${start=0,increment=1,padding=0}": per the engine's API, CounterFormat is only the
     /// on/off switch for ${...} expansion — the pattern body in the Replace text itself
@@ -36,8 +37,9 @@ namespace EverythingToolbar.App
 
         private static readonly TimeSpan DebounceInterval = TimeSpan.FromMilliseconds(250);
 
-        private readonly FileOperationsService _fileOperations =
-            Ioc.Default.GetRequiredService<FileOperationsService>();
+        private readonly IFileOperationsService _fileOperations =
+            Ioc.Default.GetRequiredService<IFileOperationsService>();
+        private readonly INotifier _notifier = Ioc.Default.GetRequiredService<INotifier>();
 
         private readonly IReadOnlyDictionary<string, string> _fullPathByOriginalName;
         private readonly DispatcherTimer _debounceTimer;
@@ -200,15 +202,26 @@ namespace EverythingToolbar.App
                 return;
 
             // One shell IFileOperation batch for the whole list; shell conflict dialogs surface
-            // natively. Close only when the batch succeeded and was not aborted.
-            if (_fileOperations.RenameMany(preview.EffectiveChanges))
+            // natively. This aggregate result does not confirm each item's completion.
+            var result = _fileOperations.RenameManyWithOutcome(preview.EffectiveChanges);
+            if (result.NeedsAttention)
             {
-                DialogResult = true;
+                _notifier.ShowError("MessageBoxFileOperationNeedsAttention", result.GetUserDetails());
+                Logger.Info(
+                    "Batch rename requires attention: status={0}, queued={1}/{2}, changesMayHaveOccurred={3}.",
+                    result.Status,
+                    result.QueuedCount,
+                    result.RequestedCount,
+                    result.MayHaveChangedFiles
+                );
             }
-            else
-            {
-                Logger.Info("Batch rename did not complete; dialog kept open.");
-            }
+
+            if (ShouldCloseAfterOutcome(result))
+                DialogResult = !result.NeedsAttention;
         }
+
+        internal static bool ShouldCloseAfterOutcome(FileOperationResult result) =>
+            result.MayHaveChangedFiles
+            || (result.Status == FileOperationStatus.ShellCompleted && !result.NeedsAttention);
     }
 }

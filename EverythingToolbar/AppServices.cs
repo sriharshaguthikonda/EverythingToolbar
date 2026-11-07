@@ -346,6 +346,9 @@ namespace EverythingToolbar
                 .AddSingleton<ThemeService>()
                 .AddSingleton<EverythingToolbar.Platform.Shell.ShellContextMenuService>()
                 .AddSingleton<EverythingToolbar.Platform.Shell.FileOperationsService>()
+                .AddSingleton<EverythingToolbar.Platform.Shell.IFileOperationsService>(sp =>
+                    sp.GetRequiredService<EverythingToolbar.Platform.Shell.FileOperationsService>()
+                )
                 .AddSingleton<Search.EditOperationsController>()
                 .AddSingleton<StartMenuSearchInterceptor>()
                 .AddSingleton<GlobalShortcutListener>()

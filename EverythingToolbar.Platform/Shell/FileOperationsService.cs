@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
@@ -34,6 +35,191 @@ namespace EverythingToolbar.Platform.Shell
             data != null && data.Length >= 4 && (BitConverter.ToInt32(data, 0) & MoveEffect) != 0;
     }
 
+    public enum FileOperationStatus
+    {
+        NoOp,
+        NotStarted,
+        ShellCompleted,
+        Stopped,
+        AbortStatusUnavailable,
+        ShellFailed,
+    }
+
+    public enum FileOperationFailureStage
+    {
+        InvalidInput,
+        Apartment,
+        SetFlags,
+        CreateDestination,
+        CreateSource,
+        Queue,
+        Perform,
+        AbortQuery,
+        Unexpected,
+    }
+
+    public sealed record FileOperationIssue(
+        FileOperationFailureStage Stage,
+        string? Path,
+        int? HResult,
+        string? Detail = null
+    );
+
+    /// <summary>
+    /// Aggregate report from IFileOperation. QueuedCount means the shell accepted that many
+    /// requests; it is not a count of items confirmed complete. The current service does not
+    /// install an IFileOperationProgressSink, so per-item completion is unavailable.
+    /// </summary>
+    public sealed class FileOperationResult
+    {
+        internal FileOperationResult(
+            FileOperationStatus status,
+            int requestedCount,
+            int queuedCount,
+            bool performWasCalled,
+            int? performHResult,
+            int? abortQueryHResult,
+            bool? operationsAborted,
+            IReadOnlyList<FileOperationIssue> issues
+        )
+        {
+            Status = status;
+            RequestedCount = requestedCount;
+            QueuedCount = queuedCount;
+            PerformWasCalled = performWasCalled;
+            PerformHResult = performHResult;
+            AbortQueryHResult = abortQueryHResult;
+            OperationsAborted = operationsAborted;
+            Issues = Array.AsReadOnly(issues.ToArray());
+        }
+
+        public FileOperationStatus Status { get; }
+
+        public int RequestedCount { get; }
+
+        public int QueuedCount { get; }
+
+        public bool PerformWasCalled { get; }
+
+        public int? PerformHResult { get; }
+
+        public int? AbortQueryHResult { get; }
+
+        public bool? OperationsAborted { get; }
+
+        public bool AbortStatusUnavailable => PerformWasCalled && OperationsAborted == null;
+
+        public IReadOnlyList<FileOperationIssue> Issues { get; }
+
+        public bool PerItemResultsAvailable => false;
+
+        public bool MayHaveChangedFiles => PerformWasCalled;
+
+        public int InvalidInputCount => Issues.Count(issue => issue.Stage == FileOperationFailureStage.InvalidInput);
+
+        public int QueueFailureCount =>
+            Issues.Count(issue =>
+                issue.Stage == FileOperationFailureStage.CreateSource || issue.Stage == FileOperationFailureStage.Queue
+            );
+
+        public bool NeedsAttention =>
+            Status is not (FileOperationStatus.NoOp or FileOperationStatus.ShellCompleted) || Issues.Count > 0;
+
+        /// <summary>Details suitable for a user-facing error message; never implies rollback.</summary>
+        public string GetUserDetails()
+        {
+            var details = new List<string>();
+            switch (Status)
+            {
+                case FileOperationStatus.NotStarted:
+                    details.Add("The shell operation could not be started.");
+                    break;
+                case FileOperationStatus.Stopped:
+                    details.Add("The shell reported that the operation was stopped.");
+                    break;
+                case FileOperationStatus.AbortStatusUnavailable:
+                    details.Add("The shell operation ran, but its stopped status could not be read.");
+                    break;
+                case FileOperationStatus.ShellFailed:
+                    details.Add("The shell reported an operation failure.");
+                    break;
+                case FileOperationStatus.ShellCompleted:
+                    details.Add("The shell call returned without reporting a stop.");
+                    break;
+            }
+
+            if (OperationsAborted == true && Status != FileOperationStatus.Stopped)
+                details.Add("The shell also reported that the operation was stopped.");
+
+            if (InvalidInputCount > 0)
+                details.Add($"{InvalidInputCount} invalid item(s) were skipped before shell submission.");
+
+            if (QueueFailureCount > 0)
+                details.Add(
+                    $"{QueueFailureCount} of {RequestedCount - InvalidInputCount} valid item(s) could not be submitted."
+                );
+
+            if (MayHaveChangedFiles)
+                details.Add(
+                    "Some files may already have changed. No automatic rollback was attempted; review before retrying."
+                );
+            else
+                details.Add("No shell operation was started, so this attempt made no file changes.");
+
+            if (MayHaveChangedFiles && !PerItemResultsAvailable)
+                details.Add("Per-item completion results are unavailable.");
+
+            foreach (var issue in Issues.Take(5))
+            {
+                var path = string.IsNullOrWhiteSpace(issue.Path) ? string.Empty : $" {issue.Path}";
+                var hresult = issue.HResult.HasValue ? $" (HRESULT 0x{issue.HResult.Value:X8})" : string.Empty;
+                var detail = string.IsNullOrWhiteSpace(issue.Detail) ? string.Empty : $": {issue.Detail}";
+                details.Add($"{issue.Stage}{path}{hresult}{detail}");
+            }
+
+            if (Issues.Count > 5)
+                details.Add($"And {Issues.Count - 5} more issue(s).");
+
+            return string.Join(Environment.NewLine, details);
+        }
+    }
+
+    public interface IFileOperationsService
+    {
+        FileOperationResult Delete(IEnumerable<string> paths);
+
+        FileOperationResult CopyTo(IEnumerable<string> paths, string destinationFolder);
+
+        FileOperationResult MoveTo(IEnumerable<string> paths, string destinationFolder);
+
+        FileOperationResult Rename(string path, string newName);
+
+        FileOperationResult RenameManyWithOutcome(IEnumerable<(string Path, string NewName)> items);
+
+        void CopyToClipboard(IEnumerable<string> paths);
+
+        void CutToClipboard(IEnumerable<string> paths);
+    }
+
+    internal enum FileOperationKind
+    {
+        Copy,
+        Move,
+        Delete,
+        Rename,
+    }
+
+    internal interface IFileOperationSession : IDisposable
+    {
+        int Initialize(FileOperationKind kind, string? destination, out FileOperationFailureStage failureStage);
+
+        int Queue(string path, string? newName, out FileOperationFailureStage failureStage);
+
+        int PerformOperations();
+
+        int GetAnyOperationsAborted(out int aborted);
+    }
+
     /// <summary>
     /// Explorer-parity file operations on selected search results:
     /// shell IFileOperation for Delete (to the recycle bin, undoable via Explorer's
@@ -41,7 +227,7 @@ namespace EverythingToolbar.Platform.Shell
     /// the "Preferred DropEffect" marking that distinguishes copy from cut.
     /// All methods must run on an STA UI thread; every failure is logged and never thrown.
     /// </summary>
-    public sealed class FileOperationsService
+    public sealed class FileOperationsService : IFileOperationsService
     {
         private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
@@ -49,12 +235,14 @@ namespace EverythingToolbar.Platform.Shell
         private const uint FOF_NOCONFIRMMKDIR = 0x0200;
         private const uint FOF_DEFAULT_FOR_MOVE = FOF_ALLOWUNDO | FOF_NOCONFIRMMKDIR;
 
-        private enum OperationKind
+        private readonly Func<IFileOperationSession> _sessionFactory;
+
+        public FileOperationsService()
+            : this(() => new ComFileOperationSession()) { }
+
+        internal FileOperationsService(Func<IFileOperationSession> sessionFactory)
         {
-            Copy,
-            Move,
-            Delete,
-            Rename,
+            _sessionFactory = sessionFactory ?? throw new ArgumentNullException(nameof(sessionFactory));
         }
 
         /// <summary>
@@ -62,119 +250,45 @@ namespace EverythingToolbar.Platform.Shell
         /// own confirmation and progress dialogs are deliberately left enabled (no
         /// FOF_SILENT / FOF_NOCONFIRMDIALOG), matching Everything and Explorer.
         /// </summary>
-        public void Delete(IEnumerable<string> paths) => Perform(OperationKind.Delete, paths, destinationFolder: null);
+        public FileOperationResult Delete(IEnumerable<string> paths) =>
+            Perform(FileOperationKind.Delete, paths?.Select(path => (path, (string?)null)), null);
 
         /// <summary>Copies the given paths into the destination folder via the shell.</summary>
-        public void CopyTo(IEnumerable<string> paths, string destinationFolder) =>
-            Perform(OperationKind.Copy, paths, destinationFolder);
+        public FileOperationResult CopyTo(IEnumerable<string> paths, string destinationFolder) =>
+            Perform(FileOperationKind.Copy, paths?.Select(path => (path, (string?)null)), destinationFolder);
 
         /// <summary>Moves the given paths into the destination folder via the shell.</summary>
-        public void MoveTo(IEnumerable<string> paths, string destinationFolder) =>
-            Perform(OperationKind.Move, paths, destinationFolder);
+        public FileOperationResult MoveTo(IEnumerable<string> paths, string destinationFolder) =>
+            Perform(FileOperationKind.Move, paths?.Select(path => (path, (string?)null)), destinationFolder);
 
         /// <summary>
         /// Renames a single file system item in place via the shell (IFileOperation.RenameItem),
         /// Everything/F2 parity. Undoable through Explorer's Edit &gt; Undo (FOF_ALLOWUNDO).
         /// </summary>
-        public void Rename(string path, string newName) =>
-            Perform(OperationKind.Rename, new[] { path }, destinationFolder: newName);
+        public FileOperationResult Rename(string path, string newName) =>
+            Perform(FileOperationKind.Rename, new[] { (path, (string?)newName) }, destination: null);
 
         /// <summary>
         /// Renames many items in ONE shell IFileOperation batch: every RenameItem op is queued
         /// first (same queue pattern as Files Community's QueueRenameOperation), then a single
         /// PerformOperations runs them, so the shell's native conflict/progress UI handles the
-        /// whole set at once. Returns true when the batch completed without failure and without
-        /// user abort; individual queue failures are logged and surfaced via the shell.
+        /// whole set at once. This compatibility wrapper is true only when the shell completed
+        /// its queued requests without reported queue failures or an abort. Per-item completion
+        /// is not confirmed because no progress sink is installed.
         /// </summary>
         public bool RenameMany(IEnumerable<(string Path, string NewName)> items)
         {
-            try
-            {
-                if (Thread.CurrentThread.GetApartmentState() != ApartmentState.STA)
-                {
-                    Logger.Error("Shell file operations require an STA thread; operation skipped.");
-                    return false;
-                }
-
-                var renames = DeduplicateRenames(items);
-                if (renames.Count == 0)
-                    return true; // Nothing to do counts as success.
-
-                IFileOperation operation = (IFileOperation)new CFileOperation();
-                var sourcePointers = new List<IntPtr>(renames.Count);
-                try
-                {
-                    // FOF_ALLOWUNDO keeps the renames undoable through Explorer's Edit > Undo.
-                    var hrFlags = operation.SetOperationFlags(FOF_DEFAULT_FOR_MOVE);
-                    if (hrFlags < 0)
-                    {
-                        Logger.Error("IFileOperation.SetOperationFlags failed with HRESULT 0x{0:X8}.", hrFlags);
-                        return false;
-                    }
-
-                    foreach (var (path, newName) in renames)
-                    {
-                        if (!CreateShellItem(path, out var itemPointer))
-                            continue;
-
-                        sourcePointers.Add(itemPointer);
-                        var hr = operation.RenameItem(itemPointer, newName, IntPtr.Zero);
-                        if (hr < 0)
-                            Logger.Error("IFileOperation rename queue failed for {0} with HRESULT 0x{1:X8}.", path, hr);
-                    }
-
-                    if (sourcePointers.Count == 0)
-                        return false;
-
-                    var hrPerform = operation.PerformOperations();
-                    if (hrPerform < 0)
-                    {
-                        Logger.Error("IFileOperation.PerformOperations failed with HRESULT 0x{0:X8}.", hrPerform);
-                        return false;
-                    }
-
-                    if (operation.GetAnyOperationsAborted(out var aborted) >= 0 && aborted != 0)
-                    {
-                        Logger.Info("The user canceled the shell file operation.");
-                        return false;
-                    }
-
-                    return true;
-                }
-                finally
-                {
-                    foreach (var pointer in sourcePointers)
-                    {
-                        if (pointer != IntPtr.Zero)
-                            Marshal.Release(pointer);
-                    }
-                    Marshal.ReleaseComObject(operation);
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.Error(ex, "Failed to perform the shell batch rename.");
-                return false;
-            }
+            var result = RenameManyWithOutcome(items);
+            return !result.NeedsAttention;
         }
 
-        private static List<(string Path, string NewName)> DeduplicateRenames(
-            IEnumerable<(string Path, string NewName)> items
-        )
+        public FileOperationResult RenameManyWithOutcome(IEnumerable<(string Path, string NewName)> items)
         {
-            var renames = new List<(string, string)>();
-            if (items == null)
-                return renames;
-
-            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var (path, newName) in items)
-            {
-                if (string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(newName) || !seen.Add(path))
-                    continue;
-                renames.Add((path, newName));
-            }
-
-            return renames;
+            return Perform(
+                FileOperationKind.Rename,
+                items?.Select(item => (item.Path, (string?)item.NewName)),
+                destination: null
+            );
         }
 
         /// <summary>
@@ -270,137 +384,441 @@ namespace EverythingToolbar.Platform.Shell
             }
         }
 
-        private void Perform(OperationKind kind, IEnumerable<string>? paths, string? destinationFolder)
+        private FileOperationResult Perform(
+            FileOperationKind kind,
+            IEnumerable<(string Path, string? NewName)>? items,
+            string? destination
+        )
         {
+            var issues = new List<FileOperationIssue>();
+            var normalizedItems = new List<(string Path, string? NewName)>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             try
             {
-                if (Thread.CurrentThread.GetApartmentState() != ApartmentState.STA)
+                if (items != null)
                 {
-                    Logger.Error("Shell file operations require an STA thread; operation skipped.");
-                    return;
-                }
-
-                var items = Deduplicate(paths);
-                if (items.Count == 0)
-                    return;
-
-                IFileOperation operation = (IFileOperation)new CFileOperation();
-                var sourcePointers = new List<IntPtr>(items.Count);
-                var destinationPointer = IntPtr.Zero;
-                try
-                {
-                    // FOF_ALLOWUNDO routes delete to the recycle bin and makes copy/move undoable
-                    // through Explorer's Edit > Undo (same delegation Everything relies on).
-                    // The shell's own confirmation and progress dialogs stay enabled.
-                    var hrFlags = operation.SetOperationFlags(FOF_DEFAULT_FOR_MOVE);
-                    if (hrFlags < 0)
+                    foreach (var (path, newName) in items)
                     {
-                        Logger.Error("IFileOperation.SetOperationFlags failed with HRESULT 0x{0:X8}.", hrFlags);
-                        return;
-                    }
+                        if (string.IsNullOrWhiteSpace(path))
+                        {
+                            issues.Add(
+                                new FileOperationIssue(
+                                    FileOperationFailureStage.InvalidInput,
+                                    path,
+                                    null,
+                                    "The source path is blank; this item was skipped."
+                                )
+                            );
+                            continue;
+                        }
 
-                    if (kind != OperationKind.Delete && kind != OperationKind.Rename)
-                    {
-                        if (!CreateShellItem(destinationFolder, out destinationPointer))
-                            return;
-                    }
+                        if (kind == FileOperationKind.Rename && string.IsNullOrWhiteSpace(newName))
+                        {
+                            issues.Add(
+                                new FileOperationIssue(
+                                    FileOperationFailureStage.InvalidInput,
+                                    path,
+                                    null,
+                                    "The rename target is blank; this item was skipped."
+                                )
+                            );
+                            continue;
+                        }
 
-                    foreach (var path in items)
-                    {
-                        if (!CreateShellItem(path, out var itemPointer))
+                        if (!seen.Add(path))
                             continue;
 
-                        sourcePointers.Add(itemPointer);
-                        var hr = kind switch
-                        {
-                            OperationKind.Copy => operation.CopyItem(
-                                itemPointer,
-                                destinationPointer,
-                                IntPtr.Zero,
-                                IntPtr.Zero
-                            ),
-                            OperationKind.Move => operation.MoveItem(
-                                itemPointer,
-                                destinationPointer,
-                                IntPtr.Zero,
-                                IntPtr.Zero
-                            ),
-                            // Same queue pattern as Files Community's QueueRenameOperation:
-                            // RenameItem(source, pszNewName, null), flags stay FOF_ALLOWUNDO-based.
-                            OperationKind.Rename => operation.RenameItem(
-                                itemPointer,
-                                destinationFolder ?? string.Empty,
-                                IntPtr.Zero
-                            ),
-                            _ => operation.DeleteItem(itemPointer, IntPtr.Zero),
-                        };
-                        if (hr < 0)
-                            Logger.Error("IFileOperation queue failed for {0} with HRESULT 0x{1:X8}.", path, hr);
+                        normalizedItems.Add((path, newName));
                     }
-
-                    if (sourcePointers.Count == 0)
-                        return;
-
-                    var hrPerform = operation.PerformOperations();
-                    if (hrPerform < 0)
-                    {
-                        Logger.Error("IFileOperation.PerformOperations failed with HRESULT 0x{0:X8}.", hrPerform);
-                        return;
-                    }
-
-                    if (operation.GetAnyOperationsAborted(out var aborted) >= 0 && aborted != 0)
-                        Logger.Info("The user canceled the shell file operation.");
                 }
-                finally
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, "Failed to enumerate paths for a shell file operation.");
+                return new FileOperationResult(
+                    FileOperationStatus.NotStarted,
+                    normalizedItems.Count + InvalidInputCountFrom(issues),
+                    queuedCount: 0,
+                    performWasCalled: false,
+                    performHResult: null,
+                    abortQueryHResult: null,
+                    operationsAborted: null,
+                    issues: issues
+                        .Concat(
+                            new[]
+                            {
+                                new FileOperationIssue(
+                                    FileOperationFailureStage.Unexpected,
+                                    null,
+                                    exception.HResult,
+                                    exception.Message
+                                ),
+                            }
+                        )
+                        .ToArray()
+                );
+            }
+
+            var requestedCount = normalizedItems.Count + InvalidInputCountFrom(issues);
+            if (requestedCount == 0)
+                return new FileOperationResult(
+                    FileOperationStatus.NoOp,
+                    requestedCount: 0,
+                    queuedCount: 0,
+                    performWasCalled: false,
+                    performHResult: null,
+                    abortQueryHResult: null,
+                    operationsAborted: null,
+                    issues: Array.Empty<FileOperationIssue>()
+                );
+
+            if (normalizedItems.Count == 0)
+                return new FileOperationResult(
+                    FileOperationStatus.NotStarted,
+                    requestedCount,
+                    queuedCount: 0,
+                    performWasCalled: false,
+                    performHResult: null,
+                    abortQueryHResult: null,
+                    operationsAborted: null,
+                    issues: issues
+                );
+
+            var queuedCount = 0;
+            var performWasCalled = false;
+            int? performHResult = null;
+            int? abortQueryHResult = null;
+            bool? operationsAborted = null;
+            var performSucceeded = false;
+            var abortQuerySucceeded = false;
+            var status = FileOperationStatus.NotStarted;
+            IFileOperationSession? session = null;
+
+            if (Thread.CurrentThread.GetApartmentState() != ApartmentState.STA)
+            {
+                const string detail = "Shell file operations require an STA thread.";
+                Logger.Error("{0} Operation skipped.", detail);
+                issues.Add(new FileOperationIssue(FileOperationFailureStage.Apartment, null, null, detail));
+                return new FileOperationResult(
+                    status,
+                    requestedCount,
+                    queuedCount,
+                    performWasCalled,
+                    performHResult,
+                    abortQueryHResult,
+                    operationsAborted,
+                    issues
+                );
+            }
+
+            try
+            {
+                session = _sessionFactory();
+                var initialized = false;
+                try
                 {
-                    foreach (var pointer in sourcePointers)
+                    var initializeHResult = session.Initialize(kind, destination, out var initializeFailureStage);
+                    if (initializeHResult >= 0)
                     {
-                        if (pointer != IntPtr.Zero)
-                            Marshal.Release(pointer);
+                        initialized = true;
                     }
-                    if (destinationPointer != IntPtr.Zero)
-                        Marshal.Release(destinationPointer);
-                    Marshal.ReleaseComObject(operation);
+                    else
+                    {
+                        issues.Add(
+                            new FileOperationIssue(
+                                initializeFailureStage,
+                                destination,
+                                initializeHResult,
+                                "The shell operation could not be initialized."
+                            )
+                        );
+                        Logger.Error(
+                            "IFileOperation initialization failed at {0} with HRESULT 0x{1:X8}.",
+                            initializeFailureStage,
+                            initializeHResult
+                        );
+                    }
+                }
+                catch (Exception exception)
+                {
+                    issues.Add(
+                        new FileOperationIssue(
+                            FileOperationFailureStage.Unexpected,
+                            destination,
+                            exception.HResult,
+                            exception.Message
+                        )
+                    );
+                    Logger.Error(exception, "Could not initialize the shell file operation.");
+                }
+
+                if (initialized)
+                {
+                    foreach (var (path, newName) in normalizedItems)
+                    {
+                        try
+                        {
+                            var hr = session.Queue(path, newName, out var failureStage);
+                            if (hr >= 0)
+                            {
+                                queuedCount++;
+                                continue;
+                            }
+
+                            issues.Add(
+                                new FileOperationIssue(failureStage, path, hr, "The shell did not accept this item.")
+                            );
+                            Logger.Error(
+                                "IFileOperation {0} failed for {1} with HRESULT 0x{2:X8}.",
+                                failureStage,
+                                path,
+                                hr
+                            );
+                        }
+                        catch (Exception exception)
+                        {
+                            issues.Add(
+                                new FileOperationIssue(
+                                    FileOperationFailureStage.Queue,
+                                    path,
+                                    exception.HResult,
+                                    exception.Message
+                                )
+                            );
+                            Logger.Error(exception, "Could not queue shell file operation for {0}.", path);
+                        }
+                    }
+
+                    if (queuedCount > 0)
+                    {
+                        performWasCalled = true;
+                        try
+                        {
+                            var hrPerform = session.PerformOperations();
+                            performHResult = hrPerform;
+                            performSucceeded = hrPerform >= 0;
+                            if (hrPerform < 0)
+                            {
+                                issues.Add(
+                                    new FileOperationIssue(
+                                        FileOperationFailureStage.Perform,
+                                        null,
+                                        hrPerform,
+                                        "IFileOperation.PerformOperations failed."
+                                    )
+                                );
+                                Logger.Error(
+                                    "IFileOperation.PerformOperations failed with HRESULT 0x{0:X8}.",
+                                    hrPerform
+                                );
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            performHResult = exception.HResult;
+                            issues.Add(
+                                new FileOperationIssue(
+                                    FileOperationFailureStage.Perform,
+                                    null,
+                                    exception.HResult,
+                                    exception.Message
+                                )
+                            );
+                            Logger.Error(exception, "IFileOperation.PerformOperations threw.");
+                        }
+
+                        var rawAborted = 0;
+                        try
+                        {
+                            var hrAbortQuery = session.GetAnyOperationsAborted(out rawAborted);
+                            abortQueryHResult = hrAbortQuery;
+                            if (hrAbortQuery >= 0)
+                            {
+                                abortQuerySucceeded = true;
+                                operationsAborted = rawAborted != 0;
+                            }
+                            else
+                                issues.Add(
+                                    new FileOperationIssue(
+                                        FileOperationFailureStage.AbortQuery,
+                                        null,
+                                        hrAbortQuery,
+                                        "IFileOperation.GetAnyOperationsAborted failed."
+                                    )
+                                );
+                        }
+                        catch (Exception exception)
+                        {
+                            abortQueryHResult = exception.HResult;
+                            issues.Add(
+                                new FileOperationIssue(
+                                    FileOperationFailureStage.AbortQuery,
+                                    null,
+                                    exception.HResult,
+                                    exception.Message
+                                )
+                            );
+                            Logger.Error(exception, "IFileOperation.GetAnyOperationsAborted threw.");
+                        }
+
+                        status =
+                            !performSucceeded ? FileOperationStatus.ShellFailed
+                            : !abortQuerySucceeded ? FileOperationStatus.AbortStatusUnavailable
+                            : operationsAborted == true ? FileOperationStatus.Stopped
+                            : FileOperationStatus.ShellCompleted;
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
-                Logger.Error(ex, "Failed to perform the shell file operation.");
+                issues.Add(
+                    new FileOperationIssue(
+                        FileOperationFailureStage.Unexpected,
+                        null,
+                        exception.HResult,
+                        exception.Message
+                    )
+                );
+                status = performWasCalled ? FileOperationStatus.ShellFailed : FileOperationStatus.NotStarted;
+                Logger.Error(exception, "Failed to perform the shell file operation.");
             }
+            finally
+            {
+                try
+                {
+                    session?.Dispose();
+                }
+                catch (Exception exception)
+                {
+                    issues.Add(
+                        new FileOperationIssue(
+                            FileOperationFailureStage.Unexpected,
+                            null,
+                            exception.HResult,
+                            exception.Message
+                        )
+                    );
+                    Logger.Error(exception, "Failed to release the shell file operation session.");
+                }
+            }
+
+            return new FileOperationResult(
+                status,
+                requestedCount,
+                queuedCount,
+                performWasCalled,
+                performHResult,
+                abortQueryHResult,
+                operationsAborted,
+                issues
+            );
         }
 
-        private static List<string> Deduplicate(IEnumerable<string>? paths)
-        {
-            var items = new List<string>();
-            if (paths == null)
-                return items;
+        private static int InvalidInputCountFrom(IEnumerable<FileOperationIssue> issues) =>
+            issues.Count(issue => issue.Stage == FileOperationFailureStage.InvalidInput);
 
-            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var path in paths)
+        private sealed class ComFileOperationSession : IFileOperationSession
+        {
+            private const int E_FAIL = unchecked((int)0x80004005);
+            private const int E_INVALIDARG = unchecked((int)0x80070057);
+            private readonly IFileOperation _operation = (IFileOperation)new CFileOperation();
+            private readonly List<IntPtr> _sourcePointers = new();
+            private IntPtr _destinationPointer;
+            private FileOperationKind _kind;
+
+            public int Initialize(
+                FileOperationKind kind,
+                string? destination,
+                out FileOperationFailureStage failureStage
+            )
             {
-                if (string.IsNullOrWhiteSpace(path) || !seen.Add(path))
-                    continue;
-                items.Add(path);
+                _kind = kind;
+                var hr = _operation.SetOperationFlags(FOF_DEFAULT_FOR_MOVE);
+                if (hr < 0)
+                {
+                    failureStage = FileOperationFailureStage.SetFlags;
+                    return hr;
+                }
+
+                if (kind is FileOperationKind.Copy or FileOperationKind.Move)
+                {
+                    hr = CreateShellItem(destination, out _destinationPointer);
+                    if (hr < 0)
+                    {
+                        failureStage = FileOperationFailureStage.CreateDestination;
+                        return hr;
+                    }
+                }
+
+                failureStage = default;
+                return 0;
             }
 
-            return items;
-        }
-
-        private static bool CreateShellItem(string? path, out IntPtr shellItem)
-        {
-            shellItem = IntPtr.Zero;
-            if (string.IsNullOrWhiteSpace(path))
-                return false;
-
-            var iidShellItem = new Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE"); // IShellItem
-            var hr = SHCreateItemFromParsingName(path, IntPtr.Zero, in iidShellItem, out shellItem);
-            if (hr < 0 || shellItem == IntPtr.Zero)
+            public int Queue(string path, string? newName, out FileOperationFailureStage failureStage)
             {
-                Logger.Error("SHCreateItemFromParsingName failed for {0} with HRESULT 0x{1:X8}.", path, hr);
-                return false;
+                var hr = CreateShellItem(path, out var itemPointer);
+                if (hr < 0)
+                {
+                    failureStage = FileOperationFailureStage.CreateSource;
+                    return hr;
+                }
+
+                _sourcePointers.Add(itemPointer);
+                hr = _kind switch
+                {
+                    FileOperationKind.Copy => _operation.CopyItem(
+                        itemPointer,
+                        _destinationPointer,
+                        IntPtr.Zero,
+                        IntPtr.Zero
+                    ),
+                    FileOperationKind.Move => _operation.MoveItem(
+                        itemPointer,
+                        _destinationPointer,
+                        IntPtr.Zero,
+                        IntPtr.Zero
+                    ),
+                    FileOperationKind.Rename => _operation.RenameItem(
+                        itemPointer,
+                        newName ?? string.Empty,
+                        IntPtr.Zero
+                    ),
+                    _ => _operation.DeleteItem(itemPointer, IntPtr.Zero),
+                };
+                failureStage = FileOperationFailureStage.Queue;
+                return hr;
             }
 
-            return true;
+            public int PerformOperations() => _operation.PerformOperations();
+
+            public int GetAnyOperationsAborted(out int aborted) => _operation.GetAnyOperationsAborted(out aborted);
+
+            public void Dispose()
+            {
+                foreach (var pointer in _sourcePointers)
+                {
+                    if (pointer != IntPtr.Zero)
+                        Marshal.Release(pointer);
+                }
+
+                if (_destinationPointer != IntPtr.Zero)
+                    Marshal.Release(_destinationPointer);
+
+                Marshal.ReleaseComObject(_operation);
+            }
+
+            private static int CreateShellItem(string? path, out IntPtr shellItem)
+            {
+                shellItem = IntPtr.Zero;
+                if (string.IsNullOrWhiteSpace(path))
+                    return E_INVALIDARG;
+
+                var iidShellItem = new Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE"); // IShellItem
+                var hr = SHCreateItemFromParsingName(path, IntPtr.Zero, in iidShellItem, out shellItem);
+                if (hr < 0)
+                    return hr;
+                return shellItem == IntPtr.Zero ? E_FAIL : hr;
+            }
         }
 
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
