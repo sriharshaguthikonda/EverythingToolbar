@@ -1,5 +1,13 @@
 # Supervisor log — 2026-11-05
 
+## Crash investigation — 2026-11-07
+
+Windows Application events recorded multiple unhandled exceptions in the installed 3.5.0 launcher. On November 6, result-icon loading threw because an `Image` had no owning window service provider. A focused WPF lifecycle test reproduced that exception by delivering a queued Loaded event to a detached image, then checked that an image attached to an owner can still bind its icon. Commit `6053b8b` waits for an owner instead of throwing. The focused test passed after failing on the original code; the ordinary suite passed 611/611. This is a controlled lifecycle reproduction, not proof of the exact sequence in the recorded crash.
+
+On November 7, a different unhandled `DoubleAnimation` exception occurred while `ThemeService.ApplyCustomLayers` removed a resource dictionary. The affected animated control and exact trigger are not yet identified, and the fix above does not address this exception. Earlier events include startup scroll and missing-resource exceptions during the prior installation work; do not count those historical events as new regressions without checking the installed build. A white-on-white selection was also reported and remains under investigation.
+
+The new icon change is source-only; it has not been installed or verified in the running application. The Windows computer-use helper did not return a targetable EverythingToolbar window, including after a `--window` launch request. Z Code's health probe failed `project_token_login_failed`; no Flash work was credited. Existing owner files and the separate verification worktree remain untouched.
+
 ## Recovery
 
 Baseline graph and origin heads verified read-only; no fetch, push, reset, stash or production replacement. One pre-existing toolbar launcher runs from the canonical Release build. Everything runs from `C:/Program Files/Everything/Everything.exe`; a service process is also present. One LM Studio desktop instance is resident. No extra worktrees existed before the campaign.
