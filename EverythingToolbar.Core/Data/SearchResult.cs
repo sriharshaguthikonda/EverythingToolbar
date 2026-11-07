@@ -18,7 +18,9 @@ namespace EverythingToolbar.Core.Data
         DateTime? DateAccessed = null,
         DateTime? DateRecentlyChanged = null,
         DateTime? DateRun = null,
-        uint? RunCount = null
+        uint? RunCount = null,
+        bool IsGroupStart = false,
+        string? GroupHeader = null
     )
     {
         public string Path => System.IO.Path.GetDirectoryName(FullPathAndFileName) ?? "";

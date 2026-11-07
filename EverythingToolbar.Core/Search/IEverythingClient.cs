@@ -8,6 +8,12 @@ namespace EverythingToolbar.Core.Search
 {
     public interface IEverythingClient
     {
+        /// <summary>Maximum number of ordered sort keys supported by the active backend.</summary>
+        int MaxSortCount => 1;
+
+        /// <summary>Whether this backend sorts and returns the extension property needed for grouping.</summary>
+        bool SupportsExtensionGrouping => false;
+
         Task<int> QueryCountAsync(SearchQuery query, int pageSize, CancellationToken cancellationToken);
 
         // Canceling means the query was superseded: it returns 0 rather than throwing, and callers

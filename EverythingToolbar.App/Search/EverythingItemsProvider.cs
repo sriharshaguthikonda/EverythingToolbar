@@ -82,11 +82,31 @@ namespace EverythingToolbar.App.Search
             CancellationToken cancellationToken
         )
         {
+            var groupedPage = _query.GroupBy == SearchGroupBy.Extension;
+            if (groupedPage && cancellationToken.IsCancellationRequested)
+                return Array.Empty<SearchResult>();
+
+            var needsPredecessor = groupedPage && startIndex > 0;
+            var requestStart = needsPredecessor ? startIndex - 1 : startIndex;
+            var requestSize = needsPredecessor ? pageSize + 1 : pageSize;
+
             IList<SearchResult> data;
             if (!isAsync)
-                data = _client.QueryRangeSync(_query, startIndex, pageSize, cancellationToken);
+                data = _client.QueryRangeSync(_query, requestStart, requestSize, cancellationToken);
             else
-                data = await TrackBusyState(_client.QueryRangeAsync(_query, startIndex, pageSize, cancellationToken));
+                data = await TrackBusyState(
+                    _client.QueryRangeAsync(_query, requestStart, requestSize, cancellationToken)
+                );
+
+            if (groupedPage)
+            {
+                // A query may be superseded while the backend is returning a range. Do not publish
+                // boundaries or learn from rows belonging to the canceled generation.
+                if (cancellationToken.IsCancellationRequested)
+                    return Array.Empty<SearchResult>();
+
+                data = DecorateExtensionBoundaries(data, pageSize, needsPredecessor);
+            }
 
             _onResultsMaterialized?.Invoke(data);
 
@@ -95,8 +115,43 @@ namespace EverythingToolbar.App.Search
 
         public bool TryFetchCachedFirstPage(out IList<SearchResult> items)
         {
-            return _client.TryReadCachedFirstPage(_query, out items);
+            if (!_client.TryReadCachedFirstPage(_query, out items))
+                return false;
+
+            if (_query.GroupBy == SearchGroupBy.Extension)
+                items = DecorateExtensionBoundaries(items, items.Count, hasPredecessor: false);
+
+            return true;
         }
+
+        private static IList<SearchResult> DecorateExtensionBoundaries(
+            IList<SearchResult> fetched,
+            int pageSize,
+            bool hasPredecessor
+        )
+        {
+            var offset = hasPredecessor && fetched.Count > 0 ? 1 : 0;
+            var resultCount = Math.Min(pageSize, Math.Max(0, fetched.Count - offset));
+            var decorated = new List<SearchResult>(resultCount);
+            string? previousExtension = offset == 1 ? NormalizeExtension(fetched[0].Extension) : null;
+            var hasPrevious = offset == 1;
+
+            for (var i = 0; i < resultCount; i++)
+            {
+                var item = fetched[offset + i];
+                var extension = NormalizeExtension(item.Extension);
+                var isGroupStart =
+                    !hasPrevious || !StringComparer.OrdinalIgnoreCase.Equals(previousExtension, extension);
+                decorated.Add(item with { IsGroupStart = isGroupStart, GroupHeader = isGroupStart ? extension : null });
+                previousExtension = extension;
+                hasPrevious = true;
+            }
+
+            return decorated;
+        }
+
+        private static string? NormalizeExtension(string? extension) =>
+            string.IsNullOrEmpty(extension) ? null : extension;
 
         private async Task<T> TrackBusyState<T>(Task<T> task)
         {

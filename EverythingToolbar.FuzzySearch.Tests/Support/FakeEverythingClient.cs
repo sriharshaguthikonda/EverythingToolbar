@@ -18,9 +18,14 @@ namespace EverythingToolbar.FuzzySearch.Tests.Support
     {
         public int CountToReturn { get; set; }
         public IList<SearchResult> Results { get; set; } = new List<SearchResult>();
+        public int MaxSortCount { get; set; } = 3;
+        public bool SupportsExtensionGrouping { get; set; } = true;
         public IReadOnlyList<string>? PathCorpus { get; set; }
         public int CorpusCountQueries { get; private set; }
         public int CorpusRangeQueries { get; private set; }
+        public int RangeQueries { get; private set; }
+        public int LastRangeStartIndex { get; private set; } = -1;
+        public int LastRangePageSize { get; private set; }
 
         /// <summary>Last query passed to a count/range call (for asserting query composition).</summary>
         public SearchQuery? LastQuery { get; private set; }
@@ -52,8 +57,11 @@ namespace EverythingToolbar.FuzzySearch.Tests.Support
             CancellationToken cancellationToken
         )
         {
+            RangeQueries++;
+            LastRangeStartIndex = startIndex;
+            LastRangePageSize = pageSize;
             if (PathCorpus is null)
-                return Results;
+                return Results.Skip(startIndex).Take(pageSize).ToList();
 
             CorpusRangeQueries++;
             return MatchingPaths(query.SearchText)

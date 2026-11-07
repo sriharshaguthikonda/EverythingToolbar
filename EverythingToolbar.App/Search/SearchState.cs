@@ -110,6 +110,49 @@ namespace EverythingToolbar.App.Search
 
         public IReadOnlyList<(SortBy SortBy, bool Descending)>? SecondarySorts => _secondarySorts;
 
+        private SearchGroupBy _groupBy;
+
+        /// <summary>The requested per-tab grouping mode, retained even if the current backend cannot apply it.</summary>
+        public SearchGroupBy GroupBy
+        {
+            get => _groupBy;
+            set
+            {
+                if (SetProperty(ref _groupBy, value))
+                {
+                    OnPropertyChanged(nameof(EffectiveGroupBy));
+                    OnPropertyChanged(nameof(CanGroupByExtension));
+                    OnPropertyChanged(nameof(GroupingUnavailableReason));
+                }
+            }
+        }
+
+        /// <summary>The mode actually sent to the backend after capability and sort-limit checks.</summary>
+        public SearchGroupBy EffectiveGroupBy => GetGroupingSortPlan(GroupBy).EffectiveGroupBy;
+
+        public bool CanGroupByExtension =>
+            GetGroupingSortPlan(SearchGroupBy.Extension).EffectiveGroupBy == SearchGroupBy.Extension;
+
+        /// <summary>Why extension grouping is unavailable, or null when it can be applied.</summary>
+        public string? GroupingUnavailableReason => GetGroupingSortPlan(SearchGroupBy.Extension).UnavailableReason;
+
+        private bool _groupingPlanCacheValid;
+        private SearchGroupBy _groupingPlanCacheMode;
+        private SortBy _groupingPlanCacheSortBy;
+        private bool _groupingPlanCacheDescending;
+        private IReadOnlyList<(SortBy SortBy, bool Descending)>? _groupingPlanCacheSecondarySorts;
+        private int _groupingPlanCacheMaxSortCount;
+        private bool _groupingPlanCacheSupportsExtensionGrouping;
+        private GroupingSortPlan _groupingPlanCache;
+
+        private readonly record struct GroupingSortPlan(
+            SortBy SortBy,
+            bool Descending,
+            IReadOnlyList<(SortBy SortBy, bool Descending)>? SecondarySorts,
+            SearchGroupBy EffectiveGroupBy,
+            string? UnavailableReason
+        );
+
         private Filter _currentFilter;
         public Filter Filter
         {
@@ -121,6 +164,9 @@ namespace EverythingToolbar.App.Search
                     _settings.LastFilter = value.Name;
                     _useSettingsSortKey = false;
                     _useSettingsSortDirection = false;
+                    OnPropertyChanged(nameof(EffectiveGroupBy));
+                    OnPropertyChanged(nameof(CanGroupByExtension));
+                    OnPropertyChanged(nameof(GroupingUnavailableReason));
                 }
             }
         }
@@ -217,6 +263,9 @@ namespace EverythingToolbar.App.Search
             OnPropertyChanged(nameof(IsSortDescending));
             OnPropertyChanged(nameof(EffectiveSortBy));
             OnPropertyChanged(nameof(EffectiveIsSortDescending));
+            OnPropertyChanged(nameof(EffectiveGroupBy));
+            OnPropertyChanged(nameof(CanGroupByExtension));
+            OnPropertyChanged(nameof(GroupingUnavailableReason));
         }
 
         /// <summary>Clears the explicit sort override and falls back to the filter/settings defaults.</summary>
@@ -230,6 +279,9 @@ namespace EverythingToolbar.App.Search
             OnPropertyChanged(nameof(IsSortDescending));
             OnPropertyChanged(nameof(EffectiveSortBy));
             OnPropertyChanged(nameof(EffectiveIsSortDescending));
+            OnPropertyChanged(nameof(EffectiveGroupBy));
+            OnPropertyChanged(nameof(CanGroupByExtension));
+            OnPropertyChanged(nameof(GroupingUnavailableReason));
         }
 
         /// <summary>
@@ -253,6 +305,9 @@ namespace EverythingToolbar.App.Search
             updated[slot] = (sortBy, descending);
             _secondarySorts = updated;
             OnPropertyChanged(nameof(SecondarySorts));
+            OnPropertyChanged(nameof(EffectiveGroupBy));
+            OnPropertyChanged(nameof(CanGroupByExtension));
+            OnPropertyChanged(nameof(GroupingUnavailableReason));
         }
 
         /// <summary>Removes all secondary/tertiary sorts (session-only state).</summary>
@@ -263,6 +318,9 @@ namespace EverythingToolbar.App.Search
 
             _secondarySorts = null;
             OnPropertyChanged(nameof(SecondarySorts));
+            OnPropertyChanged(nameof(EffectiveGroupBy));
+            OnPropertyChanged(nameof(CanGroupByExtension));
+            OnPropertyChanged(nameof(GroupingUnavailableReason));
         }
 
         private string ApplyMacros(string searchTerm)
@@ -344,10 +402,11 @@ namespace EverythingToolbar.App.Search
 
         public SearchQuery BuildSearchQuery()
         {
+            var groupingPlan = GetGroupingSortPlan(GroupBy);
             return new SearchQuery(
                 BuildSearchTerm(),
-                EffectiveSortBy,
-                EffectiveIsSortDescending,
+                groupingPlan.SortBy,
+                groupingPlan.Descending,
                 IsMatchCase,
                 IsMatchPath,
                 IsMatchWholeWord,
@@ -356,8 +415,105 @@ namespace EverythingToolbar.App.Search
                 // Passed by reference on purpose: the list is treated as immutable and replaced
                 // (not mutated) on change, so record equality still lets the pipe client reuse
                 // result sets for unchanged queries.
-                SecondarySorts: _secondarySorts
+                SecondarySorts: groupingPlan.SecondarySorts,
+                GroupBy: groupingPlan.EffectiveGroupBy
             );
+        }
+
+        private GroupingSortPlan GetGroupingSortPlan(SearchGroupBy mode)
+        {
+            var userSortBy = EffectiveSortBy;
+            var userDescending = EffectiveIsSortDescending;
+            var maximumSortCount = _everythingClient.MaxSortCount;
+            var supportsExtensionGrouping = _everythingClient.SupportsExtensionGrouping;
+            if (
+                _groupingPlanCacheValid
+                && _groupingPlanCacheMode == mode
+                && _groupingPlanCacheSortBy == userSortBy
+                && _groupingPlanCacheDescending == userDescending
+                && ReferenceEquals(_groupingPlanCacheSecondarySorts, _secondarySorts)
+                && _groupingPlanCacheMaxSortCount == maximumSortCount
+                && _groupingPlanCacheSupportsExtensionGrouping == supportsExtensionGrouping
+            )
+            {
+                return _groupingPlanCache;
+            }
+
+            GroupingSortPlan plan;
+            if (mode == SearchGroupBy.None)
+            {
+                plan = new GroupingSortPlan(userSortBy, userDescending, _secondarySorts, SearchGroupBy.None, null);
+            }
+            else
+            {
+                if (mode != SearchGroupBy.Extension)
+                {
+                    plan = new GroupingSortPlan(
+                        userSortBy,
+                        userDescending,
+                        _secondarySorts,
+                        SearchGroupBy.None,
+                        "The saved grouping mode is not supported."
+                    );
+                    goto CachePlan;
+                }
+
+                if (!supportsExtensionGrouping)
+                {
+                    plan = new GroupingSortPlan(
+                        userSortBy,
+                        userDescending,
+                        _secondarySorts,
+                        SearchGroupBy.None,
+                        "The active Everything connection does not expose the extension sort key required for grouping."
+                    );
+                    goto CachePlan;
+                }
+
+                var requestedSorts = new List<(SortBy SortBy, bool Descending)> { (userSortBy, userDescending) };
+                if (_secondarySorts is not null)
+                    requestedSorts.AddRange(_secondarySorts);
+
+                var extensionSorts = requestedSorts.FindAll(s => s.SortBy == SortBy.Extension);
+                var hasConflictingExtensionDirections =
+                    extensionSorts.Count > 1
+                    && extensionSorts.Exists(s => s.Descending != extensionSorts[0].Descending);
+                var groupDescending = extensionSorts.Count > 0 ? extensionSorts[0].Descending : false;
+                var groupedSorts = new List<(SortBy SortBy, bool Descending)> { (SortBy.Extension, groupDescending) };
+                groupedSorts.AddRange(requestedSorts.FindAll(s => s.SortBy != SortBy.Extension));
+
+                if (hasConflictingExtensionDirections || groupedSorts.Count > maximumSortCount)
+                {
+                    plan = new GroupingSortPlan(
+                        userSortBy,
+                        userDescending,
+                        _secondarySorts,
+                        SearchGroupBy.None,
+                        "Extension grouping is unavailable because it cannot preserve the requested sort order on this Everything connection."
+                    );
+                }
+                else
+                {
+                    plan = new GroupingSortPlan(
+                        SortBy.Extension,
+                        groupDescending,
+                        groupedSorts.Count > 1 ? groupedSorts.GetRange(1, groupedSorts.Count - 1) : null,
+                        SearchGroupBy.Extension,
+                        null
+                    );
+                }
+            }
+
+            CachePlan:
+            _groupingPlanCacheMode = mode;
+            _groupingPlanCacheSortBy = userSortBy;
+            _groupingPlanCacheDescending = userDescending;
+            _groupingPlanCacheSecondarySorts = _secondarySorts;
+            _groupingPlanCacheMaxSortCount = maximumSortCount;
+            _groupingPlanCacheSupportsExtensionGrouping = supportsExtensionGrouping;
+            _groupingPlanCache = plan;
+            _groupingPlanCacheValid = true;
+            return plan;
         }
 
         /// <summary>
@@ -383,6 +539,7 @@ namespace EverythingToolbar.App.Search
             tab.SecondarySorts = _secondarySorts is null
                 ? null
                 : new List<(SortBy SortBy, bool Descending)>(_secondarySorts);
+            tab.GroupBy = GroupBy;
             tab.IsMatchCase = IsMatchCase;
             tab.IsMatchPath = IsMatchPath;
             tab.IsMatchWholeWord = IsMatchWholeWord;
@@ -410,6 +567,7 @@ namespace EverythingToolbar.App.Search
                 Filter = tab.Filter;
 
             SetSort(tab.SortBy, tab.IsSortDescending);
+            GroupBy = tab.GroupBy;
 
             if (tab.SecondarySorts is { Count: > 0 } secondarySorts)
             {
@@ -504,9 +662,15 @@ namespace EverythingToolbar.App.Search
                     break;
                 case nameof(ISettings.SortBy):
                     OnPropertyChanged(nameof(SortBy));
+                    OnPropertyChanged(nameof(EffectiveGroupBy));
+                    OnPropertyChanged(nameof(CanGroupByExtension));
+                    OnPropertyChanged(nameof(GroupingUnavailableReason));
                     break;
                 case nameof(ISettings.IsSortDescending):
                     OnPropertyChanged(nameof(IsSortDescending));
+                    OnPropertyChanged(nameof(EffectiveGroupBy));
+                    OnPropertyChanged(nameof(CanGroupByExtension));
+                    OnPropertyChanged(nameof(GroupingUnavailableReason));
                     break;
                 case nameof(ISettings.IsHideEmptySearchResults):
                     SearchTerm = "";

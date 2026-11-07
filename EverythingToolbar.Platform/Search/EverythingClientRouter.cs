@@ -10,6 +10,9 @@ namespace EverythingToolbar.Platform.Search
     public sealed class EverythingClientRouter(EverythingPipeClient pipeClient, EverythingIpcClient ipcClient)
         : IEverythingClient
     {
+        public int MaxSortCount => Active.MaxSortCount;
+        public bool SupportsExtensionGrouping => Active.SupportsExtensionGrouping;
+
         private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
         private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(5);

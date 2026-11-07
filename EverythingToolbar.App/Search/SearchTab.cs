@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Core.Search;
 
 namespace EverythingToolbar.App.Search
 {
@@ -33,6 +34,9 @@ namespace EverythingToolbar.App.Search
         /// sort). Stored with tabs and named sessions, independently of startup settings.
         /// </summary>
         public List<(SortBy SortBy, bool Descending)>? SecondarySorts { get; set; }
+
+        /// <summary>Requested non-collapsible result grouping for this tab.</summary>
+        public SearchGroupBy GroupBy { get; set; }
 
         public bool IsMatchCase { get; set; }
 
@@ -66,6 +70,7 @@ namespace EverythingToolbar.App.Search
             target.SecondarySorts = SecondarySorts is null
                 ? null
                 : new List<(SortBy SortBy, bool Descending)>(SecondarySorts);
+            target.GroupBy = GroupBy;
             target.IsMatchCase = IsMatchCase;
             target.IsMatchPath = IsMatchPath;
             target.IsMatchWholeWord = IsMatchWholeWord;

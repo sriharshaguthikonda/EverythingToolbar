@@ -18,6 +18,9 @@ namespace EverythingToolbar.App.Search
     /// </summary>
     public sealed class TypoFallbackClient : IEverythingClient
     {
+        public int MaxSortCount => _inner.MaxSortCount;
+        public bool SupportsExtensionGrouping => _inner.SupportsExtensionGrouping;
+
         private const int MaxCachedPlans = 128;
 
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();

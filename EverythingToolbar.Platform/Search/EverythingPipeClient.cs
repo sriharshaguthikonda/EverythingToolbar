@@ -11,6 +11,9 @@ namespace EverythingToolbar.Platform.Search
 {
     public sealed class EverythingPipeClient : IEverythingClient
     {
+        public int MaxSortCount => 3;
+        public bool SupportsExtensionGrouping => true;
+
         private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
         private const int PathBufferLength = 4096;

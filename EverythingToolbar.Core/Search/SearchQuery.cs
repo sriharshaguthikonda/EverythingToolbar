@@ -15,6 +15,9 @@ namespace EverythingToolbar.Core.Search
         // Everything 1.5 multi-sort: secondary/tertiary sorts applied after the primary
         // SortBy/SortDescending. Null when absent. List identity participates in record
         // equality (the list is compared by reference, not element-wise).
-        IReadOnlyList<(SortBy SortBy, bool Descending)>? SecondarySorts = null
+        IReadOnlyList<(SortBy SortBy, bool Descending)>? SecondarySorts = null,
+        // Non-collapsible group boundaries are only meaningful when the client has ordered the
+        // complete result set by the same key before paging.
+        SearchGroupBy GroupBy = SearchGroupBy.None
     );
 }
