@@ -10,6 +10,12 @@ using EverythingToolbar.Core.Data;
 
 namespace EverythingToolbar.App.Search
 {
+    /// <summary>The outcome of importing native Everything bookmark rows into the local store.</summary>
+    public sealed record SearchBookmarkImportResult(
+        int ImportedCount,
+        IReadOnlyList<EverythingBookmarkImportIssue> Issues
+    );
+
     /// <summary>
     /// Local search bookmarks backing the expanded window's Bookmarks menu (the Everything 3 SDK
     /// has no bookmark API, so the store is fully local). Persistence goes to
@@ -46,7 +52,11 @@ namespace EverythingToolbar.App.Search
                 return;
             _loaded = true;
 
-            var dto = SearchBookmarkFile.Load(_filePath);
+            LoadBookmarks(SearchBookmarkFile.Load(_filePath));
+        }
+
+        private void LoadBookmarks(SearchBookmarkFile.BookmarksFileDto? dto)
+        {
             if (dto?.Bookmarks is null)
                 return;
 
@@ -62,7 +72,9 @@ namespace EverythingToolbar.App.Search
                         bookmarkDto.FilterName,
                         bookmarkDto.SortBy,
                         bookmarkDto.IsSortDescending,
-                        bookmarkDto.Options
+                        bookmarkDto.Options,
+                        bookmarkDto.ApplyFilter,
+                        bookmarkDto.ApplySort
                     )
                 );
             }
@@ -71,22 +83,169 @@ namespace EverythingToolbar.App.Search
         /// <summary>Persists bookmarks.json atomically.</summary>
         public void Save()
         {
+            Save(Bookmarks);
+        }
+
+        private void Save(IEnumerable<SearchBookmark> bookmarks)
+        {
             SearchBookmarkFile.Save(
                 _filePath,
                 new SearchBookmarkFile.BookmarksFileDto(
                     SchemaVersion,
-                    Bookmarks
+                    bookmarks
                         .Select(b => new SearchBookmarkFile.BookmarkDto(
                             b.Name,
                             b.SearchTerm,
                             b.FilterName,
                             b.SortBy,
                             b.IsSortDescending,
-                            b.Options
+                            b.Options,
+                            b.ApplyFilter,
+                            b.ApplySort
                         ))
                         .ToList()
                 )
             );
+        }
+
+        /// <summary>
+        /// Imports supported native bookmark rows. Parsing finishes before the existing collection
+        /// or file is changed; existing names and duplicate names within the import are reported
+        /// and preserved. The JSON file is saved once, atomically, only when rows were added.
+        /// </summary>
+        public bool TryImportEverythingBookmarksCsv(
+            string? csv,
+            Func<string, string?>? resolveFilterName,
+            out SearchBookmarkImportResult result,
+            out string error
+        )
+        {
+            if (!EverythingImporter.TryParseBookmarksCsv(csv, resolveFilterName, out var parsed, out error))
+            {
+                result = new SearchBookmarkImportResult(0, Array.Empty<EverythingBookmarkImportIssue>());
+                return false;
+            }
+
+            if (!SearchBookmarkFile.TryLoad(_filePath, out var existingFile, out var existingFileError))
+            {
+                error =
+                    $"The existing bookmarks file cannot be loaded safely; import was cancelled. {existingFileError}";
+                result = new SearchBookmarkImportResult(0, parsed.Issues);
+                return false;
+            }
+
+            if (_loaded)
+            {
+                if (!MatchesPersistedBookmarks(existingFile))
+                {
+                    error =
+                        "The existing bookmarks file changed after this store was loaded; import was cancelled to preserve both versions.";
+                    result = new SearchBookmarkImportResult(0, parsed.Issues);
+                    return false;
+                }
+            }
+            else
+            {
+                _loaded = true;
+                LoadBookmarks(existingFile);
+            }
+
+            var issues = parsed.Issues.ToList();
+            var knownNames = new HashSet<string>(
+                Bookmarks.Select(bookmark => bookmark.Name),
+                StringComparer.OrdinalIgnoreCase
+            );
+            var toAdd = new List<SearchBookmark>();
+            foreach (var imported in parsed.Bookmarks)
+            {
+                if (!knownNames.Add(imported.Bookmark.Name))
+                {
+                    issues.Add(
+                        new EverythingBookmarkImportIssue(
+                            imported.Row,
+                            imported.Bookmark.Name,
+                            "A bookmark with this name already exists; the existing bookmark was preserved."
+                        )
+                    );
+                    continue;
+                }
+
+                toAdd.Add(imported.Bookmark);
+            }
+
+            if (toAdd.Count > 0)
+            {
+                var updated = Bookmarks
+                    .Concat(toAdd)
+                    .OrderBy(bookmark => bookmark.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+
+                Save(updated);
+
+                Bookmarks.Clear();
+                foreach (var bookmark in updated)
+                    Bookmarks.Add(bookmark);
+            }
+
+            result = new SearchBookmarkImportResult(toAdd.Count, issues);
+            return true;
+        }
+
+        private bool MatchesPersistedBookmarks(SearchBookmarkFile.BookmarksFileDto? dto)
+        {
+            if (dto?.Bookmarks is null)
+                return Bookmarks.Count == 0;
+
+            if (dto.Bookmarks.Count != Bookmarks.Count)
+                return false;
+
+            var remaining = Bookmarks.ToList();
+            foreach (var persisted in dto.Bookmarks)
+            {
+                if (persisted is null)
+                    return false;
+
+                var index = remaining.FindIndex(bookmark => MatchesPersistedBookmark(bookmark, persisted));
+                if (index < 0)
+                    return false;
+                remaining.RemoveAt(index);
+            }
+
+            return remaining.Count == 0;
+        }
+
+        private static bool MatchesPersistedBookmark(SearchBookmark bookmark, SearchBookmarkFile.BookmarkDto persisted)
+        {
+            if (
+                !string.Equals(bookmark.Name, persisted.Name, StringComparison.Ordinal)
+                || !string.Equals(bookmark.SearchTerm, persisted.SearchTerm ?? "", StringComparison.Ordinal)
+                || !string.Equals(bookmark.FilterName, persisted.FilterName, StringComparison.Ordinal)
+                || bookmark.SortBy != persisted.SortBy
+                || bookmark.IsSortDescending != persisted.IsSortDescending
+                || bookmark.ApplyFilter != persisted.ApplyFilter
+                || bookmark.ApplySort != persisted.ApplySort
+            )
+            {
+                return false;
+            }
+
+            var options = bookmark.Options;
+            var persistedOptions = persisted.Options;
+            if (options is null || persistedOptions is null)
+                return options is null && persistedOptions is null;
+
+            return options.IsMatchCase == persistedOptions.IsMatchCase
+                && options.IsMatchPath == persistedOptions.IsMatchPath
+                && options.IsMatchWholeWord == persistedOptions.IsMatchWholeWord
+                && options.IsMatchDiacritics == persistedOptions.IsMatchDiacritics
+                && options.IsMatchPrefix == persistedOptions.IsMatchPrefix
+                && options.IsMatchSuffix == persistedOptions.IsMatchSuffix
+                && options.IsIgnorePunctuation == persistedOptions.IsIgnorePunctuation
+                && options.IsIgnoreWhitespace == persistedOptions.IsIgnoreWhitespace
+                && options.IsRegExEnabled == persistedOptions.IsRegExEnabled
+                && options.IsHideResultOmissions == persistedOptions.IsHideResultOmissions
+                && options.ApplySecondarySorts == persistedOptions.ApplySecondarySorts
+                && options.SecondarySorts.SequenceEqual(persistedOptions.SecondarySorts);
         }
 
         /// <summary>
@@ -192,7 +351,7 @@ namespace EverythingToolbar.App.Search
         }
     }
 
-    /// <summary>Versioned bookmarks.json layout with atomic tmp+move writes; any read failure reads as absent.</summary>
+    /// <summary>Versioned bookmarks.json layout with atomic tmp+move writes.</summary>
     public static class SearchBookmarkFile
     {
         public sealed record BookmarksFileDto(int Version, List<BookmarkDto> Bookmarks);
@@ -204,7 +363,9 @@ namespace EverythingToolbar.App.Search
             SortBy SortBy,
             bool IsSortDescending,
             [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-                SearchBookmarkOptions? Options = null
+                SearchBookmarkOptions? Options = null,
+            [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? ApplyFilter = null,
+            [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? ApplySort = null
         );
 
         /// <summary>Null when the file is absent, unreadable, corrupt or schema-incompatible.</summary>
@@ -225,6 +386,246 @@ namespace EverythingToolbar.App.Search
             {
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Reads a valid version-one file, treating a missing file as an empty store. Returns
+        /// false for an existing unreadable, malformed, or unsupported file so import callers can
+        /// avoid replacing data they cannot understand.
+        /// </summary>
+        public static bool TryLoad(string path, out BookmarksFileDto? dto, out string error)
+        {
+            dto = null;
+            error = "";
+            try
+            {
+                if (!File.Exists(path))
+                    return true;
+
+                var json = File.ReadAllText(path);
+                using var document = JsonDocument.Parse(json);
+                if (!TryValidateImportableJson(document.RootElement, out error))
+                    return false;
+
+                var loaded = JsonSerializer.Deserialize<BookmarksFileDto>(json);
+                if (loaded is null)
+                {
+                    error = "The existing bookmarks file is empty or invalid JSON.";
+                    return false;
+                }
+
+                if (loaded.Version != SearchBookmarkStore.SchemaVersion)
+                {
+                    error = $"The existing bookmarks file uses unsupported schema version {loaded.Version}.";
+                    return false;
+                }
+
+                if (loaded.Bookmarks is null)
+                {
+                    error = "The existing bookmarks file has no bookmark list.";
+                    return false;
+                }
+
+                dto = loaded;
+                return true;
+            }
+            catch (Exception exception)
+            {
+                error = $"The existing bookmarks file could not be read: {exception.Message}";
+                return false;
+            }
+        }
+
+        private static bool TryValidateImportableJson(JsonElement root, out string error)
+        {
+            error = "";
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                error = "The existing bookmarks file root is not an object.";
+                return false;
+            }
+
+            if (!HasOnlyKnownProperties(root, "bookmarks file", ["Version", "Bookmarks"], out error))
+                return false;
+            if (
+                !root.TryGetProperty("Version", out var version)
+                || version.ValueKind != JsonValueKind.Number
+                || !version.TryGetInt32(out _)
+            )
+            {
+                error = "The existing bookmarks file has no valid schema version.";
+                return false;
+            }
+            if (!root.TryGetProperty("Bookmarks", out var bookmarks) || bookmarks.ValueKind != JsonValueKind.Array)
+            {
+                error = "The existing bookmarks file has no valid bookmark list.";
+                return false;
+            }
+
+            var bookmarkProperties = new[]
+            {
+                "Name",
+                "SearchTerm",
+                "FilterName",
+                "SortBy",
+                "IsSortDescending",
+                "Options",
+                "ApplyFilter",
+                "ApplySort",
+            };
+            for (var index = 0; index < bookmarks.GetArrayLength(); index++)
+            {
+                var bookmark = bookmarks[index];
+                if (bookmark.ValueKind != JsonValueKind.Object)
+                {
+                    error = $"Existing bookmark entry {index + 1} is not an object.";
+                    return false;
+                }
+
+                if (!HasOnlyKnownProperties(bookmark, $"bookmark entry {index + 1}", bookmarkProperties, out error))
+                    return false;
+
+                if (
+                    !bookmark.TryGetProperty("Name", out var name)
+                    || name.ValueKind != JsonValueKind.String
+                    || string.IsNullOrWhiteSpace(name.GetString())
+                    || !string.Equals(name.GetString(), name.GetString()!.Trim(), StringComparison.Ordinal)
+                )
+                {
+                    error = $"Existing bookmark entry {index + 1} has no usable name or would be renamed when loaded.";
+                    return false;
+                }
+                if (!HasPropertyOfKind(bookmark, "SearchTerm", JsonValueKind.String))
+                {
+                    error = $"Existing bookmark '{name.GetString()}' has no valid search text.";
+                    return false;
+                }
+                if (
+                    !bookmark.TryGetProperty("SortBy", out var sortBy)
+                    || sortBy.ValueKind != JsonValueKind.Number
+                    || !sortBy.TryGetInt32(out _)
+                )
+                {
+                    error = $"Existing bookmark '{name.GetString()}' has no valid sort value.";
+                    return false;
+                }
+                if (!HasPropertyOfKind(bookmark, "IsSortDescending", JsonValueKind.True, JsonValueKind.False))
+                {
+                    error = $"Existing bookmark '{name.GetString()}' has no valid sort direction.";
+                    return false;
+                }
+
+                if (bookmark.TryGetProperty("Options", out var options) && options.ValueKind != JsonValueKind.Null)
+                {
+                    if (options.ValueKind != JsonValueKind.Object)
+                    {
+                        error = $"Existing bookmark '{name.GetString()}' has invalid options.";
+                        return false;
+                    }
+
+                    var optionProperties = new[]
+                    {
+                        "IsMatchCase",
+                        "IsMatchPath",
+                        "IsMatchWholeWord",
+                        "IsMatchDiacritics",
+                        "IsMatchPrefix",
+                        "IsMatchSuffix",
+                        "IsIgnorePunctuation",
+                        "IsIgnoreWhitespace",
+                        "IsRegExEnabled",
+                        "IsHideResultOmissions",
+                        "SecondarySorts",
+                        "ApplySecondarySorts",
+                    };
+                    if (
+                        !HasOnlyKnownProperties(
+                            options,
+                            $"options for bookmark '{name.GetString()}'",
+                            optionProperties,
+                            out error
+                        )
+                    )
+                        return false;
+
+                    if (
+                        options.TryGetProperty("SecondarySorts", out var secondarySorts)
+                        && secondarySorts.ValueKind != JsonValueKind.Null
+                    )
+                    {
+                        if (
+                            secondarySorts.ValueKind != JsonValueKind.Array
+                            || secondarySorts.GetArrayLength() > SearchState.MaxSecondarySorts
+                        )
+                        {
+                            error = $"Existing bookmark '{name.GetString()}' has unsupported secondary sorts.";
+                            return false;
+                        }
+
+                        for (var sortIndex = 0; sortIndex < secondarySorts.GetArrayLength(); sortIndex++)
+                        {
+                            var secondarySort = secondarySorts[sortIndex];
+                            if (
+                                secondarySort.ValueKind != JsonValueKind.Object
+                                || !HasOnlyKnownProperties(
+                                    secondarySort,
+                                    "secondary sort",
+                                    ["SortBy", "Descending"],
+                                    out error
+                                )
+                                || !secondarySort.TryGetProperty("SortBy", out var secondarySortBy)
+                                || secondarySortBy.ValueKind != JsonValueKind.Number
+                                || !secondarySortBy.TryGetInt32(out _)
+                                || !HasPropertyOfKind(
+                                    secondarySort,
+                                    "Descending",
+                                    JsonValueKind.True,
+                                    JsonValueKind.False
+                                )
+                            )
+                            {
+                                if (string.IsNullOrEmpty(error))
+                                    error = $"Existing bookmark '{name.GetString()}' has an invalid secondary sort.";
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        private static bool HasOnlyKnownProperties(
+            JsonElement element,
+            string description,
+            IEnumerable<string> allowedProperties,
+            out string error
+        )
+        {
+            var allowed = new HashSet<string>(allowedProperties, StringComparer.Ordinal);
+            var found = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var property in element.EnumerateObject())
+            {
+                if (!found.Add(property.Name))
+                {
+                    error = $"The existing {description} contains duplicate '{property.Name}' fields.";
+                    return false;
+                }
+                if (!allowed.Contains(property.Name))
+                {
+                    error = $"The existing {description} contains unsupported '{property.Name}' data.";
+                    return false;
+                }
+            }
+
+            error = "";
+            return true;
+        }
+
+        private static bool HasPropertyOfKind(JsonElement element, string name, params JsonValueKind[] kinds)
+        {
+            return element.TryGetProperty(name, out var value) && kinds.Contains(value.ValueKind);
         }
 
         public static void Save(string path, BookmarksFileDto dto)

@@ -10,6 +10,18 @@ namespace EverythingToolbar.App.Search
     /// <summary>One imported Everything 1.5 window: the named-session snapshot plus its tab count.</summary>
     public sealed record ImportedEverythingSession(SearchSessionSnapshot Snapshot, int TabCount);
 
+    /// <summary>A single native bookmark row accepted by the conservative bookmark CSV importer.</summary>
+    public sealed record ImportedEverythingBookmark(int Row, SearchBookmark Bookmark);
+
+    /// <summary>A native bookmark row that was skipped with a user-visible explanation.</summary>
+    public sealed record EverythingBookmarkImportIssue(int Row, string Name, string Reason);
+
+    /// <summary>Accepted native bookmarks and rows skipped because the toolbar cannot preserve them.</summary>
+    public sealed record EverythingBookmarkImportResult(
+        IReadOnlyList<ImportedEverythingBookmark> Bookmarks,
+        IReadOnlyList<EverythingBookmarkImportIssue> Issues
+    );
+
     /// <summary>
     /// Result of parsing an Everything 1.5 Session JSON file: the windows that mapped cleanly
     /// (windows without tabs are skipped and counted in <see cref="SkippedWindows"/>, but their
@@ -142,6 +154,531 @@ namespace EverythingToolbar.App.Search
             }
 
             return searches;
+        }
+
+        /// <summary>
+        /// Parses an Everything 1.4 or 1.5 bookmark CSV. Required columns are located by header
+        /// name, so native header order and version-specific optional columns do not matter. Rows
+        /// whose settings or metadata cannot be represented are returned in <paramref name="result"/>
+        /// as issues instead of being silently coerced. Quoted-empty Search is an explicit empty
+        /// query in the published 1.4 example; an unquoted-empty Search may mean Everything's
+        /// (No Change) state in 1.5, so it is skipped as ambiguous.
+        /// </summary>
+        /// <param name="resolveFilterName">
+        /// Maps an explicitly named native filter to a local filter name. Return null when the
+        /// filter is unavailable; blank filter cells are preserved as (No Change).
+        /// </param>
+        public static bool TryParseBookmarksCsv(
+            string? csv,
+            Func<string, string?>? resolveFilterName,
+            out EverythingBookmarkImportResult result,
+            out string error
+        )
+        {
+            result = new EverythingBookmarkImportResult(
+                Array.Empty<ImportedEverythingBookmark>(),
+                Array.Empty<EverythingBookmarkImportIssue>()
+            );
+            error = "";
+
+            if (string.IsNullOrEmpty(csv))
+            {
+                error = "The bookmark CSV is empty.";
+                return false;
+            }
+
+            if (csv[0] == '\uFEFF')
+                csv = csv[1..];
+
+            if (!TryParseCsvRecords(csv, out var records, out error))
+                return false;
+
+            if (records.Count == 0)
+            {
+                error = "The bookmark CSV has no header row.";
+                return false;
+            }
+
+            var headers = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (var column = 0; column < records[0].Fields.Count; column++)
+            {
+                var header = records[0].Fields[column].Value.Trim();
+                if (header.Length == 0)
+                {
+                    error = "The bookmark CSV contains an empty column name.";
+                    return false;
+                }
+
+                if (!headers.TryAdd(header, column))
+                {
+                    error = $"The bookmark CSV contains a duplicate '{header}' column.";
+                    return false;
+                }
+            }
+
+            foreach (var required in new[] { "Name", "Search", "Index" })
+            {
+                if (!headers.ContainsKey(required))
+                {
+                    error = $"The bookmark CSV is missing its required '{required}' column.";
+                    return false;
+                }
+            }
+
+            if (headers.ContainsKey("Diacritic") && headers.ContainsKey("Diacritics"))
+            {
+                error =
+                    "The bookmark CSV contains both 'Diacritic' and 'Diacritics' columns; their values are ambiguous.";
+                return false;
+            }
+
+            var imported = new List<ImportedEverythingBookmark>();
+            var issues = new List<EverythingBookmarkImportIssue>();
+            var knownHeaders = new HashSet<string>(
+                new[]
+                {
+                    "Name",
+                    "Type",
+                    "Folder",
+                    "Case",
+                    "Whole Word",
+                    "Path",
+                    "Diacritic",
+                    "Diacritics",
+                    "Prefix",
+                    "Suffix",
+                    "Ignore Punctuation",
+                    "Ignore Whitespace",
+                    "Regex",
+                    "Search",
+                    "Filter",
+                    "Columns",
+                    "Sort",
+                    "Descending",
+                    "View",
+                    "Index",
+                    "File List",
+                    "Host",
+                    "Link Type",
+                    "Macro",
+                    "Key",
+                    "Icon",
+                },
+                StringComparer.OrdinalIgnoreCase
+            );
+
+            for (var recordIndex = 1; recordIndex < records.Count; recordIndex++)
+            {
+                var rowNumber = recordIndex + 1;
+                var fields = records[recordIndex].Fields;
+                if (fields.All(field => field.Value.Length == 0))
+                    continue;
+
+                string Get(string name) => GetCsvField(fields, headers, name).Value;
+                CsvField Cell(string name) => GetCsvField(fields, headers, name);
+                var name = Get("Name").Trim();
+
+                bool Skip(string reason)
+                {
+                    issues.Add(new EverythingBookmarkImportIssue(rowNumber, name, reason));
+                    return false;
+                }
+
+                if (fields.Count > records[0].Fields.Count)
+                {
+                    Skip("The row has more values than the header and was skipped.");
+                    continue;
+                }
+
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    Skip("The bookmark name is empty.");
+                    continue;
+                }
+
+                if (name.Contains('\\') || name.Contains('/'))
+                {
+                    Skip("Nested bookmark names are not supported.");
+                    continue;
+                }
+
+                if (Get("Type") is { Length: > 0 } typeValue && typeValue.Trim() != "0")
+                {
+                    Skip($"Bookmark Type '{typeValue}' is not a standard search bookmark.");
+                    continue;
+                }
+
+                if (headers.ContainsKey("Type") && string.IsNullOrWhiteSpace(Get("Type")))
+                {
+                    Skip("The bookmark Type is empty and cannot be identified safely.");
+                    continue;
+                }
+
+                if (Get("Folder").Length > 0)
+                {
+                    Skip("Native bookmark folders are not supported.");
+                    continue;
+                }
+
+                if (Get("Columns").Length > 0)
+                {
+                    Skip("Per-bookmark result columns are not supported.");
+                    continue;
+                }
+
+                if (Get("View").Length > 0)
+                {
+                    Skip("Per-bookmark result views are not supported.");
+                    continue;
+                }
+
+                if (Get("File List").Length > 0 || Get("Host").Length > 0)
+                {
+                    Skip("File-list and ETP bookmark targets are not supported.");
+                    continue;
+                }
+
+                if (Get("Macro").Length > 0 || Get("Key").Length > 0 || Get("Icon").Length > 0)
+                {
+                    Skip("Bookmark macros, shortcuts, and custom icons are not supported.");
+                    continue;
+                }
+
+                var indexValue = Get("Index").Trim();
+                if (fields.Count <= headers["Index"] || indexValue != "0")
+                {
+                    Skip($"Index '{indexValue}' is not an explicit local database target.");
+                    continue;
+                }
+
+                // Native ETP link types only affect opening/copying/previewing ETP results. Since
+                // this importer requires local Index=0 and blank File List/Host above, Link Type
+                // cannot alter the accepted bookmark's local database search behavior.
+
+                if (fields.Count <= headers["Search"])
+                {
+                    Skip("The row has no Search value.");
+                    continue;
+                }
+
+                var searchCell = Cell("Search");
+                if (searchCell.Value.Length == 0 && !searchCell.WasQuoted)
+                {
+                    Skip("An unquoted empty Search may mean (No Change), so its behavior is ambiguous.");
+                    continue;
+                }
+
+                if (searchCell.Value.Contains('\r') || searchCell.Value.Contains('\n'))
+                {
+                    Skip("Multi-line native searches are not supported.");
+                    continue;
+                }
+
+                if (searchCell.Value.TrimStart().StartsWith("/", StringComparison.Ordinal))
+                {
+                    Skip("Everything slash commands are not implemented by the toolbar.");
+                    continue;
+                }
+
+                if (
+                    !TryReadFlag(Cell("Case"), out var matchCase)
+                    || !TryReadFlag(Cell("Path"), out var matchPath)
+                    || !TryReadFlag(Cell("Whole Word"), out var matchWholeWord)
+                    || !TryReadFlag(
+                        Cell("Diacritic").Value.Length > 0 ? Cell("Diacritic") : Cell("Diacritics"),
+                        out var matchDiacritics
+                    )
+                    || !TryReadFlag(Cell("Prefix"), out var matchPrefix)
+                    || !TryReadFlag(Cell("Suffix"), out var matchSuffix)
+                    || !TryReadFlag(Cell("Ignore Punctuation"), out var ignorePunctuation)
+                    || !TryReadFlag(Cell("Ignore Whitespace"), out var ignoreWhitespace)
+                    || !TryReadFlag(Cell("Regex"), out var regex)
+                )
+                {
+                    Skip("A search option contains a value other than 0, 1, or blank.");
+                    continue;
+                }
+
+                string? filterName = null;
+                var filterApplies = false;
+                var nativeFilter = Get("Filter").Trim();
+                if (nativeFilter.Length > 0)
+                {
+                    filterName = resolveFilterName?.Invoke(nativeFilter);
+                    if (string.IsNullOrWhiteSpace(filterName))
+                    {
+                        Skip($"Filter '{nativeFilter}' is not available locally.");
+                        continue;
+                    }
+
+                    filterName = filterName.Trim();
+                    filterApplies = true;
+                }
+
+                var sortBy = SortBy.Name;
+                var isSortDescending = false;
+                var sortApplies = false;
+                var nativeSort = Get("Sort").Trim();
+                var nativeDescending = Get("Descending").Trim();
+                if (nativeSort.Length == 0 && nativeDescending.Length > 0)
+                {
+                    Skip("Descending is specified without a remembered Sort; its effect is ambiguous.");
+                    continue;
+                }
+
+                if (nativeSort.Length > 0)
+                {
+                    if (!TryMapNativeBookmarkSort(nativeSort, out sortBy))
+                    {
+                        Skip($"Sort '{nativeSort}' is not supported.");
+                        continue;
+                    }
+
+                    if (nativeDescending is not ("0" or "1"))
+                    {
+                        Skip("A remembered Sort needs an explicit Descending value of 0 or 1.");
+                        continue;
+                    }
+
+                    isSortDescending = nativeDescending == "1";
+                    sortApplies = true;
+                }
+
+                var unknownValue = records[0]
+                    .Fields.Select((field, column) => (Header: field.Value.Trim(), Column: column))
+                    .FirstOrDefault(pair =>
+                        !knownHeaders.Contains(pair.Header)
+                        && pair.Column < fields.Count
+                        && fields[pair.Column].Value.Length > 0
+                    );
+                if (unknownValue.Header is not null)
+                {
+                    Skip($"Native column '{unknownValue.Header}' is not supported.");
+                    continue;
+                }
+
+                var options = new SearchBookmarkOptions(
+                    matchCase,
+                    matchPath,
+                    matchWholeWord,
+                    matchDiacritics,
+                    matchPrefix,
+                    matchSuffix,
+                    ignorePunctuation,
+                    ignoreWhitespace,
+                    regex,
+                    isHideResultOmissions: null,
+                    secondarySorts: Array.Empty<SearchBookmarkSort>(),
+                    applySecondarySorts: false
+                );
+                var bookmark = new SearchBookmark(
+                    name,
+                    searchCell.Value,
+                    filterName,
+                    sortBy,
+                    isSortDescending,
+                    options,
+                    ApplyFilter: filterApplies,
+                    ApplySort: sortApplies
+                );
+                imported.Add(new ImportedEverythingBookmark(rowNumber, bookmark));
+            }
+
+            result = new EverythingBookmarkImportResult(imported, issues);
+            return true;
+        }
+
+        private static CsvField GetCsvField(
+            IReadOnlyList<CsvField> fields,
+            IReadOnlyDictionary<string, int> headers,
+            string name
+        )
+        {
+            if (!headers.TryGetValue(name, out var index) || index >= fields.Count)
+                return new CsvField("", false);
+            return fields[index];
+        }
+
+        private static bool TryReadFlag(CsvField field, out bool? value)
+        {
+            var normalized = field.Value.Trim();
+            if (normalized.Length == 0)
+            {
+                value = null;
+                return true;
+            }
+
+            if (normalized == "0")
+            {
+                value = false;
+                return true;
+            }
+
+            if (normalized == "1")
+            {
+                value = true;
+                return true;
+            }
+
+            value = null;
+            return false;
+        }
+
+        private static bool TryMapNativeBookmarkSort(string name, out SortBy sortBy)
+        {
+            sortBy = SortBy.Name;
+            switch (name.Trim().ToUpperInvariant())
+            {
+                case "NAME":
+                    sortBy = SortBy.Name;
+                    return true;
+                case "PATH":
+                    sortBy = SortBy.Path;
+                    return true;
+                case "SIZE":
+                    sortBy = SortBy.Size;
+                    return true;
+                case "EXTENSION":
+                    sortBy = SortBy.Extension;
+                    return true;
+                case "TYPE":
+                case "TYPE NAME":
+                    sortBy = SortBy.TypeName;
+                    return true;
+                case "DATE CREATED":
+                    sortBy = SortBy.DateCreated;
+                    return true;
+                case "DATE MODIFIED":
+                    sortBy = SortBy.DateModified;
+                    return true;
+                case "DATE ACCESSED":
+                    sortBy = SortBy.DateAccessed;
+                    return true;
+                case "ATTRIBUTES":
+                    sortBy = SortBy.Attributes;
+                    return true;
+                case "DATE RECENTLY CHANGED":
+                    sortBy = SortBy.DateRecentlyChanged;
+                    return true;
+                case "RUN COUNT":
+                    sortBy = SortBy.RunCount;
+                    return true;
+                case "DATE RUN":
+                    sortBy = SortBy.DateRun;
+                    return true;
+                case "FILE LIST FILENAME":
+                    sortBy = SortBy.FileListFilename;
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        private sealed record CsvField(string Value, bool WasQuoted);
+
+        private sealed record CsvRecord(IReadOnlyList<CsvField> Fields);
+
+        private static bool TryParseCsvRecords(string csv, out List<CsvRecord> records, out string error)
+        {
+            records = new List<CsvRecord>();
+            error = "";
+            var index = 0;
+
+            while (index < csv.Length)
+            {
+                var fields = new List<CsvField>();
+                var recordComplete = false;
+
+                while (!recordComplete)
+                {
+                    var field = new StringBuilder();
+                    var wasQuoted = index < csv.Length && csv[index] == '"';
+
+                    if (wasQuoted)
+                    {
+                        index++;
+                        var closed = false;
+                        while (index < csv.Length)
+                        {
+                            if (csv[index] != '"')
+                            {
+                                field.Append(csv[index++]);
+                                continue;
+                            }
+
+                            if (index + 1 < csv.Length && csv[index + 1] == '"')
+                            {
+                                field.Append('"');
+                                index += 2;
+                                continue;
+                            }
+
+                            index++;
+                            closed = true;
+                            break;
+                        }
+
+                        if (!closed)
+                        {
+                            error = "The bookmark CSV contains an unterminated quoted field.";
+                            return false;
+                        }
+
+                        if (index < csv.Length && csv[index] is not (',' or '\r' or '\n'))
+                        {
+                            error = "The bookmark CSV has characters after a closing quote.";
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        while (index < csv.Length && csv[index] is not (',' or '\r' or '\n'))
+                        {
+                            if (csv[index] == '"')
+                            {
+                                error = "The bookmark CSV contains a quote inside an unquoted field.";
+                                return false;
+                            }
+
+                            field.Append(csv[index++]);
+                        }
+                    }
+
+                    fields.Add(new CsvField(field.ToString(), wasQuoted));
+                    if (index >= csv.Length)
+                    {
+                        recordComplete = true;
+                    }
+                    else if (csv[index] == ',')
+                    {
+                        index++;
+                        if (index == csv.Length)
+                        {
+                            fields.Add(new CsvField("", false));
+                            recordComplete = true;
+                        }
+                    }
+                    else
+                    {
+                        if (csv[index] == '\r')
+                        {
+                            index++;
+                            if (index < csv.Length && csv[index] == '\n')
+                                index++;
+                        }
+                        else
+                        {
+                            index++;
+                        }
+
+                        recordComplete = true;
+                    }
+                }
+
+                records.Add(new CsvRecord(fields));
+            }
+
+            return true;
         }
 
         private static SearchTab ParseTab(JsonElement tab, FilterProvider? filterProvider)

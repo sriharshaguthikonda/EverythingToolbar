@@ -72,6 +72,7 @@
         <MenuItem Header="Import">
           <MenuItem Click="OnImportEverythingSessionClick" Header="Everything Session…" />
           <MenuItem Click="OnImportEverythingHistoryClick" Header="Everything Search History…" />
+          <MenuItem Click="OnImportEverythingBookmarksClick" Header="Everything Bookmarks…" />
         </MenuItem>
         <Separator />
         <MenuItem

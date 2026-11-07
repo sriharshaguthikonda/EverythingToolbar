@@ -409,6 +409,63 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void Load_LegacyOptionsWithoutApplyMarkers_RestoresFlagsAndClearsSecondarySorts()
+        {
+            File.WriteAllText(
+                _bookmarksPath,
+                """{"Version":1,"Bookmarks":[{"Name":"Legacy options","SearchTerm":"old query","FilterName":"Text","SortBy":0,"IsSortDescending":false,"Options":{"IsMatchCase":true,"IsMatchPath":false,"IsMatchWholeWord":true,"IsMatchDiacritics":false,"IsMatchPrefix":true,"IsMatchSuffix":false,"IsIgnorePunctuation":true,"IsIgnoreWhitespace":false,"IsRegExEnabled":true,"IsHideResultOmissions":false,"SecondarySorts":[]}}]}"""
+            );
+
+            var store = CreateStore();
+            store.Load();
+            var bookmark = Assert.Single(store.Bookmarks);
+            Assert.Null(bookmark.ApplyFilter);
+            Assert.Null(bookmark.ApplySort);
+            Assert.Null(bookmark.Options!.ApplySecondarySorts);
+
+            var (state, _, _) = CreateSearchState();
+            state.SetSecondarySort(0, SortBy.Size, true);
+
+            bookmark.ApplyOptionsTo(state);
+
+            Assert.True(state.IsMatchCase);
+            Assert.False(state.IsMatchPath);
+            Assert.True(state.IsMatchWholeWord);
+            Assert.False(state.IsMatchDiacritics);
+            Assert.True(state.IsMatchPrefix);
+            Assert.False(state.IsMatchSuffix);
+            Assert.True(state.IsIgnorePunctuation);
+            Assert.False(state.IsIgnoreWhitespace);
+            Assert.True(state.IsRegExEnabled);
+            Assert.False(state.IsHideResultOmissions);
+            Assert.Null(state.SecondarySorts);
+        }
+
+        [Fact]
+        public void Load_LegacyOptionsWithMissingFlags_UsesPreviousFalseDefaults()
+        {
+            File.WriteAllText(
+                _bookmarksPath,
+                """{"Version":1,"Bookmarks":[{"Name":"Partial legacy options","SearchTerm":"old query","FilterName":null,"SortBy":0,"IsSortDescending":false,"Options":{"IsMatchCase":true,"SecondarySorts":[]}}]}"""
+            );
+
+            var store = CreateStore();
+            store.Load();
+            var bookmark = Assert.Single(store.Bookmarks);
+
+            Assert.True(bookmark.Options!.IsMatchCase);
+            Assert.False(bookmark.Options.IsMatchPath);
+            Assert.False(bookmark.Options.IsMatchWholeWord);
+            Assert.False(bookmark.Options.IsMatchDiacritics);
+            Assert.False(bookmark.Options.IsMatchPrefix);
+            Assert.False(bookmark.Options.IsMatchSuffix);
+            Assert.False(bookmark.Options.IsIgnorePunctuation);
+            Assert.False(bookmark.Options.IsIgnoreWhitespace);
+            Assert.False(bookmark.Options.IsRegExEnabled);
+            Assert.False(bookmark.Options.IsHideResultOmissions);
+        }
+
+        [Fact]
         public void SavedFile_IsVersionedJson()
         {
             var store = CreateStore();

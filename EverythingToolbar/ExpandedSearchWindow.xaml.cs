@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Core.Services;
 using EverythingToolbar.Markup;
 using EverythingToolbar.Search;
 using Microsoft.Extensions.DependencyInjection;
@@ -38,6 +39,7 @@ namespace EverythingToolbar
         private readonly App.Services.SearchHistory _searchHistory;
         private readonly EditOperationsController _editOperations;
         private readonly App.Services.FilterProvider _filterProvider;
+        private readonly IFilterNames _filterNames;
         private readonly App.Search.EverythingSearchLauncher _everythingLauncher;
         private CancellationTokenSource? _exportCts;
         private readonly DispatcherTimer _placementSaveTimer;
@@ -58,6 +60,7 @@ namespace EverythingToolbar
             _searchHistory = ownerServices.GetRequiredService<App.Services.SearchHistory>();
             _editOperations = ownerServices.GetRequiredService<EditOperationsController>();
             _filterProvider = ownerServices.GetRequiredService<App.Services.FilterProvider>();
+            _filterNames = ownerServices.GetRequiredService<IFilterNames>();
             _everythingLauncher = ownerServices.GetRequiredService<App.Search.EverythingSearchLauncher>();
 
             WindowServiceContext.SetProvider(this, ownerServices);
@@ -811,10 +814,14 @@ namespace EverythingToolbar
             // Older bookmarks leave local flags untouched; new ones restore their captured
             // options. A missing filter falls back to the default filter.
             _searchState.SearchTerm = bookmark.SearchTerm;
-            _searchState.Filter =
-                _filterProvider.Filters.FirstOrDefault(f => f.Name == bookmark.FilterName)
-                ?? _filterProvider.Filters[0];
-            _searchState.SetSort(bookmark.SortBy, bookmark.IsSortDescending);
+            if (bookmark.ApplyFilter != false)
+            {
+                _searchState.Filter =
+                    _filterProvider.Filters.FirstOrDefault(f => f.Name == bookmark.FilterName)
+                    ?? _filterProvider.Filters[0];
+            }
+            if (bookmark.ApplySort != false)
+                _searchState.SetSort(bookmark.SortBy, bookmark.IsSortDescending);
             bookmark.ApplyOptionsTo(_searchState);
 
             FocusSearchBox();
@@ -931,6 +938,11 @@ namespace EverythingToolbar
             ImportEverythingHistory();
         }
 
+        private void OnImportEverythingBookmarksClick(object sender, RoutedEventArgs e)
+        {
+            ImportEverythingBookmarks();
+        }
+
         private string? PickImportFile(string title, string filter)
         {
             // Everything keeps its own data in %APPDATA%\Everything; fall back to Documents.
@@ -1014,6 +1026,106 @@ namespace EverythingToolbar
                 SetExportStatus("Import failed");
                 ScheduleExportStatusClear();
             }
+        }
+
+        private void ImportEverythingBookmarks()
+        {
+            var path = PickImportFile(
+                "Import Everything Bookmarks",
+                "Everything bookmarks CSV (*.csv)|*.csv|All files (*.*)|*.*"
+            );
+            if (path is null)
+                return;
+
+            try
+            {
+                if (
+                    !_bookmarkStore.TryImportEverythingBookmarksCsv(
+                        File.ReadAllText(path),
+                        ResolveNativeBookmarkFilter,
+                        out var import,
+                        out var error
+                    )
+                )
+                {
+                    Logger.Error("Everything bookmark import from {0} failed: {1}", path, error);
+                    SetExportStatus("Bookmark import failed");
+                    ScheduleExportStatusClear();
+                    MessageBox.Show(
+                        this,
+                        error,
+                        "Import Everything Bookmarks",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning
+                    );
+                    return;
+                }
+
+                RebuildBookmarksMenu();
+                SetExportStatus($"Imported {import.ImportedCount} bookmarks; skipped {import.Issues.Count}");
+                ScheduleExportStatusClear();
+
+                if (import.Issues.Count > 0)
+                {
+                    const int maxDisplayedIssues = 20;
+                    var details = import
+                        .Issues.Take(maxDisplayedIssues)
+                        .Select(issue =>
+                            issue.Name.Length == 0
+                                ? $"Row {issue.Row}: {issue.Reason}"
+                                : $"Row {issue.Row} ({issue.Name}): {issue.Reason}"
+                        );
+                    var report =
+                        $"Imported {import.ImportedCount} bookmark(s). Skipped {import.Issues.Count} row(s):\n\n"
+                        + string.Join("\n", details);
+                    if (import.Issues.Count > maxDisplayedIssues)
+                        report += $"\n\nAnd {import.Issues.Count - maxDisplayedIssues} more skipped row(s).";
+
+                    MessageBox.Show(
+                        this,
+                        report,
+                        "Import Everything Bookmarks",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information
+                    );
+                }
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, "Failed to import Everything bookmarks from {0}.", path);
+                SetExportStatus("Bookmark import failed");
+                ScheduleExportStatusClear();
+                MessageBox.Show(
+                    this,
+                    exception.Message,
+                    "Import Everything Bookmarks",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
+            }
+        }
+
+        private string? ResolveNativeBookmarkFilter(string nativeName)
+        {
+            var localizedName = nativeName.Trim().ToUpperInvariant() switch
+            {
+                "EVERYTHING" or "ALL" => _filterNames.All,
+                "FILE" => _filterNames.File,
+                "FOLDER" => _filterNames.Folder,
+                "AUDIO" => _filterNames.Audio,
+                "COMPRESSED" => _filterNames.Compressed,
+                "DOCUMENT" => _filterNames.Document,
+                "EXECUTABLE" => _filterNames.Executable,
+                "PICTURE" or "IMAGE" => _filterNames.Picture,
+                "VIDEO" => _filterNames.Video,
+                _ => nativeName.Trim(),
+            };
+
+            return _filterProvider
+                .Filters.FirstOrDefault(filter =>
+                    string.Equals(filter.Name, localizedName, StringComparison.OrdinalIgnoreCase)
+                )
+                ?.Name;
         }
 
         private async void ExportResults()

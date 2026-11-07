@@ -18,7 +18,9 @@ namespace EverythingToolbar.App.Search
         string? FilterName,
         SortBy SortBy,
         bool IsSortDescending,
-        SearchBookmarkOptions? Options = null
+        SearchBookmarkOptions? Options = null,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? ApplyFilter = null,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? ApplySort = null
     )
     {
         /// <summary>
@@ -30,36 +32,42 @@ namespace EverythingToolbar.App.Search
 
     /// <summary>
     /// The local search options captured by a new bookmark. A missing options object means the
-    /// bookmark predates full-state capture; an empty sort list means the captured search had no
-    /// secondary or tertiary sort and should clear any currently active ones when applied.
+    /// bookmark predates full-state capture. Nullable flags preserve Everything's native
+    /// (No Change) values; absent nullable properties in legacy version-one JSON retain the
+    /// original behavior because non-null stored values still apply and a missing sort marker
+    /// still clears sorts as before.
     /// </summary>
     public sealed class SearchBookmarkOptions
     {
-        public bool IsMatchCase { get; }
-        public bool IsMatchPath { get; }
-        public bool IsMatchWholeWord { get; }
-        public bool IsMatchDiacritics { get; }
-        public bool IsMatchPrefix { get; }
-        public bool IsMatchSuffix { get; }
-        public bool IsIgnorePunctuation { get; }
-        public bool IsIgnoreWhitespace { get; }
-        public bool IsRegExEnabled { get; }
-        public bool IsHideResultOmissions { get; }
+        public bool? IsMatchCase { get; }
+        public bool? IsMatchPath { get; }
+        public bool? IsMatchWholeWord { get; }
+        public bool? IsMatchDiacritics { get; }
+        public bool? IsMatchPrefix { get; }
+        public bool? IsMatchSuffix { get; }
+        public bool? IsIgnorePunctuation { get; }
+        public bool? IsIgnoreWhitespace { get; }
+        public bool? IsRegExEnabled { get; }
+        public bool? IsHideResultOmissions { get; }
         public IReadOnlyList<SearchBookmarkSort> SecondarySorts { get; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? ApplySecondarySorts { get; }
 
         [JsonConstructor]
         public SearchBookmarkOptions(
-            bool isMatchCase,
-            bool isMatchPath,
-            bool isMatchWholeWord,
-            bool isMatchDiacritics,
-            bool isMatchPrefix,
-            bool isMatchSuffix,
-            bool isIgnorePunctuation,
-            bool isIgnoreWhitespace,
-            bool isRegExEnabled,
-            bool isHideResultOmissions,
-            IReadOnlyList<SearchBookmarkSort>? secondarySorts
+            bool? isMatchCase = false,
+            bool? isMatchPath = false,
+            bool? isMatchWholeWord = false,
+            bool? isMatchDiacritics = false,
+            bool? isMatchPrefix = false,
+            bool? isMatchSuffix = false,
+            bool? isIgnorePunctuation = false,
+            bool? isIgnoreWhitespace = false,
+            bool? isRegExEnabled = false,
+            bool? isHideResultOmissions = false,
+            IReadOnlyList<SearchBookmarkSort>? secondarySorts = null,
+            bool? applySecondarySorts = null
         )
         {
             IsMatchCase = isMatchCase;
@@ -72,6 +80,7 @@ namespace EverythingToolbar.App.Search
             IsIgnoreWhitespace = isIgnoreWhitespace;
             IsRegExEnabled = isRegExEnabled;
             IsHideResultOmissions = isHideResultOmissions;
+            ApplySecondarySorts = applySecondarySorts;
             SecondarySorts = Array.AsReadOnly(
                 (secondarySorts ?? Array.Empty<SearchBookmarkSort>())
                     .Where(sort => sort is not null)
@@ -93,27 +102,41 @@ namespace EverythingToolbar.App.Search
                 snapshot.IsIgnoreWhitespace,
                 snapshot.IsRegExEnabled,
                 snapshot.IsHideResultOmissions,
-                snapshot.SecondarySorts?.Select(sort => new SearchBookmarkSort(sort.SortBy, sort.Descending)).ToArray()
+                snapshot.SecondarySorts?.Select(sort => new SearchBookmarkSort(sort.SortBy, sort.Descending)).ToArray(),
+                applySecondarySorts: true
             );
 
         internal void ApplyTo(SearchState searchState)
         {
-            searchState.IsMatchCase = IsMatchCase;
-            searchState.IsMatchPath = IsMatchPath;
-            searchState.IsMatchWholeWord = IsMatchWholeWord;
-            searchState.IsMatchDiacritics = IsMatchDiacritics;
-            searchState.IsMatchPrefix = IsMatchPrefix;
-            searchState.IsMatchSuffix = IsMatchSuffix;
-            searchState.IsIgnorePunctuation = IsIgnorePunctuation;
-            searchState.IsIgnoreWhitespace = IsIgnoreWhitespace;
-            searchState.IsRegExEnabled = IsRegExEnabled;
-            searchState.IsHideResultOmissions = IsHideResultOmissions;
+            if (IsMatchCase.HasValue)
+                searchState.IsMatchCase = IsMatchCase.Value;
+            if (IsMatchPath.HasValue)
+                searchState.IsMatchPath = IsMatchPath.Value;
+            if (IsMatchWholeWord.HasValue)
+                searchState.IsMatchWholeWord = IsMatchWholeWord.Value;
+            if (IsMatchDiacritics.HasValue)
+                searchState.IsMatchDiacritics = IsMatchDiacritics.Value;
+            if (IsMatchPrefix.HasValue)
+                searchState.IsMatchPrefix = IsMatchPrefix.Value;
+            if (IsMatchSuffix.HasValue)
+                searchState.IsMatchSuffix = IsMatchSuffix.Value;
+            if (IsIgnorePunctuation.HasValue)
+                searchState.IsIgnorePunctuation = IsIgnorePunctuation.Value;
+            if (IsIgnoreWhitespace.HasValue)
+                searchState.IsIgnoreWhitespace = IsIgnoreWhitespace.Value;
+            if (IsRegExEnabled.HasValue)
+                searchState.IsRegExEnabled = IsRegExEnabled.Value;
+            if (IsHideResultOmissions.HasValue)
+                searchState.IsHideResultOmissions = IsHideResultOmissions.Value;
 
-            searchState.ClearSecondarySorts();
-            for (var slot = 0; slot < SecondarySorts.Count; slot++)
+            if (ApplySecondarySorts != false)
             {
-                var sort = SecondarySorts[slot];
-                searchState.SetSecondarySort(slot, sort.SortBy, sort.Descending);
+                searchState.ClearSecondarySorts();
+                for (var slot = 0; slot < SecondarySorts.Count; slot++)
+                {
+                    var sort = SecondarySorts[slot];
+                    searchState.SetSecondarySort(slot, sort.SortBy, sort.Descending);
+                }
             }
         }
     }
