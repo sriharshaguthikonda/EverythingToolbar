@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Config.Net;
 using EverythingToolbar.Core.Platform;
@@ -8,11 +9,13 @@ using EverythingToolbar.Markup;
 using EverythingToolbar.Search;
 using EverythingToolbar.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using NLog;
 
 namespace EverythingToolbar
 {
     public static class AppServices
     {
+        private static readonly ILogger Logger = ToolbarLogger.GetLogger<SearchApplicationServices>();
         private static SearchApplicationServices? _applicationServices;
         private static bool _isInitialized;
 
@@ -34,10 +37,28 @@ namespace EverythingToolbar
 
         public static void Dispose()
         {
-            AppDomain.CurrentDomain.ProcessExit -= OnProcessExit;
-            _applicationServices?.Dispose();
-            _applicationServices = null;
-            _isInitialized = false;
+            var applicationServices = _applicationServices;
+            if (applicationServices == null)
+            {
+                AppDomain.CurrentDomain.ProcessExit -= OnProcessExit;
+                _isInitialized = false;
+                return;
+            }
+
+            if (
+                !applicationServices.TryDispose(() =>
+                {
+                    if (!ReferenceEquals(_applicationServices, applicationServices))
+                        return;
+
+                    AppDomain.CurrentDomain.ProcessExit -= OnProcessExit;
+                    _applicationServices = null;
+                    _isInitialized = false;
+                })
+            )
+            {
+                Logger.Warn("Search services remain alive because the UI dispatcher cannot accept shutdown cleanup.");
+            }
         }
 
         private static void OnProcessExit(object? sender, EventArgs e) => Dispose();
@@ -83,9 +104,14 @@ namespace EverythingToolbar
 
     internal sealed class SearchApplicationServices : IDisposable
     {
+        private static readonly ILogger Logger = ToolbarLogger.GetLogger<SearchApplicationServices>();
         private readonly ServiceProvider _rootProvider;
         private readonly IServiceScope _primaryScope;
-        private bool _disposed;
+        private readonly object _disposeLock = new();
+        private Action? _afterProvidersDisposed;
+        private bool _disposeRequested;
+        private int _providerCleanupStarted;
+        private int _providersDisposed;
 
         internal SearchApplicationServices(ServiceProvider rootProvider, IServiceScope primaryScope)
         {
@@ -108,17 +134,64 @@ namespace EverythingToolbar
             PrimaryServices.GetRequiredService<ResumeRecoveryService>().Start();
         }
 
-        public void Dispose()
-        {
-            if (_disposed)
-                return;
+        public void Dispose() => TryDispose();
 
-            _disposed = true;
+        internal bool TryDispose(Action? afterDisposed = null)
+        {
+            lock (_disposeLock)
+            {
+                if (afterDisposed != null)
+                    _afterProvidersDisposed ??= afterDisposed;
+
+                if (Volatile.Read(ref _providersDisposed) != 0)
+                {
+                    afterDisposed = _afterProvidersDisposed;
+                    _afterProvidersDisposed = null;
+                }
+                else if (_disposeRequested)
+                {
+                    return true;
+                }
+                else
+                {
+                    _disposeRequested = true;
+                }
+            }
+
+            if (Volatile.Read(ref _providersDisposed) != 0)
+            {
+                InvokeAfterDisposed(afterDisposed);
+                return true;
+            }
+
+            bool cleanupAccepted;
             try
             {
-                PrimaryServices.GetRequiredService<SearchWindowController>().DisposeOwnedWindowScopes();
+                cleanupAccepted = PrimaryServices
+                    .GetRequiredService<SearchWindowController>()
+                    .DisposeOwnedWindowScopes(DisposePrimaryAndRootProviders, OnDeferredCleanupAborted);
             }
-            finally
+            catch
+            {
+                lock (_disposeLock)
+                    _disposeRequested = false;
+                throw;
+            }
+
+            if (cleanupAccepted)
+                return true;
+
+            lock (_disposeLock)
+                _disposeRequested = false;
+            return false;
+        }
+
+        private void DisposePrimaryAndRootProviders()
+        {
+            if (Interlocked.Exchange(ref _providerCleanupStarted, 1) != 0)
+                return;
+
+            try
             {
                 try
                 {
@@ -126,9 +199,51 @@ namespace EverythingToolbar
                 }
                 finally
                 {
-                    WindowServiceContext.ClearRootProvider(_rootProvider);
-                    _rootProvider.Dispose();
+                    try
+                    {
+                        WindowServiceContext.ClearRootProvider(_rootProvider);
+                    }
+                    finally
+                    {
+                        _rootProvider.Dispose();
+                    }
                 }
+            }
+            finally
+            {
+                Action? afterDisposed;
+                lock (_disposeLock)
+                {
+                    Volatile.Write(ref _providersDisposed, 1);
+                    afterDisposed = _afterProvidersDisposed;
+                    _afterProvidersDisposed = null;
+                }
+
+                InvokeAfterDisposed(afterDisposed);
+            }
+        }
+
+        private void OnDeferredCleanupAborted()
+        {
+            lock (_disposeLock)
+            {
+                if (Volatile.Read(ref _providersDisposed) == 0)
+                    _disposeRequested = false;
+            }
+        }
+
+        private static void InvokeAfterDisposed(Action? afterDisposed)
+        {
+            if (afterDisposed == null)
+                return;
+
+            try
+            {
+                afterDisposed();
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, "Could not finish application-service shutdown notification.");
             }
         }
     }

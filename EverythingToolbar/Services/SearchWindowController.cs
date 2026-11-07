@@ -38,7 +38,13 @@ namespace EverythingToolbar.Services
         private Action? _toolbarBoxFocus;
         private Window? _activeResultsWindow;
         private RelayCommand? _openNewExpandedWindowCommand;
+        private int _activeUiOperations;
         private int _disposeStarted;
+        private int _disposeScheduled;
+        private int _disposeCompleted;
+        private readonly object _disposeCallbacksLock = new();
+        private readonly List<Action> _disposeCallbacks = new();
+        private Action? _onDeferredCleanupAborted;
         private volatile bool _disposed;
 
         public SearchWindowController(PrimaryWindowServices primaryServices, IServiceScopeFactory scopeFactory)
@@ -164,6 +170,9 @@ namespace EverythingToolbar.Services
                 Window.Dispatcher.BeginInvoke(
                     new Action(() =>
                     {
+                        if (_disposed)
+                            return;
+
                         if (_toolbarBoxIsFocused?.Invoke() == true)
                             return;
 
@@ -285,47 +294,60 @@ namespace EverythingToolbar.Services
             if (_disposed)
                 return;
 
-            var scope = _scopeFactory.CreateScope();
-            ExpandedSearchWindow? window = null;
-            var registered = false;
+            Interlocked.Increment(ref _activeUiOperations);
             try
             {
-                window = ActivatorUtilities.CreateInstance<ExpandedSearchWindow>(
-                    scope.ServiceProvider,
-                    new ExpandedWindowOptions(PersistTabsSnapshot: false, PersistWindowPlacement: false)
-                );
-                if (!_independentWindowScopes.TryAdd(window, scope))
-                    throw new InvalidOperationException("The independent window is already registered.");
-                registered = true;
                 if (_disposed)
-                {
-                    if (_independentWindowScopes.TryRemove(window, out var canceledScope))
-                        canceledScope.Dispose();
                     return;
-                }
-                AttachExpandedWindow(window);
-                window.Closed += OnIndependentExpandedWindowClosed;
-                ShowAndActivateExpandedWindow(window);
-            }
-            catch
-            {
-                var ownsScope = !registered || (window != null && _independentWindowScopes.TryRemove(window, out _));
+
+                var scope = _scopeFactory.CreateScope();
+                ExpandedSearchWindow? window = null;
+                var registered = false;
                 try
                 {
-                    if (window != null)
+                    window = ActivatorUtilities.CreateInstance<ExpandedSearchWindow>(
+                        scope.ServiceProvider,
+                        new ExpandedWindowOptions(PersistTabsSnapshot: false, PersistWindowPlacement: false)
+                    );
+                    if (!_independentWindowScopes.TryAdd(window, scope))
+                        throw new InvalidOperationException("The independent window is already registered.");
+                    registered = true;
+                    if (_disposed)
                     {
-                        window.Closed -= OnIndependentExpandedWindowClosed;
-                        DetachExpandedWindow(window);
-                        if (window.IsVisible)
-                            window.Close();
+                        if (_independentWindowScopes.TryRemove(window, out var canceledScope))
+                            canceledScope.Dispose();
+                        return;
                     }
+                    AttachExpandedWindow(window);
+                    window.Closed += OnIndependentExpandedWindowClosed;
+                    ShowAndActivateExpandedWindow(window);
                 }
-                finally
+                catch
                 {
-                    if (ownsScope)
-                        scope.Dispose();
+                    var ownsScope =
+                        !registered || (window != null && _independentWindowScopes.TryRemove(window, out _));
+                    try
+                    {
+                        if (window != null)
+                        {
+                            window.Closed -= OnIndependentExpandedWindowClosed;
+                            DetachExpandedWindow(window);
+                            if (window.IsVisible)
+                                window.Close();
+                        }
+                    }
+                    finally
+                    {
+                        if (ownsScope)
+                            scope.Dispose();
+                    }
+                    throw;
                 }
-                throw;
+            }
+            finally
+            {
+                if (Interlocked.Decrement(ref _activeUiOperations) == 0)
+                    RetryDeferredCleanupAfterUiOperations();
             }
         }
 
@@ -395,70 +417,314 @@ namespace EverythingToolbar.Services
                 _activeResultsWindow = null;
         }
 
-        /// <summary>Closes independent windows so their scopes are disposed before the root provider.</summary>
-        public void DisposeOwnedWindowScopes()
+        /// <summary>
+        /// Closes owned windows and disposes their scopes before invoking completion callbacks.
+        /// If the dispatcher is busy, cleanup is deferred at ContextIdle and the caller can return.
+        /// </summary>
+        public bool DisposeOwnedWindowScopes(Action? afterCleanup = null, Action? onDeferredCleanupAborted = null)
         {
+            // Stop new opens before attempting to reach the dispatcher. An open already past its
+            // second check may still be in Show/Loaded, so its provider must stay alive until the
+            // dispatcher can close the window and finish its current event route.
+            _disposed = true;
+
             var dispatcher = Application.Current?.Dispatcher;
-            if (dispatcher != null && !dispatcher.CheckAccess())
+            if (dispatcher == null)
             {
-                if (!dispatcher.HasShutdownStarted && !dispatcher.HasShutdownFinished)
+                // With no Application there can be no dispatcher-owned windows. Still check the
+                // controller's own ownership state so a constructor/open operation cannot race
+                // root-provider disposal.
+                if (
+                    Volatile.Read(ref _disposeCompleted) == 0
+                    && (Volatile.Read(ref _disposeScheduled) != 0 || !HasNoOwnedWindowWork())
+                )
+                    return false;
+            }
+            else if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+            {
+                return false;
+            }
+
+            bool runCallbackAfterCompletion = false;
+            bool shouldScheduleCleanup = false;
+            lock (_disposeCallbacksLock)
+            {
+                if (afterCleanup != null)
                 {
-                    try
-                    {
-                        dispatcher.Invoke(
-                            new Action(() => DisposeOwnedWindowScopesCore(closeWindows: true)),
-                            DispatcherPriority.Send,
-                            CancellationToken.None,
-                            TimeSpan.FromSeconds(2)
-                        );
-                        return;
-                    }
-                    catch (TimeoutException)
-                    {
-                        Logger.Warn("UI dispatcher did not close search windows before the shutdown timeout.");
-                    }
-                    catch (InvalidOperationException)
-                    {
-                        Logger.Debug("UI dispatcher stopped while search windows were shutting down.");
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        Logger.Debug("UI dispatcher canceled the search-window shutdown operation.");
-                    }
+                    if (Volatile.Read(ref _disposeCompleted) != 0)
+                        runCallbackAfterCompletion = true;
+                    else if (!_disposeCallbacks.Contains(afterCleanup))
+                        _disposeCallbacks.Add(afterCleanup);
                 }
 
-                DisposeOwnedWindowScopesCore(closeWindows: false);
+                if (onDeferredCleanupAborted != null)
+                    _onDeferredCleanupAborted ??= onDeferredCleanupAborted;
+
+                shouldScheduleCleanup =
+                    Volatile.Read(ref _disposeCompleted) == 0
+                    && Interlocked.CompareExchange(ref _disposeScheduled, 1, 0) == 0;
+            }
+
+            if (runCallbackAfterCompletion)
+                return dispatcher == null
+                    ? InvokeDisposalCallbackAndReturn(afterCleanup!)
+                    : ScheduleCompletionCallback(dispatcher, afterCleanup!);
+
+            if (!shouldScheduleCleanup)
+                return true;
+
+            if (dispatcher == null || dispatcher.CheckAccess())
+            {
+                if (dispatcher != null && Volatile.Read(ref _activeUiOperations) != 0)
+                {
+                    // Dispose can be called reentrantly from a Loaded handler while the window-open
+                    // stack still has later Loaded handlers to run. Let the dispatcher unwind it.
+                    return QueueDeferredOwnedWindowScopeDisposal(dispatcher, onDeferredCleanupAborted);
+                }
+
+                CompleteOwnedWindowScopeDisposal();
+                return true;
+            }
+
+            try
+            {
+                // WPF aborts the operation on timeout if it has not started. If it has started,
+                // Invoke waits for it to finish, preventing a late execution from racing the
+                // deferred cleanup below.
+                dispatcher.Invoke(
+                    new Action(RunOwnedWindowScopeDisposalOnDispatcher),
+                    DispatcherPriority.Send,
+                    CancellationToken.None,
+                    TimeSpan.FromSeconds(2)
+                );
+                return true;
+            }
+            catch (TimeoutException)
+            {
+                Logger.Warn(
+                    "UI dispatcher did not close search windows before the shutdown timeout; cleanup is deferred."
+                );
+                return QueueDeferredOwnedWindowScopeDisposal(dispatcher, onDeferredCleanupAborted);
+            }
+            catch (InvalidOperationException)
+            {
+                Logger.Debug("UI dispatcher stopped while search windows were shutting down.");
+                ResetUnscheduledDisposal();
+                return false;
+            }
+            catch (OperationCanceledException)
+            {
+                Logger.Debug("UI dispatcher canceled the search-window shutdown operation.");
+                ResetUnscheduledDisposal();
+                return false;
+            }
+        }
+
+        private bool QueueDeferredOwnedWindowScopeDisposal(Dispatcher dispatcher, Action? onDeferredCleanupAborted)
+        {
+            if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+            {
+                ResetUnscheduledDisposal();
+                return false;
+            }
+
+            try
+            {
+                var operation = dispatcher.BeginInvoke(
+                    DispatcherPriority.ContextIdle,
+                    new Action(RunOwnedWindowScopeDisposalOnDispatcher)
+                );
+                var abortHandled = 0;
+                void HandleAbort()
+                {
+                    if (Interlocked.Exchange(ref abortHandled, 1) == 0)
+                        OnDeferredWindowScopeCleanupAborted(onDeferredCleanupAborted);
+                }
+
+                // Subscribe before checking Status so shutdown between BeginInvoke and this point
+                // cannot be missed. The status check handles operations already aborted on return.
+                operation.Aborted += (_, _) => HandleAbort();
+                if (operation.Status == DispatcherOperationStatus.Aborted)
+                    HandleAbort();
+
+                if (Volatile.Read(ref abortHandled) != 0)
+                    return false;
+
+                return true;
+            }
+            catch (InvalidOperationException)
+            {
+                Logger.Warn(
+                    "UI dispatcher could not queue deferred search-window cleanup; service scopes remain alive until process exit."
+                );
+                ResetUnscheduledDisposal();
+                if (onDeferredCleanupAborted != null)
+                    InvokeDisposalCallback(onDeferredCleanupAborted);
+                return false;
+            }
+        }
+
+        private void OnDeferredWindowScopeCleanupAborted(Action? onDeferredCleanupAborted)
+        {
+            bool canRetry;
+            lock (_disposeCallbacksLock)
+            {
+                canRetry = Volatile.Read(ref _disposeCompleted) == 0;
+                if (canRetry)
+                    Interlocked.Exchange(ref _disposeScheduled, 0);
+            }
+
+            if (!canRetry)
+                return;
+
+            Logger.Warn(
+                "UI dispatcher shut down before deferred search-window cleanup ran; service scopes remain alive until cleanup can be retried or process exit."
+            );
+            if (onDeferredCleanupAborted != null)
+                InvokeDisposalCallback(onDeferredCleanupAborted);
+        }
+
+        private void RunOwnedWindowScopeDisposalOnDispatcher()
+        {
+            // A Send-priority invoke or ContextIdle operation can run inside a nested dispatcher
+            // frame while Show/Loaded is still on the stack. Leave the providers alive and let the
+            // open-operation finally block queue cleanup again after the event route unwinds.
+            if (Volatile.Read(ref _activeUiOperations) != 0)
+                return;
+
+            CompleteOwnedWindowScopeDisposal();
+        }
+
+        private void RetryDeferredCleanupAfterUiOperations()
+        {
+            if (!_disposed || Volatile.Read(ref _disposeScheduled) == 0 || Volatile.Read(ref _disposeCompleted) != 0)
+                return;
+
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+            {
+                Action? abortedCallback;
+                lock (_disposeCallbacksLock)
+                    abortedCallback = _onDeferredCleanupAborted;
+                OnDeferredWindowScopeCleanupAborted(abortedCallback);
                 return;
             }
 
-            DisposeOwnedWindowScopesCore(closeWindows: true);
+            Action? onAborted;
+            lock (_disposeCallbacksLock)
+                onAborted = _onDeferredCleanupAborted;
+
+            Logger.Debug("In-flight search-window UI work completed; retrying deferred shutdown cleanup.");
+            QueueDeferredOwnedWindowScopeDisposal(dispatcher, onAborted);
         }
 
-        private void DisposeOwnedWindowScopesCore(bool closeWindows)
+        private bool ScheduleCompletionCallback(Dispatcher dispatcher, Action callback)
+        {
+            if (dispatcher.CheckAccess())
+            {
+                InvokeDisposalCallback(callback);
+                return true;
+            }
+
+            void CompleteNotificationAfterAbort()
+            {
+                Logger.Warn(
+                    "UI dispatcher stopped before application-service completion notification ran; completing the non-UI notification directly."
+                );
+                InvokeDisposalCallback(callback);
+            }
+
+            if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+            {
+                CompleteNotificationAfterAbort();
+                return true;
+            }
+
+            try
+            {
+                var operation = dispatcher.BeginInvoke(
+                    DispatcherPriority.ContextIdle,
+                    new Action(() => InvokeDisposalCallback(callback))
+                );
+                var abortHandled = 0;
+                void HandleAbort()
+                {
+                    if (Interlocked.Exchange(ref abortHandled, 1) == 0)
+                        CompleteNotificationAfterAbort();
+                }
+
+                operation.Aborted += (_, _) => HandleAbort();
+                if (operation.Status == DispatcherOperationStatus.Aborted)
+                    HandleAbort();
+
+                return true;
+            }
+            catch (InvalidOperationException)
+            {
+                CompleteNotificationAfterAbort();
+                return true;
+            }
+        }
+
+        private bool HasNoOwnedWindowWork() =>
+            _window == null
+            && _expandedWindow == null
+            && _independentWindowScopes.IsEmpty
+            && Volatile.Read(ref _activeUiOperations) == 0;
+
+        private bool InvokeDisposalCallbackAndReturn(Action callback)
+        {
+            InvokeDisposalCallback(callback);
+            return true;
+        }
+
+        private void ResetUnscheduledDisposal()
+        {
+            lock (_disposeCallbacksLock)
+            {
+                if (Volatile.Read(ref _disposeCompleted) == 0)
+                    Interlocked.Exchange(ref _disposeScheduled, 0);
+            }
+        }
+
+        private void CompleteOwnedWindowScopeDisposal()
         {
             if (Interlocked.Exchange(ref _disposeStarted, 1) != 0)
                 return;
 
-            _disposed = true;
-            if (!closeWindows)
+            try
             {
-                // The UI thread may be busy: only atomically claim scopes here, never touch WPF windows.
-                foreach (var entry in _independentWindowScopes)
-                {
-                    if (_independentWindowScopes.TryRemove(entry.Key, out var scope))
-                    {
-                        try
-                        {
-                            scope.Dispose();
-                        }
-                        catch (Exception exception)
-                        {
-                            Logger.Error(exception, "Could not dispose an independent search scope.");
-                        }
-                    }
-                }
-                return;
+                DisposeOwnedWindowScopesCore();
             }
+            finally
+            {
+                Action[] callbacks;
+                lock (_disposeCallbacksLock)
+                {
+                    Volatile.Write(ref _disposeCompleted, 1);
+                    callbacks = _disposeCallbacks.ToArray();
+                    _disposeCallbacks.Clear();
+                }
+
+                foreach (var callback in callbacks)
+                    InvokeDisposalCallback(callback);
+            }
+        }
+
+        private static void InvokeDisposalCallback(Action callback)
+        {
+            try
+            {
+                callback();
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, "Could not complete search-window service cleanup.");
+            }
+        }
+
+        private void DisposeOwnedWindowScopesCore()
+        {
             foreach (var (window, _) in _independentWindowScopes.ToArray())
             {
                 if (!_independentWindowScopes.TryRemove(window, out var claimedScope))
@@ -467,8 +733,7 @@ namespace EverythingToolbar.Services
                 {
                     window.Closed -= OnIndependentExpandedWindowClosed;
                     DetachExpandedWindow(window);
-                    if (closeWindows)
-                        window.Close();
+                    window.Close();
                 }
                 catch (Exception exception)
                 {
@@ -491,16 +756,13 @@ namespace EverythingToolbar.Services
             {
                 primaryExpanded.Closed -= OnExpandedWindowClosed;
                 DetachExpandedWindow(primaryExpanded);
-                if (closeWindows)
+                try
                 {
-                    try
-                    {
-                        primaryExpanded.Close();
-                    }
-                    catch (Exception exception)
-                    {
-                        Logger.Warn(exception, "Could not close the primary expanded search window during shutdown.");
-                    }
+                    primaryExpanded.Close();
+                }
+                catch (Exception exception)
+                {
+                    Logger.Warn(exception, "Could not close the primary expanded search window during shutdown.");
                 }
                 _expandedWindow = null;
             }
@@ -511,16 +773,13 @@ namespace EverythingToolbar.Services
                 compactWindow.Deactivated -= OnWindowDeactivated;
                 compactWindow.Showing -= OnWindowShowing;
                 compactWindow.Hidden -= OnWindowHidden;
-                if (closeWindows)
+                try
                 {
-                    try
-                    {
-                        compactWindow.Close();
-                    }
-                    catch (Exception exception)
-                    {
-                        Logger.Warn(exception, "Could not close the compact search window during shutdown.");
-                    }
+                    compactWindow.Close();
+                }
+                catch (Exception exception)
+                {
+                    Logger.Warn(exception, "Could not close the compact search window during shutdown.");
                 }
                 _window = null;
             }
@@ -567,11 +826,31 @@ namespace EverythingToolbar.Services
 
         private void RunOnUi(Action action)
         {
+            if (_disposed)
+                return;
+
             var dispatcher = _window?.Dispatcher ?? Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
             if (dispatcher.CheckAccess())
-                action();
+            {
+                RunUiAction(action);
+            }
             else
-                dispatcher.BeginInvoke(action);
+                dispatcher.BeginInvoke(new Action(() => RunUiAction(action)));
+        }
+
+        private void RunUiAction(Action action)
+        {
+            Interlocked.Increment(ref _activeUiOperations);
+            try
+            {
+                if (!_disposed)
+                    action();
+            }
+            finally
+            {
+                if (Interlocked.Decrement(ref _activeUiOperations) == 0)
+                    RetryDeferredCleanupAfterUiOperations();
+            }
         }
     }
 }
