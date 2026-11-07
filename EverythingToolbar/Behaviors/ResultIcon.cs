@@ -48,8 +48,8 @@ namespace EverythingToolbar.Behaviors
                 return;
             }
 
-            if (image.IsLoaded)
-                ApplyResultIcon(image, result);
+            if (image.IsLoaded && TryApplyResultIcon(image, result))
+                image.Loaded -= OnResultImageLoaded;
             else
             {
                 image.Loaded -= OnResultImageLoaded;
@@ -62,13 +62,17 @@ namespace EverythingToolbar.Behaviors
             if (sender is not Image image || GetResult(image) is not { } result)
                 return;
 
-            image.Loaded -= OnResultImageLoaded;
-            ApplyResultIcon(image, result);
+            if (TryApplyResultIcon(image, result))
+                image.Loaded -= OnResultImageLoaded;
         }
 
-        private static void ApplyResultIcon(Image image, SearchResult result)
+        private static bool TryApplyResultIcon(Image image, SearchResult result)
         {
-            var settings = WindowServiceContext.GetRequiredProvider(image).GetRequiredService<ISettings>();
+            var provider = WindowServiceContext.FindProvider(image);
+            if (provider is null)
+                return false;
+
+            var settings = provider.GetRequiredService<ISettings>();
             var images = ResultImageCache.Get(result);
             images.EnsureIconLoading(settings.IsThumbnailsEnabled);
             BindingOperations.SetBinding(
@@ -76,6 +80,7 @@ namespace EverythingToolbar.Behaviors
                 Image.SourceProperty,
                 new Binding(nameof(ResultImages.Icon)) { Source = images }
             );
+            return true;
         }
 
         private static void OnPreviewResultChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
