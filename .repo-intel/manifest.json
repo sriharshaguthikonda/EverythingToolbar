@@ -37,11 +37,11 @@
     ]
   },
   "sourceState": {
-    "commit": "b9c4abddc51f17ff06a923730bbd1776fdd01178",
+    "commit": "4b73f49fd316b3cea58ca776b08427d0aaa88edd",
     "branch": "feat/standalone-window",
     "dirty": true,
-    "generatedForCommit": "b9c4abddc51f17ff06a923730bbd1776fdd01178",
-    "sourceFingerprint": "304d8bae8c137351b8f2b54f1d259a0f1b44b51d5e5a0803d9afe4228ff34ece",
+    "generatedForCommit": "4b73f49fd316b3cea58ca776b08427d0aaa88edd",
+    "sourceFingerprint": "ca175f882ed8d1dc1d4f499901d2a5bb77c26dd8c6ac710eba5d8f9bdf15d0bb",
     "dirtyReason": "uncommitted changes in .serena/.gitignore, .serena/memories/memory_maintenance.md, .serena/project.yml (+2 more)"
   },
   "policy": {
@@ -54,7 +54,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-11-07T15:06:24.882498Z",
+  "generatedAt": "2026-11-07T16:49:43.483979Z",
   "toolRuns": [
     {
       "id": "repomix.basic",
