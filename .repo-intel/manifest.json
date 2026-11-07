@@ -37,12 +37,12 @@
     ]
   },
   "sourceState": {
-    "commit": "5f6b6cc53d20319add6ab04c52fa1f00c66d7d51",
+    "commit": "d7feee9ede21d7fd78e3d4d73d6ea60fbca6e44e",
     "branch": "feat/standalone-window",
     "dirty": true,
-    "generatedForCommit": "5f6b6cc53d20319add6ab04c52fa1f00c66d7d51",
-    "sourceFingerprint": "acf31af6e7d5e9c3052f42fd479284d9b4920ae4bbafd13b6ff0ddb420a64e2f",
-    "dirtyReason": "uncommitted changes in EverythingToolbar.App/Search/SearchSession.cs, EverythingToolbar.App/Search/SearchState.cs, EverythingToolbar.App/Search/SearchTabManager.cs (+49 more)"
+    "generatedForCommit": "d7feee9ede21d7fd78e3d4d73d6ea60fbca6e44e",
+    "sourceFingerprint": "c7b8cabd0726fc8f562d666ff383cf88950347d60e86c81c3caee956452084dd",
+    "dirtyReason": "uncommitted changes in .serena/.gitignore, .serena/memories/memory_maintenance.md, .serena/project.yml (+2 more)"
   },
   "policy": {
     "profile": "basic",
@@ -54,7 +54,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-11-06T18:02:26.635619Z",
+  "generatedAt": "2026-11-07T10:10:17.191001Z",
   "toolRuns": [
     {
       "id": "repomix.basic",
