@@ -95,6 +95,23 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void NamedSessionRoundTrip_PreservesGroupingPerTab()
+        {
+            var grouped = MakeTab("grouped");
+            grouped.GroupBy = SearchGroupBy.Extension;
+            var ordinary = MakeTab("ordinary");
+            var store = CreateStore();
+            store.Save("grouping", new SearchSessionSnapshot("grouping", new[] { grouped, ordinary }, 1));
+
+            var restored = CreateStore();
+            restored.Load();
+
+            var tabs = Assert.Single(restored.Sessions).Tabs;
+            Assert.Equal(SearchGroupBy.Extension, tabs[0].GroupBy);
+            Assert.Equal(SearchGroupBy.None, tabs[1].GroupBy);
+        }
+
+        [Fact]
         public void Save_SameNameDifferentCase_Replaces()
         {
             var store = CreateStore();
@@ -143,6 +160,22 @@ namespace EverythingToolbar.FuzzySearch.Tests
             store.Load();
 
             Assert.Empty(store.Sessions);
+        }
+
+        [Fact]
+        public void Load_LegacySessionWithoutGroupingDefaultsToNone()
+        {
+            File.WriteAllText(
+                _sessionsPath,
+                "{\"Version\":1,\"Sessions\":[{\"Name\":\"legacy\",\"ActiveIndex\":0,\"Tabs\":[{\"SearchTerm\":\"old query\"}]}]}"
+            );
+            var store = CreateStore();
+
+            store.Load();
+
+            var tab = Assert.Single(Assert.Single(store.Sessions).Tabs);
+            Assert.Equal("old query", tab.SearchTerm);
+            Assert.Equal(SearchGroupBy.None, tab.GroupBy);
         }
 
         [Fact]

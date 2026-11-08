@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text.Json;
 using EverythingToolbar.App.Helpers;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Core.Search;
 
 namespace EverythingToolbar.App.Search
 {
@@ -90,6 +91,7 @@ namespace EverythingToolbar.App.Search
                                 IsRegExEnabled = tabDto.IsRegExEnabled,
                                 IsHideResultOmissions = tabDto.IsHideResultOmissions,
                                 SecondarySorts = SearchTabStore.RestoreSecondarySorts(tabDto.SecondarySorts),
+                                GroupBy = SearchTabStore.NormalizeGroupBy(tabDto.GroupBy),
                             }
                         );
                     }
@@ -183,7 +185,8 @@ namespace EverythingToolbar.App.Search
                                     t.IsIgnoreWhitespace,
                                     t.IsRegExEnabled,
                                     t.IsHideResultOmissions,
-                                    SearchTabStore.CaptureSecondarySorts(t.SecondarySorts)
+                                    SearchTabStore.CaptureSecondarySorts(t.SecondarySorts),
+                                    SearchTabStore.NormalizeGroupBy(t.GroupBy)
                                 ))
                                 .ToList()
                         ))

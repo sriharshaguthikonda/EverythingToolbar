@@ -191,6 +191,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             state.IsIgnoreWhitespace = false;
             state.IsRegExEnabled = true;
             state.IsHideResultOmissions = true;
+            state.GroupBy = SearchGroupBy.Extension;
             state.SetSecondarySort(0, SortBy.Size, true);
             state.SetSecondarySort(1, SortBy.Path, false);
 
@@ -204,6 +205,8 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.Equal(SortBy.DateModified, captured.SortBy);
             Assert.True(captured.IsSortDescending);
             Assert.NotNull(captured.Options);
+            Assert.Equal(SearchGroupBy.Extension, captured.Options.GroupBy);
+            Assert.True(captured.Options.ApplyGrouping);
             Assert.Equal([SortBy.Size, SortBy.Path], captured.Options.SecondarySorts.Select(sort => sort.SortBy));
             Assert.Equal([true, false], captured.Options.SecondarySorts.Select(sort => sort.Descending));
 
@@ -225,6 +228,8 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.Equal(captured.Options.IsIgnoreWhitespace, reloadedOptions.IsIgnoreWhitespace);
             Assert.Equal(captured.Options.IsRegExEnabled, reloadedOptions.IsRegExEnabled);
             Assert.Equal(captured.Options.IsHideResultOmissions, reloadedOptions.IsHideResultOmissions);
+            Assert.Equal(captured.Options.GroupBy, reloadedOptions.GroupBy);
+            Assert.Equal(captured.Options.ApplyGrouping, reloadedOptions.ApplyGrouping);
             Assert.Equal(captured.Options.SecondarySorts.ToArray(), reloadedOptions.SecondarySorts.ToArray());
 
             var (restored, restoredFilters, restoredSettings) = CreateSearchState();
@@ -249,6 +254,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.False(restored.IsIgnoreWhitespace);
             Assert.True(restored.IsRegExEnabled);
             Assert.True(restored.IsHideResultOmissions);
+            Assert.Equal(SearchGroupBy.Extension, restored.GroupBy);
             var restoredSecondarySorts = restored.SecondarySorts!;
             Assert.Equal([SortBy.Size, SortBy.Path], restoredSecondarySorts.Select(sort => sort.SortBy));
             Assert.Equal([true, false], restoredSecondarySorts.Select(sort => sort.Descending));
@@ -425,6 +431,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
 
             var (state, _, _) = CreateSearchState();
             state.SetSecondarySort(0, SortBy.Size, true);
+            state.GroupBy = SearchGroupBy.Extension;
 
             bookmark.ApplyOptionsTo(state);
 
@@ -439,6 +446,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.True(state.IsRegExEnabled);
             Assert.False(state.IsHideResultOmissions);
             Assert.Null(state.SecondarySorts);
+            Assert.Equal(SearchGroupBy.Extension, state.GroupBy);
         }
 
         [Fact]

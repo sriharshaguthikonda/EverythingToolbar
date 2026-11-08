@@ -8,6 +8,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using EverythingToolbar.App;
+using EverythingToolbar.Controls;
+using EverythingToolbar.Core.Data;
 using Xunit;
 
 namespace EverythingToolbar.FuzzySearch.Tests
@@ -121,6 +123,97 @@ namespace EverythingToolbar.FuzzySearch.Tests
                         AssertWrapGeometry(list, mode);
                 }
             });
+        }
+
+        [Fact]
+        public void DetailsAndListViewsRenderVisibleHeadersOnlyAtGroupBoundaries()
+        {
+            RunSta(() =>
+            {
+                var detailsResources = new SearchResultsDataView();
+                var nameTemplate = (DataTemplate)detailsResources.Resources["NameCellTemplate"];
+                var rowStyle = (Style)detailsResources.Resources["ResultItemStyle"];
+                var results = new[]
+                {
+                    MakeResult(@"C:\alpha.txt", "txt", isGroupStart: true),
+                    MakeResult(@"C:\beta.txt", null, isGroupStart: false),
+                };
+
+                var details = new ListView
+                {
+                    ItemsSource = results,
+                    ItemContainerStyle = rowStyle,
+                    View = new GridView
+                    {
+                        Columns = { new GridViewColumn { CellTemplate = nameTemplate } },
+                    },
+                };
+                using (var host = new LayoutHost(details))
+                {
+                    Layout(details);
+                    AssertGroupHeader(details, 0, ".txt", Visibility.Visible);
+                    AssertGroupHeader(
+                        details,
+                        1,
+                        EverythingToolbar.Properties.Resources.SearchResultsGroupNoExtension,
+                        Visibility.Collapsed
+                    );
+                }
+
+                var listResources = LoadPresentation();
+                var list = new ListView
+                {
+                    ItemsSource = results,
+                    ItemTemplate = (DataTemplate)listResources["ListItemTemplate"],
+                };
+                using (var host = new LayoutHost(list))
+                {
+                    Layout(list);
+                    AssertGroupHeader(list, 0, ".txt", Visibility.Visible);
+                    AssertGroupHeader(
+                        list,
+                        1,
+                        EverythingToolbar.Properties.Resources.SearchResultsGroupNoExtension,
+                        Visibility.Collapsed
+                    );
+                }
+            });
+        }
+
+        private static SearchResult MakeResult(string path, string? extension, bool isGroupStart) =>
+            new(
+                path,
+                System.IO.Path.GetFileName(path),
+                System.IO.Path.GetDirectoryName(path) ?? "",
+                IsFile: true,
+                FileSize: 0,
+                default,
+                Extension: extension,
+                IsGroupStart: isGroupStart,
+                GroupHeader: extension
+            );
+
+        private static void AssertGroupHeader(ListView list, int index, string expectedText, Visibility expectedVisibility)
+        {
+            var container = list.ItemContainerGenerator.ContainerFromIndex(index);
+            Assert.NotNull(container);
+            var header = FindVisualChildren<TextBlock>(container!)
+                .Single(textBlock => textBlock.Name == "GroupHeaderText");
+            Assert.Equal(expectedText, header.Text);
+            Assert.Equal(expectedVisibility, header.Visibility);
+        }
+
+        private static System.Collections.Generic.IEnumerable<T> FindVisualChildren<T>(DependencyObject root)
+            where T : DependencyObject
+        {
+            if (root is T match)
+                yield return match;
+
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                foreach (var child in FindVisualChildren<T>(VisualTreeHelper.GetChild(root, i)))
+                    yield return child;
+            }
         }
 
         private static void ApplyTestPresentation(

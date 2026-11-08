@@ -870,4 +870,16 @@
   <data name="SettingsTypoRebuildIndex" xml:space="preserve">
     <value>Rebuild spelling index</value>
   </data>
+  <data name="SearchResultsGroupNoExtension" xml:space="preserve">
+    <value>No extension</value>
+  </data>
+  <data name="SearchGroupByNone" xml:space="preserve">
+    <value>Do not group</value>
+  </data>
+  <data name="SearchGroupByExtension" xml:space="preserve">
+    <value>Group by extension (non-collapsible)</value>
+  </data>
+  <data name="SearchGroupByMenuHeader" xml:space="preserve">
+    <value>Group by</value>
+  </data>
 </root>

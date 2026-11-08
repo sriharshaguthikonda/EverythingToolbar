@@ -415,6 +415,35 @@ namespace EverythingToolbar
             var clearItem = new MenuItem { Header = "Clear Additional Sorts" };
             clearItem.Click += OnClearSecondarySortsClick;
             SortByMenu.Items.Add(clearItem);
+
+            SortByMenu.Items.Add(new Separator());
+            var groupingMenu = new MenuItem { Header = Properties.Resources.SearchGroupByMenuHeader };
+            var requestedGrouping = _searchState.GroupBy;
+            var noGroupingItem = new MenuItem
+            {
+                Header = Properties.Resources.SearchGroupByNone,
+                IsCheckable = true,
+                IsChecked = requestedGrouping == SearchGroupBy.None,
+                Tag = SearchGroupBy.None,
+            };
+            noGroupingItem.Click += OnGroupByItemClick;
+            groupingMenu.Items.Add(noGroupingItem);
+
+            var extensionGroupingItem = new MenuItem
+            {
+                Header = Properties.Resources.SearchGroupByExtension,
+                IsCheckable = true,
+                // Keep a checked, disabled saved choice visible when the current backend, sort
+                // limit, or result view cannot apply it. The tooltip explains why it is inactive.
+                IsChecked = requestedGrouping == SearchGroupBy.Extension,
+                IsEnabled = _searchState.CanGroupByExtension,
+                ToolTip = _searchState.GroupingUnavailableReason,
+                Tag = SearchGroupBy.Extension,
+            };
+            ToolTipService.SetShowOnDisabled(extensionGroupingItem, true);
+            extensionGroupingItem.Click += OnGroupByItemClick;
+            groupingMenu.Items.Add(extensionGroupingItem);
+            SortByMenu.Items.Add(groupingMenu);
         }
 
         private void AddSecondarySortSection(
@@ -461,6 +490,17 @@ namespace EverythingToolbar
         private void OnClearSecondarySortsClick(object sender, RoutedEventArgs e)
         {
             _searchState.ClearSecondarySorts();
+        }
+
+        private void OnGroupByItemClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is not MenuItem { Tag: SearchGroupBy groupBy })
+                return;
+
+            if (groupBy == SearchGroupBy.Extension && !_searchState.CanGroupByExtension)
+                return;
+
+            _searchState.GroupBy = groupBy;
         }
 
         private void OnSortByItemClick(object sender, RoutedEventArgs e)

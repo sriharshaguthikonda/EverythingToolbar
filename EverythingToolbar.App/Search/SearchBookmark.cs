@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Core.Search;
 
 namespace EverythingToolbar.App.Search
 {
@@ -54,6 +55,12 @@ namespace EverythingToolbar.App.Search
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public bool? ApplySecondarySorts { get; }
 
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public SearchGroupBy? GroupBy { get; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? ApplyGrouping { get; }
+
         [JsonConstructor]
         public SearchBookmarkOptions(
             bool? isMatchCase = false,
@@ -67,7 +74,9 @@ namespace EverythingToolbar.App.Search
             bool? isRegExEnabled = false,
             bool? isHideResultOmissions = false,
             IReadOnlyList<SearchBookmarkSort>? secondarySorts = null,
-            bool? applySecondarySorts = null
+            bool? applySecondarySorts = null,
+            SearchGroupBy? groupBy = null,
+            bool? applyGrouping = null
         )
         {
             IsMatchCase = isMatchCase;
@@ -81,6 +90,8 @@ namespace EverythingToolbar.App.Search
             IsRegExEnabled = isRegExEnabled;
             IsHideResultOmissions = isHideResultOmissions;
             ApplySecondarySorts = applySecondarySorts;
+            GroupBy = groupBy;
+            ApplyGrouping = applyGrouping;
             SecondarySorts = Array.AsReadOnly(
                 (secondarySorts ?? Array.Empty<SearchBookmarkSort>())
                     .Where(sort => sort is not null)
@@ -103,7 +114,9 @@ namespace EverythingToolbar.App.Search
                 snapshot.IsRegExEnabled,
                 snapshot.IsHideResultOmissions,
                 snapshot.SecondarySorts?.Select(sort => new SearchBookmarkSort(sort.SortBy, sort.Descending)).ToArray(),
-                applySecondarySorts: true
+                applySecondarySorts: true,
+                groupBy: SearchTabStore.NormalizeGroupBy(snapshot.GroupBy),
+                applyGrouping: true
             );
 
         internal void ApplyTo(SearchState searchState)
@@ -137,6 +150,17 @@ namespace EverythingToolbar.App.Search
                     var sort = SecondarySorts[slot];
                     searchState.SetSecondarySort(slot, sort.SortBy, sort.Descending);
                 }
+            }
+
+            if (ApplyGrouping == true)
+            {
+                searchState.GroupBy = SearchTabStore.NormalizeGroupBy(GroupBy ?? SearchGroupBy.None);
+            }
+            else if (ApplyGrouping != false && GroupBy.HasValue)
+            {
+                // A pre-marker bookmark with no GroupBy property is legacy and leaves the
+                // current mode untouched. If the property is present, honor it safely.
+                searchState.GroupBy = SearchTabStore.NormalizeGroupBy(GroupBy.Value);
             }
         }
     }

@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using EverythingToolbar.Core.Data;
@@ -95,6 +96,126 @@ namespace EverythingToolbar.FuzzySearch.Tests
             {
                 Directory.Delete(testDir, recursive: true);
             }
+        }
+
+        [Fact]
+        public void Probe_ExtensionSortKeepsAsciiCaseVariantsTogetherAndReturnsRawKeys()
+        {
+            if (Environment.GetEnvironmentVariable("LIVE_EVERYTHING") is null)
+            {
+                _output.WriteLine("Skipped: set LIVE_EVERYTHING=1 with Everything 1.5 Beta running.");
+                return;
+            }
+
+            var tempRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()));
+            var testDir = Path.Combine(tempRoot, "etb-group-native-" + Guid.NewGuid().ToString("N"));
+            var fixtureFileNames = new[]
+            {
+                "probe-a.GroupProbe",
+                "probe-b.groupprobe",
+                "probe-other.OtherProbe",
+                "probe-no-extension",
+            };
+
+            try
+            {
+                Directory.CreateDirectory(testDir);
+                var fullTestDir = ValidateGeneratedFixtureDirectory(testDir, tempRoot);
+                foreach (var fileName in fixtureFileNames)
+                    File.WriteAllText(Path.Combine(fullTestDir, fileName), "generated");
+
+                var client = new EverythingPipeClient();
+                Assert.True(client.TryConnect(), "the intended Everything pipe must be reachable");
+                var query = new SearchQuery(
+                    "file: parent:\"" + testDir + "\"",
+                    SortBy.Extension,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                );
+
+                var count = client.QueryCountSync(query, 64, CancellationToken.None);
+                var indexingWait = Stopwatch.StartNew();
+                while (count < 4 && indexingWait.Elapsed < TimeSpan.FromSeconds(10))
+                {
+                    Thread.Sleep(100);
+                    count = client.QueryCountSync(query, 64, CancellationToken.None);
+                }
+
+                var rows = client.QueryRangeSync(query, 0, 64, CancellationToken.None);
+                Assert.Equal(4, count);
+                Assert.Equal(4, rows.Count);
+
+                var noExtension = Assert.Single(rows, row => row.FileName == "probe-no-extension");
+                Assert.True(string.IsNullOrEmpty(noExtension.Extension));
+
+                var caseVariants = rows
+                    .Select((row, index) => (row, index))
+                    .Where(pair =>
+                        string.Equals(pair.row.Extension, "GroupProbe", StringComparison.Ordinal)
+                        || string.Equals(pair.row.Extension, "groupprobe", StringComparison.Ordinal)
+                    )
+                    .ToArray();
+                Assert.Equal(2, caseVariants.Length);
+                Assert.Equal(1, caseVariants[1].index - caseVariants[0].index);
+
+                var otherIndex = Array.FindIndex(rows.ToArray(), row => row.Extension == "OtherProbe");
+                Assert.True(otherIndex > caseVariants[1].index);
+                _output.WriteLine(string.Join(" | ", rows.Select(row => $"{row.FileName} => [{row.Extension}]")));
+            }
+            finally
+            {
+                if (Directory.Exists(testDir))
+                {
+                    var fullTestDir = ValidateGeneratedFixtureDirectory(testDir, tempRoot);
+
+                    // QueryRangeSync is synchronous and has returned before fixture cleanup begins.
+                    foreach (var fileName in fixtureFileNames)
+                    {
+                        var fullFixturePath = Path.GetFullPath(Path.Combine(fullTestDir, fileName));
+                        if (
+                            !string.Equals(
+                                Path.GetDirectoryName(fullFixturePath),
+                                fullTestDir,
+                                StringComparison.OrdinalIgnoreCase
+                            )
+                            || !string.Equals(Path.GetFileName(fullFixturePath), fileName, StringComparison.Ordinal)
+                        )
+                            throw new InvalidOperationException("Refusing to delete an unverified grouping fixture file.");
+
+                        if (!File.Exists(fullFixturePath))
+                            continue;
+
+                        if ((File.GetAttributes(fullFixturePath) & FileAttributes.ReparsePoint) != 0)
+                            throw new InvalidOperationException("Refusing to delete a reparse-point grouping fixture.");
+
+                        File.Delete(fullFixturePath);
+                    }
+
+                    // Non-recursive deletion leaves any unexpected content untouched and fails visibly.
+                    Directory.Delete(fullTestDir, recursive: false);
+                }
+            }
+        }
+
+        private static string ValidateGeneratedFixtureDirectory(string path, string tempRoot)
+        {
+            var fullPath = Path.GetFullPath(path);
+            var directoryName = Path.GetFileName(fullPath);
+            const string prefix = "etb-group-native-";
+            if (
+                !string.Equals(Path.GetDirectoryName(fullPath), tempRoot, StringComparison.OrdinalIgnoreCase)
+                || !directoryName.StartsWith(prefix, StringComparison.Ordinal)
+                || !Guid.TryParseExact(directoryName[prefix.Length..], "N", out _)
+            )
+                throw new InvalidOperationException("Refusing to access an unverified grouping fixture path.");
+
+            if (Directory.Exists(fullPath) && (File.GetAttributes(fullPath) & FileAttributes.ReparsePoint) != 0)
+                throw new InvalidOperationException("Refusing to access a reparse-point grouping fixture directory.");
+
+            return fullPath;
         }
 
         private void Raw(string label, string searchText, bool withSort, bool fullRequests, int viewport = 256)

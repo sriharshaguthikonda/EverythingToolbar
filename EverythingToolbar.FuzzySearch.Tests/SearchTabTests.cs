@@ -304,6 +304,27 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void SaveThenLoad_PreservesGroupingPerTab()
+        {
+            var (state, filters, _) = CreateSearchState();
+            var manager = CreateManager(state, filters);
+            manager.Load();
+            state.GroupBy = SearchGroupBy.Extension;
+            manager.NewTab();
+            manager.Save();
+
+            var (restoredState, restoredFilters, _) = CreateSearchState();
+            var restored = CreateManager(restoredState, restoredFilters);
+            restored.Load();
+
+            Assert.Equal(SearchGroupBy.None, restoredState.GroupBy);
+            restored.SwitchTo(0);
+            Assert.Equal(SearchGroupBy.Extension, restoredState.GroupBy);
+            Assert.Equal(SearchGroupBy.Extension, restored.Tabs[0].GroupBy);
+            Assert.Equal(SearchGroupBy.None, restored.Tabs[1].GroupBy);
+        }
+
+        [Fact]
         public void Load_LegacyTabsWithoutSecondarySortsStillWorks()
         {
             File.WriteAllText(
@@ -318,6 +339,21 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.Equal("legacy", state.SearchTerm);
             Assert.True(state.IsMatchCase);
             Assert.Null(state.SecondarySorts);
+            Assert.Equal(SearchGroupBy.None, state.GroupBy);
+        }
+
+        [Fact]
+        public void Load_UnknownPersistedGroupingFallsBackToNone()
+        {
+            File.WriteAllText(
+                _tabsPath,
+                "{\"Version\":1,\"ActiveIndex\":0,\"Tabs\":[{\"SearchTerm\":\"legacy\",\"GroupBy\":999}]}"
+            );
+            var (state, filters, _) = CreateSearchState();
+
+            CreateManager(state, filters).Load();
+
+            Assert.Equal(SearchGroupBy.None, state.GroupBy);
         }
 
         [Fact]

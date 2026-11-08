@@ -1,15 +1,19 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using EverythingToolbar.App;
 using EverythingToolbar.App.Search;
 using EverythingToolbar.App.Services;
+using EverythingToolbar.Converters;
 using EverythingToolbar.Core.Data;
 using EverythingToolbar.Core.Platform;
 using EverythingToolbar.Core.Search;
 using EverythingToolbar.Core.Services;
 using EverythingToolbar.FuzzySearch.Tests.Support;
+using EverythingToolbar.FuzzySearch;
 using Xunit;
 
 namespace EverythingToolbar.FuzzySearch.Tests
@@ -23,10 +27,10 @@ namespace EverythingToolbar.FuzzySearch.Tests
             {
                 Results = new List<SearchResult>
                 {
-                    Result(@"C:\a.doc", ".doc"),
-                    Result(@"C:\b.txt", ".txt"),
-                    Result(@"C:\c.TXT", ".TXT"),
-                    Result(@"C:\d.zip", ".zip"),
+                    Result(@"C:\a.doc", "doc"),
+                    Result(@"C:\b.txt", "txt"),
+                    Result(@"C:\c.TXT", "TXT"),
+                    Result(@"C:\d.zip", "zip"),
                 },
             };
             var query = new SearchQuery(
@@ -47,7 +51,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.Equal(@"C:\c.TXT", page[0].FullPathAndFileName);
             Assert.False(page[0].IsGroupStart);
             Assert.True(page[1].IsGroupStart);
-            Assert.Equal(".zip", page[1].GroupHeader);
+            Assert.Equal("zip", page[1].GroupHeader);
             Assert.Equal(1, client.LastRangeStartIndex);
             Assert.Equal(3, client.LastRangePageSize);
         }
@@ -57,7 +61,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
         {
             var client = new FakeEverythingClient
             {
-                Results = new List<SearchResult> { Result(@"C:\README", null), Result(@"C:\a.txt", ".txt") },
+                Results = new List<SearchResult> { Result(@"C:\README", null), Result(@"C:\a.txt", "txt") },
             };
             var query = new SearchQuery(
                 "",
@@ -77,7 +81,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.True(page[0].IsGroupStart);
             Assert.Null(page[0].GroupHeader);
             Assert.True(page[1].IsGroupStart);
-            Assert.Equal(".txt", page[1].GroupHeader);
+            Assert.Equal("txt", page[1].GroupHeader);
         }
 
         [Fact]
@@ -85,7 +89,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
         {
             var client = new FakeEverythingClient
             {
-                Results = new List<SearchResult> { Result(@"C:\a.txt", ".txt"), Result(@"C:\b.txt", " .txt") },
+                Results = new List<SearchResult> { Result(@"C:\a.txt", "txt"), Result(@"C:\b.txt", " txt") },
             };
             var query = new SearchQuery(
                 "",
@@ -102,7 +106,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             var page = await provider.FetchRange(0, 2, isAsync: false, CancellationToken.None);
 
             Assert.True(page[1].IsGroupStart);
-            Assert.Equal(" .txt", page[1].GroupHeader);
+            Assert.Equal(" txt", page[1].GroupHeader);
         }
 
         [Fact]
@@ -139,7 +143,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
         {
             var client = new FakeEverythingClient
             {
-                Results = new List<SearchResult> { Result(@"C:\a.txt", ".txt"), Result(@"C:\b.zip", ".zip") },
+                Results = new List<SearchResult> { Result(@"C:\a.txt", "txt"), Result(@"C:\b.zip", "zip") },
             };
             var query = new SearchQuery(
                 "",
@@ -205,9 +209,29 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void GroupingIsUnavailableOutsideDetailsAndListAndReactivatesWhenReturning()
+        {
+            var client = new FakeEverythingClient { MaxSortCount = 3, SupportsExtensionGrouping = true };
+            var (state, _, settings) = CreateSearchState(client);
+            state.GroupBy = SearchGroupBy.Extension;
+
+            settings.ResultViewMode = SearchResultsViewMode.SmallIcons.ToString();
+
+            Assert.Equal(SearchGroupBy.Extension, state.GroupBy);
+            Assert.Equal(SearchGroupBy.None, state.BuildSearchQuery().GroupBy);
+            Assert.False(state.CanGroupByExtension);
+            Assert.Contains("Details and List", state.GroupingUnavailableReason);
+
+            settings.ResultViewMode = SearchResultsViewMode.Details.ToString();
+
+            Assert.Equal(SearchGroupBy.Extension, state.BuildSearchQuery().GroupBy);
+            Assert.True(state.CanGroupByExtension);
+        }
+
+        [Fact]
         public async Task AlreadyCancelledGroupedFetchDoesNotQueryOrMaterializeResults()
         {
-            var client = new FakeEverythingClient { Results = new List<SearchResult> { Result(@"C:\a.txt", ".txt") } };
+            var client = new FakeEverythingClient { Results = new List<SearchResult> { Result(@"C:\a.txt", "txt") } };
             var materialized = false;
             var query = new SearchQuery(
                 "",
@@ -228,6 +252,79 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.Empty(page);
             Assert.Equal(0, client.RangeQueries);
             Assert.False(materialized);
+        }
+
+        [Fact]
+        public async Task TurningGroupingOffDoesNotFetchPredecessorOrDecorateRows()
+        {
+            var client = new FakeEverythingClient
+            {
+                Results = new List<SearchResult> { Result(@"C:\a.txt", "txt"), Result(@"C:\b.zip", "zip") },
+            };
+            var query = new SearchQuery("", SortBy.Name, false, false, false, false, false);
+            var provider = new EverythingItemsProvider(client, query);
+
+            var page = await provider.FetchRange(1, 1, isAsync: false, CancellationToken.None);
+
+            Assert.Single(page);
+            Assert.False(page[0].IsGroupStart);
+            Assert.Null(page[0].GroupHeader);
+            Assert.Equal(1, client.LastRangeStartIndex);
+            Assert.Equal(1, client.LastRangePageSize);
+        }
+
+        [Fact]
+        public void GroupHeaderConverterDisplaysDotAndLocalizedEmptyExtensionLabel()
+        {
+            var converter = new SearchExtensionGroupHeaderConverter();
+
+            Assert.Equal(".txt", converter.Convert("txt", typeof(string), null, CultureInfo.InvariantCulture));
+            Assert.Equal(".txt", converter.Convert(".txt", typeof(string), null, CultureInfo.InvariantCulture));
+            Assert.Equal(
+                EverythingToolbar.Properties.Resources.SearchResultsGroupNoExtension,
+                converter.Convert(null, typeof(string), null, CultureInfo.InvariantCulture)
+            );
+        }
+
+        [Fact]
+        public void ViewModeSwitchRefreshesEffectiveOrderingOnceAndClearsIndexSelection()
+        {
+            var client = new FakeEverythingClient
+            {
+                PathCorpus = new[] { @"C:\alpha\pick-a.txt", @"C:\beta\pick-b.zip" },
+            };
+            var (state, _, settings) = CreateSearchState(client);
+            state.SearchTerm = "pick";
+            state.GroupBy = SearchGroupBy.Extension;
+            var vocabulary = new TokenVocabulary();
+            var candidates = new SymSpellCandidateProvider(vocabulary);
+            using var refresher = new VocabularyRefresher(
+                client,
+                vocabulary,
+                candidates,
+                settings,
+                Path.Combine(Path.GetTempPath(), "etb-group-view-" + Guid.NewGuid().ToString("N"))
+            );
+            var typoClient = new TypoFallbackClient(client, new FallbackQueryPlanner(), settings);
+            using var session = new SearchSession(state, client, settings, refresher, typoClient);
+
+            session.Start();
+            Assert.Equal(SearchGroupBy.Extension, client.LastQuery!.GroupBy);
+            Assert.Equal(1, client.CorpusCountQueries);
+
+            session.SelectedIndex = 1;
+            ResultViewModeSettings.SetMode(settings, SearchResultsViewMode.SmallIcons);
+
+            Assert.Equal(SearchGroupBy.None, client.LastQuery!.GroupBy);
+            Assert.Equal(-1, session.SelectedIndex);
+            Assert.Equal(2, client.CorpusCountQueries);
+
+            session.SelectedIndex = 1;
+            ResultViewModeSettings.SetMode(settings, SearchResultsViewMode.List);
+
+            Assert.Equal(SearchGroupBy.Extension, client.LastQuery!.GroupBy);
+            Assert.Equal(-1, session.SelectedIndex);
+            Assert.Equal(3, client.CorpusCountQueries);
         }
 
         private static SearchResult Result(string fullPath, string? extension) =>

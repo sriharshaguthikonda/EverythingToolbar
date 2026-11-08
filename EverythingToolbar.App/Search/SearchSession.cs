@@ -190,7 +190,11 @@ namespace EverythingToolbar.App.Search
                 return;
             }
 
-            _lastQuery = _searchState.BuildSearchQuery();
+            var nextQuery = _searchState.BuildSearchQuery();
+            if (_collection is not null && !HasSameOrdering(_lastQuery, nextQuery))
+                ClearSelection();
+
+            _lastQuery = nextQuery;
             var newProvider = new EverythingItemsProvider(
                 _everythingClient,
                 _lastQuery,
@@ -210,6 +214,32 @@ namespace EverythingToolbar.App.Search
             }
 
             OnPropertyChanged(nameof(Results));
+        }
+
+        private static bool HasSameOrdering(SearchQuery first, SearchQuery second) =>
+            first.SortBy == second.SortBy
+            && first.SortDescending == second.SortDescending
+            && first.GroupBy == second.GroupBy
+            && HaveSameSecondarySorts(first.SecondarySorts, second.SecondarySorts);
+
+        private static bool HaveSameSecondarySorts(
+            System.Collections.Generic.IReadOnlyList<(SortBy SortBy, bool Descending)>? first,
+            System.Collections.Generic.IReadOnlyList<(SortBy SortBy, bool Descending)>? second
+        )
+        {
+            if (first is null || second is null)
+                return first is null && second is null;
+
+            if (first.Count != second.Count)
+                return false;
+
+            for (var index = 0; index < first.Count; index++)
+            {
+                if (first[index] != second[index])
+                    return false;
+            }
+
+            return true;
         }
 
         private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -241,7 +271,26 @@ namespace EverythingToolbar.App.Search
                 OnPropertyChanged(nameof(IsBusy));
         }
 
-        private void OnSearchStateChanged(object? sender, PropertyChangedEventArgs e) => Rebuild();
+        private void OnSearchStateChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            // These dependent properties only describe grouping availability for menu/tool-tip
+            // presentation. EffectiveGroupBy remains query-affecting; skip only its duplicate
+            // notification when an earlier input notification already rebuilt the same query.
+            if (
+                e.PropertyName is nameof(SearchState.CanGroupByExtension)
+                    or nameof(SearchState.GroupingUnavailableReason)
+            )
+                return;
+
+            if (
+                e.PropertyName == nameof(SearchState.EffectiveGroupBy)
+                && _collection is not null
+                && _searchState.BuildSearchQuery() == _lastQuery
+            )
+                return;
+
+            Rebuild();
+        }
 
         private void ReleaseCollection()
         {

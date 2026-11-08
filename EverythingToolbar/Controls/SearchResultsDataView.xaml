@@ -72,20 +72,36 @@
         </Style.Triggers>
       </Style>
       <DataTemplate x:Key="NameCellTemplate">
-        <StackPanel Orientation="Horizontal">
-          <Image
-            Width="16"
-            Height="16"
-            VerticalAlignment="Center"
-            b:ResultIcon.Result="{Binding Mode=OneTime}" />
+        <StackPanel>
           <TextBlock
-            Margin="6 0 0 0"
-            VerticalAlignment="Center"
-            h:HighlightedText.Source="{Binding HighlightedFileName, Mode=OneTime}"
-            Foreground="{DynamicResource SearchResultFileName}"
+            x:Name="GroupHeaderText"
+            FontSize="11"
+            FontWeight="SemiBold"
+            Foreground="{DynamicResource SearchResultPath}"
+            Text="{Binding GroupHeader, Converter={StaticResource ExtensionGroupHeaderConverter}}"
             TextTrimming="CharacterEllipsis"
-            ToolTip="{Binding FileName, Mode=OneTime}" />
+            ToolTip="{Binding GroupHeader}"
+            Visibility="Collapsed" />
+          <StackPanel Orientation="Horizontal">
+            <Image
+              Width="16"
+              Height="16"
+              VerticalAlignment="Center"
+              b:ResultIcon.Result="{Binding Mode=OneTime}" />
+            <TextBlock
+              Margin="6 0 0 0"
+              VerticalAlignment="Center"
+              h:HighlightedText.Source="{Binding HighlightedFileName, Mode=OneTime}"
+              Foreground="{DynamicResource SearchResultFileName}"
+              TextTrimming="CharacterEllipsis"
+              ToolTip="{Binding FileName, Mode=OneTime}" />
+          </StackPanel>
         </StackPanel>
+        <DataTemplate.Triggers>
+          <DataTrigger Binding="{Binding IsGroupStart}" Value="True">
+            <Setter TargetName="GroupHeaderText" Property="Visibility" Value="Visible" />
+          </DataTrigger>
+        </DataTemplate.Triggers>
       </DataTemplate>
       <DataTemplate x:Key="PathCellTemplate">
         <TextBlock

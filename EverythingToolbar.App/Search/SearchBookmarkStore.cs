@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using EverythingToolbar.App.Helpers;
 using EverythingToolbar.Core.Data;
+using EverythingToolbar.Core.Search;
 
 namespace EverythingToolbar.App.Search
 {
@@ -245,6 +246,8 @@ namespace EverythingToolbar.App.Search
                 && options.IsRegExEnabled == persistedOptions.IsRegExEnabled
                 && options.IsHideResultOmissions == persistedOptions.IsHideResultOmissions
                 && options.ApplySecondarySorts == persistedOptions.ApplySecondarySorts
+                && options.GroupBy == persistedOptions.GroupBy
+                && options.ApplyGrouping == persistedOptions.ApplyGrouping
                 && options.SecondarySorts.SequenceEqual(persistedOptions.SecondarySorts);
         }
 
@@ -537,6 +540,8 @@ namespace EverythingToolbar.App.Search
                         "IsHideResultOmissions",
                         "SecondarySorts",
                         "ApplySecondarySorts",
+                        "GroupBy",
+                        "ApplyGrouping",
                     };
                     if (
                         !HasOnlyKnownProperties(
@@ -589,6 +594,30 @@ namespace EverythingToolbar.App.Search
                                 return false;
                             }
                         }
+                    }
+
+                    if (
+                        options.TryGetProperty("GroupBy", out var groupBy)
+                        && groupBy.ValueKind != JsonValueKind.Null
+                        && (
+                            groupBy.ValueKind != JsonValueKind.Number
+                            || !groupBy.TryGetInt32(out var groupByValue)
+                            || !Enum.IsDefined((SearchGroupBy)groupByValue)
+                        )
+                    )
+                    {
+                        error = $"Existing bookmark '{name.GetString()}' has an unsupported grouping mode.";
+                        return false;
+                    }
+
+                    if (
+                        options.TryGetProperty("ApplyGrouping", out var applyGrouping)
+                        && applyGrouping.ValueKind != JsonValueKind.Null
+                        && applyGrouping.ValueKind is not JsonValueKind.True and not JsonValueKind.False
+                    )
+                    {
+                        error = $"Existing bookmark '{name.GetString()}' has an invalid grouping marker.";
+                        return false;
                     }
                 }
             }

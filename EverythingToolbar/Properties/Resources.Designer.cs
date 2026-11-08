@@ -2317,5 +2317,41 @@ namespace EverythingToolbar.Properties {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to No extension.
+        /// </summary>
+        public static string SearchResultsGroupNoExtension {
+            get {
+                return ResourceManager.GetString("SearchResultsGroupNoExtension", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Do not group.
+        /// </summary>
+        public static string SearchGroupByNone {
+            get {
+                return ResourceManager.GetString("SearchGroupByNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Group by extension (non-collapsible).
+        /// </summary>
+        public static string SearchGroupByExtension {
+            get {
+                return ResourceManager.GetString("SearchGroupByExtension", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Group by.
+        /// </summary>
+        public static string SearchGroupByMenuHeader {
+            get {
+                return ResourceManager.GetString("SearchGroupByMenuHeader", resourceCulture);
+            }
+        }
+
     }
 }

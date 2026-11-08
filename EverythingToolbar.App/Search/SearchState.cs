@@ -112,7 +112,7 @@ namespace EverythingToolbar.App.Search
 
         private SearchGroupBy _groupBy;
 
-        /// <summary>The requested per-tab grouping mode, retained even if the current backend cannot apply it.</summary>
+        /// <summary>The requested per-tab grouping mode, retained while the backend or view cannot apply it.</summary>
         public SearchGroupBy GroupBy
         {
             get => _groupBy;
@@ -127,7 +127,7 @@ namespace EverythingToolbar.App.Search
             }
         }
 
-        /// <summary>The mode actually sent to the backend after capability and sort-limit checks.</summary>
+        /// <summary>The mode actually sent to the backend after capability, sort-limit, and view checks.</summary>
         public SearchGroupBy EffectiveGroupBy => GetGroupingSortPlan(GroupBy).EffectiveGroupBy;
 
         public bool CanGroupByExtension =>
@@ -143,6 +143,7 @@ namespace EverythingToolbar.App.Search
         private IReadOnlyList<(SortBy SortBy, bool Descending)>? _groupingPlanCacheSecondarySorts;
         private int _groupingPlanCacheMaxSortCount;
         private bool _groupingPlanCacheSupportsExtensionGrouping;
+        private SearchResultsViewMode _groupingPlanCacheViewMode;
         private GroupingSortPlan _groupingPlanCache;
 
         private readonly record struct GroupingSortPlan(
@@ -426,6 +427,7 @@ namespace EverythingToolbar.App.Search
             var userDescending = EffectiveIsSortDescending;
             var maximumSortCount = _everythingClient.MaxSortCount;
             var supportsExtensionGrouping = _everythingClient.SupportsExtensionGrouping;
+            var viewMode = ResultViewModeSettings.GetMode(_settings);
             if (
                 _groupingPlanCacheValid
                 && _groupingPlanCacheMode == mode
@@ -434,6 +436,7 @@ namespace EverythingToolbar.App.Search
                 && ReferenceEquals(_groupingPlanCacheSecondarySorts, _secondarySorts)
                 && _groupingPlanCacheMaxSortCount == maximumSortCount
                 && _groupingPlanCacheSupportsExtensionGrouping == supportsExtensionGrouping
+                && _groupingPlanCacheViewMode == viewMode
             )
             {
                 return _groupingPlanCache;
@@ -454,6 +457,18 @@ namespace EverythingToolbar.App.Search
                         _secondarySorts,
                         SearchGroupBy.None,
                         "The saved grouping mode is not supported."
+                    );
+                    goto CachePlan;
+                }
+
+                if (viewMode is not (SearchResultsViewMode.Details or SearchResultsViewMode.List))
+                {
+                    plan = new GroupingSortPlan(
+                        userSortBy,
+                        userDescending,
+                        _secondarySorts,
+                        SearchGroupBy.None,
+                        "Extension grouping is available only in Details and List views."
                     );
                     goto CachePlan;
                 }
@@ -511,6 +526,7 @@ namespace EverythingToolbar.App.Search
             _groupingPlanCacheSecondarySorts = _secondarySorts;
             _groupingPlanCacheMaxSortCount = maximumSortCount;
             _groupingPlanCacheSupportsExtensionGrouping = supportsExtensionGrouping;
+            _groupingPlanCacheViewMode = viewMode;
             _groupingPlanCache = plan;
             _groupingPlanCacheValid = true;
             return plan;
@@ -668,6 +684,12 @@ namespace EverythingToolbar.App.Search
                     break;
                 case nameof(ISettings.IsSortDescending):
                     OnPropertyChanged(nameof(IsSortDescending));
+                    OnPropertyChanged(nameof(EffectiveGroupBy));
+                    OnPropertyChanged(nameof(CanGroupByExtension));
+                    OnPropertyChanged(nameof(GroupingUnavailableReason));
+                    break;
+                case nameof(ISettings.ResultViewMode):
+                case nameof(ISettings.IsThumbnailsView):
                     OnPropertyChanged(nameof(EffectiveGroupBy));
                     OnPropertyChanged(nameof(CanGroupByExtension));
                     OnPropertyChanged(nameof(GroupingUnavailableReason));
