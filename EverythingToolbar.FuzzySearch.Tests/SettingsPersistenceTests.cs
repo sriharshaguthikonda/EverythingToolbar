@@ -58,6 +58,23 @@ namespace EverythingToolbar.FuzzySearch.Tests
             Assert.False(settings.IsExpandedWindowMaximized);
         }
 
+        [Fact]
+        public void LastAdvancedSearchFormState_PersistsAcrossSettingsReloads()
+        {
+            const string state =
+                "{\"Version\":1,\"Filename\":\"annual report\",\"PathContains\":\"archive\","
+                + "\"Extension\":\"pdf\",\"SizeMin\":\"2.5\",\"SizeMinUnitIndex\":2,"
+                + "\"SizeMax\":\"10\",\"SizeMaxUnitIndex\":1,\"DateModifiedFrom\":\"2024-01-05T00:00:00\","
+                + "\"DateModifiedTo\":null,\"DateCreatedFrom\":null,\"DateCreatedTo\":null,\"Attributes\":\"h\"}";
+
+            var settings = Load();
+            settings.LastAdvancedSearchFormState = state;
+
+            var reloaded = Load();
+
+            Assert.Equal(state, reloaded.LastAdvancedSearchFormState);
+        }
+
         [Theory]
         [InlineData(1)]
         [InlineData(2)]

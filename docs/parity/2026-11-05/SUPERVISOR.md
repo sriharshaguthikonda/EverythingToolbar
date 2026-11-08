@@ -158,3 +158,7 @@ The project targets .NET 8; WindowsDesktop 8.0.31 is installed, but the event re
 ### Extension grouping foundation — 2026-11-07
 
 The internal grouping query mode adds an extension-first sort only when the active backend exposes extension metadata and can retain the complete requested sort chain. Unknown modes and unsupported capabilities fall back without changing the requested sort. Page fetches include the previous row so boundaries do not restart at every page; cancellation and cached first-page handling have dedicated coverage. A regression reproduced and then fixed stale capability-plan caching. Nine focused tests and the full managed Release suite (665 tests) passed. Native extension collation/text, interactive labels, persistence beyond in-memory tabs, and GUI behavior remain unverified or unfinished; there is no user-facing grouping control in this checkpoint.
+
+### Advanced Search drafts — 2026-11-08
+
+The Advanced Search dialog now saves its visible draft in the existing settings store and restores it on reopen, including raw size text, units and dates. Cancel closes without executing a search and retains the draft. Malformed, unknown-version or invalid-unit saved values are left intact until a user edits or clears the form. A WPF Cancel/reopen regression, invalid-state cases and settings reload coverage pass; the full managed Release suite passed 671/671. No interactive installed-app acceptance is claimed.

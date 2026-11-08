@@ -1,3 +1,6 @@
+using System;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -13,14 +16,26 @@ namespace EverythingToolbar.App
     /// </summary>
     public partial class AdvancedSearchDialog : Window
     {
-        private readonly SearchState _searchState;
-        private bool _initialized;
+        private const int CurrentFormStateVersion = 1;
+        private const int SizeUnitCount = 4;
+        private static readonly JsonSerializerOptions FormStateJsonOptions = new()
+        {
+            UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        };
 
-        public AdvancedSearchDialog(SearchState searchState)
+        private readonly SearchState _searchState;
+        private readonly ISettings _settings;
+        private bool _initialized;
+        private bool _draftChanged;
+
+        public AdvancedSearchDialog(SearchState searchState, ISettings settings)
         {
             InitializeComponent();
             _searchState = searchState;
+            _settings = settings;
+            RestoreFormState();
             _initialized = true;
+            Closed += OnDialogClosed;
             UpdateSearchEnabled();
         }
 
@@ -43,15 +58,27 @@ namespace EverythingToolbar.App
 
         private void OnFieldTextChanged(object sender, TextChangedEventArgs e)
         {
+            MarkDraftChanged();
             UpdateSearchEnabled();
         }
 
         private void OnFieldDateChanged(object? sender, SelectionChangedEventArgs e)
         {
+            MarkDraftChanged();
             UpdateSearchEnabled();
         }
 
-        private void OnSizeUnitChanged(object sender, SelectionChangedEventArgs e) => UpdateSearchEnabled();
+        private void OnSizeUnitChanged(object sender, SelectionChangedEventArgs e)
+        {
+            MarkDraftChanged();
+            UpdateSearchEnabled();
+        }
+
+        private void MarkDraftChanged()
+        {
+            if (_initialized)
+                _draftChanged = true;
+        }
 
         private void UpdateSearchEnabled()
         {
@@ -87,6 +114,9 @@ namespace EverythingToolbar.App
 
         private void OnClearClick(object sender, RoutedEventArgs e)
         {
+            // Clear is an explicit user action, including when the fields are already empty.
+            // This lets the user replace an unsupported or malformed saved draft with a clean one.
+            MarkDraftChanged();
             FilenameBox.Text = "";
             PathBox.Text = "";
             ExtensionBox.Text = "";
@@ -101,6 +131,99 @@ namespace EverythingToolbar.App
             DateCreatedToPicker.SelectedDate = null;
 
             UpdateSearchEnabled();
+        }
+
+        private void RestoreFormState()
+        {
+            var serialized = _settings.LastAdvancedSearchFormState;
+            if (string.IsNullOrWhiteSpace(serialized))
+                return;
+
+            PersistedFormState? state;
+            try
+            {
+                state = JsonSerializer.Deserialize<PersistedFormState>(serialized, FormStateJsonOptions);
+            }
+            catch (JsonException)
+            {
+                // Leave the stored value alone. A later user edit can replace it deliberately.
+                return;
+            }
+            catch (NotSupportedException)
+            {
+                // Leave the stored value alone. A later user edit can replace it deliberately.
+                return;
+            }
+
+            if (
+                state is null
+                || state.Version != CurrentFormStateVersion
+                || !IsValidUnitIndex(state.SizeMinUnitIndex)
+                || !IsValidUnitIndex(state.SizeMaxUnitIndex)
+            )
+            {
+                // Unsupported versions, unknown members, and invalid units are preserved until
+                // the user edits or clears the form.
+                return;
+            }
+
+            FilenameBox.Text = state.Filename ?? "";
+            PathBox.Text = state.PathContains ?? "";
+            ExtensionBox.Text = state.Extension ?? "";
+            SizeMinBox.Text = state.SizeMin ?? "";
+            SizeMaxBox.Text = state.SizeMax ?? "";
+            SizeMinUnit.SelectedIndex = state.SizeMinUnitIndex;
+            SizeMaxUnit.SelectedIndex = state.SizeMaxUnitIndex;
+            DateModifiedFromPicker.SelectedDate = state.DateModifiedFrom;
+            DateModifiedToPicker.SelectedDate = state.DateModifiedTo;
+            DateCreatedFromPicker.SelectedDate = state.DateCreatedFrom;
+            DateCreatedToPicker.SelectedDate = state.DateCreatedTo;
+            AttributesBox.Text = state.Attributes ?? "";
+        }
+
+        private void OnDialogClosed(object? sender, EventArgs e)
+        {
+            if (_draftChanged)
+            {
+                _settings.LastAdvancedSearchFormState = JsonSerializer.Serialize(
+                    new PersistedFormState
+                    {
+                        Version = CurrentFormStateVersion,
+                        Filename = FilenameBox.Text,
+                        PathContains = PathBox.Text,
+                        Extension = ExtensionBox.Text,
+                        SizeMin = SizeMinBox.Text,
+                        SizeMinUnitIndex = SizeMinUnit.SelectedIndex,
+                        SizeMax = SizeMaxBox.Text,
+                        SizeMaxUnitIndex = SizeMaxUnit.SelectedIndex,
+                        DateModifiedFrom = DateModifiedFromPicker.SelectedDate,
+                        DateModifiedTo = DateModifiedToPicker.SelectedDate,
+                        DateCreatedFrom = DateCreatedFromPicker.SelectedDate,
+                        DateCreatedTo = DateCreatedToPicker.SelectedDate,
+                        Attributes = AttributesBox.Text,
+                    },
+                    FormStateJsonOptions
+                );
+            }
+        }
+
+        private static bool IsValidUnitIndex(int index) => index >= 0 && index < SizeUnitCount;
+
+        private sealed class PersistedFormState
+        {
+            public int Version { get; init; }
+            public string? Filename { get; init; }
+            public string? PathContains { get; init; }
+            public string? Extension { get; init; }
+            public string? SizeMin { get; init; }
+            public int SizeMinUnitIndex { get; init; }
+            public string? SizeMax { get; init; }
+            public int SizeMaxUnitIndex { get; init; }
+            public DateTime? DateModifiedFrom { get; init; }
+            public DateTime? DateModifiedTo { get; init; }
+            public DateTime? DateCreatedFrom { get; init; }
+            public DateTime? DateCreatedTo { get; init; }
+            public string? Attributes { get; init; }
         }
 
         private static string? NullIfEmpty(string text)

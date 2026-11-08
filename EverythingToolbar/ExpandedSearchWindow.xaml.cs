@@ -536,7 +536,7 @@ namespace EverythingToolbar
 
         private void ShowAdvancedSearch()
         {
-            var dialog = new App.AdvancedSearchDialog(_searchState) { Owner = Window.GetWindow(this) };
+            var dialog = new App.AdvancedSearchDialog(_searchState, _settings) { Owner = Window.GetWindow(this) };
             dialog.ShowDialog();
             FocusSearchBox();
         }

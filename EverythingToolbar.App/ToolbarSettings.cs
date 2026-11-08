@@ -242,6 +242,9 @@ namespace EverythingToolbar.App
 
         [Option(DefaultValue = false)]
         bool IsExpandedWindowMaximized { get; set; }
+
+        [Option(DefaultValue = "")]
+        string LastAdvancedSearchFormState { get; set; }
     }
 
     public enum SearchResultsViewMode
