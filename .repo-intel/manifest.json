@@ -11,6 +11,7 @@
       ".editorconfig",
       ".github",
       ".gitignore",
+      "AGENTS.md",
       "CONTRIBUTING.md",
       "Directory.Build.props",
       "Directory.Packages.props",
@@ -37,11 +38,11 @@
     ]
   },
   "sourceState": {
-    "commit": "4b73f49fd316b3cea58ca776b08427d0aaa88edd",
+    "commit": "3d2ca3d41cd0a2587538264f14a011f8f31ce588",
     "branch": "feat/standalone-window",
     "dirty": true,
-    "generatedForCommit": "4b73f49fd316b3cea58ca776b08427d0aaa88edd",
-    "sourceFingerprint": "ca175f882ed8d1dc1d4f499901d2a5bb77c26dd8c6ac710eba5d8f9bdf15d0bb",
+    "generatedForCommit": "3d2ca3d41cd0a2587538264f14a011f8f31ce588",
+    "sourceFingerprint": "6bc2eab60cbabaa9975bf33bb705b82a3f6aec809ff92dc18aac9095f2c8fe07",
     "dirtyReason": "uncommitted changes in .serena/.gitignore, .serena/memories/memory_maintenance.md, .serena/project.yml (+2 more)"
   },
   "policy": {
@@ -54,7 +55,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-11-07T16:49:43.483979Z",
+  "generatedAt": "2026-11-08T07:28:42.704248Z",
   "toolRuns": [
     {
       "id": "repomix.basic",
