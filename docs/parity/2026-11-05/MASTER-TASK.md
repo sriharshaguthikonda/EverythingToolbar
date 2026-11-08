@@ -23,7 +23,7 @@ into a **near-complete native Windows frontend for voidtools Everything 1.5 Beta
 5. **Keep implementing until all feasible feature gaps are addressed.**
 6. **Preserve existing local code, settings, indexed data and user files.**
 7. **Never create a second filesystem index.**
-8. **Do not push, merge, install or uninstall without owner approval.**
+8. **Push each commit to the existing origin after the required private-data review. Install tested builds as directed in the repository AGENTS.md. Obtain owner approval before merging or uninstalling.**
 
 Continue through multiple implementation phases during this execution. Preserve checkpoints so future sessions can resume precisely.
 
