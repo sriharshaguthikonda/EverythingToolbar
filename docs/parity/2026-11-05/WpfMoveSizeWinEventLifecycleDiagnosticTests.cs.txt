@@ -1,0 +1,369 @@
+using System;
+using System.Collections;
+using System.ComponentModel;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Threading;
+using EverythingToolbar.FuzzySearch.Tests.Support;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace EverythingToolbar.FuzzySearch.Tests;
+
+/// <summary>
+/// Opt-in diagnostic for the WPF TextStore move/size callback and HWND teardown.
+/// The callback is invoked by reflection in this test process; no global WinEvent is sent.
+/// </summary>
+[Collection("WPF window scopes")]
+public sealed class WpfMoveSizeWinEventLifecycleDiagnosticTests
+{
+    private const string OptInVariable = "ETB_RUN_WIN32_1400_DIAGNOSTIC";
+    private const int EventSystemMoveSizeEnd = 0x000B;
+    private const int InvalidWindowHandle = 1400;
+    private const BindingFlags InstanceFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+    private const BindingFlags StaticFlags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+
+    private readonly ITestOutputHelper _output;
+
+    public WpfMoveSizeWinEventLifecycleDiagnosticTests(ITestOutputHelper output)
+    {
+        _output = output;
+    }
+
+    [Win32LifecycleDiagnosticFact]
+    public void ClosedTextBoxWindowDoesNotLeaveInvalidTextStoreForMoveSizeCallback()
+    {
+        var observation = new LifecycleObservation();
+        WpfTestHost.Run(() => RunDiagnostic(observation), TimeSpan.FromSeconds(25));
+
+        _output.WriteLine(observation.ToString());
+
+        Assert.True(observation.ProbeWindowCreated, observation.ToString());
+        Assert.True(observation.TextStoreSeen, observation.ToString());
+        Assert.True(observation.CallbackInvoked, observation.ToString());
+        Assert.True(observation.CapturedException is null, observation.ToString());
+        Assert.DoesNotContain(
+            observation.SourceHandlesAfterClose,
+            handle => handle.Handle != IntPtr.Zero && !handle.IsWindow
+        );
+    }
+
+    private static void RunDiagnostic(LifecycleObservation observation)
+    {
+        var application = Application.Current
+            ?? throw new InvalidOperationException("WpfTestHost did not initialize Application.Current.");
+        var dispatcher = application.Dispatcher;
+        Exception? dispatcherException = null;
+        var windows = new System.Collections.Generic.List<Window>();
+        observation.RuntimeDescription =
+            $"{RuntimeInformation.FrameworkDescription}; Windows {Environment.OSVersion}; "
+                + $"PresentationFramework {typeof(TextBox).Assembly.GetName().Version}.";
+
+        DispatcherUnhandledExceptionEventHandler dispatcherExceptionHandler = (_, eventArgs) =>
+        {
+            dispatcherException ??= eventArgs.Exception;
+            eventArgs.Handled = true;
+        };
+        application.DispatcherUnhandledException += dispatcherExceptionHandler;
+
+        var probeWindow = new Window
+        {
+            Width = 80,
+            Height = 40,
+            Left = -20000,
+            Top = -20000,
+            Opacity = 0,
+            ShowActivated = false,
+            ShowInTaskbar = false,
+            WindowStartupLocation = WindowStartupLocation.Manual,
+            Content = new Border(),
+        };
+        windows.Add(probeWindow);
+
+        try
+        {
+            probeWindow.Show();
+            probeWindow.UpdateLayout();
+            PumpDispatcher(dispatcher);
+            var probeHandle = new WindowInteropHelper(probeWindow).Handle;
+            if (probeHandle == IntPtr.Zero)
+                throw new InvalidOperationException("The offscreen probe window did not create an HWND.");
+
+            observation.ProbeWindowCreated = true;
+            observation.ProbeHandle = probeHandle;
+
+            for (var cycle = 0; cycle < 4; cycle++)
+            {
+                var textBox = new TextBox
+                {
+                    Width = 240,
+                    Height = 32,
+                    IsTabStop = true,
+                    Text = "WPF text input lifecycle diagnostic",
+                };
+                var subjectWindow = new Window
+                {
+                    Width = 320,
+                    Height = 100,
+                    Left = -20000,
+                    Top = -20000,
+                    Opacity = 0,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Content = textBox,
+                };
+                windows.Add(subjectWindow);
+
+                subjectWindow.Show();
+                subjectWindow.UpdateLayout();
+                textBox.Focus();
+                Keyboard.Focus(textBox);
+                PumpDispatcher(dispatcher);
+
+                var subjectHandle = new WindowInteropHelper(subjectWindow).Handle;
+                var handler = GetCurrentMoveSizeHandler();
+                if (handler == null)
+                {
+                    observation.DiagnosticNotes.Add(
+                        $"Cycle {cycle}: WPF did not create a MoveSizeWinEventHandler after showing/focusing TextBox."
+                    );
+                    subjectWindow.Close();
+                    windows.Remove(subjectWindow);
+                    PumpDispatcher(dispatcher);
+                    continue;
+                }
+
+                var storeSnapshot = GetTextStoreSnapshot(handler);
+                observation.TextStoreSeen |= storeSnapshot.Count > 0;
+                observation.DiagnosticNotes.Add(
+                    $"Cycle {cycle}: before close handler={handler.GetType().FullName}, "
+                        + $"TextStoreCount={storeSnapshot.Count}, subjectHwnd=0x{subjectHandle.ToInt64():X}, "
+                        + $"focused={textBox.IsKeyboardFocusWithin}."
+                );
+                foreach (var sourceHandle in storeSnapshot.SourceHandles)
+                {
+                    observation.SourceHandlesBeforeClose.Add(sourceHandle);
+                    observation.DiagnosticNotes.Add(
+                        $"Cycle {cycle}: before close TextStore source HWND=0x{sourceHandle.ToInt64():X}, "
+                            + $"IsWindow={IsWindow(sourceHandle)}."
+                    );
+                }
+
+                if (storeSnapshot.Count == 0)
+                {
+                    subjectWindow.Close();
+                    windows.Remove(subjectWindow);
+                    PumpDispatcher(dispatcher);
+                    continue;
+                }
+
+                subjectWindow.Close();
+                windows.Remove(subjectWindow);
+                CaptureSourceHandles(observation, handler, cycle, "immediate post-Close");
+                if (!TryInvokeMoveSizeCallback(observation, handler, probeHandle, cycle, "immediate post-Close"))
+                    break;
+
+                PumpDispatcher(dispatcher);
+                CaptureSourceHandles(observation, handler, cycle, "after dispatcher pump");
+                if (!TryInvokeMoveSizeCallback(observation, handler, probeHandle, cycle, "after dispatcher pump"))
+                    break;
+
+                if (dispatcherException != null)
+                {
+                    observation.CapturedException ??= dispatcherException;
+                    observation.DiagnosticNotes.Add(
+                        $"Cycle {cycle}: DispatcherUnhandledException captured {dispatcherException}."
+                    );
+                    break;
+                }
+            }
+        }
+        finally
+        {
+            foreach (var window in windows.AsEnumerable().Reverse())
+            {
+                if (window.IsVisible)
+                    window.Close();
+            }
+
+            PumpDispatcher(dispatcher);
+            observation.CapturedException ??= dispatcherException;
+            application.DispatcherUnhandledException -= dispatcherExceptionHandler;
+        }
+    }
+
+    private static object? GetCurrentMoveSizeHandler()
+    {
+        var assembly = typeof(TextBox).Assembly;
+        var textEditorType = assembly.GetType("System.Windows.Documents.TextEditor", throwOnError: true)!;
+        var threadStore = textEditorType.GetProperty("_ThreadLocalStore", StaticFlags)?.GetValue(null);
+        var host = threadStore?.GetType().GetProperty("TextServicesHost", InstanceFlags)?.GetValue(threadStore);
+
+        if (host == null)
+        {
+            var hostType = assembly.GetType("System.Windows.Documents.TextServicesHost", throwOnError: true)!;
+            host = hostType.GetProperty("Current", StaticFlags)?.GetValue(null);
+        }
+
+        return host?.GetType().GetField("_winEvent", InstanceFlags)?.GetValue(host);
+    }
+
+    private static TextStoreSnapshot GetTextStoreSnapshot(object handler)
+    {
+        var stores = handler.GetType().GetField("_arTextStore", InstanceFlags)?.GetValue(handler) as IList;
+        if (stores == null)
+            return new TextStoreSnapshot(0, Array.Empty<IntPtr>());
+
+        var sourceHandles = new IntPtr[stores.Count];
+        for (var index = 0; index < stores.Count; index++)
+        {
+            var store = stores[index];
+            var source = store?.GetType().GetProperty("CriticalSourceWnd", InstanceFlags)?.GetValue(store);
+            sourceHandles[index] = source is IntPtr handle ? handle : IntPtr.Zero;
+        }
+
+        return new TextStoreSnapshot(stores.Count, sourceHandles);
+    }
+
+    private static void InvokeMoveSizeCallback(object handler, IntPtr eventWindow)
+    {
+        var callback = handler.GetType().GetMethod("WinEventProc", InstanceFlags)
+            ?? throw new MissingMethodException(handler.GetType().FullName, "WinEventProc");
+        callback.Invoke(handler, new object[] { EventSystemMoveSizeEnd, eventWindow });
+    }
+
+    private static void CaptureSourceHandles(
+        LifecycleObservation observation,
+        object handler,
+        int cycle,
+        string phase
+    )
+    {
+        var snapshot = GetTextStoreSnapshot(handler);
+        observation.DiagnosticNotes.Add($"Cycle {cycle} {phase}: TextStoreCount={snapshot.Count}.");
+        foreach (var sourceHandle in snapshot.SourceHandles)
+        {
+            var isWindow = IsWindow(sourceHandle);
+            observation.SourceHandlesAfterClose.Add((sourceHandle, isWindow));
+            observation.DiagnosticNotes.Add(
+                $"Cycle {cycle} {phase}: TextStore source HWND=0x{sourceHandle.ToInt64():X}, IsWindow={isWindow}."
+            );
+        }
+    }
+
+    private static bool TryInvokeMoveSizeCallback(
+        LifecycleObservation observation,
+        object handler,
+        IntPtr eventWindow,
+        int cycle,
+        string phase
+    )
+    {
+        try
+        {
+            observation.CallbackInvoked = true;
+            InvokeMoveSizeCallback(handler, eventWindow);
+            observation.DiagnosticNotes.Add(
+                $"Cycle {cycle} {phase}: direct WinEventProc(EVENT_SYSTEM_MOVESIZEEND, probe HWND) returned normally."
+            );
+            return true;
+        }
+        catch (Exception exception)
+        {
+            var actualException = Unwrap(exception);
+            observation.CapturedException ??= actualException;
+            observation.DiagnosticNotes.Add(
+                $"Cycle {cycle} {phase}: callback threw {actualException.GetType().FullName}; "
+                    + $"Win32 error={(actualException as Win32Exception)?.NativeErrorCode}; "
+                    + $"stack={actualException}."
+            );
+            return false;
+        }
+    }
+
+    private static Exception Unwrap(Exception exception) =>
+        exception is TargetInvocationException { InnerException: not null } invocation
+            ? invocation.InnerException!
+            : exception;
+
+    private static void PumpDispatcher(Dispatcher dispatcher)
+    {
+        var frame = new DispatcherFrame();
+        dispatcher.BeginInvoke(
+            DispatcherPriority.ContextIdle,
+            new Action(() => frame.Continue = false)
+        );
+        Dispatcher.PushFrame(frame);
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool IsWindow(IntPtr hWnd);
+
+    private sealed record TextStoreSnapshot(int Count, IntPtr[] SourceHandles);
+
+    private sealed class LifecycleObservation
+    {
+        public bool ProbeWindowCreated { get; set; }
+
+        public bool TextStoreSeen { get; set; }
+
+        public bool CallbackInvoked { get; set; }
+
+        public IntPtr ProbeHandle { get; set; }
+
+        public string RuntimeDescription { get; set; } = "unknown";
+
+        public Exception? CapturedException { get; set; }
+
+        public System.Collections.Generic.List<IntPtr> SourceHandlesBeforeClose { get; } = new();
+
+        public System.Collections.Generic.List<(IntPtr Handle, bool IsWindow)> SourceHandlesAfterClose { get; } = new();
+
+        public System.Collections.Generic.List<string> DiagnosticNotes { get; } = new();
+
+        public override string ToString()
+        {
+            var details = new StringBuilder();
+            details.AppendLine($"ProbeWindowCreated={ProbeWindowCreated}");
+            details.AppendLine($"Runtime={RuntimeDescription}");
+            details.AppendLine($"ProbeHandle=0x{ProbeHandle.ToInt64():X}");
+            details.AppendLine($"TextStoreSeen={TextStoreSeen}");
+            details.AppendLine($"CallbackInvoked={CallbackInvoked}");
+            details.AppendLine(
+                $"CapturedWin32Error1400={CapturedException is Win32Exception win32 && win32.NativeErrorCode == InvalidWindowHandle}"
+            );
+            details.AppendLine($"CapturedException={CapturedException}");
+            details.AppendLine(
+                "SourceHandlesBeforeClose="
+                    + string.Join(", ", SourceHandlesBeforeClose.Select(handle => $"0x{handle.ToInt64():X}"))
+            );
+            details.AppendLine(
+                "SourceHandlesAfterClose="
+                    + string.Join(
+                        ", ",
+                        SourceHandlesAfterClose.Select(entry => $"0x{entry.Handle.ToInt64():X} (IsWindow={entry.IsWindow})")
+                    )
+            );
+            foreach (var note in DiagnosticNotes)
+                details.AppendLine(note);
+            return details.ToString();
+        }
+    }
+
+    private sealed class Win32LifecycleDiagnosticFactAttribute : FactAttribute
+    {
+        public Win32LifecycleDiagnosticFactAttribute()
+        {
+            if (!string.Equals(Environment.GetEnvironmentVariable(OptInVariable), "1", StringComparison.Ordinal))
+                Skip = $"Opt-in diagnostic. Set {OptInVariable}=1 to run it in a dedicated testhost.";
+        }
+    }
+}
