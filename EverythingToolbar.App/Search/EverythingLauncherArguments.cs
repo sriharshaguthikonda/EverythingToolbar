@@ -20,6 +20,15 @@ namespace EverythingToolbar.App.Search
             return paths.Select(Quote).ToList();
         }
 
+        /// <summary>Builds the positional argument for opening an Everything 1.5 EFU file list.</summary>
+        public static IReadOnlyList<string> BuildFileListArguments(string fileListPath)
+        {
+            if (string.IsNullOrWhiteSpace(fileListPath))
+                throw new System.ArgumentException("A file list path is required.", nameof(fileListPath));
+
+            return new[] { Quote(fileListPath) };
+        }
+
         /// <summary>Documented Everything 1.5 secondary/tertiary sort switches.</summary>
         public static string BuildAdditionalSortArguments(IReadOnlyList<(SortBy SortBy, bool Descending)>? sorts)
         {

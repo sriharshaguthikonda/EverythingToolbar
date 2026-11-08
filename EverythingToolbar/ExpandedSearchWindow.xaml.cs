@@ -532,6 +532,16 @@ namespace EverythingToolbar
             _everythingLauncher.Launch();
         }
 
+        private void OnOpenFileListClick(object sender, RoutedEventArgs e)
+        {
+            var path = PickImportFile("Open Everything File List", "Everything file lists (*.efu)|*.efu");
+            if (path is null)
+                return;
+
+            // EFU parsing and file-list management remain native Everything functionality.
+            _everythingLauncher.Launch(App.Search.EverythingLauncherArguments.BuildFileListArguments(path));
+        }
+
         private void OnBatchRenameClick(object sender, RoutedEventArgs e)
         {
             var paths = ResultsView

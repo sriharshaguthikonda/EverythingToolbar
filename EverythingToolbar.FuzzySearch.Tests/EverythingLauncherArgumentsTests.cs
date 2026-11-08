@@ -32,6 +32,28 @@ namespace EverythingToolbar.FuzzySearch.Tests
         }
 
         [Fact]
+        public void BuildFileListArguments_QuotesPathWithSpacesAsOneArgument()
+        {
+            var args = EverythingLauncherArguments.BuildFileListArguments(@"C:\lists\Work files.efu");
+
+            Assert.Equal(new[] { "\"C:\\lists\\Work files.efu\"" }, args);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData(" ")]
+        public void BuildFileListArguments_RejectsBlankPath(string path)
+        {
+            Assert.Throws<System.ArgumentException>(() => EverythingLauncherArguments.BuildFileListArguments(path));
+        }
+
+        [Fact]
+        public void BuildFileListArguments_RejectsNullPath()
+        {
+            Assert.Throws<System.ArgumentException>(() => EverythingLauncherArguments.BuildFileListArguments(null!));
+        }
+
+        [Fact]
         public void AdditionalSortArguments_PreserveSlotsAndDirections()
         {
             Assert.Equal(

@@ -214,6 +214,7 @@
         Header="Tools"
         SubmenuOpened="OnToolsSubmenuOpened">
         <MenuItem Click="OnEverythingClick" Header="Everything" />
+        <MenuItem Click="OnOpenFileListClick" Header="Open File List in Everything…" />
         <!--
           Two rename entry points by design: "Batch Rename…" uses the in-app
           BatchRenameEngine + shell IFileOperation (works without Everything running);
