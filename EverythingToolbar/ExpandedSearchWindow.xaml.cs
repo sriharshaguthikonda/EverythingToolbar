@@ -43,6 +43,8 @@ namespace EverythingToolbar
         private readonly App.Search.EverythingSearchLauncher _everythingLauncher;
         private CancellationTokenSource? _exportCts;
         private readonly DispatcherTimer _placementSaveTimer;
+        private bool _historyWasCleared;
+        private string? _searchTermWhenHistoryWasCleared;
 
         public ExpandedSearchWindow(IServiceProvider ownerServices, ExpandedWindowOptions options)
         {
@@ -116,6 +118,16 @@ namespace EverythingToolbar
             _placementSaveTimer.Stop();
             if (_persistWindowPlacement)
                 SavePlacement();
+
+            if (
+                !_controller.IsDisposing
+                && (
+                    !_historyWasCleared
+                    || !string.Equals(_searchTermWhenHistoryWasCleared, _searchState.SearchTerm, StringComparison.Ordinal)
+                )
+            )
+                _searchState.CommitSearchHistory();
+
             _bookmarkStore.Bookmarks.CollectionChanged -= OnBookmarksCollectionChanged;
             _tabManager.Save(persistToDisk: _persistTabsSnapshot);
         }
@@ -890,6 +902,54 @@ namespace EverythingToolbar
             // Rebuild on every open (same pattern as the Bookmarks menu) so sessions saved or
             // deleted elsewhere are always current; the store is the single source of truth.
             RebuildSessionsMenu();
+        }
+
+        private void OnHistorySubmenuOpened(object sender, RoutedEventArgs e)
+        {
+            RebuildHistoryMenu();
+        }
+
+        private void RebuildHistoryMenu()
+        {
+            HistoryMenu.Items.Clear();
+
+            var history = _searchHistory.GetRecentItems();
+            if (history.Count == 0)
+            {
+                HistoryMenu.Items.Add(new MenuItem { Header = "(no history)", IsEnabled = false });
+            }
+            else
+            {
+                foreach (var searchTerm in history)
+                {
+                    // A TextBlock header bypasses WPF access-key parsing, so underscores in a
+                    // query stay visible while Tag preserves the exact term for selection.
+                    var item = new MenuItem { Header = new TextBlock { Text = searchTerm }, Tag = searchTerm };
+                    item.Click += OnHistoryItemClick;
+                    HistoryMenu.Items.Add(item);
+                }
+            }
+
+            HistoryMenu.Items.Add(new Separator());
+            var clearHistory = new MenuItem { Header = "Clear History", IsEnabled = history.Count > 0 };
+            clearHistory.Click += OnClearHistoryClick;
+            HistoryMenu.Items.Add(clearHistory);
+        }
+
+        private void OnHistoryItemClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is not FrameworkElement { Tag: string searchTerm })
+                return;
+
+            _searchState.SearchTerm = searchTerm;
+            FocusSearchBox();
+        }
+
+        private void OnClearHistoryClick(object sender, RoutedEventArgs e)
+        {
+            _searchState.ClearHistory();
+            _historyWasCleared = true;
+            _searchTermWhenHistoryWasCleared = _searchState.SearchTerm;
         }
 
         private void RebuildSessionsMenu()

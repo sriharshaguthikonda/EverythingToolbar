@@ -61,6 +61,9 @@ namespace EverythingToolbar.Services
 
         public bool IsIconMode => _structuralIconMode || _temporaryPopupMode;
 
+        /// <summary>True after owned-window disposal begins, before its windows are closed.</summary>
+        public bool IsDisposing => _disposed;
+
         private SearchWindow Window
         {
             get

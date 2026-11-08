@@ -205,6 +205,13 @@
           IsChecked="{Binding Source={markup:Service {x:Type appsearch:SearchState}}, Path=IsRegExEnabled, Mode=OneWay}" />
         <Separator />
         <MenuItem
+          x:Name="HistoryMenu"
+          Header="History"
+          SubmenuOpened="OnHistorySubmenuOpened">
+          <MenuItem Header="(no history)" IsEnabled="False" />
+        </MenuItem>
+        <Separator />
+        <MenuItem
           Click="OnAdvancedSearchClick"
           Header="Advanced Search…"
           InputGestureText="Ctrl+Shift+A" />

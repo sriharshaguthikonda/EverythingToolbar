@@ -43,6 +43,8 @@ namespace EverythingToolbar.App.Services
         {
             _historyPath = historyPath;
             _settings = settings;
+            // Keep persisted entries private while history is disabled. Accessors and writes
+            // are gated below, and an explicit settings toggle still clears them as before.
             _history = LoadHistory();
             _currentIndex = _history.Count;
             _currentHistorySize = _settings.IsEnableHistory ? MaxHistorySize : 0;
@@ -112,13 +114,14 @@ namespace EverythingToolbar.App.Services
         public void ClearHistory()
         {
             _history.Clear();
+            _currentIndex = 0;
 
             SaveHistory();
         }
 
         public void AddToHistory(string searchTerm)
         {
-            if (string.IsNullOrEmpty(searchTerm))
+            if (!_settings.IsEnableHistory || string.IsNullOrEmpty(searchTerm))
                 return;
 
             if (_history.Count > 0 && _history.Last() == searchTerm)
@@ -179,9 +182,13 @@ namespace EverythingToolbar.App.Services
         /// <summary>Read-only copy of the current history (test seam), oldest to newest.</summary>
         internal IReadOnlyList<string> GetHistorySnapshot() => _history.ToArray();
 
+        /// <summary>Returns current recent searches, newest first, when history is enabled.</summary>
+        public IReadOnlyList<string> GetRecentItems() =>
+            _settings.IsEnableHistory ? _history.AsEnumerable().Reverse().ToArray() : Array.Empty<string>();
+
         public string GetPreviousItem()
         {
-            if (_history.Count == 0)
+            if (!_settings.IsEnableHistory || _history.Count == 0)
                 return "";
 
             _currentIndex = Math.Max(0, _currentIndex - 1);
@@ -190,7 +197,7 @@ namespace EverythingToolbar.App.Services
 
         public string GetNextItem()
         {
-            if (_history.Count == 0)
+            if (!_settings.IsEnableHistory || _history.Count == 0)
                 return "";
 
             if (_currentIndex >= _history.Count - 1)

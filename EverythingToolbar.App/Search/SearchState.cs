@@ -214,11 +214,18 @@ namespace EverythingToolbar.App.Search
         public void Reset()
         {
             if (_settings.IsEnableHistory)
-                _history.AddToHistory(SearchTerm);
+                CommitSearchHistory();
             else
                 SearchTerm = "";
 
             Filter = _filterProvider.GetInitialFilter();
+        }
+
+        /// <summary>Commits the current query at a deliberate history boundary, not on each edit.</summary>
+        public void CommitSearchHistory()
+        {
+            if (_settings.IsEnableHistory)
+                _history.AddToHistory(SearchTerm);
         }
 
         public string GetPreviousSearchTerm() => _history.GetPreviousItem();
