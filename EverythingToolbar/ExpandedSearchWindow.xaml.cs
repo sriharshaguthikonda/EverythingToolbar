@@ -43,8 +43,6 @@ namespace EverythingToolbar
         private readonly App.Search.EverythingSearchLauncher _everythingLauncher;
         private CancellationTokenSource? _exportCts;
         private readonly DispatcherTimer _placementSaveTimer;
-        private bool _historyWasCleared;
-        private string? _searchTermWhenHistoryWasCleared;
 
         public ExpandedSearchWindow(IServiceProvider ownerServices, ExpandedWindowOptions options)
         {
@@ -119,13 +117,7 @@ namespace EverythingToolbar
             if (_persistWindowPlacement)
                 SavePlacement();
 
-            if (
-                !_controller.IsDisposing
-                && (
-                    !_historyWasCleared
-                    || !string.Equals(_searchTermWhenHistoryWasCleared, _searchState.SearchTerm, StringComparison.Ordinal)
-                )
-            )
+            if (!_controller.IsDisposing)
                 _searchState.CommitSearchHistory();
 
             _bookmarkStore.Bookmarks.CollectionChanged -= OnBookmarksCollectionChanged;
@@ -948,8 +940,6 @@ namespace EverythingToolbar
         private void OnClearHistoryClick(object sender, RoutedEventArgs e)
         {
             _searchState.ClearHistory();
-            _historyWasCleared = true;
-            _searchTermWhenHistoryWasCleared = _searchState.SearchTerm;
         }
 
         private void RebuildSessionsMenu()

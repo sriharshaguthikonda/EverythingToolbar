@@ -10,6 +10,7 @@ using EverythingToolbar.App;
 using EverythingToolbar.App.Services;
 using EverythingToolbar.App.Search;
 using EverythingToolbar.FuzzySearch.Tests.Support;
+using EverythingToolbar.Markup;
 using EverythingToolbar.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
@@ -189,6 +190,164 @@ public sealed class SearchHistoryMenuTests
                     Assert.Empty(history.GetRecentItems());
                     history.WaitForPendingSave();
                     Assert.Empty(ReadHistory(configDirectory));
+                }
+                finally
+                {
+                    services.Dispose();
+                }
+            }
+        );
+    }
+
+    [Fact]
+    public void Menu_clear_invalidates_other_windows_and_allows_a_new_query_after_clear()
+    {
+        var configDirectory = CreateConfigDirectory();
+
+        RunWpfTestAndCleanup(
+            configDirectory,
+            () =>
+            {
+                var services = CreateServices(configDirectory);
+                try
+                {
+                    var settings = services.PrimaryServices.GetRequiredService<ISettings>();
+                    settings.IsImportFilters = false;
+                    settings.IsEnableHistory = true;
+                    var history = services.PrimaryServices.GetRequiredService<SearchHistory>();
+                    history.AddToHistory("existing query");
+                    history.WaitForPendingSave();
+
+                    var controller = services.PrimaryServices.GetRequiredService<SearchWindowController>();
+                    controller.ShowExpanded();
+                    controller.OpenNewExpandedWindow();
+                    PumpDispatcher();
+
+                    var windows = Application.Current!.Windows.OfType<ExpandedSearchWindow>().ToArray();
+                    Assert.Equal(2, windows.Length);
+                    var primaryWindow = Assert.Single(windows, window =>
+                        ReferenceEquals(WindowServiceContext.GetRequiredProvider(window), services.PrimaryServices)
+                    );
+                    var secondaryWindow = Assert.Single(windows, window => !ReferenceEquals(window, primaryWindow));
+                    var primaryState = services.PrimaryServices.GetRequiredService<SearchState>();
+                    var secondaryState = WindowServiceContext
+                        .GetRequiredProvider(secondaryWindow)
+                        .GetRequiredService<SearchState>();
+                    primaryState.SearchTerm = "primary pending before clear";
+                    secondaryState.SearchTerm = "secondary pending before clear";
+
+                    var historyMenu = Assert.IsType<MenuItem>(primaryWindow.FindName("HistoryMenu"));
+                    OpenHistoryMenu(historyMenu);
+                    var clearHistory = Assert.Single(
+                        historyMenu.Items.OfType<MenuItem>(),
+                        item => Equals(item.Header, "Clear History")
+                    );
+                    clearHistory.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent, clearHistory));
+                    Assert.Empty(history.GetRecentItems());
+
+                    primaryState.SearchTerm = "new query after clear";
+                    secondaryWindow.Close();
+                    PumpDispatcher();
+                    Assert.Empty(history.GetRecentItems());
+
+                    primaryWindow.Close();
+                    PumpDispatcher();
+                    history.WaitForPendingSave();
+                    Assert.Equal(new[] { "new query after clear" }, history.GetRecentItems());
+                }
+                finally
+                {
+                    services.Dispose();
+                }
+            }
+        );
+    }
+
+    [Fact]
+    public void Settings_clear_invalidates_the_current_expanded_query()
+    {
+        var configDirectory = CreateConfigDirectory();
+
+        RunWpfTestAndCleanup(
+            configDirectory,
+            () =>
+            {
+                var services = CreateServices(configDirectory);
+                try
+                {
+                    var settings = services.PrimaryServices.GetRequiredService<ISettings>();
+                    settings.IsImportFilters = false;
+                    settings.IsEnableHistory = true;
+                    var history = services.PrimaryServices.GetRequiredService<SearchHistory>();
+                    history.AddToHistory("existing query");
+                    history.WaitForPendingSave();
+
+                    var controller = services.PrimaryServices.GetRequiredService<SearchWindowController>();
+                    controller.ShowExpanded();
+                    PumpDispatcher();
+                    var window = Assert.Single(Application.Current!.Windows.OfType<ExpandedSearchWindow>());
+                    var searchState = services.PrimaryServices.GetRequiredService<SearchState>();
+                    searchState.SearchTerm = "query before settings clear";
+
+                    // Settings.Search.OnClearHistoryClicked invokes this same SearchState method.
+                    searchState.ClearHistory();
+                    window.Close();
+                    PumpDispatcher();
+
+                    history.WaitForPendingSave();
+                    Assert.Empty(history.GetRecentItems());
+                    Assert.Empty(ReadHistory(configDirectory));
+                }
+                finally
+                {
+                    services.Dispose();
+                }
+            }
+        );
+    }
+
+    [Fact]
+    public void Query_changed_while_history_is_disabled_is_not_committed_after_reenable()
+    {
+        var configDirectory = CreateConfigDirectory();
+
+        RunWpfTestAndCleanup(
+            configDirectory,
+            () =>
+            {
+                var services = CreateServices(configDirectory);
+                try
+                {
+                    var settings = services.PrimaryServices.GetRequiredService<ISettings>();
+                    settings.IsImportFilters = false;
+                    settings.IsEnableHistory = true;
+                    var history = services.PrimaryServices.GetRequiredService<SearchHistory>();
+                    history.AddToHistory("existing query");
+                    history.WaitForPendingSave();
+
+                    var controller = services.PrimaryServices.GetRequiredService<SearchWindowController>();
+                    controller.ShowExpanded();
+                    PumpDispatcher();
+                    var window = Assert.Single(Application.Current!.Windows.OfType<ExpandedSearchWindow>());
+                    var searchState = services.PrimaryServices.GetRequiredService<SearchState>();
+                    searchState.SearchTerm = "query before disable";
+
+                    settings.IsEnableHistory = false;
+                    searchState.SearchTerm = "query entered while disabled";
+                    settings.IsEnableHistory = true;
+                    window.Close();
+                    PumpDispatcher();
+                    history.WaitForPendingSave();
+                    Assert.Empty(history.GetRecentItems());
+
+                    controller.ShowExpanded();
+                    PumpDispatcher();
+                    window = Assert.Single(Application.Current!.Windows.OfType<ExpandedSearchWindow>());
+                    searchState.SearchTerm = "new query while enabled";
+                    window.Close();
+                    PumpDispatcher();
+                    history.WaitForPendingSave();
+                    Assert.Equal(new[] { "new query while enabled" }, history.GetRecentItems());
                 }
                 finally
                 {

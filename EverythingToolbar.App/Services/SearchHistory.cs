@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Serialization;
@@ -26,11 +27,14 @@ namespace EverythingToolbar.App.Services
 
         private int _currentHistorySize;
         private int _currentIndex;
+        private int _clearGeneration;
         private readonly List<string> _history;
         private readonly ISettings _settings;
 
         private readonly object _saveGate = new();
         private Task _saveTask = Task.CompletedTask;
+
+        internal int ClearGeneration => Volatile.Read(ref _clearGeneration);
 
         public SearchHistory(ISettings settings)
             : this(settings, DefaultHistoryPath) { }
@@ -115,6 +119,7 @@ namespace EverythingToolbar.App.Services
         {
             _history.Clear();
             _currentIndex = 0;
+            Interlocked.Increment(ref _clearGeneration);
 
             SaveHistory();
         }

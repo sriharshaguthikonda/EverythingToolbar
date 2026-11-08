@@ -176,6 +176,8 @@ namespace EverythingToolbar.App.Search
         private readonly FilterProvider _filterProvider;
         private readonly ISettings _settings;
         private readonly IEverythingClient _everythingClient;
+        private int _searchTermHistoryClearGeneration;
+        private bool _searchTermHistoryEnabled;
         private bool _disposed;
         private int _disposeCount;
 
@@ -193,6 +195,8 @@ namespace EverythingToolbar.App.Search
             _filterProvider = filterProvider;
             _settings = settings;
             _everythingClient = everythingClient;
+            _searchTermHistoryClearGeneration = _history.ClearGeneration;
+            _searchTermHistoryEnabled = _settings.IsEnableHistory;
 
             _currentFilter = _filterProvider.GetInitialFilter();
 
@@ -221,11 +225,23 @@ namespace EverythingToolbar.App.Search
             Filter = _filterProvider.GetInitialFilter();
         }
 
+        partial void OnSearchTermChanged(string value)
+        {
+            _searchTermHistoryClearGeneration = _history.ClearGeneration;
+            _searchTermHistoryEnabled = _settings.IsEnableHistory;
+        }
+
         /// <summary>Commits the current query at a deliberate history boundary, not on each edit.</summary>
         public void CommitSearchHistory()
         {
-            if (_settings.IsEnableHistory)
-                _history.AddToHistory(SearchTerm);
+            if (
+                !_settings.IsEnableHistory
+                || !_searchTermHistoryEnabled
+                || _searchTermHistoryClearGeneration != _history.ClearGeneration
+            )
+                return;
+
+            _history.AddToHistory(SearchTerm);
         }
 
         public string GetPreviousSearchTerm() => _history.GetPreviousItem();
