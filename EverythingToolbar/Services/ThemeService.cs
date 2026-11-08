@@ -49,6 +49,13 @@ namespace EverythingToolbar.Services
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits)
         );
 
+        private static readonly DependencyProperty ResourceOwnershipProperty = DependencyProperty.RegisterAttached(
+            "ResourceOwnership",
+            typeof(ResourceOwnership),
+            typeof(ThemeService),
+            new FrameworkPropertyMetadata(null)
+        );
+
         public static bool GetIsHighContrast(DependencyObject element) =>
             (bool)element.GetValue(IsHighContrastProperty);
 
@@ -80,11 +87,18 @@ namespace EverythingToolbar.Services
             "StartColorMenu"
         );
 
+        private sealed class ResourceOwnership
+        {
+            public ControlsDictionary? ControlsDictionary { get; set; }
+            public List<ResourceDictionary> AddedDictionaries { get; } = new();
+        }
+
         private sealed class Registration
         {
             public required WeakReference<FrameworkElement> Root { get; init; }
             public ThemedSurface Surface { get; init; }
-            public List<ResourceDictionary> AddedDictionaries { get; } = new();
+            public required ResourceOwnership Resources { get; init; }
+            public List<ResourceDictionary> AddedDictionaries => Resources.AddedDictionaries;
         }
 
         private readonly ISettings _settings;
@@ -140,7 +154,12 @@ namespace EverythingToolbar.Services
         public void Register(FrameworkElement root, ThemedSurface surface)
         {
             RemoveRegistration(root);
-            var registration = new Registration { Root = new WeakReference<FrameworkElement>(root), Surface = surface };
+            var registration = new Registration
+            {
+                Root = new WeakReference<FrameworkElement>(root),
+                Surface = surface,
+                Resources = GetResourceOwnership(root),
+            };
             _registrations.Add(registration);
 
             var systemTheme = GetEffectiveTheme(ThemeFlavor.System);
@@ -150,6 +169,16 @@ namespace EverythingToolbar.Services
                 ApplyGlobalWpfUiTheme(appTheme);
 
             ApplyTo(registration, systemTheme);
+        }
+
+        private static ResourceOwnership GetResourceOwnership(FrameworkElement root)
+        {
+            if (root.GetValue(ResourceOwnershipProperty) is ResourceOwnership ownership)
+                return ownership;
+
+            ownership = new ResourceOwnership();
+            root.SetValue(ResourceOwnershipProperty, ownership);
+            return ownership;
         }
 
         public void Unregister(FrameworkElement root)
@@ -326,13 +355,24 @@ namespace EverythingToolbar.Services
         {
             var applicationTheme = GetApplicationTheme(theme, SystemParameters.HighContrast);
 
-            var controlsDictionary = new ControlsDictionary();
+            var controlsDictionary = registration.Resources.ControlsDictionary;
+            if (controlsDictionary == null || !root.Resources.MergedDictionaries.Contains(controlsDictionary))
+            {
+                controlsDictionary = root.Resources.MergedDictionaries.OfType<ControlsDictionary>().LastOrDefault()
+                    ?? controlsDictionary;
+                if (controlsDictionary == null)
+                    controlsDictionary = new ControlsDictionary();
+
+                if (!root.Resources.MergedDictionaries.Contains(controlsDictionary))
+                    root.Resources.MergedDictionaries.Add(controlsDictionary);
+
+                registration.Resources.ControlsDictionary = controlsDictionary;
+            }
+
             var themesDictionary = new ThemesDictionary { Theme = applicationTheme };
 
-            root.Resources.MergedDictionaries.Add(controlsDictionary);
             root.Resources.MergedDictionaries.Add(themesDictionary);
 
-            registration.AddedDictionaries.Add(controlsDictionary);
             registration.AddedDictionaries.Add(themesDictionary);
             if (SystemParameters.HighContrast)
             {
