@@ -2336,6 +2336,24 @@ namespace EverythingToolbar.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Open search window instead of popup.
+        /// </summary>
+        public static string SettingsWindowModeDefault {
+            get {
+                return ResourceManager.GetString("SettingsWindowModeDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, the shortcut and start-menu search open the full search window instead of the compact popup.
+        /// </summary>
+        public static string SettingsWindowModeDefaultHelp {
+            get {
+                return ResourceManager.GetString("SettingsWindowModeDefaultHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to {0}.
         /// </summary>
         public static string ResultsShowingResultsFor {

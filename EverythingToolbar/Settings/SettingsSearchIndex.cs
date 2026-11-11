@@ -162,6 +162,12 @@ namespace EverythingToolbar.Settings
                     typeof(UserInterface),
                     new[] { "sidebar", "bookmark bar", "popup", "width", "height", "layout" }
                 ),
+                Entry(
+                    () => Resources.SettingsWindowModeDefault,
+                    () => Resources.SettingsWindowModeDefaultHelp,
+                    typeof(UserInterface),
+                    new[] { "window mode", "default", "popup", "shortcut" }
+                ),
                 // Filters page
                 Entry(
                     () => Resources.SettingsRememberFilter,

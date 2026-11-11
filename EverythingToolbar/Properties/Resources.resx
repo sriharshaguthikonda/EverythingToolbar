@@ -879,6 +879,12 @@
   <data name="SettingsWindowLayoutHelp" xml:space="preserve">
     <value>Control which navigation panes the search window shows and the default size of the compact popup.</value>
   </data>
+  <data name="SettingsWindowModeDefault" xml:space="preserve">
+    <value>Open search window instead of popup</value>
+  </data>
+  <data name="SettingsWindowModeDefaultHelp" xml:space="preserve">
+    <value>When enabled, the shortcut and start-menu search open the full search window instead of the compact popup.</value>
+  </data>
   <data name="ResultsShowingResultsFor" xml:space="preserve">
     <value>Showing results for</value>
   </data>

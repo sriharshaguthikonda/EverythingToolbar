@@ -303,6 +303,18 @@
             </controls:SettingItem.SettingContent>
           </controls:SettingItem>
         </Border>
+        <Border
+          Padding="16"
+          Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+          BorderThickness="1 1 1 0"
+          CornerRadius="0">
+          <controls:SettingItem Title="{x:Static properties:Resources.SettingsWindowModeDefault}">
+            <controls:SettingItem.SettingContent>
+              <ui:ToggleSwitch IsChecked="{Binding Settings.DefaultToWindowMode, Mode=TwoWay}" />
+            </controls:SettingItem.SettingContent>
+          </controls:SettingItem>
+        </Border>
         <ui:TextBlock
           Margin="0 25 0 7"
           FontTypography="BodyStrong"

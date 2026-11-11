@@ -40,6 +40,7 @@ namespace EverythingToolbar.Services
                 Detach();
 
             _controller.SetIconMode(iconMode);
+            _controller.ConfigureDefaultToWindowMode(() => _settings.DefaultToWindowMode);
             _shortcutListener.Initialize(_controller.ToggleSearchUi);
             _startMenuInterceptor.Initialize(placementTarget != null ? ShowSearchUiAtToolbar : ShowSearchUiStandalone);
 
@@ -60,7 +61,7 @@ namespace EverythingToolbar.Services
 
         private void ShowSearchUiStandalone()
         {
-            _controller.ShowStandalone();
+            _controller.ShowStandaloneOrWindow();
             _controller.FocusSearchBox();
         }
 

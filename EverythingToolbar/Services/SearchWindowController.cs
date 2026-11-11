@@ -36,6 +36,7 @@ namespace EverythingToolbar.Services
 
         private Func<bool>? _toolbarBoxIsFocused;
         private Action? _toolbarBoxFocus;
+        private Func<bool>? _defaultToWindowMode;
         private Window? _activeResultsWindow;
         private RelayCommand? _openNewExpandedWindowCommand;
         private int _activeUiOperations;
@@ -110,13 +111,43 @@ namespace EverythingToolbar.Services
         public void ToggleSearchUi() =>
             RunOnUi(() =>
             {
-                if (IsIconMode)
+                if (IsDefaultToWindowMode)
+                    ApplyWindowActivation();
+                else if (IsIconMode)
                     ToggleInternal();
                 else if (_toolbarBoxIsFocused?.Invoke() == true)
                     HideInternal();
                 else
                     _toolbarBoxFocus?.Invoke();
             });
+
+        /// <summary>
+        /// "Default to window mode" path: drive the expanded window per the resolver. Opening uses
+        /// the same restore/focus semantics as the existing expand command; closing reuses the
+        /// owned-window close mechanism rather than inventing a new one.
+        /// </summary>
+        private void ApplyWindowActivation()
+        {
+            var activation = SearchWindowActivationResolver.ResolveToggle(
+                IsDefaultToWindowMode,
+                _expandedWindow is not null && ReferenceEquals(_activeResultsWindow, _expandedWindow),
+                _expandedWindow is { IsVisible: true }
+            );
+
+            switch (activation)
+            {
+                case SearchWindowActivationResolver.Activation.ActivateWindow:
+                    ShowExpandedInternal();
+                    break;
+                case SearchWindowActivationResolver.Activation.CloseWindow:
+                    ToggleExpandedInternal();
+                    break;
+                default:
+                    // OpenWindow (and the impossible LegacyBehavior here) open a fresh window.
+                    ShowExpandedInternal();
+                    break;
+            }
+        }
 
         public void TogglePopupAtCursor() =>
             RunOnUi(() =>
@@ -135,6 +166,34 @@ namespace EverythingToolbar.Services
             });
 
         public void ShowStandalone() => RunOnUi(ShowStandaloneInternal);
+
+        /// <summary>
+        /// "Default to window mode" entry point used by SearchHost's start-menu trigger. When the
+        /// setting is off this is byte-identical to ShowStandalone; when on it opens or focuses the
+        /// expanded window per the resolver (a closed window always opens).
+        /// </summary>
+        public void ShowStandaloneOrWindow() =>
+            RunOnUi(() =>
+            {
+                if (!IsDefaultToWindowMode)
+                {
+                    ShowStandaloneInternal();
+                    return;
+                }
+
+                var activation = SearchWindowActivationResolver.ResolveToggle(
+                    IsDefaultToWindowMode,
+                    _expandedWindow is not null && ReferenceEquals(_activeResultsWindow, _expandedWindow),
+                    _expandedWindow is { IsVisible: true }
+                );
+
+                // The start-menu trigger never closes the window; an already-open window is focused.
+                if (
+                    activation == SearchWindowActivationResolver.Activation.ActivateWindow
+                    || activation == SearchWindowActivationResolver.Activation.OpenWindow
+                )
+                    ShowExpandedInternal();
+            });
 
         public void FocusSearchBox() =>
             RunOnUi(() =>
@@ -195,6 +254,18 @@ namespace EverythingToolbar.Services
             _toolbarBoxIsFocused = isFocused;
             _toolbarBoxFocus = focus;
         }
+
+        /// <summary>
+        /// Supplies the "Default to window mode" setting so the controller can route the global
+        /// shortcut and start-menu trigger to the expanded window. Set once by SearchHost, which
+        /// already owns ISettings.
+        /// </summary>
+        public void ConfigureDefaultToWindowMode(Func<bool> isDefaultToWindowMode)
+        {
+            _defaultToWindowMode = isDefaultToWindowMode;
+        }
+
+        private bool IsDefaultToWindowMode => _defaultToWindowMode?.Invoke() == true;
 
         public void UnregisterToolbarSearchBox(Action focus)
         {
