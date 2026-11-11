@@ -822,6 +822,45 @@
   <data name="SettingsSave" xml:space="preserve">
     <value>Save</value>
   </data>
+  <data name="SettingsColumnsGroup" xml:space="preserve">
+    <value>Visible columns</value>
+  </data>
+  <data name="SettingsColumnPath" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="SettingsColumnSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="SettingsColumnDateModified" xml:space="preserve">
+    <value>Date modified</value>
+  </data>
+  <data name="SettingsColumnDateCreated" xml:space="preserve">
+    <value>Date created</value>
+  </data>
+  <data name="SettingsColumnExtension" xml:space="preserve">
+    <value>Extension</value>
+  </data>
+  <data name="SettingsColumnTypeName" xml:space="preserve">
+    <value>Type name</value>
+  </data>
+  <data name="SettingsColumnAttributes" xml:space="preserve">
+    <value>Attributes</value>
+  </data>
+  <data name="SettingsColumnDateAccessed" xml:space="preserve">
+    <value>Date accessed</value>
+  </data>
+  <data name="SettingsColumnDateRecentlyChanged" xml:space="preserve">
+    <value>Date recently changed</value>
+  </data>
+  <data name="SettingsColumnDateRun" xml:space="preserve">
+    <value>Date run</value>
+  </data>
+  <data name="SettingsColumnRunCount" xml:space="preserve">
+    <value>Run count</value>
+  </data>
+  <data name="SettingsColumnVisibilityHelp" xml:space="preserve">
+    <value>Choose which result columns appear in the search window. The column header right-click menu overrides these while a window is open.</value>
+  </data>
   <data name="ResultsShowingResultsFor" xml:space="preserve">
     <value>Showing results for</value>
   </data>

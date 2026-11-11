@@ -175,6 +175,79 @@
         <ui:TextBlock
           Margin="0 25 0 7"
           FontTypography="BodyStrong"
+          Text="{x:Static properties:Resources.SettingsColumnsGroup}" />
+        <ui:TextBlock
+          Margin="0 0 0 16"
+          FontTypography="Body"
+          Text="{x:Static properties:Resources.SettingsColumnVisibilityHelp}"
+          TextWrapping="Wrap" />
+        <Border
+          Padding="16"
+          Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+          BorderThickness="1 1 1 0"
+          CornerRadius="8,8,0,0">
+          <StackPanel>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnPath}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsPathColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnSize}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsSizeColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnDateModified}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsDateModifiedColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnDateCreated}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsDateCreatedColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnExtension}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsExtensionColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnTypeName}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsTypeNameColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnAttributes}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsAttributesColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnDateAccessed}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsDateAccessedColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnDateRecentlyChanged}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsDateRecentlyChangedColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnDateRun}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsDateRunColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+            <controls:SettingItem Title="{x:Static properties:Resources.SettingsColumnRunCount}">
+              <controls:SettingItem.SettingContent>
+                <ui:ToggleSwitch IsChecked="{Binding Settings.IsRunCountColumnVisible, Mode=TwoWay}" />
+              </controls:SettingItem.SettingContent>
+            </controls:SettingItem>
+          </StackPanel>
+        </Border>
+        <ui:TextBlock
+          Margin="0 25 0 7"
+          FontTypography="BodyStrong"
           Text="{x:Static properties:Resources.SettingsOther}" />
         <Border
           Padding="16"

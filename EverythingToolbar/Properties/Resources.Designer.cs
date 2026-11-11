@@ -2167,6 +2167,123 @@ namespace EverythingToolbar.Properties {
         /// <summary>
         ///   Looks up a localized string similar to {0}.
         /// </summary>
+        public static string SettingsColumnsGroup {
+            get {
+                return ResourceManager.GetString("SettingsColumnsGroup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnPath {
+            get {
+                return ResourceManager.GetString("SettingsColumnPath", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnSize {
+            get {
+                return ResourceManager.GetString("SettingsColumnSize", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnDateModified {
+            get {
+                return ResourceManager.GetString("SettingsColumnDateModified", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnDateCreated {
+            get {
+                return ResourceManager.GetString("SettingsColumnDateCreated", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnExtension {
+            get {
+                return ResourceManager.GetString("SettingsColumnExtension", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnTypeName {
+            get {
+                return ResourceManager.GetString("SettingsColumnTypeName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnAttributes {
+            get {
+                return ResourceManager.GetString("SettingsColumnAttributes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnDateAccessed {
+            get {
+                return ResourceManager.GetString("SettingsColumnDateAccessed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnDateRecentlyChanged {
+            get {
+                return ResourceManager.GetString("SettingsColumnDateRecentlyChanged", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnDateRun {
+            get {
+                return ResourceManager.GetString("SettingsColumnDateRun", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnRunCount {
+            get {
+                return ResourceManager.GetString("SettingsColumnRunCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string SettingsColumnVisibilityHelp {
+            get {
+                return ResourceManager.GetString("SettingsColumnVisibilityHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
         public static string ResultsShowingResultsFor {
             get {
                 return ResourceManager.GetString("ResultsShowingResultsFor", resourceCulture);

@@ -150,6 +150,12 @@ namespace EverythingToolbar.Settings
                     typeof(UserInterface),
                     new[] { "animation", "performance" }
                 ),
+                Entry(
+                    () => Resources.SettingsColumnsGroup,
+                    () => Resources.SettingsColumnVisibilityHelp,
+                    typeof(UserInterface),
+                    new[] { "columns", "path", "size", "date", "extension", "type name", "attributes", "run count" }
+                ),
                 // Filters page
                 Entry(
                     () => Resources.SettingsRememberFilter,
