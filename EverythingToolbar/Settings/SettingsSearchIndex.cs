@@ -156,6 +156,12 @@ namespace EverythingToolbar.Settings
                     typeof(UserInterface),
                     new[] { "columns", "path", "size", "date", "extension", "type name", "attributes", "run count" }
                 ),
+                Entry(
+                    () => Resources.SettingsWindowLayoutGroup,
+                    () => Resources.SettingsWindowLayoutHelp,
+                    typeof(UserInterface),
+                    new[] { "sidebar", "bookmark bar", "popup", "width", "height", "layout" }
+                ),
                 // Filters page
                 Entry(
                     () => Resources.SettingsRememberFilter,

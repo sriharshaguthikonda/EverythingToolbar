@@ -2282,6 +2282,60 @@ namespace EverythingToolbar.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Search window layout.
+        /// </summary>
+        public static string SettingsWindowLayoutGroup {
+            get {
+                return ResourceManager.GetString("SettingsWindowLayoutGroup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Folder sidebar.
+        /// </summary>
+        public static string SettingsFolderSidebar {
+            get {
+                return ResourceManager.GetString("SettingsFolderSidebar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bookmark bar.
+        /// </summary>
+        public static string SettingsBookmarkBar {
+            get {
+                return ResourceManager.GetString("SettingsBookmarkBar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Popup width.
+        /// </summary>
+        public static string SettingsPopupWidth {
+            get {
+                return ResourceManager.GetString("SettingsPopupWidth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Popup height.
+        /// </summary>
+        public static string SettingsPopupHeight {
+            get {
+                return ResourceManager.GetString("SettingsPopupHeight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Control which navigation panes the search window shows and the default size of the compact popup.
+        /// </summary>
+        public static string SettingsWindowLayoutHelp {
+            get {
+                return ResourceManager.GetString("SettingsWindowLayoutHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to {0}.
         /// </summary>
         public static string ResultsShowingResultsFor {

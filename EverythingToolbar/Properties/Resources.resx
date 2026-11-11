@@ -861,6 +861,24 @@
   <data name="SettingsColumnVisibilityHelp" xml:space="preserve">
     <value>Choose which result columns appear in the search window. The column header right-click menu overrides these while a window is open.</value>
   </data>
+  <data name="SettingsWindowLayoutGroup" xml:space="preserve">
+    <value>Search window layout</value>
+  </data>
+  <data name="SettingsFolderSidebar" xml:space="preserve">
+    <value>Folder sidebar</value>
+  </data>
+  <data name="SettingsBookmarkBar" xml:space="preserve">
+    <value>Bookmark bar</value>
+  </data>
+  <data name="SettingsPopupWidth" xml:space="preserve">
+    <value>Popup width</value>
+  </data>
+  <data name="SettingsPopupHeight" xml:space="preserve">
+    <value>Popup height</value>
+  </data>
+  <data name="SettingsWindowLayoutHelp" xml:space="preserve">
+    <value>Control which navigation panes the search window shows and the default size of the compact popup.</value>
+  </data>
   <data name="ResultsShowingResultsFor" xml:space="preserve">
     <value>Showing results for</value>
   </data>
