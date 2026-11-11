@@ -108,3 +108,28 @@ Baseline ordinary suite: 537 passed. Current integration: 610 passed, zero faile
 [Fresh fixture RTF preview](parity/2026-11-05/evidence/registered-rtf-preview.png) proves that preview only. Earlier theme/folder-size images are historical. An obscured screenshot was rejected and not saved. [Supervisor ledger](parity/2026-11-05/SUPERVISOR.md), [plan](parity/2026-11-05/PLAN.md), and [progress](parity/2026-11-05/progress.json) track continuation. No push, merge or production replacement is authorized.
 
 2026-11-12 checkpoint: ordinary suite reported 692 passing at dff8d48 (handoff record; re-verify before next release). Release build of 57814bf started in `EverythingToolbar-install-57814bf` worktree was NOT observed to complete — installer 3.5.1.0 must be rebuilt and hash-verified before the authorized reinstall. Push remains gated: private installation path in `14b5ecd` (`docs/parity/2026-11-05/progress.json`) and possible machine identifier in `615a94b` (`Installer/SharedInstaller.iss`) are present in outgoing history; find a privacy-safe publication approach without force-push. Settings-exposure audit (owner question 2026-11-12): 20+ user-facing settings lack settings-window controls — 10 column-visibility toggles, folder sidebar, bookmark bar, default sort, popup size, taskbar window options; `DefaultToWindowMode` does not exist yet.
+
+## 2026-11-12 voidtools-documentation gap addendum
+
+Fetched live 2026-11-12 from voidtools.com support pages (using_everything, searching, results, options, everything-1.5). Rows below are documented native capabilities NOT yet covered by the matrix above. Backend-owned capabilities stay DELEGATED (content:, weighted searches, preprocessor, natural sort, property/folder/NTFS/FAT/ReFS/network indexing, HTTP/FTP/ETP server, plugins config). Frontend gaps worth building:
+
+| Documented capability | Toolbar state | Priority | Note |
+| --- | --- | --- | --- |
+| Status bar active-search option indicators (CASE/PATH/REGEX etc., click to disable) | Not implemented | High | Native signature UX |
+| Multiple hotkeys (show / toggle / new-window) | Single shortcut only | High | New-window hotkey directly serves the owner's window-mode request |
+| Jump-to: type filename prefix to jump in results | Not implemented | Medium | |
+| Ctrl+mouse-wheel view switching (Details→Thumbnails) | Not implemented | Medium | |
+| Results options: keep selection on search, close window on execute, auto-scroll, full row select, single-click open | Partial/ad-hoc | Medium | Mostly new bool settings + list behavior |
+| View options: highlighted search terms, row mouseover, alternate row color, selected item + total size in status bar | Not implemented | Medium | |
+| Size standard (JEDEC/IEC/Metric) + size format (Auto/Bytes/KB/MB) | Not implemented | Medium | Formatting layer |
+| History options: retention days, always-show suggestions, sort history | Enable toggle only | Medium | |
+| Run history (counts, Enter picks most-run result) | Not implemented | Medium | Backend owns run counts; frontend ranking hook |
+| Multi-file rename dialog (common text, extension, find/replace) | Basic rename only | Medium | PowerRename prior-art required before build |
+| Undo History dialog (multi-step undo) | Single undo via FOF_ALLOWUNDO | Medium | |
+| Filter bar (View menu toggle) | Not implemented | Low | Sidebar exists |
+| Keyboard page for custom command shortcuts | Static shortcut list only | Low | |
+| Settings import/export (toolbar INI) | Not implemented | Low | |
+| Home defaults: filter, columns, sort, view | Partial (remember filter) | Low | |
+| Search options: search delay, literal operators, slash replacement, operator precedence, wildcard-filename match | Passthrough only | Low | Backend-evaluated; expose only where frontend owns behavior |
+| Open path with double-click in path column | Not implemented | Low | |
+| UI scale option | Not implemented | Low | WPF layout cost; defer |
