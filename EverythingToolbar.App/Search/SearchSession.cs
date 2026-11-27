@@ -174,6 +174,12 @@ namespace EverythingToolbar.App.Search
             Rebuild();
         }
 
+        /// <summary>
+        /// Refresh (RESULTS-025): re-query Everything and drop every cached result page. Rebuild
+        /// swaps in a fresh provider, which invalidates the virtualizing collection's pages.
+        /// </summary>
+        public void Refresh() => Rebuild();
+
         private void Rebuild()
         {
             if (!_started)
@@ -277,7 +283,8 @@ namespace EverythingToolbar.App.Search
             // presentation. EffectiveGroupBy remains query-affecting; skip only its duplicate
             // notification when an earlier input notification already rebuilt the same query.
             if (
-                e.PropertyName is nameof(SearchState.CanGroupByExtension)
+                e.PropertyName
+                is nameof(SearchState.CanGroupByExtension)
                     or nameof(SearchState.GroupingUnavailableReason)
             )
                 return;

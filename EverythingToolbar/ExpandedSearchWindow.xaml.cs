@@ -227,6 +227,15 @@ namespace EverythingToolbar
                 return;
             }
 
+            // Refresh (RESULTS-025): window-level so it works with focus on the results list too;
+            // the search-box-focused path also goes through TranslateResultsGesture below.
+            if (e.Key == Key.F5 && modifiers == ModifierKeys.None)
+            {
+                _searchSession.Refresh();
+                e.Handled = true;
+                return;
+            }
+
             if (modifiers == ModifierKeys.Control && e.Key == Key.F)
             {
                 FocusSearchBox();
@@ -704,6 +713,11 @@ namespace EverythingToolbar
         private void OnToggleFolderSidebarClick(object sender, RoutedEventArgs e)
         {
             ToggleFolderSidebar();
+        }
+
+        private void OnRefreshClick(object sender, RoutedEventArgs e)
+        {
+            _searchSession.Refresh();
         }
 
         /// <summary>Always on top (UI-010): persisted in settings, applied to this window immediately.</summary>

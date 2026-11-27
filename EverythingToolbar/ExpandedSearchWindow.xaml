@@ -147,6 +147,10 @@
           InputGestureText="Ctrl+P" />
         <MenuItem Click="OnToggleStatusBarClick" Header="Toggle Status Bar" />
         <MenuItem
+          Click="OnRefreshClick"
+          Header="Refresh"
+          InputGestureText="F5" />
+        <MenuItem
           x:Name="AlwaysOnTopMenuItem"
           Click="OnToggleAlwaysOnTopClick"
           Header="Always on Top"

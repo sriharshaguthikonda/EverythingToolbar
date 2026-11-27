@@ -32,6 +32,11 @@ namespace EverythingToolbar.Search
 
         public bool TranslateResultsGesture(Key key, Key systemKey, ModifierKeys modifiers, bool fromSearchBox)
         {
+            if (key == Key.F5 && modifiers == ModifierKeys.None)
+            {
+                _session.Refresh();
+                return true;
+            }
             if (key == Key.Enter && modifiers == ModifierKeys.None)
             {
                 if (_session.SelectedResult == null)
