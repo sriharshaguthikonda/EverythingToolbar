@@ -542,6 +542,74 @@ namespace EverythingToolbar.Platform.Search
             }
         }
 
+        public bool SupportsPropertyDiscovery => true;
+
+        public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property)
+        {
+            lock (_gate)
+            {
+                property = default;
+                if (!TryConnectLocked())
+                    return false;
+
+                var propertyId = Everything3_FindPropertyW(_client, canonicalName);
+                if (propertyId == 0)
+                    return false;
+
+                property = ReadPropertyInfoLocked(propertyId, canonicalName);
+                return true;
+            }
+        }
+
+        public bool TryGetPropertyInfo(uint propertyId, out EverythingPropertyInfo property)
+        {
+            lock (_gate)
+            {
+                property = default;
+                if (!TryConnectLocked())
+                    return false;
+
+                var canonicalName = ReadPropertyCanonicalNameLocked(propertyId);
+                if (string.IsNullOrEmpty(canonicalName))
+                    return false;
+
+                property = ReadPropertyInfoLocked(propertyId, canonicalName);
+                return true;
+            }
+        }
+
+        private EverythingPropertyInfo ReadPropertyInfoLocked(uint propertyId, string canonicalName)
+        {
+            return new EverythingPropertyInfo(
+                propertyId,
+                canonicalName,
+                ReadPropertyDisplayNameLocked(propertyId) ?? canonicalName,
+                Everything3_GetPropertyType(_client, propertyId),
+                Everything3_IsPropertyIndexed(_client, propertyId),
+                Everything3_GetPropertyDefaultWidth(_client, propertyId)
+            );
+        }
+
+        private unsafe string? ReadPropertyDisplayNameLocked(uint propertyId)
+        {
+            const int PropertyNameBufferLength = 512;
+            char* buffer = stackalloc char[PropertyNameBufferLength];
+            var length = Everything3_GetPropertyNameW(_client, propertyId, buffer, PropertyNameBufferLength);
+            if (length == 0)
+                return null;
+            return new string(buffer, 0, (int)Math.Min(length, PropertyNameBufferLength - 1));
+        }
+
+        private unsafe string? ReadPropertyCanonicalNameLocked(uint propertyId)
+        {
+            const int PropertyNameBufferLength = 512;
+            char* buffer = stackalloc char[PropertyNameBufferLength];
+            var length = Everything3_GetPropertyCanonicalNameW(_client, propertyId, buffer, PropertyNameBufferLength);
+            if (length == 0)
+                return null;
+            return new string(buffer, 0, (int)Math.Min(length, PropertyNameBufferLength - 1));
+        }
+
         [DllImport("Everything3.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr Everything3_ConnectW(string? lpInstanceName);
 
@@ -565,6 +633,34 @@ namespace EverythingToolbar.Platform.Search
 
         [DllImport("Everything3.dll")]
         private static extern bool Everything3_IsPropertyFastSort(IntPtr client, uint propertyId);
+
+        [DllImport("Everything3.dll", CharSet = CharSet.Unicode)]
+        private static extern uint Everything3_FindPropertyW(IntPtr client, string canonicalName);
+
+        [DllImport("Everything3.dll")]
+        private static extern unsafe nuint Everything3_GetPropertyNameW(
+            IntPtr client,
+            uint propertyId,
+            char* lpString,
+            nuint maxCountInWchars
+        );
+
+        [DllImport("Everything3.dll")]
+        private static extern unsafe nuint Everything3_GetPropertyCanonicalNameW(
+            IntPtr client,
+            uint propertyId,
+            char* lpString,
+            nuint maxCountInWchars
+        );
+
+        [DllImport("Everything3.dll")]
+        private static extern uint Everything3_GetPropertyType(IntPtr client, uint propertyId);
+
+        [DllImport("Everything3.dll")]
+        private static extern bool Everything3_IsPropertyIndexed(IntPtr client, uint propertyId);
+
+        [DllImport("Everything3.dll")]
+        private static extern uint Everything3_GetPropertyDefaultWidth(IntPtr client, uint propertyId);
 
         [DllImport("Everything3.dll")]
         private static extern IntPtr Everything3_CreateSearchState();

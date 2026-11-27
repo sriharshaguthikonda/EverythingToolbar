@@ -20,6 +20,13 @@ namespace EverythingToolbar.App.Search
     {
         public int MaxSortCount => _inner.MaxSortCount;
         public bool SupportsExtensionGrouping => _inner.SupportsExtensionGrouping;
+        public bool SupportsPropertyDiscovery => _inner.SupportsPropertyDiscovery;
+
+        public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property) =>
+            _inner.TryFindProperty(canonicalName, out property);
+
+        public bool TryGetPropertyInfo(uint propertyId, out EverythingPropertyInfo property) =>
+            _inner.TryGetPropertyInfo(propertyId, out property);
 
         private const int MaxCachedPlans = 128;
 

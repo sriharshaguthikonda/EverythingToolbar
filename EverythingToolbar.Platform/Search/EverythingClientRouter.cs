@@ -12,6 +12,13 @@ namespace EverythingToolbar.Platform.Search
     {
         public int MaxSortCount => Active.MaxSortCount;
         public bool SupportsExtensionGrouping => Active.SupportsExtensionGrouping;
+        public bool SupportsPropertyDiscovery => Active.SupportsPropertyDiscovery;
+
+        public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property) =>
+            Active.TryFindProperty(canonicalName, out property);
+
+        public bool TryGetPropertyInfo(uint propertyId, out EverythingPropertyInfo property) =>
+            Active.TryGetPropertyInfo(propertyId, out property);
 
         private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 

@@ -14,6 +14,29 @@ namespace EverythingToolbar.Core.Search
         /// <summary>Whether this backend sorts and returns the extension property needed for grouping.</summary>
         bool SupportsExtensionGrouping => false;
 
+        /// <summary>Whether this backend can discover properties by canonical name (SDK3 pipe only).</summary>
+        bool SupportsPropertyDiscovery => false;
+
+        /// <summary>
+        /// Resolve a canonical property name (for example "date-modified") to its property info.
+        /// Returns false when the backend does not support discovery or the name is unknown.
+        /// </summary>
+        bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property)
+        {
+            property = default;
+            return false;
+        }
+
+        /// <summary>
+        /// Describe a known property id (display name, canonical name, type, indexed, default width).
+        /// Returns false when the backend does not support discovery or the id is unknown.
+        /// </summary>
+        bool TryGetPropertyInfo(uint propertyId, out EverythingPropertyInfo property)
+        {
+            property = default;
+            return false;
+        }
+
         Task<int> QueryCountAsync(SearchQuery query, int pageSize, CancellationToken cancellationToken);
 
         // Canceling means the query was superseded: it returns 0 rather than throwing, and callers

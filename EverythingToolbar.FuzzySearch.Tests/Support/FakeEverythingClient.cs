@@ -120,5 +120,41 @@ namespace EverythingToolbar.FuzzySearch.Tests.Support
         public void IncrementRunCount(string path) { }
 
         public bool GetIsFastSort(SortBy sortBy, bool descending) => false;
+
+        public bool SupportsPropertyDiscovery { get; set; }
+
+        /// <summary>Canned property catalog keyed by canonical name (case-insensitive) for discovery tests.</summary>
+        public Dictionary<string, EverythingPropertyInfo> PropertyCatalog { get; } =
+            new(StringComparer.OrdinalIgnoreCase);
+
+        public int FindPropertyCalls { get; private set; }
+
+        public int PropertyInfoCalls { get; private set; }
+
+        public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property)
+        {
+            FindPropertyCalls++;
+            if (!SupportsPropertyDiscovery || !PropertyCatalog.TryGetValue(canonicalName, out property))
+            {
+                property = default;
+                return false;
+            }
+
+            return true;
+        }
+
+        public bool TryGetPropertyInfo(uint propertyId, out EverythingPropertyInfo property)
+        {
+            PropertyInfoCalls++;
+            var match = PropertyCatalog.Values.FirstOrDefault(p => p.PropertyId == propertyId);
+            if (SupportsPropertyDiscovery && match.PropertyId != 0)
+            {
+                property = match;
+                return true;
+            }
+
+            property = default;
+            return false;
+        }
     }
 }
