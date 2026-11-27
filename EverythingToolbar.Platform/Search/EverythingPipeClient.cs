@@ -313,7 +313,8 @@ namespace EverythingToolbar.Platform.Search
                 Everything3_SetSearchMatchWholeWords(searchState, query is { MatchWholeWord: true, UseRegex: false });
                 Everything3_SetSearchRegex(searchState, query.UseRegex);
                 Everything3_SetSearchHideResultOmissions(searchState, query.HideResultOmissions);
-                Everything3_AddSearchSort(searchState, ToPropertyId(query.SortBy), !query.SortDescending);
+                var sortPropertyId = query.SortPropertyIdOverride ?? ToPropertyId(query.SortBy);
+                Everything3_AddSearchSort(searchState, sortPropertyId, !query.SortDescending);
                 // Everything 1.5 supports up to three sorts (primary + secondary + tertiary);
                 // the SDK3 API applies them in AddSearchSort call order. Truncate beyond two
                 // secondary sorts rather than sending an unsupported deeper sort chain.

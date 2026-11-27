@@ -14,11 +14,18 @@ namespace EverythingToolbar.App.Search
 
         private SortBy? _localSortBy;
         private bool? _localSortDescending;
+
+        // Sort by a dynamic property column (PROPERTY-014): a raw Everything property id
+        // that overrides the SortBy enum on the SDK3 pipe client. Mutually exclusive with
+        // _localSortBy: SetSort and SetPropertySort clear each other, ResetSort clears both.
+        private uint? _localSortPropertyId;
         public SortBy SortBy => _localSortBy ?? (SortBy)_settings.SortBy;
         public SortBy EffectiveSortBy => _useSettingsSortKey ? SortBy : Filter.SortBy ?? SortBy;
+        public uint? EffectiveSortPropertyId => _localSortPropertyId;
         public bool IsSortDescending => _localSortDescending ?? _settings.IsSortDescending;
         public bool EffectiveIsSortDescending =>
-            _useSettingsSortDirection ? IsSortDescending
+            _localSortPropertyId is not null ? (_localSortDescending ?? false)
+            : _useSettingsSortDirection ? IsSortDescending
             : Filter.SortBy is not null ? Filter.SortDescending
             : IsSortDescending;
 
@@ -283,9 +290,32 @@ namespace EverythingToolbar.App.Search
             UseSettingsSortDirection();
             _localSortBy = sortBy;
             _localSortDescending = descending;
+            _localSortPropertyId = null;
             OnPropertyChanged(nameof(SortBy));
             OnPropertyChanged(nameof(IsSortDescending));
             OnPropertyChanged(nameof(EffectiveSortBy));
+            OnPropertyChanged(nameof(EffectiveIsSortDescending));
+            OnPropertyChanged(nameof(EffectiveGroupBy));
+            OnPropertyChanged(nameof(CanGroupByExtension));
+            OnPropertyChanged(nameof(GroupingUnavailableReason));
+        }
+
+        /// <summary>
+        /// Sorts by a dynamic property column (PROPERTY-014), overriding the filter/settings
+        /// defaults on the SDK3 pipe client. Raises the same notifications as SetSort so the
+        /// search session rebuilds and the header glyphs update.
+        /// </summary>
+        public void SetPropertySort(uint propertyId, bool descending)
+        {
+            UseSettingsSortKey();
+            UseSettingsSortDirection();
+            _localSortBy = null;
+            _localSortPropertyId = propertyId;
+            _localSortDescending = descending;
+            OnPropertyChanged(nameof(SortBy));
+            OnPropertyChanged(nameof(IsSortDescending));
+            OnPropertyChanged(nameof(EffectiveSortBy));
+            OnPropertyChanged(nameof(EffectiveSortPropertyId));
             OnPropertyChanged(nameof(EffectiveIsSortDescending));
             OnPropertyChanged(nameof(EffectiveGroupBy));
             OnPropertyChanged(nameof(CanGroupByExtension));
@@ -297,6 +327,7 @@ namespace EverythingToolbar.App.Search
         {
             _localSortBy = null;
             _localSortDescending = null;
+            _localSortPropertyId = null;
             _useSettingsSortKey = false;
             _useSettingsSortDirection = false;
             OnPropertyChanged(nameof(SortBy));
@@ -447,7 +478,9 @@ namespace EverythingToolbar.App.Search
 
         public SearchQuery BuildSearchQuery()
         {
-            var groupingPlan = GetGroupingSortPlan(GroupBy);
+            var groupingPlan = _localSortPropertyId is not null
+                ? new GroupingSortPlan(SortBy.Name, false, null, SearchGroupBy.None, null)
+                : GetGroupingSortPlan(GroupBy);
             return new SearchQuery(
                 BuildSearchTerm(),
                 groupingPlan.SortBy,
@@ -462,7 +495,8 @@ namespace EverythingToolbar.App.Search
                 // result sets for unchanged queries.
                 SecondarySorts: groupingPlan.SecondarySorts,
                 GroupBy: groupingPlan.EffectiveGroupBy,
-                ExtraPropertyIds: GetExtraPropertyIds()
+                ExtraPropertyIds: GetExtraPropertyIds(),
+                SortPropertyIdOverride: _localSortPropertyId
             );
         }
 

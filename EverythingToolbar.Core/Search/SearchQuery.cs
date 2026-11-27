@@ -22,6 +22,10 @@ namespace EverythingToolbar.Core.Search
         // Dynamic property columns (C01): extra property ids to request for this query.
         // Null when absent. List identity participates in record equality, like
         // SecondarySorts (the list is compared by reference, not element-wise).
-        IReadOnlyList<uint>? ExtraPropertyIds = null
+        IReadOnlyList<uint>? ExtraPropertyIds = null,
+        // Sort by a raw Everything property id instead of the SortBy enum (PROPERTY-014,
+        // dynamic property columns). Null when absent; only the SDK3 pipe client uses it,
+        // and the SDK2 fallback then sorts by the unchanged SortBy value.
+        uint? SortPropertyIdOverride = null
     );
 }

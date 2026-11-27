@@ -18,5 +18,21 @@ namespace EverythingToolbar.Core.Data
 
             return descending ? null : (clicked, true);
         }
+
+        /// <summary>
+        /// Same cycle for a dynamic property column (PROPERTY-014), keyed by the raw
+        /// Everything property id: not sorted → ascending → descending → not sorted.
+        /// </summary>
+        public static (uint PropertyId, bool Descending)? NextProperty(
+            uint? currentPropertyId,
+            uint clickedPropertyId,
+            bool descending
+        )
+        {
+            if (currentPropertyId != clickedPropertyId)
+                return (clickedPropertyId, false);
+
+            return descending ? null : (clickedPropertyId, true);
+        }
     }
 }

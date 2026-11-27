@@ -355,6 +355,21 @@ namespace EverythingToolbar.Controls
             if (e.OriginalSource is not GridViewColumnHeader header || header.Column == null)
                 return;
 
+            var dynamicPair = _dynamicColumns.FirstOrDefault(pair => pair.Value == header.Column);
+            if (dynamicPair.Value is not null)
+            {
+                var nextProperty = SortCycle.NextProperty(
+                    _searchState.EffectiveSortPropertyId,
+                    dynamicPair.Key,
+                    _searchState.EffectiveIsSortDescending
+                );
+                if (nextProperty is { } propertySort)
+                    _searchState.SetPropertySort(propertySort.PropertyId, propertySort.Descending);
+                else
+                    _searchState.ResetSort();
+                return;
+            }
+
             if (!_columnSortMap.TryGetValue(header.Column, out var clicked))
                 return;
 
@@ -916,8 +931,10 @@ namespace EverythingToolbar.Controls
                     continue;
 
                 var baseHeader = header.TrimEnd(' ', '▲', '▼');
+                // Dynamic property sorts (PROPERTY-014) carry no built-in glyph; any glyph
+                // left from a previous built-in sort is stripped while they are active.
                 column.Header =
-                    sortBy == _searchState.EffectiveSortBy
+                    _searchState.EffectiveSortPropertyId is null && sortBy == _searchState.EffectiveSortBy
                         ? baseHeader + (_searchState.EffectiveIsSortDescending ? " ▼" : " ▲")
                         : baseHeader;
             }
