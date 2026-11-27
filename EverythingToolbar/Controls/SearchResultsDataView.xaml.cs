@@ -79,9 +79,20 @@ namespace EverythingToolbar.Controls
         /// <summary>Press point of an in-progress left-button drag gesture.</summary>
         private Point? _dragStartPoint;
 
+        /// <summary>Type-ahead jump (UI-051) buffer and its idle reset timer.</summary>
+        private string _typeAheadBuffer = string.Empty;
+        private readonly DispatcherTimer _typeAheadResetTimer = new();
+
         public SearchResultsDataView()
         {
             InitializeComponent();
+
+            _typeAheadResetTimer.Interval = TimeSpan.FromSeconds(1);
+            _typeAheadResetTimer.Tick += (_, _) =>
+            {
+                _typeAheadBuffer = string.Empty;
+                _typeAheadResetTimer.Stop();
+            };
 
             _defaultColumnOrder = ResultsListView.View is GridView defaultGridView
                 ? defaultGridView.Columns.ToArray()
@@ -679,6 +690,9 @@ namespace EverythingToolbar.Controls
             if (TryHandleEditGesture(e))
                 return;
 
+            if (TryHandleTypeAhead(e))
+                return;
+
             // ListView's spatial navigation understands the wrap panel and extended selection.
             // The shared search-box commands move by one result, which is wrong for grid rows.
             var isGridView =
@@ -763,6 +777,45 @@ namespace EverythingToolbar.Controls
 
         /// <summary>Select All (RESULTS-016): selects every loaded result in the details view.</summary>
         public void SelectAllResults() => ResultsListView.SelectAll();
+
+        private static bool IsTypeAheadKey(Key key) =>
+            key is (>= Key.A and <= Key.Z) or (>= Key.D0 and <= Key.D9) or Key.Space;
+
+        /// <summary>
+        /// Jump to item by typing (UI-051): printable keys accumulate into a buffer that resets
+        /// after one idle second; the first name matching the buffer prefix (searched forward
+        /// from the selection and wrapped) becomes the selection. Names are capped like Find
+        /// and Select so a huge result set is not fully materialized per keystroke.
+        /// </summary>
+        private bool TryHandleTypeAhead(KeyEventArgs e)
+        {
+            if (!IsTypeAheadKey(e.Key))
+                return false;
+            if (Keyboard.Modifiers is not (ModifierKeys.None or ModifierKeys.Shift))
+                return false;
+
+            var ch = e.Key switch
+            {
+                >= Key.D0 and <= Key.D9 => (char)('0' + (e.Key - Key.D0)),
+                Key.Space => ' ',
+                _ => (char)('a' + (e.Key - Key.A)),
+            };
+
+            _typeAheadBuffer += ch;
+            _typeAheadResetTimer.Stop();
+            _typeAheadResetTimer.Start();
+
+            const int MaxMaterializedNames = 10000;
+            var count = Math.Min(_session.TotalCount, Math.Min(ResultsListView.Items.Count, MaxMaterializedNames));
+            var names = new List<string>(count);
+            for (var i = 0; i < count; i++)
+                names.Add(ResultsListView.Items[i] is SearchResult result ? result.FileName : string.Empty);
+
+            var index = App.Search.TypeAheadResolver.FindIndex(names, _typeAheadBuffer, ResultsListView.SelectedIndex);
+            if (index >= 0)
+                SelectResultAt(index);
+            return true;
+        }
 
         /// <summary>Find and Select (RESULTS-017): selects and scrolls to one result by index.</summary>
         public void SelectResultAt(int index)
