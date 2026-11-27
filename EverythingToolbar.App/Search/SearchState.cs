@@ -424,6 +424,27 @@ namespace EverythingToolbar.App.Search
             return $"{modifiers}<{SearchTerm}>";
         }
 
+        private IReadOnlyList<uint>? _extraPropertyIdsCache;
+        private string? _extraPropertyIdsCacheSource;
+
+        /// <summary>
+        /// Dynamic property column ids from the settings (PROPERTY-012), parsed once per
+        /// settings change. The returned list is replaced (never mutated) on change, so the
+        /// pipe client can keep reusing result sets for unchanged queries.
+        /// </summary>
+        public IReadOnlyList<uint>? GetExtraPropertyIds()
+        {
+            var saved = _settings.DynamicPropertyColumns;
+            if (!string.Equals(_extraPropertyIdsCacheSource, saved, StringComparison.Ordinal))
+            {
+                var parsed = DynamicPropertyColumnState.Parse(saved);
+                _extraPropertyIdsCache = parsed.Count > 0 ? parsed : null;
+                _extraPropertyIdsCacheSource = saved;
+            }
+
+            return _extraPropertyIdsCache;
+        }
+
         public SearchQuery BuildSearchQuery()
         {
             var groupingPlan = GetGroupingSortPlan(GroupBy);
@@ -440,7 +461,8 @@ namespace EverythingToolbar.App.Search
                 // (not mutated) on change, so record equality still lets the pipe client reuse
                 // result sets for unchanged queries.
                 SecondarySorts: groupingPlan.SecondarySorts,
-                GroupBy: groupingPlan.EffectiveGroupBy
+                GroupBy: groupingPlan.EffectiveGroupBy,
+                ExtraPropertyIds: GetExtraPropertyIds()
             );
         }
 

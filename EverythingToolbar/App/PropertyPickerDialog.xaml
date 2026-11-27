@@ -1,0 +1,80 @@
+﻿<Window
+  x:Class="EverythingToolbar.App.PropertyPickerDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:b="clr-namespace:EverythingToolbar.Behaviors"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  Title="Choose Property Columns"
+  Width="460"
+  Height="520"
+  MinWidth="380"
+  MinHeight="360"
+  d:DesignHeight="520"
+  d:DesignWidth="460"
+  Background="{DynamicResource ApplicationBackgroundBrush}"
+  Foreground="{DynamicResource SearchResultFileName}"
+  ShowInTaskbar="False"
+  UseLayoutRounding="True"
+  WindowStartupLocation="CenterOwner"
+  mc:Ignorable="d">
+  <i:Interaction.Behaviors>
+    <b:Themed Surface="AppWindow" />
+  </i:Interaction.Behaviors>
+
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBox
+      x:Name="FilterBox"
+      Grid.Row="0"
+      Height="28"
+      VerticalContentAlignment="Center"
+      TextChanged="OnFilterTextChanged" />
+
+    <ListBox
+      x:Name="PropertyList"
+      Grid.Row="1"
+      Margin="0 12 0 0"
+      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+      SelectionMode="Multiple">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Orientation="Vertical">
+            <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+            <TextBlock
+              Margin="0 1 0 0"
+              FontSize="11"
+              Foreground="{DynamicResource SearchResultPath}"
+              Text="{Binding CanonicalName}"
+              TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <StackPanel
+      Grid.Row="2"
+      Margin="0 16 0 0"
+      HorizontalAlignment="Right"
+      Orientation="Horizontal">
+      <Button
+        x:Name="OkButton"
+        MinWidth="88"
+        Click="OnOkClick"
+        Content="Add"
+        IsDefault="True"
+        IsEnabled="False" />
+      <Button
+        MinWidth="88"
+        Margin="8 0 0 0"
+        Content="Cancel"
+        IsCancel="True" />
+    </StackPanel>
+  </Grid>
+</Window>

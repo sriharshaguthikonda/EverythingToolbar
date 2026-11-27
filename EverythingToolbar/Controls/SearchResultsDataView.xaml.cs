@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -70,6 +71,9 @@ namespace EverythingToolbar.Controls
         private readonly Dictionary<GridViewColumn, string> _columnKeys;
 
         private readonly HashSet<GridViewColumn> _trackedColumnWidths = new();
+
+        /// <summary>Dynamic property columns (PROPERTY-012) keyed by their property id.</summary>
+        private readonly Dictionary<uint, GridViewColumn> _dynamicColumns = new();
         private readonly DependencyPropertyDescriptor? _columnWidthDescriptor =
             DependencyPropertyDescriptor.FromProperty(GridViewColumn.WidthProperty, typeof(GridViewColumn));
         private readonly DispatcherTimer _columnLayoutSaveTimer;
@@ -182,6 +186,7 @@ namespace EverythingToolbar.Controls
                     ResultsListView.ItemsPanel = _detailsPanel;
                     ResultsListView.ItemTemplate = _detailsItemTemplate;
                     ResultsListView.View = _detailsView;
+                    ApplyDynamicPropertyColumns();
                     break;
                 case SearchResultsViewMode.List:
                     ResultsListView.View = null;
@@ -243,6 +248,7 @@ namespace EverythingToolbar.Controls
             if (_registeredOwner != null)
                 _controller.RegisterResultsList(_registeredOwner, _focusSelectedItem);
             _session.Start();
+            ApplyDynamicPropertyColumns();
             RestoreColumnLayoutFromSettings();
             ApplyColumnVisibilityFromSettings();
             AttachColumnLayoutTracking();
@@ -322,6 +328,8 @@ namespace EverythingToolbar.Controls
                 ApplyViewMode();
             if (e.PropertyName is nameof(ISettings.IsAlternateRowColorEnabled))
                 ApplyAlternateRowsSetting();
+            if (e.PropertyName is nameof(ISettings.DynamicPropertyColumns))
+                ApplyDynamicPropertyColumns();
         }
 
         private void ApplyAlternateRowsSetting()
@@ -381,6 +389,26 @@ namespace EverythingToolbar.Controls
             var reset = new MenuItem { Header = "Reset Columns" };
             reset.Click += OnResetColumnsClick;
             menu.Items.Add(reset);
+
+            if (_dynamicColumns.Count > 0)
+            {
+                menu.Items.Add(new Separator());
+                foreach (var pair in _dynamicColumns)
+                {
+                    var remove = new MenuItem
+                    {
+                        Header = string.Format("Remove {0}", pair.Value.Header),
+                        Tag = pair.Value,
+                    };
+                    remove.Click += OnRemoveDynamicColumnClick;
+                    menu.Items.Add(remove);
+                }
+            }
+
+            menu.Items.Add(new Separator());
+            var addProperty = new MenuItem { Header = "Add Property Column..." };
+            addProperty.Click += OnAddPropertyColumnClick;
+            menu.Items.Add(addProperty);
             return menu;
         }
 
@@ -445,6 +473,110 @@ namespace EverythingToolbar.Controls
                 if (currentIndex >= 0 && currentIndex != targetIndex)
                     gridView.Columns.Move(currentIndex, targetIndex);
             }
+        }
+
+        /// <summary>
+        /// Syncs the dynamic property columns (PROPERTY-012) with the persisted id list:
+        /// removes columns whose id is no longer enabled and creates missing ones, then
+        /// rebuilds the header context menu. Idempotent; safe on every settings change.
+        /// </summary>
+        private void ApplyDynamicPropertyColumns()
+        {
+            if (_settings == null)
+                return;
+
+            var enabledIds = DynamicPropertyColumnState.Parse(_settings.DynamicPropertyColumns);
+            var enabledSet = new HashSet<uint>(enabledIds);
+
+            if (ResultsListView.View is GridView gridView)
+            {
+                foreach (var id in _dynamicColumns.Keys.Where(id => !enabledSet.Contains(id)).ToList())
+                {
+                    if (_dynamicColumns.Remove(id, out var removed))
+                    {
+                        gridView.Columns.Remove(removed);
+                        _columnKeys.Remove(removed);
+                    }
+                }
+
+                foreach (var id in enabledIds.Where(id => !_dynamicColumns.ContainsKey(id)))
+                    AddDynamicPropertyColumn(gridView, id);
+            }
+
+            RebuildHeaderContextMenu();
+        }
+
+        private void AddDynamicPropertyColumn(GridView gridView, uint propertyId)
+        {
+            // Display name from the generated built-in catalogue; ids outside it
+            // (property-system ids) fall back to a numbered header. The SDK default-
+            // width value is not trusted as a pixel width; columns start at 120 and
+            // are user-resizable, with the width persisted through the shared
+            // column-layout settings.
+            var seed = EverythingBuiltInProperties.ById(propertyId);
+            var header = seed?.DisplayName ?? string.Format("Property {0}", propertyId);
+
+            var textBlockFactory = new FrameworkElementFactory(typeof(TextBlock));
+            var cellBinding = new MultiBinding
+            {
+                Converter = DynamicPropertyTextConverter.Instance,
+                ConverterParameter = propertyId,
+            };
+            cellBinding.Bindings.Add(new Binding("."));
+            textBlockFactory.SetBinding(TextBlock.TextProperty, cellBinding);
+            textBlockFactory.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
+            textBlockFactory.SetValue(FrameworkElement.MarginProperty, new Thickness(0, 0, 6, 0));
+
+            var column = new GridViewColumn
+            {
+                Header = header,
+                Width = 120,
+                CellTemplate = new DataTemplate { VisualTree = textBlockFactory },
+            };
+
+            gridView.Columns.Add(column);
+            _dynamicColumns[propertyId] = column;
+            _columnKeys[column] = DynamicPropertyColumnState.ColumnKey(propertyId);
+        }
+
+        private void OnRemoveDynamicColumnClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is not MenuItem item || item.Tag is not GridViewColumn column)
+                return;
+
+            var pair = _dynamicColumns.FirstOrDefault(p => p.Value == column);
+            if (pair.Value == null)
+                return;
+
+            _settings.DynamicPropertyColumns = DynamicPropertyColumnState.Remove(
+                _settings.DynamicPropertyColumns,
+                pair.Key
+            );
+            ApplyDynamicPropertyColumns();
+            ScheduleColumnLayoutSave();
+        }
+
+        private void OnAddPropertyColumnClick(object sender, RoutedEventArgs e)
+        {
+            var owner = Window.GetWindow(this);
+            var enabledIds = DynamicPropertyColumnState.Parse(_settings.DynamicPropertyColumns);
+            var dialog = new PropertyPickerDialog(enabledIds) { Owner = owner };
+            if (dialog.ShowDialog() != true)
+                return;
+
+            var merged = DynamicPropertyColumnState.Merge(_settings.DynamicPropertyColumns, dialog.SelectedIds);
+            if (string.Equals(_settings.DynamicPropertyColumns, merged, StringComparison.Ordinal))
+                return;
+
+            _settings.DynamicPropertyColumns = merged;
+            ApplyDynamicPropertyColumns();
+            ScheduleColumnLayoutSave();
+        }
+
+        private void RebuildHeaderContextMenu()
+        {
+            if (ResultsListView.View is GridView gridView)
+                gridView.ColumnHeaderContextMenu = BuildHeaderContextMenu();
         }
 
         private void RefreshHeaderContextMenuCheckedStates()

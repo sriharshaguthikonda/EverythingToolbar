@@ -257,6 +257,9 @@ namespace EverythingToolbar.App
 
         [Option(DefaultValue = "")]
         string LastAdvancedSearchFormState { get; set; }
+
+        [Option(DefaultValue = "")]
+        string DynamicPropertyColumns { get; set; }
     }
 
     public enum SearchResultsViewMode
