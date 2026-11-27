@@ -594,6 +594,12 @@
   <data name="SettingsAlternateRowsHelp" xml:space="preserve">
     <value>Shade every second row in the results list to make columns easier to read</value>
   </data>
+  <data name="SettingsRenameNameOnly" xml:space="preserve">
+    <value>Select the file name only when renaming</value>
+  </data>
+  <data name="SettingsRenameNameOnlyHelp" xml:space="preserve">
+    <value>When renaming, preselect the name without the extension</value>
+  </data>
   <data name="SettingsSystemContextMenuDefaultHelp" xml:space="preserve">
     <value>Show the Windows context menu when right-clicking a result</value>
   </data>

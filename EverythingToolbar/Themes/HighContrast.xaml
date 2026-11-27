@@ -52,6 +52,7 @@
   <SolidColorBrush x:Key="TabBarButtonBackgroundActive" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
   <SolidColorBrush x:Key="SearchResultBackgroundHover" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
   <SolidColorBrush x:Key="SearchResultBackgroundActive" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
+  <SolidColorBrush x:Key="SearchResultBackgroundAlternate" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
   <SolidColorBrush x:Key="PreviewActionButtonBackgroundHover" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
   <SolidColorBrush x:Key="PreviewActionButtonBackgroundActive" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}" />
   <SolidColorBrush x:Key="SearchResultFileName" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}" />

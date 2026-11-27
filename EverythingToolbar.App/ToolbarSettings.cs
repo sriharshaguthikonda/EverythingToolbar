@@ -93,6 +93,9 @@ namespace EverythingToolbar.App
         [Option(DefaultValue = false)]
         bool IsAlwaysOnTopEnabled { get; set; }
 
+        [Option(DefaultValue = true)]
+        bool IsSelectFileNameOnlyWhenRenaming { get; set; }
+
         [Option(DefaultValue = false)]
         bool IsEnableHistory { get; set; }
 

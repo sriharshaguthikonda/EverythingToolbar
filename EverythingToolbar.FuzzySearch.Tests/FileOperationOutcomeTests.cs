@@ -184,7 +184,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             var result = MakeResult(FileOperationStatus.Stopped, performWasCalled: true, aborted: true);
             var operations = new FakeFileOperationsService(result);
             var notifier = new RecordingNotifier();
-            var controller = new EditOperationsController(operations, notifier);
+            var controller = new EditOperationsController(operations, notifier, TestSettings.Create());
 
             controller.Delete(new[] { SearchResultFor(@"C:\fixture.txt") });
 
@@ -200,7 +200,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             var result = MakeResult(FileOperationStatus.ShellCompleted, performWasCalled: true);
             var operations = new FakeFileOperationsService(result);
             var notifier = new RecordingNotifier();
-            var controller = new EditOperationsController(operations, notifier);
+            var controller = new EditOperationsController(operations, notifier, TestSettings.Create());
 
             controller.Delete(new[] { SearchResultFor(@"C:\fixture.txt") });
 

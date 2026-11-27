@@ -1614,6 +1614,24 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsAlternateRowsHelp", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select the file name only when renaming.
+        /// </summary>
+        public static string SettingsRenameNameOnly {
+            get {
+                return ResourceManager.GetString("SettingsRenameNameOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to When renaming, preselect the name without the extension.
+        /// </summary>
+        public static string SettingsRenameNameOnlyHelp {
+            get {
+                return ResourceManager.GetString("SettingsRenameNameOnlyHelp", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Language.

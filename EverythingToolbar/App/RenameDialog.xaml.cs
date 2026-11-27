@@ -15,16 +15,17 @@ namespace EverythingToolbar.App
     {
         private readonly string _oldFileName;
 
-        public RenameDialog(string fullPath)
+        public RenameDialog(string fullPath, bool selectNameOnly = true)
         {
             InitializeComponent();
             _oldFileName = System.IO.Path.GetFileName(fullPath);
             OldPathText.Text = fullPath;
             NameBox.Text = _oldFileName;
+            var preselectLength = App.Search.RenameSelectionPlanner.SelectLength(_oldFileName, selectNameOnly);
             Loaded += (_, _) =>
             {
                 NameBox.Focus();
-                NameBox.SelectAll();
+                NameBox.Select(0, preselectLength);
             };
         }
 

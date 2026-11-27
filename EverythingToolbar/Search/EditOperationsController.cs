@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using EverythingToolbar.App;
 using EverythingToolbar.Core.Data;
 using EverythingToolbar.Core.Platform;
 using EverythingToolbar.Platform.Shell;
@@ -18,11 +19,13 @@ namespace EverythingToolbar.Search
 
         private readonly IFileOperationsService _fileOperations;
         private readonly INotifier _notifier;
+        private readonly ISettings _settings;
 
-        public EditOperationsController(IFileOperationsService fileOperations, INotifier notifier)
+        public EditOperationsController(IFileOperationsService fileOperations, INotifier notifier, ISettings settings)
         {
             _fileOperations = fileOperations ?? throw new ArgumentNullException(nameof(fileOperations));
             _notifier = notifier ?? throw new ArgumentNullException(nameof(notifier));
+            _settings = settings ?? throw new ArgumentNullException(nameof(settings));
         }
 
         /// <summary>Marks the selected results as cut on the clipboard (paste moves them).</summary>
@@ -127,7 +130,7 @@ namespace EverythingToolbar.Search
                 return;
             }
 
-            var dialog = new App.RenameDialog(fullPath) { Owner = owner };
+            var dialog = new App.RenameDialog(fullPath, _settings.IsSelectFileNameOnlyWhenRenaming) { Owner = owner };
             if (dialog.ShowDialog() != true)
                 return;
 
