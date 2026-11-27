@@ -373,6 +373,14 @@ namespace EverythingToolbar.Controls
             if (!_columnSortMap.TryGetValue(header.Column, out var clicked))
                 return;
 
+            // Shift-click sets the secondary/tertiary sorts (RESULTS-007); dynamic property
+            // columns cannot express a SortBy secondary and stay primary-only.
+            if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
+            {
+                _searchState.ApplySecondarySortShift(clicked);
+                return;
+            }
+
             var next = SortCycle.Next(_searchState.EffectiveSortBy, clicked, _searchState.EffectiveIsSortDescending);
             if (next is { } sort)
                 _searchState.SetSort(sort.SortBy, sort.Descending);

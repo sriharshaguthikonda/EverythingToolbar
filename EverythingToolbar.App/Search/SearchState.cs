@@ -375,6 +375,25 @@ namespace EverythingToolbar.App.Search
             OnPropertyChanged(nameof(GroupingUnavailableReason));
         }
 
+        /// <summary>
+        /// Applies the Shift-click secondary sort cycle (RESULTS-007) through
+        /// SecondarySortShiftResolver: cycles direction on the clicked column, fills the first
+        /// empty slot, or shifts the oldest entry out. No-op (no notifications) when the
+        /// resolver reports no change. Session-only; not persisted to settings.
+        /// </summary>
+        public void ApplySecondarySortShift(SortBy clicked)
+        {
+            var updated = SecondarySortShiftResolver.Next(_secondarySorts, clicked);
+            if (updated is null)
+                return;
+
+            _secondarySorts = new List<(SortBy SortBy, bool Descending)>(updated);
+            OnPropertyChanged(nameof(SecondarySorts));
+            OnPropertyChanged(nameof(EffectiveGroupBy));
+            OnPropertyChanged(nameof(CanGroupByExtension));
+            OnPropertyChanged(nameof(GroupingUnavailableReason));
+        }
+
         /// <summary>Removes all secondary/tertiary sorts (session-only state).</summary>
         public void ClearSecondarySorts()
         {
