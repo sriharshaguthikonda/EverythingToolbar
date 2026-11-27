@@ -208,3 +208,1590 @@ paged_grouping_20261106:
     Framework grouping, observable grouping and page-backed collection vocabulary
     yielded eager group caches or existing paging patterns. No new class supplies
     Everything group counts/ranks. See docs/parity/2026-11-05/GROUPING.md.
+
+# --- Parity audit 2026-11-27 additions (20 capability groups; see docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md) ---
+
+---
+generated: 2026-11-27
+capability: "Dynamic property columns and a property picker (parity audit 2026-11-26; registry features PROPERTY-012, RESULTS-003, RESULTS-030, PROPERTY-021, SDK-003, SEARCH-063, SEARCH-052)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Files"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WinUI 3 (XAML)"
+    classification: "Adapt"
+    why_relevant: "MIT and .NET, but the view layer is WinUI 3, so only the model code transfers; the WPF ListView/DataGrid binding must be written."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Data/Items/DetailsLayoutColumnDefinitions.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Lertaro"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF (ListView GridView)"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF GridView like the target; columns are provider-driven and reorderable, nearly exactly the need."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Views/Controls/Results/ResultsControlColumns.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "PropertyTools"
+    url: https://github.com/PropertyTools/PropertyTools
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT, WPF; its property-descriptor-driven grid can seed the picker, but it has no property-column search UX of its own."
+    recheck_after: "2027-05-26"
+  - name: "EverythingToolbar"
+    url: https://github.com/srwi/EverythingToolbar
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET 8, WPF"
+    classification: "Reuse"
+    why_relevant: "MIT, .NET 8 WPF, same Everything-SDK stack; can be drawn on directly as base code."
+    recheck_after: "2027-05-26"
+  - name: "WindowsAPICodePack (mirror)"
+    url: https://github.com/mono/WindowsAPICodePack
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "C# / .NET Framework, WinForms/WPF wrappers"
+    classification: "Reference only"
+    why_relevant: "No licence file and API says NOASSERTION, so code must not be copied; useful to learn shell property-system access only."
+    recheck_after: "2027-05-26"
+  - name: "WPF UI"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reuse"
+    why_relevant: "MIT WPF library that fits the stack with no second index or runtime licence risk."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Sorting: any property, primary plus secondary sorts, sort order options (parity audit 2026-11-26; registry features RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, PROPERTY-014)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Everything plugin for Flow Launcher"
+    url: https://github.com/Flow-Launcher/Flow.Launcher.Plugin.Everything
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, console (no UI framework)"
+    classification: "Adapt"
+    why_relevant: "MIT C# mapping of SDK sort constants fits exactly; only the dialog collecting up to three keys is missing."
+    code_inspected: "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher.Plugin.Everything/HEAD/Everything/SortOption.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "EverythingToolbar"
+    url: https://github.com/srwi/EverythingToolbar
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET 8, WPF"
+    classification: "Reuse"
+    why_relevant: "MIT, .NET 8 WPF, already the Everything sort mapping in the target's own stack."
+    code_inspected: "https://raw.githubusercontent.com/srwi/EverythingToolbar/HEAD/EverythingToolbar.Core/Data/SortBy.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Lertaro"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT WPF and Everything-based, but it implements single-key sort memory, not a three-key dialog or mixed folders-first/random options."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/ViewModels/Search/SearchResultSortMemory.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "PowerToys (Run Everything plugin)"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF (launcher UI)"
+    classification: "Adapt"
+    why_relevant: "MIT and C# with Everything SDK usage, but embedded in a large launcher, so extraction costs more than the Flow Launcher plugin."
+    recheck_after: "2027-05-26"
+  - name: "WPF CollectionView sorting (platform feature)"
+    url: https://github.com/dotnet/wpf
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: ".NET WPF"
+    classification: "Reuse"
+    why_relevant: "Built-in, licence-clean, zero dependency; but no dialog, and sort must still be pushed to the SDK."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Search box completion, history suggestions and back and forward navigation (parity audit 2026-11-26; registry features UI-056, SEARCH-045, BOOKMARK-011, BOOKMARK-012, UI-026)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "WPF UI AutoSuggestBox"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT, WPF, drop-in suggestion control; needs the provider layer for Everything functions/history which it does not include."
+    code_inspected: "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/Controls/AutoSuggestBox/AutoSuggestBox.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "ueli search history controller"
+    url: https://github.com/oliverschwendener/ueli
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "TypeScript / Electron (React renderer)"
+    classification: "Adapt"
+    why_relevant: "MIT and exactly the needed behaviour, but TypeScript, so it is a design port not a code copy."
+    code_inspected: "https://raw.githubusercontent.com/oliverschwendener/ueli/HEAD/src/renderer/Core/Search/SearchHistoryController.ts"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Flow Launcher"
+    url: https://github.com/Flow-Launcher/Flow.Launcher
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT WPF with the exact query-box behaviours, but entangled with the launcher plugin model; extract rather than reuse whole."
+    recheck_after: "2027-05-26"
+  - name: "SuggestBoxLib"
+    url: https://github.com/Dirkster99/SuggestBoxLib
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT WPF purpose-built for path completion; suggestions must come from the Everything SDK rather than disk enumeration."
+    recheck_after: "2027-05-26"
+  - name: "WPF AutoComplete TextBox"
+    url: https://github.com/quicoli/WPF-AutoComplete-TextBox
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT, WPF, small and provider-based; single-maintainer project so verify it builds on .NET 8 before relying on it."
+    code_inspected: "https://raw.githubusercontent.com/quicoli/WPF-AutoComplete-TextBox/HEAD/AutoCompleteTextBox/AutoCompleteTextBox/Editors/AutoCompleteTextBox.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Wox"
+    url: https://github.com/Wox-launcher/Wox
+    verified: true
+    http_recheck: 200
+    licence: "GPL-3.0"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "GPL-3.0: code must not be copied; behaviour study only."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Find bar over the result list, find next and go to item (parity audit 2026-11-26; registry features SEARCH-048, RESULTS-026)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "AvalonEdit SearchPanel"
+    url: https://github.com/icsharpcode/AvalonEdit
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT, WPF, mature and exactly the find-bar architecture; but it searches a TextDocument, so the matcher must be swapped for result-row matching."
+    code_inspected: "https://raw.githubusercontent.com/icsharpcode/AvalonEdit/HEAD/ICSharpCode.AvalonEdit/Search/SearchPanel.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "EverythingToolbar SearchSession"
+    url: https://github.com/srwi/EverythingToolbar
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET 8, WPF"
+    classification: "Reuse"
+    why_relevant: "MIT, .NET 8 WPF, same Everything client abstraction; complements rather than replaces the find logic."
+    code_inspected: "https://raw.githubusercontent.com/srwi/EverythingToolbar/HEAD/EverythingToolbar.App/Search/SearchSession.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Windows Terminal find"
+    url: https://github.com/microsoft/terminal
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C++ / WinUI"
+    classification: "Reference only"
+    why_relevant: "MIT licence is fine but the C++/WinUI stack does not fit; learn behaviour only."
+    recheck_after: "2027-05-26"
+  - name: "WPF UI (find chrome)"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reuse"
+    why_relevant: "MIT WPF library fitting the stack for UI chrome."
+    recheck_after: "2027-05-26"
+  - name: "Files (find/goto patterns)"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WinUI 3"
+    classification: "Reference only"
+    why_relevant: "MIT but WinUI 3 stack; only the interaction design transfers to WPF."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Jump to an item by typing in the result list (parity audit 2026-11-26; registry features UI-051)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "WPF TextSearch (platform feature)"
+    url: https://github.com/dotnet/wpf
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: ".NET WPF (PresentationFramework)"
+    classification: "Reuse"
+    why_relevant: "Built into WPF, MIT, zero dependencies; verify it keeps working acceptably on a virtualized list of millions of rows."
+    code_inspected: "https://raw.githubusercontent.com/dotnet/wpf/HEAD/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/TextSearch.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "TextSearch API documentation"
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.textsearch
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "documentation"
+    classification: "Reuse"
+    why_relevant: "Official documentation of the built-in feature; reference material that confirms the platform path."
+    recheck_after: "2027-05-26"
+  - name: "WPF AutoComplete TextBox (typing filter)"
+    url: https://github.com/quicoli/WPF-AutoComplete-TextBox
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT WPF; provides the prefix-matching mechanics but targets a popup, not in-list jumping."
+    code_inspected: "https://raw.githubusercontent.com/quicoli/WPF-AutoComplete-TextBox/HEAD/AutoCompleteTextBox/AutoCompleteTextBox/Editors/AutoCompleteTextBox.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "EverythingToolbar"
+    url: https://github.com/srwi/EverythingToolbar
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET 8, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT, .NET 8 WPF; selection model exists but no type-ahead of its own."
+    recheck_after: "2027-05-26"
+  - name: "Lertaro"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "MIT, but the specific type-ahead path was not verified in this batch; confirm before relying on it."
+    recheck_after: "2026-12-26"
+---
+generated: 2026-11-27
+capability: "File operation progress, cancellation, copy to and move to dialogs, set file time (parity audit 2026-11-26; registry features ACTION-025, ACTION-009, ACTION-013, ACTION-008)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Vanara"
+    url: https://github.com/dahall/Vanara
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, P/Invoke (no UI)"
+    classification: "Reuse"
+    why_relevant: "MIT, pure interop library, no UI or index assumptions; the standard way to drive IFileOperation from .NET 8."
+    code_inspected: "https://raw.githubusercontent.com/dahall/Vanara/HEAD/PInvoke/Shell32/ShObjIdl.IFileOperation.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Files ShellFilesystemOperations"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WinUI 3 + CsWinRT"
+    classification: "Adapt"
+    why_relevant: "MIT and C#, but depends on WinUI/CsWinRT storage abstractions; the logic and signatures transfer, the storage types must be re-based on plain paths."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/Storage/Operations/ShellFilesystemOperations.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "PowerToys PowerRename"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C++/C# / .NET, Win32"
+    classification: "Adapt"
+    why_relevant: "MIT and mixed C++/C#, so parts fit but extraction of rename plumbing is non-trivial."
+    recheck_after: "2027-05-26"
+  - name: "ManagedShell"
+    url: https://github.com/cairoshell/ManagedShell
+    verified: true
+    http_recheck: 200
+    licence: "Apache-2.0"
+    stack: "C# / .NET, WPF-friendly shell library"
+    classification: "Integrate externally"
+    why_relevant: "Apache-2.0 permitted for reuse, but it is a broad shell library; take only what the trial shows is needed."
+    recheck_after: "2027-05-26"
+  - name: "Windows classic samples (IFileOperation)"
+    url: https://github.com/microsoft/Windows-classic-samples
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C++ Win32 samples"
+    classification: "Reference only"
+    why_relevant: "MIT but C++; use as the correctness reference when wiring Vanara, no direct reuse."
+    recheck_after: "2027-05-26"
+  - name: "WindowsAPICodePack (mirror)"
+    url: https://github.com/mono/WindowsAPICodePack
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "C# / .NET Framework"
+    classification: "Reference only"
+    why_relevant: "No licence file and API NOASSERTION; code must not be copied."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Undo, redo and an undo history for file operations (parity audit 2026-11-26; registry features ACTION-012)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Files storage history"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WinUI 3"
+    classification: "Adapt"
+    why_relevant: "MIT and C#, the most complete application-level undo model found, but tied to WinUI storage types and Files' page context; re-base on plain paths."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Actions/Global/UndoAction.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Vanara"
+    url: https://github.com/dahall/Vanara
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, P/Invoke"
+    classification: "Reuse"
+    why_relevant: "MIT interop library needed anyway for C06; the undo behaviour comes from correct flag usage plus an app-side stack."
+    code_inspected: "https://raw.githubusercontent.com/dahall/Vanara/HEAD/PInvoke/Shell32/ShObjIdl.IFileOperation.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "PowerToys PowerRename"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C++/C# / .NET, Win32"
+    classification: "Adapt"
+    why_relevant: "MIT, but rename-only and partially C++; useful pattern source for the rename branch of the history."
+    recheck_after: "2027-05-26"
+  - name: "Double Commander"
+    url: https://github.com/doublecmd/doublecmd
+    verified: true
+    http_recheck: 200
+    licence: "GPL-2.0"
+    stack: "Pascal / Lazarus (cross-platform)"
+    classification: "Reference only"
+    why_relevant: "GPL-2.0: behaviour and UX study only, no code copying."
+    recheck_after: "2027-05-26"
+  - name: "Explorer++"
+    url: https://github.com/derceg/explorerplusplus
+    verified: true
+    http_recheck: 200
+    licence: "GPL-3.0"
+    stack: "C++ / Win32"
+    classification: "Reference only"
+    why_relevant: "GPL-3.0: design study only."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Thumbnail and icon view sizes (parity audit 2026-11-26; registry features RESULTS-002, RESULTS-033, RESULTS-035, RESULTS-036)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "VirtualizingWrapPanel"
+    url: https://github.com/sbaeumlisberger/VirtualizingWrapPanel
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF (any ItemsControl host)"
+    classification: "Reuse"
+    why_relevant: "Exactly the capability needed (virtualized wrap panel for thumbnails with a variable item size), MIT, pure .NET/WPF stack match."
+    code_inspected: "https://raw.githubusercontent.com/sbaeumlisberger/VirtualizingWrapPanel/HEAD/src/VirtualizingWrapPanel/VirtualizingWrapPanel.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Files (grid layout and thumbnail sizing)"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT (dual-licensed MIT / MPL-2.0)"
+    stack: "C# / WPF (Windows App SDK flavored; large app)"
+    classification: "Adapt"
+    why_relevant: "MIT part is reusable in principle but the app targets WinUI3-style APIs; the sizing/virtualization design is the valuable, adaptable part."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Views/Layouts/GridLayoutPage.xaml.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "WPF-UI (lepoco/wpfui)"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF control library"
+    classification: "Adapt"
+    why_relevant: "MIT WPF control library useful for Fluent-styled hosts (Image control with real-time thumbnail, zoomable containers); no dedicated thumbnail wrap panel was found in its control set, so it helps with chrome more than with the core layout."
+    recheck_after: "2027-05-26"
+  - name: "ImageGlass"
+    url: https://github.com/d2phap/ImageGlass
+    verified: true
+    http_recheck: 200
+    licence: "ImageGlass custom open-source licence (GPLv3-based, not MIT/BSD/Apache)"
+    stack: "C# / WinForms-based viewer"
+    classification: "Reference only"
+    why_relevant: "Non-MIT/BSD/Apache licence; good reference for thumbnail cache and zoom behaviour only."
+    recheck_after: "2027-05-26"
+  - name: "QuickLook"
+    url: https://github.com/QL-Win/QuickLook
+    verified: true
+    http_recheck: 200
+    licence: "GPL-3.0 (stated in repo header; no LICENSE/COPYING file found at HEAD root)"
+    stack: "C# / WPF"
+    classification: "Reference only"
+    why_relevant: "GPL-3.0: code must never be copied; useful only as a reference for thumbnail generation pipeline."
+    recheck_after: "2027-05-26"
+  - name: "WPF platform (dotnet/wpf VirtualizingStackPanel / ItemsControl virtualization)"
+    url: https://github.com/dotnet/wpf
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF runtime itself"
+    classification: "Reference only"
+    why_relevant: "The platform already provides virtualization primitives (VirtualizingStackPanel, item container recycling) that a custom thumbnail panel plugs into; nothing to integrate, but it defines the contract VirtualizingWrapPanel builds on."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Window modes: fullscreen, always on top, frame styles, zoom and size presets (parity audit 2026-11-26; registry features UI-006, UI-007, UI-008, UI-009, UI-010, UI-011, UI-013, UI-055)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "PowerToys Run (Command Palette launcher window)"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF; the window-mode logic is exactly the needed feature set but must be extracted from a large solution."
+    code_inspected: "https://raw.githubusercontent.com/microsoft/PowerToys/HEAD/src/modules/launcher/PowerLauncher/MainWindow.xaml.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Flow Launcher"
+    url: https://github.com/Flow-Launcher/Flow.Launcher
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "MIT, WPF, and directly about launcher window modes; integration is adaptation of view-model code."
+    code_inspected: "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/Flow.Launcher/ViewModel/MainViewModel.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "ueli"
+    url: https://github.com/oliverschwendener/ueli
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "TypeScript/Electron (renderer) with C# extras"
+    classification: "Reference only"
+    why_relevant: "MIT but Electron stack: code cannot be reused in WPF; its window-position/monitor-aware behaviour is a good behavioural reference for a docked popup."
+    recheck_after: "2027-05-26"
+  - name: "Wox"
+    url: https://github.com/Wox-launcher/Wox
+    verified: true
+    http_recheck: 200
+    licence: "GPL-3.0"
+    stack: "C# / WPF (new Wox) plus legacy"
+    classification: "Reference only"
+    why_relevant: "GPL-3.0: reference only, despite the WPF stack fit."
+    recheck_after: "2027-05-26"
+  - name: "WPF-UI (lepoco/wpfui)"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "Provides Fluent window chrome (WindowCorner, TitleBar, backdrop classes) that realizes the 'window frame style' part of the need on WPF; MIT fits."
+    recheck_after: "2027-05-26"
+  - name: "WPF Window platform features (Topmost, WindowStyle, WindowState, Zoom via LayoutTransform)"
+    url: https://github.com/dotnet/wpf
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "WPF on .NET 8"
+    classification: "Reuse"
+    why_relevant: "Fullscreen (WindowState), always-on-top (Topmost), frame styles (WindowStyle/ResizeMode) and zoom (LayoutTransform scale) are all built into the WPF Window; the front-end only needs settings plumbing around them."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Per-command shortcut customization, access keys and automation names (parity audit 2026-11-26; registry features UI-029, UI-054, UI-028)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "NHotkey"
+    url: https://github.com/ThomasLevesque/NHotkey
+    verified: true
+    http_recheck: 200
+    licence: "Apache-2.0"
+    stack: "C# / WPF (also WinForms flavour)"
+    classification: "Reuse"
+    why_relevant: "Apache-2.0 (allowed), tiny dependency, WPF-native, and exactly scoped to user-assignable shortcuts on menu commands."
+    code_inspected: "https://raw.githubusercontent.com/ThomasLevesque/NHotkey/HEAD/src/NHotkey.Wpf/HotkeyManager.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "PowerToys Keyboard Manager"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF (editor UI) plus C++ keyboard hooks"
+    classification: "Adapt"
+    why_relevant: "Reference for a full shortcut-remapping editor UI and low-level key handling; the WPF editor and its conflict-detection dialogs are adaptable, the system-wide hook side is overkill for in-app commands."
+    recheck_after: "2027-05-26"
+  - name: "Flow Launcher hotkey settings"
+    url: https://github.com/Flow-Launcher/Flow.Launcher
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "MIT WPF code for user-editable hotkey settings; needs adaptation to the toolbar's existing config store."
+    code_inspected: "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/Flow.Launcher/ViewModel/SettingWindowViewModel.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Accessibility Insights for Windows"
+    url: https://github.com/microsoft/accessibility-insights-windows
+    verified: true
+    http_recheck: 200
+    licence: "NONE (no licence file resolved at HEAD; repo is MIT-labelled on GitHub)"
+    stack: "C# / WPF (tool, not library for embedding)"
+    classification: "Integrate externally"
+    why_relevant: "Not source to embed: it is the standard free tool to verify AutomationNames/automation trees of the custom controls on Windows 10/11. Use it in testing, not as a dependency."
+    recheck_after: "2027-05-26"
+  - name: "Files (KeyboardShortcut user control and access keys)"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT (dual MIT / MPL-2.0)"
+    stack: "C# / WPF-style XAML app"
+    classification: "Reference only"
+    why_relevant: "Its tree contains src/Files.App/UserControls/KeyboardShortcut/ style controls and shortcut display patterns, but the app is WinUI-oriented; learn the shortcut-hint display design, do not copy code."
+    recheck_after: "2027-05-26"
+  - name: "WPF platform AutomationProperties (AutomationProperties.Name / access keys via underscores)"
+    url: https://github.com/dotnet/wpf
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "WPF"
+    classification: "Reuse"
+    why_relevant: "AutomationProperties.Name/HelpText/ItemType and the '_' access-key convention are built into WPF; the customization feature is a settings surface over platform features, no external code required."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Selection commands over a virtualized result list (parity audit 2026-11-26; registry features RESULTS-016, RESULTS-017, RESULTS-018, RESULTS-027)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "WPF Selector / MultiSelector selection engine"
+    url: https://github.com/dotnet/wpf
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "WPF on .NET 8"
+    classification: "Reuse"
+    why_relevant: "The platform selection engine is already in the app; the capability work is command plumbing and batch selection strategies over it."
+    code_inspected: "https://raw.githubusercontent.com/dotnet/wpf/HEAD/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/Primitives/Selector.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Files (selection actions and selection strategies)"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT (dual MIT / MPL-2.0)"
+    stack: "C# / XAML app"
+    classification: "Adapt"
+    why_relevant: "MIT-licensed, small and clean command implementations; the surrounding app context differs, so it is adaptation rather than drop-in."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Actions/Content/Selection/InvertSelectionAction.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Extended WPF Toolkit"
+    url: https://github.com/xceedsoftware/wpftoolkit
+    verified: true
+    http_recheck: 200
+    licence: "NONE (no licence file at HEAD root; distributed under Xceed Community Licence terms stated on the site)"
+    stack: "C# / WPF"
+    classification: "Reference only"
+    why_relevant: "No licence file (community licence is restrictive and not MIT/BSD/Apache) and stale maintenance; not safe to depend on."
+    recheck_after: "2027-05-26"
+  - name: "MahApps.Metro"
+    url: https://github.com/MahApps/MahApps.Metro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "Provides multi-select-friendly DataGrid/ListBox styles and command behaviours under MIT; relevant if styled selection UI is wanted, not a selection engine itself."
+    recheck_after: "2027-05-26"
+  - name: "WPF-UI (lepoco/wpfui)"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "Styled ListView with multi-select support under MIT; again styles/behaviours, not the batch-selection logic which must be built on the platform engine."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Export and clipboard formats, date and size formatting (parity audit 2026-11-26; registry features RESULTS-028, RESULTS-029, RESULTS-034)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "CsvHelper"
+    url: https://github.com/JoshClose/CsvHelper
+    verified: true
+    http_recheck: 200
+    licence: "MS-PL and Apache-2.0 dual (Apache-2.0 satisfies the reuse constraint)"
+    stack: "C# / .NET (NuGet)"
+    classification: "Reuse"
+    why_relevant: "Apache-2.0 dual licence, pure .NET, industry standard; zero-risk reuse for CSV/TSV export."
+    code_inspected: "https://raw.githubusercontent.com/JoshClose/CsvHelper/HEAD/src/CsvHelper/CsvWriter.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Sylvan.Data.Csv"
+    url: https://github.com/MarkPflug/Sylvan
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET (NuGet Sylvan.Data.Csv)"
+    classification: "Reuse"
+    why_relevant: "MIT, single small dependency, fastest available .NET CSV pipeline; good fit especially for very large result exports."
+    code_inspected: "https://raw.githubusercontent.com/MarkPflug/Sylvan/HEAD/source/Sylvan.Data.Csv/CsvDataReader.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "Humanizer"
+    url: https://github.com/Humanizr/Humanizer
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET (NuGet)"
+    classification: "Reuse"
+    why_relevant: "MIT and directly implements the user-selectable size-unit formatting requirement."
+    code_inspected: "https://raw.githubusercontent.com/Humanizr/Humanizer/HEAD/src/Humanizer/Bytes/ByteSize.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "ByteSize"
+    url: https://github.com/lpar/ByteSize
+    verified: true
+    http_recheck: 200
+    licence: "BSD-3-Clause style"
+    stack: "C# / .NET (also ports to other languages)"
+    classification: "Adapt"
+    why_relevant: "Small BSD byte-formatting alternative; Humanizer's ByteSize covers more (culture formatters), so this is a lighter fallback."
+    recheck_after: "2027-05-26"
+  - name: "ES (Everything command-line)"
+    url: https://github.com/voidtools/ES
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C / command line"
+    classification: "Reference only"
+    why_relevant: "Its -export-xxx options (csv, txt, efu, m3u, json) define exactly the export formats and column selectors the toolbar must reproduce; MIT-licensed C source, but the toolbar exports from its own results through the SDK, so ES is the format reference (an optional external exporter)."
+    recheck_after: "2027-05-26"
+  - name: "EverythingToolbar (upstream)"
+    url: https://github.com/srwi/EverythingToolbar
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "Same stack and licence; it already implements result export (CSV etc.) and clipboard copying that the parity audit found missing/partial, so specific gaps can be adapted from it directly."
+    recheck_after: "2027-05-26"
+---
+generated: 2026-11-27
+capability: "Status bar with selectable parts and format strings (parity audit 2026-11-26; registry features UI-031, UI-032, RESULTS-019)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Files (status bar)"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT (dual MIT / MPL-2.0)"
+    stack: "C# / XAML"
+    classification: "Adapt"
+    why_relevant: "MIT licence and the closest full implementation of selectable, formattable status bar parts; stack differs enough to require adaptation."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/UserControls/StatusBar.xaml.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-26"
+  - name: "WPF-UI (lepoco/wpfui)"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "No dedicated StatusBar control was found in its control set (probed paths 404); its value here is styled InfoBar/ProgressRing parts to compose a custom status bar, not a ready-made one."
+    recheck_after: "2027-05-26"
+  - name: "MahApps.Metro"
+    url: https://github.com/MahApps/MahApps.Metro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "Mature WPF control/style library (window command buttons, flyouts, themed primitives) useful to compose and style a custom status bar; no purpose-built configurable status bar part."
+    recheck_after: "2027-05-26"
+  - name: "AvalonEdit"
+    url: https://github.com/icsharpcode/AvalonEdit
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Reference only"
+    why_relevant: "Its editor status bar pattern (line/col/caret parts bound to editor state) is a small, proven WPF precedent for status parts bound to a view model; embedding AvalonEdit itself serves no purpose here."
+    recheck_after: "2027-05-26"
+  - name: "EverythingToolbar (upstream status bar)"
+    url: https://github.com/srwi/EverythingToolbar
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / WPF"
+    classification: "Adapt"
+    why_relevant: "The audited front-end's own upstream already shows result count/status in the search window with the same SDK data; extend or restyle that rather than adopting a foreign status bar."
+    recheck_after: "2027-05-26"
+  - name: "WPF UI StatusBar styles"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reuse"
+    why_relevant: "The toolbar already references WPF-UI; the status bar chrome exists and only the selectable parts are missing."
+    code_inspected: "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/Controls/StatusBar/StatusBar.xaml"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "WPF platform StatusBar and StatusBarItem"
+    url: https://github.com/dotnet/wpf
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: ".NET WPF (PresentationFramework)"
+    classification: "Reuse"
+    why_relevant: "ItemsControl-based bar: parts can be added, removed and reordered as items, which is what selectable status bar parts need."
+    recheck_after: "2027-05-27"
+---
+generated: 2026-11-27
+capability: "Themes, fonts and colours per control, icon customization (parity audit 2026-11-26; registry features UI-038, UI-039, UI-041)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "WPF UI (wpfui)"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF (Fluent controls)"
+    classification: "Reuse"
+    why_relevant: "MIT WPF library that solves light/dark/system theme switching and accent colours in the target stack; drop-in NuGet dependency."
+    code_inspected: "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/Appearance/ApplicationThemeManager.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Material Design In XAML Toolkit"
+    url: https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF, gives theme packs and colour palettes; overlaps with wpfui so best as design/palette reference unless wpfui proves insufficient."
+    code_inspected: "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/HEAD/src/MaterialDesignThemes.Wpf/BundledTheme.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "MahApps.Metro"
+    url: https://github.com/MahApps/MahApps.Metro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT WPF theming framework with runtime theme switching; useful reference for per-window and per-control theme mixing, but wpfui is the closer Fluent fit."
+    code_inspected: "https://raw.githubusercontent.com/MahApps/MahApps.Metro/HEAD/src/MaterialDesignThemes.Wpf/BundledTheme.cs"
+    code_inspection_http: 404
+    recheck_after: "2027-05-27"
+  - name: "HandyControl"
+    url: https://github.com/HandyOrg/HandyControl
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT WPF skin system; adds dependency weight that the common constraints discourage, so adapt its ideas rather than take the dependency."
+    code_inspected: "https://raw.githubusercontent.com/HandyOrg/HandyControl/HEAD/LICENSE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "FluentWPF"
+    url: https://github.com/sourcechord/FluentWPF
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reject"
+    why_relevant: "Abandoned, unmaintained project; its Fluent/acrylic role is now covered by WPF-UI and native Windows 11 APIs."
+    code_inspected: "https://raw.githubusercontent.com/sourcechord/FluentWPF/HEAD/LICENSE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Files App theming"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WinUI 3 (XAML) — different UI framework"
+    classification: "Reference only"
+    why_relevant: "MIT but WinUI 3 stack, not WPF; behaviour and settings design are transferable, code is not directly reusable."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/LICENSE-MIT"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "WPF UI ThemeService"
+    url: https://github.com/lepoco/wpfui
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reuse"
+    why_relevant: "Already referenced by the toolbar; covers accent colour and theme switching."
+    code_inspected: "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/ThemeService.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Lertaro ThemeManager"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF; the plugin-provided theme model can be simplified into fixed theme packs."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Services/Theme/ThemeManager.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "MaterialDesignInXamlToolkit"
+    url: https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "A second control theme beside WPF-UI would mix two design systems; the runtime theme swap pattern is the useful part."
+    code_inspected: "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/HEAD/src/MaterialDesignThemes.Wpf/PaletteHelper.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "MahApps.Metro"
+    url: https://github.com/MahApps/MahApps.Metro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "Theme and accent conventions only; not inspected in this run."
+    recheck_after: "2027-05-27"
+  - name: "HandyControl"
+    url: https://github.com/HandyOrg/HandyControl
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "Another control suite; skin and colour token ideas only."
+    recheck_after: "2027-05-27"
+  - name: "MahApps.Metro.IconPacks"
+    url: https://github.com/MahApps/MahApps.Metro.IconPacks
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reuse"
+    why_relevant: "Icon packs that can supply alternative application, tray and taskbar icons without embedding each icon set by hand."
+    recheck_after: "2027-05-27"
+---
+generated: 2026-11-27
+capability: "Refresh and read extended information (parity audit 2026-11-26; registry features RESULTS-025, RESULTS-020)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Everything SDK 3 (official)"
+    url: https://github.com/voidtools/everything_sdk3
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C library (Everything3_x64.dll) with C sample; callable from .NET via P/Invoke"
+    classification: "Reuse"
+    why_relevant: "Official MIT SDK for the mandated query path; the property request API directly implements the extended-information feature."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/include/Everything3.h"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "ES (official command line)"
+    url: https://github.com/voidtools/es
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C, console application"
+    classification: "Integrate externally"
+    why_relevant: "MIT official client; easiest live verification tool and a clean reference implementation for property name resolution."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/es/HEAD/src/property.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Windows API Code Pack 1.1 (Shell properties)"
+    url: https://github.com/aybe/Windows-API-Code-Pack-1.1
+    verified: true
+    http_recheck: 200
+    licence: "Custom Microsoft license (NOASSERTION)"
+    stack: "C# / .NET Framework (ported to .NET Core by the community fork)"
+    classification: "Reference only"
+    why_relevant: "Custom Microsoft licence (neither MIT/BSD/Apache), so code must not be copied; also superseded for this need by the SDK3 property requests."
+    code_inspected: "https://raw.githubusercontent.com/aybe/Windows-API-Code-Pack-1.1/HEAD/LICENCE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Lertaro"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF (local file search tool)"
+    classification: "Adapt"
+    why_relevant: "MIT and the exact WPF stack, but it owns a second index (NTFS MFT/USN), so only patterns and helpers — not the engine integration — can be adapted."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Helpers/SearchInputHelper.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Files App shell property readers"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WinUI 3"
+    classification: "Reference only"
+    why_relevant: "MIT but WinUI 3 and shell-based property reading; the front-end must use the SDK property path, so only the lazy-load pattern transfers."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/Shell/ContextMenu.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Everything SDK3 samples"
+    url: https://github.com/voidtools/everything_sdk3
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C (SDK client source and example)"
+    classification: "Reuse"
+    why_relevant: "Official example of the SDK the toolbar already ships."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/example/src/sdk3.test.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "ES command line client"
+    url: https://github.com/voidtools/ES
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C"
+    classification: "Reference only"
+    why_relevant: "C source; the names and ids are the useful part, already available through the SDK property calls."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/ES/HEAD/src/property.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Lertaro"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "A WPF client of the same engine; not inspected for this group."
+    recheck_after: "2027-05-27"
+  - name: "SearchLight"
+    url: https://github.com/sam-siddiqui/SearchLight
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "No licence file, so nothing may be copied."
+    recheck_after: "2027-05-27"
+  - name: "Files Community"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT / MPL-2.0 (two licence files; per-file headers)"
+    stack: "C# / .NET, WinUI 3"
+    classification: "Reference only"
+    why_relevant: "Different UI framework; its property reading design is a reference."
+    recheck_after: "2027-05-27"
+  - name: "GetFileAttributesEx (Win32)"
+    url: https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesexw
+    verified: true
+    http_recheck: 200
+    licence: "N/A (documentation)"
+    stack: "Win32 API"
+    classification: "Reuse"
+    why_relevant: "The direct call for a disk read when the index holds no value; in .NET through Path.GetAttributes or the CsWin32 binding."
+    recheck_after: "2027-05-27"
+---
+generated: 2026-11-27
+capability: "SDK3 live result monitoring and property discovery (parity audit 2026-11-26; registry features SDK-003, SDK-004)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Everything SDK 3 (official)"
+    url: https://github.com/voidtools/everything_sdk3
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C library (Everything3_x64.dll)"
+    classification: "Reuse"
+    why_relevant: "The mandated query path itself; property enumeration helpers (property names, types, widths) must come from this SDK or its documentation."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/example/src/sdk3.test.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "PowerEverything3"
+    url: https://github.com/gitnol/PowerEverything3
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "PowerShell module with an embedded C# P/Invoke class over Everything3_x64.dll"
+    classification: "Adapt"
+    why_relevant: "MIT and its core is literally C# interop code for the same DLL; adapt the P/Invoke layer, drop the PowerShell packaging."
+    code_inspected: "https://raw.githubusercontent.com/gitnol/PowerEverything3/HEAD/Everything3SDK.psm1"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "ES (official command line)"
+    url: https://github.com/voidtools/es
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C, console application"
+    classification: "Integrate externally"
+    why_relevant: "MIT official tool; its IPC source is the best reference for a managed pipe client, and the exe is useful for live verification."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/es/HEAD/src/ipc3.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "EverythingCmdPal"
+    url: https://github.com/Simiely/EverythingCmdPal
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "C# (PowerToys Command Palette extension) using Everything SDK3"
+    classification: "Reference only"
+    why_relevant: "No licence file, so code cannot be reused; C# SDK3 usage patterns are still informative."
+    code_inspected: "https://raw.githubusercontent.com/Simiely/EverythingCmdPal/HEAD/README.md"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "everything-sdk3-mcp"
+    url: https://github.com/s-ilent/everything-sdk3-mcp
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "SDK3 bindings for a non-.NET host (MCP server over Everything3.dll)"
+    classification: "Reference only"
+    why_relevant: "No licence file found; wrong stack; only its SDK3 usage knowledge is transferable."
+    code_inspected: "https://raw.githubusercontent.com/s-ilent/everything-sdk3-mcp/HEAD/README.md"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Everything SDK3 client source"
+    url: https://github.com/voidtools/everything_sdk3
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C"
+    classification: "Reuse"
+    why_relevant: "Documents the intended use of the two change functions the toolbar does not call yet."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/src/Everything3.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Lertaro pipe disconnect watcher"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and C#; the detection idea is useful, the polling interval should not be copied."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Services/Pipe/PipeDisconnectWatcher.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "ES command line client"
+    url: https://github.com/voidtools/ES
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C"
+    classification: "Reference only"
+    why_relevant: "Shows which SDK3 calls the official command-line client relies on."
+    recheck_after: "2027-05-27"
+  - name: "SearchLight"
+    url: https://github.com/sam-siddiqui/SearchLight
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "No licence file."
+    recheck_after: "2027-05-27"
+  - name: "Everything 1.5 SDK topic"
+    url: https://www.voidtools.com/forum/viewtopic.php?t=15853
+    verified: true
+    http_recheck: 200
+    licence: "N/A (documentation)"
+    stack: "documentation"
+    classification: "Reuse"
+    why_relevant: "Primary documentation of every SDK3 function; the registry holds all 171 as items."
+    recheck_after: "2027-05-27"
+  - name: "Lertaro search pipe client"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET"
+    classification: "Reference only"
+    why_relevant: "Second C# implementation of the pipe protocol to compare against (Cli/Search/AppSearchPipeClient.cs); not inspected."
+    recheck_after: "2027-05-27"
+---
+generated: 2026-11-27
+capability: "Custom open commands and context menu customization (parity audit 2026-11-26; registry features UI-047, UI-048, ACTION-015)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Files App context menu"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WinUI 3 (shell helpers are plain Win32/C#)"
+    classification: "Adapt"
+    why_relevant: "MIT; the Win32 IContextMenu enumeration/filtering code is plain C# and portable to WPF, though the RPC server parts would be replaced."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/Shell/ContextMenu.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "ueli (custom search engines / commands)"
+    url: https://github.com/oliverschwendener/ueli
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "TypeScript / Electron (cross-platform launcher)"
+    classification: "Reference only"
+    why_relevant: "MIT licence would permit porting, but the stack is Electron/TypeScript; the command-template data model is what transfers."
+    code_inspected: "https://raw.githubusercontent.com/oliverschwendener/ueli/HEAD/src/main/Extensions/CustomWebSearch/CustomWebSearchExtension.ts"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Flow Launcher"
+    url: https://github.com/Flow-Launcher/Flow.Launcher
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF launcher"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF: the closest stack match for context menu UI code, though its launcher-centric plugin model must be trimmed."
+    code_inspected: "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/LICENSE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "PowerToys Run / Command Palette"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF (Run) and WinUI (Command Palette)"
+    classification: "Adapt"
+    why_relevant: "MIT WPF codebase with mature context-menu handling; useful spare candidate if Files/Flow patterns fall short."
+    code_inspected: "https://raw.githubusercontent.com/microsoft/PowerToys/HEAD/LICENSE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "SharpShell"
+    url: https://github.com/dwmkerr/sharpshell
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET Framework (shell extension hosting)"
+    classification: "Reject"
+    why_relevant: "Built for registering in-process shell extensions — the toolbar renders its own WPF menu and the shell already owns the native menu; mismatched architecture and dated .NET Framework target."
+    code_inspected: "https://raw.githubusercontent.com/dwmkerr/sharpshell/HEAD/LICENSE.md"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Lertaro custom actions plugin"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF; the closest existing WPF implementation of user-defined open commands."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/Plugins/CustomActions/CustomActionsPlugin.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Files classic context menu backend"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT (file header)"
+    stack: "C# / .NET, WinUI 3"
+    classification: "Adapt"
+    why_relevant: "MIT per file; the design transfers although the UI framework differs."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App.Server/Shell/ClassicContextMenuBackend.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Lertaro plugin context menu state helper"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "Tiny utility; the idea is enough."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Services/ShellMenu/QuickNav/RightClickActions/PluginContextMenuBuilder.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Flow Launcher Everything plugin"
+    url: https://github.com/Flow-Launcher/Flow.Launcher.Plugin.Everything
+    verified: true
+    http_recheck: 200
+    licence: "NONE (no licence file in the repository)"
+    stack: "C# / .NET"
+    classification: "Reference only"
+    why_relevant: "Superseded and without its own licence file."
+    recheck_after: "2027-05-27"
+  - name: "Everything custom open commands (documentation)"
+    url: https://www.voidtools.com/forum/viewtopic.php?t=13720
+    verified: true
+    http_recheck: 200
+    licence: "N/A (documentation)"
+    stack: "documentation"
+    classification: "Reuse"
+    why_relevant: "Defines the behaviour the toolbar's custom actions are measured against."
+    recheck_after: "2027-05-27"
+  - name: "CsWin32 source generator"
+    url: https://github.com/microsoft/cswin32
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET"
+    classification: "Reuse"
+    why_relevant: "Already produces the IContextMenu and IFileOperation bindings; no new interop library is needed."
+    recheck_after: "2027-05-27"
+---
+generated: 2026-11-27
+capability: "Tagging without modifying files, create shortcut, create file list (parity audit 2026-11-26; registry features ACTION-024, ACTION-026, ACTION-021, ACTION-020)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Files App file tags"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET (tag store and shell helpers are plain C#)"
+    classification: "Adapt"
+    why_relevant: "MIT, plain C#, and the exact capability; needs repointing from Files' tag service to a local store and to Everything query syntax."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/FileTags/FileTagsDatabase.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Vanara (IShellLink wrapper)"
+    url: https://github.com/dahall/Vanara
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET (P/Invoke wrapper libraries)"
+    classification: "Reuse"
+    why_relevant: "MIT, .NET-native, modular NuGet packages; the cleanest managed way to create .lnk shortcuts."
+    code_inspected: "https://raw.githubusercontent.com/dahall/Vanara/HEAD/PInvoke/Shell32/ShObjIdl.IShellLink.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Everything file lists (EFU) documentation"
+    url: https://www.voidtools.com/support/everything/file_lists/
+    verified: true
+    http_recheck: 200
+    licence: "Proprietary documentation (free to read; the format is a simple documented CSV)"
+    stack: "CSV-like text format documentation"
+    classification: "Adapt"
+    why_relevant: "A documented simple format; implement the writer in-house (no dependency needed), using the page as the spec."
+    code_inspected: "https://www.voidtools.com/support/everything/file_lists/"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Windows API Code Pack 1.1 (Shell shortcuts)"
+    url: https://github.com/aybe/Windows-API-Code-Pack-1.1
+    verified: true
+    http_recheck: 200
+    licence: "Custom Microsoft license (NOASSERTION)"
+    stack: "C# / .NET Framework (community fork)"
+    classification: "Reject"
+    why_relevant: "Custom Microsoft licence blocks code reuse, and Vanara supersedes it for .lnk creation."
+    code_inspected: "https://raw.githubusercontent.com/aybe/Windows-API-Code-Pack-1.1/HEAD/LICENCE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "TagSpaces"
+    url: https://github.com/tagspaces/tagspaces
+    verified: true
+    http_recheck: 200
+    licence: "AGPL-3.0"
+    stack: "TypeScript / Electron (web tech desktop app)"
+    classification: "Reference only"
+    why_relevant: "AGPL: code must never be copied; also a different stack. Only the sidecar layout behaviour informs the design."
+    code_inspected: "https://raw.githubusercontent.com/tagspaces/tagspaces/HEAD/LICENSE.txt"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Vanara ShellLink"
+    url: https://github.com/dahall/Vanara
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET"
+    classification: "Reuse"
+    why_relevant: "MIT; either the package or the same call sequence through CsWin32."
+    code_inspected: "https://raw.githubusercontent.com/dahall/Vanara/HEAD/Windows.Shell.Common/ShellObjects/ShellLink.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Files create shortcut action"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT (file header)"
+    stack: "C# / .NET, WinUI 3"
+    classification: "Adapt"
+    why_relevant: "MIT per file; the command pattern transfers."
+    code_inspected: "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Actions/FileSystem/CreateShortcutAction.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "CsWin32 source generator"
+    url: https://github.com/microsoft/cswin32
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET"
+    classification: "Reuse"
+    why_relevant: "Generates IShellLinkW and IPersistFile bindings; no dependency needed for Create shortcut."
+    recheck_after: "2027-05-27"
+  - name: "TagSpaces"
+    url: https://github.com/tagspaces/tagspaces
+    verified: true
+    http_recheck: 200
+    licence: "AGPL-3.0 (dual with a commercial licence per LICENSING.md)"
+    stack: "TypeScript (web tech)"
+    classification: "Reference only"
+    why_relevant: "AGPL; only the idea of sidecar tag files may be used, and the toolbar's tags belong to Everything's own stores."
+    recheck_after: "2027-05-27"
+  - name: "Everything File List Editor (documentation)"
+    url: https://www.voidtools.com/support/everything/file_lists/
+    verified: true
+    http_recheck: 200
+    licence: "N/A (documentation)"
+    stack: "documentation"
+    classification: "Integrate externally"
+    why_relevant: "File list creation and editing stay in Everything through its documented command-line switches."
+    recheck_after: "2027-05-27"
+  - name: "Windows shell context menu"
+    url: https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesexw
+    verified: true
+    http_recheck: 200
+    licence: "N/A (operating system)"
+    stack: "Windows Shell"
+    classification: "Reuse"
+    why_relevant: "Create shortcut is already reachable through the shell menu the toolbar opens; a toolbar command only shortcuts that route."
+    recheck_after: "2027-05-27"
+---
+generated: 2026-11-27
+capability: "Insert Function dialog and search builder (parity audit 2026-11-26; registry features SEARCH-047, SEARCH-049, SEARCH-033)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Everything search functions documentation"
+    url: https://www.voidtools.com/support/everything/search_functions/
+    verified: true
+    http_recheck: 200
+    licence: "Proprietary documentation (free to read)"
+    stack: "HTML documentation (search functions: size:, dm:, ext:, etc.)"
+    classification: "Adapt"
+    why_relevant: "The dialog is UI built in-house; the voidtools catalogue is the required content source for it."
+    code_inspected: "https://www.voidtools.com/support/everything/search_functions/"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Lertaro"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF, active; closest stack match, though it has no Insert Function dialog itself so only supporting code transfers."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Helpers/SearchInputHelper.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "ES (official command line)"
+    url: https://github.com/voidtools/es
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C, console application"
+    classification: "Integrate externally"
+    why_relevant: "MIT official tool; ideal for validating inserted search syntax during development and on the target machine."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/es/HEAD/src/es.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Flow Launcher"
+    url: https://github.com/Flow-Launcher/Flow.Launcher
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and WPF; useful components for the picker UI even though it has no Insert Function dialog as such."
+    code_inspected: "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/LICENSE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "PowerToys Run / Command Palette"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF (Run) and WinUI (Command Palette)"
+    classification: "Reference only"
+    why_relevant: "MIT but split WPF/WinUI stack and no direct Insert Function equivalent; pattern reference for argument fields."
+    code_inspected: "https://raw.githubusercontent.com/microsoft/PowerToys/HEAD/LICENSE"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Everything 1.5 Insert Function (documentation)"
+    url: https://www.voidtools.com/support/everything/search_functions/
+    verified: true
+    http_recheck: 200
+    licence: "N/A (documentation)"
+    stack: "documentation"
+    classification: "Reference only"
+    why_relevant: "Defines the functions, arguments and examples the dialog must offer."
+    recheck_after: "2027-05-27"
+  - name: "Registry item tables of this audit (derived from the official command list)"
+    url: https://www.voidtools.com/forum/viewtopic.php?t=10091
+    verified: true
+    http_recheck: 200
+    licence: "N/A (own data derived from the official documentation)"
+    stack: "JSON data"
+    classification: "Reuse"
+    why_relevant: "290 functions, 161 modifiers and 231 preprocessor items with names and documentation anchors: ready-made content for the picker."
+    recheck_after: "2027-05-27"
+  - name: "ES column model"
+    url: https://github.com/voidtools/ES
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C"
+    classification: "Reference only"
+    why_relevant: "C source that validates the column model; no dialog code."
+    code_inspected: "https://raw.githubusercontent.com/voidtools/ES/HEAD/src/column.c"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "SearchLight"
+    url: https://github.com/sam-siddiqui/SearchLight
+    verified: true
+    http_recheck: 200
+    licence: "NONE"
+    stack: "C# / .NET, WPF"
+    classification: "Reject"
+    why_relevant: "Has no function picker or search builder."
+    code_inspected: "https://raw.githubusercontent.com/sam-siddiqui/SearchLight/HEAD/MainWindow/CategoryBuilder.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "grepWin"
+    url: https://github.com/stefankueng/grepWin
+    verified: true
+    http_recheck: 200
+    licence: "GPL-3.0"
+    stack: "C++ / Win32"
+    classification: "Reference only"
+    why_relevant: "GPL and C++; its regex search dialog is a layout reference only."
+    recheck_after: "2027-05-27"
+  - name: "Lertaro"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "A search of its source tree found no function picker dialog."
+    recheck_after: "2027-05-27"
+---
+generated: 2026-11-27
+capability: "Bookmark and filter management, sessions and history management (parity audit 2026-11-26; registry features BOOKMARK-003, BOOKMARK-004, BOOKMARK-005, BOOKMARK-006, BOOKMARK-007, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020)"
+source: docs/Research/parity-audit-2026-11-24/prior-art-recommendations.md
+candidates:
+  - name: "Lertaro search history store"
+    url: https://github.com/Lertaro/Lertaro
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Adapt"
+    why_relevant: "MIT and C#; the storage pattern transfers directly."
+    code_inspected: "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/Core/SearchHistoryStore.cs"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "ueli favorite manager"
+    url: https://github.com/oliverschwendener/ueli
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "TypeScript (Electron)"
+    classification: "Reference only"
+    why_relevant: "Different stack; useful only as the minimal model."
+    code_inspected: "https://raw.githubusercontent.com/oliverschwendener/ueli/HEAD/src/main/Core/FavoriteManager/FavoriteManager.ts"
+    code_inspection_http: 200
+    recheck_after: "2027-05-27"
+  - name: "Files Community"
+    url: https://github.com/files-community/Files
+    verified: true
+    http_recheck: 200
+    licence: "MIT / MPL-2.0 (per-file headers)"
+    stack: "C# / .NET, WinUI 3"
+    classification: "Reference only"
+    why_relevant: "Its multitasking sessions (tabs and windows with per-tab state) are the behaviour reference; different UI framework and not inspected for this group."
+    recheck_after: "2027-05-27"
+  - name: "Flow Launcher"
+    url: https://github.com/Flow-Launcher/Flow.Launcher
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "Settings and history persistence in WPF; not inspected for this group."
+    recheck_after: "2027-05-27"
+  - name: "PowerToys Run / Command Palette"
+    url: https://github.com/microsoft/PowerToys
+    verified: true
+    http_recheck: 200
+    licence: "MIT"
+    stack: "C# / .NET, WPF and WinUI 3"
+    classification: "Reference only"
+    why_relevant: "Launcher history and settings conventions only."
+    recheck_after: "2027-05-27"
+  - name: "Wox"
+    url: https://github.com/qianlifeng/Wox
+    verified: true
+    http_recheck: 200
+    licence: "GPL-3.0"
+    stack: "C# / .NET, WPF"
+    classification: "Reference only"
+    why_relevant: "GPL; behaviour reference only."
+    recheck_after: "2027-05-27"
+  - name: "Everything bookmark, filter and history file formats (documentation)"
+    url: https://www.voidtools.com/support/everything/command_line_options/
+    verified: true
+    http_recheck: 200
+    licence: "N/A (documentation)"
+    stack: "documentation"
+    classification: "Integrate externally"
+    why_relevant: "Bookmarks.csv, Filters.csv and Search History.csv belong to Everything; import and export keep the two tools interchangeable without touching engine files directly."
+    recheck_after: "2027-05-27"

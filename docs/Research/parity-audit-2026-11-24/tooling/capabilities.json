@@ -1,0 +1,402 @@
+{
+ "note": "Capability groups for the prior-art workstream (A11). Built from the registry on 2026-11-26 from features that are MISSING or PARTIAL. Each group names the feature IDs it serves, a public-safe statement of the need (no fork code), constraints for reuse and candidate seeds to verify. status: open = needs the five-candidate record.",
+ "constraints_common": [
+  "The toolbar is a .NET 8 WPF desktop application for Windows 10 and 11 (net8.0-windows10.0.17763.0). Code can be reused only from MIT, BSD or Apache-2.0 sources; GPL and LGPL sources are reference only and their code is never copied.",
+  "Everything (voidtools) stays the only search and index engine; its SDK (Everything3.dll, named pipe, 1.5) and the 1.4 SDK (window messages) are the only query paths. No second index and no copy of Everything's index format.",
+  "The Windows shell owns file operations (IFileOperation) and context menus; the toolbar must keep the shell's confirmation, progress and recycle-bin behaviour.",
+  "Config must stay backwards compatible with the existing settings; no new runtime dependencies without a licence check."
+ ],
+ "groups": [
+  {
+   "id": "C01",
+   "title": "Dynamic property columns and a property picker",
+   "features": [
+    "PROPERTY-012",
+    "RESULTS-003",
+    "RESULTS-030",
+    "PROPERTY-021",
+    "SDK-003",
+    "SEARCH-063",
+    "SEARCH-052"
+   ],
+   "need": "Let the user add, remove and reorder result columns for any indexed property (hundreds of properties) with a searchable picker, and start a search or a duplicate search from a column header. WPF ListView GridView or DataGrid based.",
+   "seeds": [
+    "WindowsAPICodePack Shell PropertySystem (Microsoft.WindowsAPICodePack.Shell)",
+    "PropertyTools WPF (objo)",
+    "Files Community (files-community/Files) columns and property system",
+    "Lertaro (Everything 1.5 GUI)",
+    "srwi/EverythingToolbar upstream columns",
+    "dotnet/winforms Microsoft.Windows.FileExplorer columns"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C02",
+   "title": "Sorting: any property, primary plus secondary sorts, sort order options",
+   "features": [
+    "RESULTS-005",
+    "RESULTS-006",
+    "RESULTS-007",
+    "RESULTS-008",
+    "RESULTS-009",
+    "PROPERTY-014"
+   ],
+   "need": "Sort by any property, choose up to three sort keys in a dialog, and offer mix files and folders, folders first and randomize. Sorting is executed by the Everything SDK; the application only collects the keys.",
+   "seeds": [
+    "Lertaro",
+    "Files Community sort dialog",
+    "PowerToys Run Everything plugin",
+    "Flow Launcher Everything plugin",
+    "Explorer (reference behaviour only)"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C03",
+   "title": "Search box completion, history suggestions and back and forward navigation",
+   "features": [
+    "UI-056",
+    "SEARCH-045",
+    "BOOKMARK-011",
+    "BOOKMARK-012",
+    "UI-026"
+   ],
+   "need": "Complete the word being typed (paths from the index, functions, modifiers, commands, settings, user macros) on Ctrl+Space; suggest previous searches; walk back and forward through past searches. WPF TextBox based.",
+   "seeds": [
+    "Flow-Launcher/Flow.Launcher query box and history",
+    "Wox launcher (source of Flow Launcher and PowerToys Run)",
+    "PowerToys Run / Command Palette",
+    "ueli launcher",
+    "WPF-UI (lepoco wpfui) AutoSuggestBox and TextBox",
+    "Extended WPF Toolkit AutoCompleteBox"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C04",
+   "title": "Find bar over the result list, find next and go to item",
+   "features": [
+    "SEARCH-048",
+    "RESULTS-026"
+   ],
+   "need": "A find bar over a large virtualized WPF list: incremental search over visible results, next and previous match, highlight all, regular expressions, go to item.",
+   "seeds": [
+    "ICSharpCode.AvalonEdit SearchPanel",
+    "Files Community",
+    "Fluent Terminal / Windows Terminal find",
+    "WPF-UI",
+    "DataGrid search open-source examples"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C05",
+   "title": "Jump to an item by typing in the result list",
+   "features": [
+    "UI-051"
+   ],
+   "need": "Type letters while the result list has focus to jump to the first matching item (type ahead).",
+   "seeds": [
+    "WPF ItemsControl IsTextSearchEnabled and TextSearch.TextPath (built in)",
+    "WPF-UI",
+    "Files Community",
+    "Flow Launcher",
+    "PowerToys Run"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C06",
+   "title": "File operation progress, cancellation, copy to and move to dialogs, set file time",
+   "features": [
+    "ACTION-025",
+    "ACTION-009",
+    "ACTION-013",
+    "ACTION-008"
+   ],
+   "need": "Wrap IFileOperation with a progress sink for per-item progress and cancellation, a destination folder picker for copy and move, a permanent delete path with confirmation, and a set file time dialog.",
+   "seeds": [
+    "dotnet/winforms Microsoft.Windows.FileExplorer FileOperations",
+    "Files Community FilesystemOperations",
+    "PowerRename (PowerToys)",
+    "SharpShell",
+    "ManagedShell (Files)",
+    "WPF-UI",
+    "Everything 1.5 (reference behaviour only)"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C07",
+   "title": "Undo, redo and an undo history for file operations",
+   "features": [
+    "ACTION-012"
+   ],
+   "need": "Undo and redo of rename, move, copy and delete operations started by the application, with a history list. Windows Explorer keeps its own undo queue that other applications cannot read.",
+   "seeds": [
+    "Files Community",
+    "dotnet/winforms FileOperations undo",
+    "PowerToys PowerRename",
+    "Double Commander (GPL, reference only)",
+    "Explorer++ (GPL, reference only)",
+    "Tornho/SharpShell undo manager"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C08",
+   "title": "Thumbnail and icon view sizes",
+   "features": [
+    "RESULTS-002",
+    "RESULTS-033",
+    "RESULTS-035",
+    "RESULTS-036"
+   ],
+   "need": "Medium, large and extra large thumbnails and icons with Ctrl plus mouse wheel resizing, an aspect ratio setting and an optional column header in thumbnail view, in a virtualized WPF wrap panel.",
+   "seeds": [
+    "WPF-UI VirtualizingWrapPanel",
+    "Files Community",
+    "WPF ListView view mode samples",
+    "QuickLook (GPL, reference only)",
+    "ImageGlass"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C09",
+   "title": "Window modes: fullscreen, always on top, frame styles, zoom and size presets",
+   "features": [
+    "UI-006",
+    "UI-007",
+    "UI-008",
+    "UI-009",
+    "UI-010",
+    "UI-011",
+    "UI-013",
+    "UI-055"
+   ],
+   "need": "User choices for fullscreen, always on top (never, always, while searching), window frame style, interface zoom and keyboard size presets, on a WPF Window and a taskbar docked popup.",
+   "seeds": [
+    "Flow Launcher",
+    "PowerToys Run / Command Palette",
+    "ueli",
+    "Wox",
+    "WPF-UI",
+    "Files Community",
+    "Lertaro"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C10",
+   "title": "Per-command shortcut customization, access keys and automation names",
+   "features": [
+    "UI-029",
+    "UI-054",
+    "UI-028"
+   ],
+   "need": "Let the user assign keyboard shortcuts to any menu command, add access keys to menus, and expose automation names on custom controls for UI Automation and screen readers in WPF.",
+   "seeds": [
+    "NHotkey",
+    "Files Community",
+    "WPF-UI",
+    "PowerToys Keyboard Manager",
+    "Flow Launcher hotkey settings",
+    "Accessibility Insights for Windows (tooling)"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C11",
+   "title": "Selection commands over a virtualized result list",
+   "features": [
+    "RESULTS-016",
+    "RESULTS-017",
+    "RESULTS-018",
+    "RESULTS-027"
+   ],
+   "need": "Select all, invert and keep selection across searches, select items matching a pattern, select the most run or a random item, and move between selected items, over lists of millions of rows.",
+   "seeds": [
+    "WPF ListView selection (MultiSelector)",
+    "Files Community",
+    "Lertaro",
+    "DataGrid examples",
+    "Everything 1.5 (reference behaviour only)"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C12",
+   "title": "Export and clipboard formats, date and size formatting",
+   "features": [
+    "RESULTS-028",
+    "RESULTS-029",
+    "RESULTS-034"
+   ],
+   "need": "Export results to CSV, TSV, JSON, M3U and EFU and copy them to the clipboard; user selectable size units and date and time formats.",
+   "seeds": [
+    "CsvHelper",
+    "Sylvan.Data.Csv",
+    "Humanizer",
+    "ByteSize",
+    "ES command line export options",
+    "Everything 1.5 export (reference behaviour only)"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C13",
+   "title": "Status bar with selectable parts and format strings",
+   "features": [
+    "UI-031",
+    "UI-032",
+    "RESULTS-019"
+   ],
+   "need": "A status bar whose parts (result count, selected count and size, index state, format strings) the user can choose and format, in WPF.",
+   "seeds": [
+    "WPF-UI StatusBar",
+    "Files Community status bar",
+    "AvalonEdit status bar",
+    "MahApps.Metro",
+    "Everything 1.5 status bar parts (reference behaviour only)"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C14",
+   "title": "Themes, fonts and colours per control, icon customization",
+   "features": [
+    "UI-038",
+    "UI-039",
+    "UI-041"
+   ],
+   "need": "Light, dark and system themes, theme packs, accent colours, per-control font and colour settings with a live preview, and replacement application and tray icons.",
+   "seeds": [
+    "WPF-UI",
+    "MaterialDesignInXamlToolkit",
+    "MahApps.Metro",
+    "HandyControl",
+    "FluentWPF",
+    "Files Community"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C15",
+   "title": "Refresh and read extended information",
+   "features": [
+    "RESULTS-025",
+    "RESULTS-020"
+   ],
+   "need": "Re-run the current search on demand and read size, dates and attributes from disk for results whose properties the index does not hold, through the Everything SDK property requests.",
+   "seeds": [
+    "Everything SDK3 property requests",
+    "ES command line -get-result-size and similar",
+    "Lertaro",
+    "Files Community",
+    "WindowsAPICodePack ShellFile properties"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C16",
+   "title": "SDK3 live result monitoring and property discovery",
+   "features": [
+    "SDK-003",
+    "SDK-004"
+   ],
+   "need": "Use the Everything 1.5 SDK to enumerate properties (name, type, sort flags, default width) and to subscribe to result list changes instead of polling.",
+   "seeds": [
+    "voidtools/everything_sdk3 samples",
+    "voidtools/ES",
+    "Lertaro",
+    "SearchLight",
+    "everything-sdk3 bindings for other languages"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C17",
+   "title": "Custom open commands and context menu customization",
+   "features": [
+    "UI-047",
+    "UI-048",
+    "ACTION-015"
+   ],
+   "need": "User defined open commands with arguments and keyboard shortcuts, and a configurable result context menu with the shell menu items the user chooses.",
+   "seeds": [
+    "Flow Launcher custom actions",
+    "PowerToys Run Everything plugin context actions",
+    "Files Community context menu",
+    "SharpShell",
+    "Everything 1.5 custom open commands (reference behaviour only)"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C18",
+   "title": "Tagging without modifying files, create shortcut, create file list",
+   "features": [
+    "ACTION-024",
+    "ACTION-026",
+    "ACTION-021",
+    "ACTION-020"
+   ],
+   "need": "Store tags beside files (sidecar or user values) without touching them, create a .lnk with IShellLink, and build EFU file lists from a folder or from results.",
+   "seeds": [
+    "WindowsAPICodePack Shell Shortcut (IShellLink wrapper)",
+    "Everything 1.5 file list editor (reference behaviour only)",
+    "Files Community",
+    "TagSpaces (GPL? verify)",
+    "dotnet/winforms ShellLink"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C19",
+   "title": "Insert Function dialog and search builder",
+   "features": [
+    "SEARCH-047",
+    "SEARCH-049",
+    "SEARCH-033"
+   ],
+   "need": "A dialog that lists documented search functions and modifiers with argument fields and inserts them into the search box.",
+   "seeds": [
+    "Everything 1.5 Insert Function (reference behaviour only)",
+    "Lertaro",
+    "Flow Launcher query builder",
+    "PowerToys Run",
+    "Advanced Search dialogs in file managers"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "C20",
+   "title": "Bookmark and filter management, sessions and history management",
+   "features": [
+    "BOOKMARK-003",
+    "BOOKMARK-004",
+    "BOOKMARK-005",
+    "BOOKMARK-006",
+    "BOOKMARK-007",
+    "BOOKMARK-012",
+    "BOOKMARK-013",
+    "BOOKMARK-014",
+    "BOOKMARK-017",
+    "BOOKMARK-018",
+    "BOOKMARK-019",
+    "BOOKMARK-020"
+   ],
+   "need": "Organize bookmarks into folders with an editor dialog, let one bookmark hold several searches, export and import bookmarks, history and filters in Everything's CSV formats, browse the full search history with retention settings, and save and restore sessions that include per-tab and per-window state.",
+   "seeds": [
+    "Lertaro (search history store, filter providers)",
+    "ueli (favorites and search history)",
+    "Files Community",
+    "Flow Launcher",
+    "PowerToys Run / Command Palette",
+    "Wox (GPL, reference only)"
+   ],
+   "status": "open"
+  }
+ ]
+}

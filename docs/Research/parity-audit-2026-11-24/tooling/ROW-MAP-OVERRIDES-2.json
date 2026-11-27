@@ -1,0 +1,11 @@
+{
+ "support/everything-search_syntax#16": "SEARCH-009", "support/everything-search_syntax#17": "SEARCH-009",
+ "support/everything-search_syntax#18": "SEARCH-009", "support/everything-search_syntax#19": "SEARCH-009",
+ "support/everything-search_syntax#20": "SEARCH-009", "support/everything-search_syntax#21": "SEARCH-009",
+ "support/everything-search_syntax#23": "SEARCH-010", "support/everything-search_syntax#24": "SEARCH-010",
+ "support/everything-search_syntax#25": "SEARCH-010", "support/everything-search_syntax#26": "SEARCH-010",
+ "support/everything-search_syntax#28": "SEARCH-010",
+ "support/everything-sdk-everything_query#1": "SDK-002", "support/everything-sdk-ipc_c_example#1": "SDK-002",
+ "support/everything-sdk-ipc_c_example#3": "SDK-002", "support/everything-sdk-ipc_c_example#4": "SDK-002",
+ "support/everything-sdk-csharp#0": "SDK-002", "support/everything-sdk-csharp#2": "SDK-002"
+}

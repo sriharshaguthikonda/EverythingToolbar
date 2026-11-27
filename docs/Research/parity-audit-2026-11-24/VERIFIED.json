@@ -1,0 +1,3383 @@
+{
+ "generated": "2026-11-27",
+ "batches": [
+  "1",
+  "2",
+  "3",
+  "supervisor",
+  "supervisor-3",
+  "supervisor-4"
+ ],
+ "discarded_non_200_on_recheck": 0,
+ "totals": {
+  "candidates": 148,
+  "verified_200": 148
+ },
+ "gate": {
+  "C01": {
+   "candidates_verified": 6,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 3,
+    "Reuse": 2,
+    "Reference only": 1
+   }
+  },
+  "C02": {
+   "candidates_verified": 5,
+   "code_level_verified": 3,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 3,
+    "Reuse": 2
+   }
+  },
+  "C03": {
+   "candidates_verified": 6,
+   "code_level_verified": 3,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 5,
+    "Reference only": 1
+   }
+  },
+  "C04": {
+   "candidates_verified": 5,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 1,
+    "Reuse": 2,
+    "Reference only": 2
+   }
+  },
+  "C05": {
+   "candidates_verified": 5,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 2,
+    "Adapt": 2,
+    "Reference only": 1
+   }
+  },
+  "C06": {
+   "candidates_verified": 6,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 1,
+    "Adapt": 2,
+    "Integrate externally": 1,
+    "Reference only": 2
+   }
+  },
+  "C07": {
+   "candidates_verified": 5,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 2,
+    "Reuse": 1,
+    "Reference only": 2
+   }
+  },
+  "C08": {
+   "candidates_verified": 6,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 1,
+    "Adapt": 2,
+    "Reference only": 3
+   }
+  },
+  "C09": {
+   "candidates_verified": 6,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 3,
+    "Reference only": 2,
+    "Reuse": 1
+   }
+  },
+  "C10": {
+   "candidates_verified": 6,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 2,
+    "Adapt": 2,
+    "Integrate externally": 1,
+    "Reference only": 1
+   }
+  },
+  "C11": {
+   "candidates_verified": 5,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 1,
+    "Adapt": 3,
+    "Reference only": 1
+   }
+  },
+  "C12": {
+   "candidates_verified": 6,
+   "code_level_verified": 3,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 3,
+    "Adapt": 2,
+    "Reference only": 1
+   }
+  },
+  "C13": {
+   "candidates_verified": 7,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 4,
+    "Reference only": 1,
+    "Reuse": 2
+   }
+  },
+  "C14": {
+   "candidates_verified": 12,
+   "code_level_verified": 8,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 3,
+    "Adapt": 4,
+    "Reject": 1,
+    "Reference only": 4
+   }
+  },
+  "C15": {
+   "candidates_verified": 11,
+   "code_level_verified": 7,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 3,
+    "Integrate externally": 1,
+    "Reference only": 6,
+    "Adapt": 1
+   }
+  },
+  "C16": {
+   "candidates_verified": 11,
+   "code_level_verified": 7,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Reuse": 3,
+    "Adapt": 2,
+    "Integrate externally": 1,
+    "Reference only": 5
+   }
+  },
+  "C17": {
+   "candidates_verified": 11,
+   "code_level_verified": 8,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 5,
+    "Reference only": 3,
+    "Reject": 1,
+    "Reuse": 2
+   }
+  },
+  "C18": {
+   "candidates_verified": 11,
+   "code_level_verified": 7,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 3,
+    "Reuse": 4,
+    "Reject": 1,
+    "Reference only": 2,
+    "Integrate externally": 1
+   }
+  },
+  "C19": {
+   "candidates_verified": 11,
+   "code_level_verified": 7,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 3,
+    "Integrate externally": 1,
+    "Reference only": 5,
+    "Reuse": 1,
+    "Reject": 1
+   }
+  },
+  "C20": {
+   "candidates_verified": 7,
+   "code_level_verified": 2,
+   "five_found": true,
+   "two_inspected": true,
+   "reuse_class": {
+    "Adapt": 1,
+    "Reference only": 5,
+    "Integrate externally": 1
+   }
+  }
+ },
+ "candidates": [
+  {
+   "group": "C01",
+   "batch": "1",
+   "name": "Files",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3 (XAML)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-05)",
+   "classification": "Adapt",
+   "reason": "MIT and .NET, but the view layer is WinUI 3, so only the model code transfers; the WPF ListView/DataGrid binding must be written.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Data/Items/DetailsLayoutColumnDefinitions.cs",
+    "http": 200,
+    "what_it_does": "A static registry of column definitions as a C# record: id, localized header key, default width, visibility, min/max width, resizability, an optional SortOption, and a GetText delegate plus dependency property names for cell text. Built-in columns are listed declaratively; Windows property columns are added at runtime. This is the cleanest declarative column model found.",
+    "reuse_idea": "Copy the record shape (id, header, width, sort, GetText delegates) into the WPF GridView/DataGrid column layer, feeding cell text from Everything SDK property requests instead of Files' ListedItem."
+   }
+  },
+  {
+   "group": "C01",
+   "batch": "1",
+   "name": "Lertaro",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF (ListView GridView)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (repo live, recent commits)",
+   "classification": "Adapt",
+   "reason": "MIT and WPF GridView like the target; columns are provider-driven and reorderable, nearly exactly the need.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Views/Controls/Results/ResultsControlColumns.cs",
+    "http": 200,
+    "what_it_does": "Populates a WPF ListView's GridView with dynamic columns from plugin column providers: creates GridViewColumn per definition, attaches an attached ColumnIdentity.Id, builds a DataTemplate with a bound TextBlock, and reorders columns from a persisted ColumnOrder list with a stable 'unlisted falls last' convention.",
+    "reuse_idea": "Directly transplantable pattern: replace the plugin provider with an Everything 1.5 property-provider list and keep the attached-id plus order-list persistence for user column layout. Same stack (WPF GridView), MIT, closest match in the batch."
+   }
+  },
+  {
+   "group": "C01",
+   "batch": "1",
+   "name": "PropertyTools",
+   "url": "https://github.com/PropertyTools/PropertyTools",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown (repo live on GitHub)",
+   "classification": "Adapt",
+   "reason": "MIT, WPF; its property-descriptor-driven grid can seed the picker, but it has no property-column search UX of its own.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C01",
+   "batch": "1",
+   "name": "EverythingToolbar",
+   "url": "https://github.com/srwi/EverythingToolbar",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET 8, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-25)",
+   "classification": "Reuse",
+   "reason": "MIT, .NET 8 WPF, same Everything-SDK stack; can be drawn on directly as base code.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C01",
+   "batch": "1",
+   "name": "WindowsAPICodePack (mirror)",
+   "url": "https://github.com/mono/WindowsAPICodePack",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET Framework, WinForms/WPF wrappers",
+   "licence": "NONE",
+   "licence_http": [],
+   "activity": "unknown",
+   "classification": "Reference only",
+   "reason": "No licence file and API says NOASSERTION, so code must not be copied; useful to learn shell property-system access only.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C01",
+   "batch": "1",
+   "name": "WPF UI",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT WPF library that fits the stack with no second index or runtime licence risk.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C02",
+   "batch": "1",
+   "name": "Everything plugin for Flow Launcher",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher.Plugin.Everything",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, console (no UI framework)",
+   "licence": "MIT",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT C# mapping of SDK sort constants fits exactly; only the dialog collecting up to three keys is missing.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher.Plugin.Everything/HEAD/Everything/SortOption.cs",
+    "http": 200,
+    "what_it_does": "A plain enum of the Everything SDK sort constants (NAME_ASCENDING..DATE_RUN_DESCENDING as uint) that is passed to the SDK's sort-by calls; the app only names the key, the engine sorts.",
+    "reuse_idea": "Use the enum as the canonical mapping table between UI sort keys and Everything SDK sort constants; trivially retargetable to the 1.5 SDK's extended sort list."
+   }
+  },
+  {
+   "group": "C02",
+   "batch": "1",
+   "name": "EverythingToolbar",
+   "url": "https://github.com/srwi/EverythingToolbar",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET 8, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-25)",
+   "classification": "Reuse",
+   "reason": "MIT, .NET 8 WPF, already the Everything sort mapping in the target's own stack.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/srwi/EverythingToolbar/HEAD/EverythingToolbar.Core/Data/SortBy.cs",
+    "http": 200,
+    "what_it_does": "A SortBy enum plus a SortByInfo static class that maps enum values to Everything CLI/API sort names and parses persisted filter sort strings back into enum values.",
+    "reuse_idea": "Reuse the enum-to-API-name mapping and persistence parsing directly; extend the value set for 1.5 SDK sorts and secondary keys."
+   }
+  },
+  {
+   "group": "C02",
+   "batch": "1",
+   "name": "Lertaro",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT WPF and Everything-based, but it implements single-key sort memory, not a three-key dialog or mixed folders-first/random options.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/ViewModels/Search/SearchResultSortMemory.cs",
+    "http": 200,
+    "what_it_does": "A tiny process-wide static that remembers the current sort column and ascending flag across SearchWindow instances, deliberately kept out of the settings file; companion files SearchResultSorter and SearchResultSortCycle handle sorting behaviour.",
+    "reuse_idea": "Shows how to keep per-window sort state across window recreations; the cycle idea (click header cycles keys) is a base for a three-key dialog."
+   }
+  },
+  {
+   "group": "C02",
+   "batch": "1",
+   "name": "PowerToys (Run Everything plugin)",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF (launcher UI)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and C# with Everything SDK usage, but embedded in a large launcher, so extraction costs more than the Flow Launcher plugin.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C02",
+   "batch": "1",
+   "name": "WPF CollectionView sorting (platform feature)",
+   "url": "https://github.com/dotnet/wpf",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": ".NET WPF",
+   "licence": "MIT",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Built-in, licence-clean, zero dependency; but no dialog, and sort must still be pushed to the SDK.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C03",
+   "batch": "1",
+   "name": "WPF UI AutoSuggestBox",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT, WPF, drop-in suggestion control; needs the provider layer for Everything functions/history which it does not include.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/Controls/AutoSuggestBox/AutoSuggestBox.cs",
+    "http": 200,
+    "what_it_does": "A templated WPF ItemsControl acting as an AutoSuggestBox: PART_TextBox, PART_SuggestionsPopup and PART_SuggestionsList, an OriginalItemsSource the app keeps, and text-change-reason events so the app supplies suggestions while the control shows the popup and raises query-submitted.",
+    "reuse_idea": "Host the search box completion directly: feed it a merged provider (index paths via SDK, functions, macros, history) on Ctrl+Space; reuse as-is or subclass."
+   }
+  },
+  {
+   "group": "C03",
+   "batch": "1",
+   "name": "ueli search history controller",
+   "url": "https://github.com/oliverschwendener/ueli",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "TypeScript / Electron (React renderer)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and exactly the needed behaviour, but TypeScript, so it is a design port not a code copy.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/oliverschwendener/ueli/HEAD/src/renderer/Core/Search/SearchHistoryController.ts",
+    "http": 200,
+    "what_it_does": "A small hook that stores the last N (limit setting) trimmed, deduplicated search terms newest-first in persisted settings, with add and menu state; this is the whole history-suggestion logic.",
+    "reuse_idea": "Port the semantics (dedupe, limit, newest-first, toggle) to a C# SearchHistory class backing both suggestions and back/forward navigation."
+   }
+  },
+  {
+   "group": "C03",
+   "batch": "1",
+   "name": "Flow Launcher",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT WPF with the exact query-box behaviours, but entangled with the launcher plugin model; extract rather than reuse whole.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C03",
+   "batch": "1",
+   "name": "SuggestBoxLib",
+   "url": "https://github.com/Dirkster99/SuggestBoxLib",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown (repo live)",
+   "classification": "Adapt",
+   "reason": "MIT WPF purpose-built for path completion; suggestions must come from the Everything SDK rather than disk enumeration.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C03",
+   "batch": "1",
+   "name": "WPF AutoComplete TextBox",
+   "url": "https://github.com/quicoli/WPF-AutoComplete-TextBox",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown (small project, repo live)",
+   "classification": "Adapt",
+   "reason": "MIT, WPF, small and provider-based; single-maintainer project so verify it builds on .NET 8 before relying on it.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/quicoli/WPF-AutoComplete-TextBox/HEAD/AutoCompleteTextBox/AutoCompleteTextBox/Editors/AutoCompleteTextBox.cs",
+    "http": 200,
+    "what_it_does": "A templated WPF Control (PART_Editor, PART_Popup, PART_Selector) with a Delay property, an ISuggestionProvider abstraction that fetches candidates asynchronously, a SelectionAdapter for keyboard navigation, loading indicator and two-way Text binding.",
+    "reuse_idea": "The ISuggestionProvider interface is the right seam: implement one provider per source (SDK paths, functions, macros, history) behind a single delay-throttled control."
+   }
+  },
+  {
+   "group": "C03",
+   "batch": "1",
+   "name": "Wox",
+   "url": "https://github.com/Wox-launcher/Wox",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "GPL-3.0",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "GPL-3.0: code must not be copied; behaviour study only.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C04",
+   "batch": "1",
+   "name": "AvalonEdit SearchPanel",
+   "url": "https://github.com/icsharpcode/AvalonEdit",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT, WPF, mature and exactly the find-bar architecture; but it searches a TextDocument, so the matcher must be swapped for result-row matching.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/icsharpcode/AvalonEdit/HEAD/ICSharpCode.AvalonEdit/Search/SearchPanel.cs",
+    "http": 200,
+    "what_it_does": "A WPF Control hosted as an adorner in the top-right of the TextArea: search TextBox, regex option (UseRegex dependency property), a SearchResultBackgroundRenderer that highlights all matches, and search-next/previous commands wired through a SearchInputHandler with keybindings.",
+    "reuse_idea": "Copy the architecture (adorner-hosted panel, incremental command layer, highlight-all renderer, regex toggle, F3/Shift+F3 bindings) and retarget the match iteration from a text document to the virtualized result list via index positions and BringIntoView."
+   }
+  },
+  {
+   "group": "C04",
+   "batch": "1",
+   "name": "EverythingToolbar SearchSession",
+   "url": "https://github.com/srwi/EverythingToolbar",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET 8, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-25)",
+   "classification": "Reuse",
+   "reason": "MIT, .NET 8 WPF, same Everything client abstraction; complements rather than replaces the find logic.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/srwi/EverythingToolbar/HEAD/EverythingToolbar.App/Search/SearchSession.cs",
+    "http": 200,
+    "what_it_does": "An ObservableObject session over a VirtualizingCollection of paged (256) results from IEverythingClient, tracking SelectedIndex, TotalCount and IsBusy, raising ResultsReset, so selected/moved items map onto a virtualized list of Everything results.",
+    "reuse_idea": "Provides the target-side plumbing a find bar needs: an index-addressable virtualized collection plus selection model to which incremental find/next/go-to-item can attach."
+   }
+  },
+  {
+   "group": "C04",
+   "batch": "1",
+   "name": "Windows Terminal find",
+   "url": "https://github.com/microsoft/terminal",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C++ / WinUI",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT licence is fine but the C++/WinUI stack does not fit; learn behaviour only.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C04",
+   "batch": "1",
+   "name": "WPF UI (find chrome)",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT WPF library fitting the stack for UI chrome.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C04",
+   "batch": "1",
+   "name": "Files (find/goto patterns)",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3",
+   "licence": "MIT",
+   "licence_http": [],
+   "activity": "active (pushed 2026-11-05)",
+   "classification": "Reference only",
+   "reason": "MIT but WinUI 3 stack; only the interaction design transfers to WPF.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C05",
+   "batch": "1",
+   "name": "WPF TextSearch (platform feature)",
+   "url": "https://github.com/dotnet/wpf",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": ".NET WPF (PresentationFramework)",
+   "licence": "MIT",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Built into WPF, MIT, zero dependencies; verify it keeps working acceptably on a virtualized list of millions of rows.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/dotnet/wpf/HEAD/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/TextSearch.cs",
+    "http": 200,
+    "what_it_does": "The platform implementation behind ItemsControl.IsTextSearchEnabled: an attached TextSearch object per ItemsControl that accumulates typed prefixes (with a timer reset), matches items by GetProperty(TextSearch.TextPath) or ToString, and selects the first matching container; handles case sensitivity, culture and non-letter keys.",
+    "reuse_idea": "Enable IsTextSearchEnabled with TextSearch.TextPath bound to the result name property on the ListView/DataGrid; the built-in engine may suffice for the whole feature with no new code."
+   }
+  },
+  {
+   "group": "C05",
+   "batch": "1",
+   "name": "TextSearch API documentation",
+   "url": "https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.textsearch",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "documentation",
+   "licence": "NONE",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Official documentation of the built-in feature; reference material that confirms the platform path.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C05",
+   "batch": "1",
+   "name": "WPF AutoComplete TextBox (typing filter)",
+   "url": "https://github.com/quicoli/WPF-AutoComplete-TextBox",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown",
+   "classification": "Adapt",
+   "reason": "MIT WPF; provides the prefix-matching mechanics but targets a popup, not in-list jumping.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/quicoli/WPF-AutoComplete-TextBox/HEAD/AutoCompleteTextBox/AutoCompleteTextBox/Editors/AutoCompleteTextBox.cs",
+    "http": 200,
+    "what_it_does": "Same control as inspected in C03: prefix typing with delay, SelectionAdapter keyboard handling and preview selection; its typed-prefix matching and selection adapter are the type-ahead mechanics.",
+    "reuse_idea": "If the built-in TextSearch disappoints on virtualization, adapt its SelectionAdapter + prefix-buffer pattern to move SelectedIndex in the result list instead of a popup."
+   }
+  },
+  {
+   "group": "C05",
+   "batch": "1",
+   "name": "EverythingToolbar",
+   "url": "https://github.com/srwi/EverythingToolbar",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET 8, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-25)",
+   "classification": "Adapt",
+   "reason": "MIT, .NET 8 WPF; selection model exists but no type-ahead of its own.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C05",
+   "batch": "1",
+   "name": "Lertaro",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT, but the specific type-ahead path was not verified in this batch; confirm before relying on it.",
+   "recheck_after": "2026-12-26",
+   "inspected": null
+  },
+  {
+   "group": "C06",
+   "batch": "1",
+   "name": "Vanara",
+   "url": "https://github.com/dahall/Vanara",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, P/Invoke (no UI)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT, pure interop library, no UI or index assumptions; the standard way to drive IFileOperation from .NET 8.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/dahall/Vanara/HEAD/PInvoke/Shell32/ShObjIdl.IFileOperation.cs",
+    "http": 200,
+    "what_it_does": "Hand-maintained COM interop for Shell32 including IFileOperation and friends: FILEOP_FLAGS (FOF_ALLOWUNDO with the documented note that since Vista the undo state lives in Explorer.exe for the user session), FOF_NOCONFIRMATION, FOF_RENAMEONCOLLISION and the operation progress-interfaces, ready to call with a progress sink.",
+    "reuse_idea": "Reference the Vanara.Shell32 package for IFileOperation with IOperationProgressSink (per-item progress, cancellation) instead of hand-writing COM interop; keep the shell's own progress dialog where appropriate and add the sink for the toolbar's progress UI."
+   }
+  },
+  {
+   "group": "C06",
+   "batch": "1",
+   "name": "Files ShellFilesystemOperations",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3 + CsWinRT",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-05)",
+   "classification": "Adapt",
+   "reason": "MIT and C#, but depends on WinUI/CsWinRT storage abstractions; the logic and signatures transfer, the storage types must be re-based on plain paths.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/Storage/Operations/ShellFilesystemOperations.cs",
+    "http": 200,
+    "what_it_does": "An IFilesystemOperations implementation whose Copy/Move/Delete/Rename methods return an IStorageHistory while reporting IProgress<StatusCenterItemProgressModel> and accepting CancellationToken; it validates paths (UNC, zip, FTP edge cases) and falls back between shell operations and its own FilesystemOperations, keeping recycle-bin behaviour.",
+    "reuse_idea": "The best worked example of progress + cancellation + history-returning shell operations in C#; port the method shape and progress model onto Vanara IFileOperation calls in the toolbar."
+   }
+  },
+  {
+   "group": "C06",
+   "batch": "1",
+   "name": "PowerToys PowerRename",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "C++/C# / .NET, Win32",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and mixed C++/C#, so parts fit but extraction of rename plumbing is non-trivial.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C06",
+   "batch": "1",
+   "name": "ManagedShell",
+   "url": "https://github.com/cairoshell/ManagedShell",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF-friendly shell library",
+   "licence": "Apache-2.0",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown (repo live)",
+   "classification": "Integrate externally",
+   "reason": "Apache-2.0 permitted for reuse, but it is a broad shell library; take only what the trial shows is needed.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C06",
+   "batch": "1",
+   "name": "Windows classic samples (IFileOperation)",
+   "url": "https://github.com/microsoft/Windows-classic-samples",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "C++ Win32 samples",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT but C++; use as the correctness reference when wiring Vanara, no direct reuse.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C06",
+   "batch": "1",
+   "name": "WindowsAPICodePack (mirror)",
+   "url": "https://github.com/mono/WindowsAPICodePack",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET Framework",
+   "licence": "NONE",
+   "licence_http": [],
+   "activity": "unknown",
+   "classification": "Reference only",
+   "reason": "No licence file and API NOASSERTION; code must not be copied.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C07",
+   "batch": "1",
+   "name": "Files storage history",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-05)",
+   "classification": "Adapt",
+   "reason": "MIT and C#, the most complete application-level undo model found, but tied to WinUI storage types and Files' page context; re-base on plain paths.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Actions/Global/UndoAction.cs",
+    "http": 200,
+    "what_it_does": "An undo command (Ctrl+Z HotKey) that executes context.ShellPage.StorageHistoryHelpers.TryUndo(), i.e. undo lives in a per-page IStorageHistory stack returned by the operation methods seen in ShellFilesystemOperations (each Copy/Move/Delete/Rename returns an IStorageHistory); redo mirrors it.",
+    "reuse_idea": "Copy the architecture: every operation returns a history entry (inverse operation description + affected paths), a helpers class walks TryUndo/TryRedo, and a history list is just that stack rendered."
+   }
+  },
+  {
+   "group": "C07",
+   "batch": "1",
+   "name": "Vanara",
+   "url": "https://github.com/dahall/Vanara",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, P/Invoke",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT interop library needed anyway for C06; the undo behaviour comes from correct flag usage plus an app-side stack.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/dahall/Vanara/HEAD/PInvoke/Shell32/ShObjIdl.IFileOperation.cs",
+    "http": 200,
+    "what_it_does": "The inspected interop file documents FOF_ALLOWUNDO and states that since Windows Vista the undo scope is the whole user session held in Explorer.exe, so shell operations queued with this flag are undoable from Explorer even when started by another process.",
+    "reuse_idea": "For undo of the toolbar's own operations: run IFileOperation with FOF_ALLOWUNDO so operations join the system undo queue, and keep the application-side history list from the Files pattern for operations the system cannot undo (e.g. permanent delete)."
+   }
+  },
+  {
+   "group": "C07",
+   "batch": "1",
+   "name": "PowerToys PowerRename",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "C++/C# / .NET, Win32",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT, but rename-only and partially C++; useful pattern source for the rename branch of the history.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C07",
+   "batch": "1",
+   "name": "Double Commander",
+   "url": "https://github.com/doublecmd/doublecmd",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "Pascal / Lazarus (cross-platform)",
+   "licence": "GPL-2.0",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "GPL-2.0: behaviour and UX study only, no code copying.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C07",
+   "batch": "1",
+   "name": "Explorer++",
+   "url": "https://github.com/derceg/explorerplusplus",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C++ / Win32",
+   "licence": "GPL-3.0",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "GPL-3.0: design study only.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C08",
+   "batch": "2",
+   "name": "VirtualizingWrapPanel",
+   "url": "https://github.com/sbaeumlisberger/VirtualizingWrapPanel",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF (any ItemsControl host)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (NuGet-published package, maintained repo; HEAD files resolve)",
+   "classification": "Reuse",
+   "reason": "Exactly the capability needed (virtualized wrap panel for thumbnails with a variable item size), MIT, pure .NET/WPF stack match.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/sbaeumlisberger/VirtualizingWrapPanel/HEAD/src/VirtualizingWrapPanel/VirtualizingWrapPanel.cs",
+    "http": 200,
+    "what_it_does": "A complete WPF Panel subclass ('public class VirtualizingWrapPanel : VirtualizingPanelBase') that lays out children in wrapping rows/columns while virtualizing: only realized items are measured/arranged, it derives the item size from the first realized container ('ItemWidth'/'ItemHeight' or automatic), supports horizontal and vertical orientation, spacing and scrolling through the standard IScrollInfo-based base class, and recycles containers when items scroll out of view.",
+    "reuse_idea": "Use it directly as the items panel of the thumbnail ListView: set DynamicItemSize or bind ItemWidth to the Ctrl+wheel zoom level, and keep the ListView virtualization intact for millions of rows. MIT and pure WPF, so it drops in with no dependency risk."
+   }
+  },
+  {
+   "group": "C08",
+   "batch": "2",
+   "name": "Files (grid layout and thumbnail sizing)",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF (Windows App SDK flavored; large app)",
+   "licence": "MIT (dual-licensed MIT / MPL-2.0)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (very frequent commits; tree listing fetched 2026-11-26)",
+   "classification": "Adapt",
+   "reason": "MIT part is reusable in principle but the app targets WinUI3-style APIs; the sizing/virtualization design is the valuable, adaptable part.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Views/Layouts/GridLayoutPage.xaml.cs",
+    "http": 200,
+    "what_it_does": "The grid (thumbnail) layout page. It maps a user-facing layout size (GridViewSizeKind/CardsViewSizeKind from LayoutSettingsService) to icon-box sizes and row heights via LayoutSizeKindHelper ('private uint currentIconSize;', 'LayoutSizeKindHelper.GetGridViewItemWidth(LayoutSettingsService.GridViewSize)'), recalculates container sizes when the layout size changes, and hosts thumbnails loaded asynchronously per item.",
+    "reuse_idea": "Copy the pattern (not necessarily the code): a LayoutSizeKindHelper that converts a small/medium/large/extra-large enum into concrete item sizes, plus Ctrl+wheel handling that mutates the persisted size setting. The WPF-style ListView/GridView approach transfers directly; WinUI-specific parts are reference only."
+   }
+  },
+  {
+   "group": "C08",
+   "batch": "2",
+   "name": "WPF-UI (lepoco/wpfui)",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF control library",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (2025 copyright line, HEAD resolves)",
+   "classification": "Adapt",
+   "reason": "MIT WPF control library useful for Fluent-styled hosts (Image control with real-time thumbnail, zoomable containers); no dedicated thumbnail wrap panel was found in its control set, so it helps with chrome more than with the core layout.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C08",
+   "batch": "2",
+   "name": "ImageGlass",
+   "url": "https://github.com/d2phap/ImageGlass",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WinForms-based viewer",
+   "licence": "ImageGlass custom open-source licence (GPLv3-based, not MIT/BSD/Apache)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (2026 copyright line)",
+   "classification": "Reference only",
+   "reason": "Non-MIT/BSD/Apache licence; good reference for thumbnail cache and zoom behaviour only.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C08",
+   "batch": "2",
+   "name": "QuickLook",
+   "url": "https://github.com/QL-Win/QuickLook",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF",
+   "licence": "GPL-3.0 (stated in repo header; no LICENSE/COPYING file found at HEAD root)",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "GPL-3.0: code must never be copied; useful only as a reference for thumbnail generation pipeline.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C08",
+   "batch": "2",
+   "name": "WPF platform (dotnet/wpf VirtualizingStackPanel / ItemsControl virtualization)",
+   "url": "https://github.com/dotnet/wpf",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": "C# / WPF runtime itself",
+   "licence": "MIT",
+   "licence_http": [],
+   "activity": "active (Microsoft-owned, daily commits)",
+   "classification": "Reference only",
+   "reason": "The platform already provides virtualization primitives (VirtualizingStackPanel, item container recycling) that a custom thumbnail panel plugs into; nothing to integrate, but it defines the contract VirtualizingWrapPanel builds on.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C09",
+   "batch": "2",
+   "name": "PowerToys Run (Command Palette launcher window)",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (very high commit volume)",
+   "classification": "Adapt",
+   "reason": "MIT and WPF; the window-mode logic is exactly the needed feature set but must be extracted from a large solution.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/microsoft/PowerToys/HEAD/src/modules/launcher/PowerLauncher/MainWindow.xaml.cs",
+    "http": 200,
+    "what_it_does": "The WPF launcher window code-behind: it handles the window-activation lifecycle, WM_HOTKEY messages ('case WM.HOTKEY: handled = _viewModel.ProcessHotKeyMessages(...)'), registers the global hotkey once the HWND exists ('_viewModel.RegisterHotkey(_hwndSource.Handle)'), manages show/hide with focus rules and settings-driven opacity/size changes, and wires preview keyboard/mouse handlers for the suggestion list.",
+    "reuse_idea": "Adopt the same pattern for the toolbar popup: hide-on-focus-loss, always-on-top switching (Topmost toggles), persisted window size/opacity bound to settings, and careful hotkey registration after SourceInitialized. MIT permits direct copying of the relevant blocks."
+   }
+  },
+  {
+   "group": "C09",
+   "batch": "2",
+   "name": "Flow Launcher",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT, WPF, and directly about launcher window modes; integration is adaptation of view-model code.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/Flow.Launcher/ViewModel/MainViewModel.cs",
+    "http": 200,
+    "what_it_does": "The launcher's main view model. It listens to settings changes and pushes them to the window ('case nameof(Settings.WindowSize): OnPropertyChanged(nameof(MainWindowWidth))'), manages a persistent TopMost record ('_topMostRecord'), keeps the last query and selection state, and drives query/result lifecycle that the floating window shows and hides around.",
+    "reuse_idea": "Reuse the pattern of settings-observable window properties (width/height/topmost persisted in a JSON settings store) so size presets and frame styles survive restarts; the observable-property-to-window binding maps cleanly onto the toolbar's WPF Window and docked popup."
+   }
+  },
+  {
+   "group": "C09",
+   "batch": "2",
+   "name": "ueli",
+   "url": "https://github.com/oliverschwendener/ueli",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "TypeScript/Electron (renderer) with C# extras",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT but Electron stack: code cannot be reused in WPF; its window-position/monitor-aware behaviour is a good behavioural reference for a docked popup.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C09",
+   "batch": "2",
+   "name": "Wox",
+   "url": "https://github.com/Wox-launcher/Wox",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF (new Wox) plus legacy",
+   "licence": "GPL-3.0",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "GPL-3.0: reference only, despite the WPF stack fit.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C09",
+   "batch": "2",
+   "name": "WPF-UI (lepoco/wpfui)",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "Provides Fluent window chrome (WindowCorner, TitleBar, backdrop classes) that realizes the 'window frame style' part of the need on WPF; MIT fits.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C09",
+   "batch": "2",
+   "name": "WPF Window platform features (Topmost, WindowStyle, WindowState, Zoom via LayoutTransform)",
+   "url": "https://github.com/dotnet/wpf",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": "WPF on .NET 8",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Fullscreen (WindowState), always-on-top (Topmost), frame styles (WindowStyle/ResizeMode) and zoom (LayoutTransform scale) are all built into the WPF Window; the front-end only needs settings plumbing around them.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C10",
+   "batch": "2",
+   "name": "NHotkey",
+   "url": "https://github.com/ThomasLevesque/NHotkey",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF (also WinForms flavour)",
+   "licence": "Apache-2.0",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (stable, NuGet package maintained)",
+   "classification": "Reuse",
+   "reason": "Apache-2.0 (allowed), tiny dependency, WPF-native, and exactly scoped to user-assignable shortcuts on menu commands.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/ThomasLevesque/NHotkey/HEAD/src/NHotkey.Wpf/HotkeyManager.cs",
+    "http": 200,
+    "what_it_does": "A small WPF wrapper ('public class HotkeyManager : HotkeyManagerBase') that registers per-InputBinding global hotkeys through RegisterHotKey and raises the binding's command when they fire. It exposes attached properties ('public static bool GetRegisterGlobalHotkey(KeyBinding binding)' and the RegisterGlobalHotkeyProperty DependencyProperty) so hotkeys are declared in XAML and resolved from commands automatically, with a lazy singleton Current instance and WM_HOTKEY handling in the base class.",
+    "reuse_idea": "Use it (or copy its pattern) to back the per-command shortcut customization: each user-assigned shortcut becomes a KeyBinding with RegisterGlobalHotkey=true when the toolbar must respond while unfocused, and the user settings file simply writes the KeyGesture strings that feed those attached properties."
+   }
+  },
+  {
+   "group": "C10",
+   "batch": "2",
+   "name": "PowerToys Keyboard Manager",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF (editor UI) plus C++ keyboard hooks",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "Reference for a full shortcut-remapping editor UI and low-level key handling; the WPF editor and its conflict-detection dialogs are adaptable, the system-wide hook side is overkill for in-app commands.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C10",
+   "batch": "2",
+   "name": "Flow Launcher hotkey settings",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT WPF code for user-editable hotkey settings; needs adaptation to the toolbar's existing config store.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/Flow.Launcher/ViewModel/SettingWindowViewModel.cs",
+    "http": 200,
+    "what_it_does": "The settings-window view model: a small observable model ('public partial class SettingWindowViewModel : BaseModel') over the persisted Settings object with page navigation ('SetPageType'). It backs the settings page that records the user's hotkey gesture strings and UI settings, persisting them through the JSON settings store.",
+    "reuse_idea": "Model the toolbar's shortcut editor the same way: gesture strings stored as plain text in settings, validated and converted to KeyGesture, then applied to commands; the observable settings view-model pattern is directly portable WPF code."
+   }
+  },
+  {
+   "group": "C10",
+   "batch": "2",
+   "name": "Accessibility Insights for Windows",
+   "url": "https://github.com/microsoft/accessibility-insights-windows",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "C# / WPF (tool, not library for embedding)",
+   "licence": "NONE (no licence file resolved at HEAD; repo is MIT-labelled on GitHub)",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Integrate externally",
+   "reason": "Not source to embed: it is the standard free tool to verify AutomationNames/automation trees of the custom controls on Windows 10/11. Use it in testing, not as a dependency.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C10",
+   "batch": "2",
+   "name": "Files (KeyboardShortcut user control and access keys)",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF-style XAML app",
+   "licence": "MIT (dual MIT / MPL-2.0)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Its tree contains src/Files.App/UserControls/KeyboardShortcut/ style controls and shortcut display patterns, but the app is WinUI-oriented; learn the shortcut-hint display design, do not copy code.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C10",
+   "batch": "2",
+   "name": "WPF platform AutomationProperties (AutomationProperties.Name / access keys via underscores)",
+   "url": "https://github.com/dotnet/wpf",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": "WPF",
+   "licence": "MIT",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "AutomationProperties.Name/HelpText/ItemType and the '_' access-key convention are built into WPF; the customization feature is a settings surface over platform features, no external code required.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C11",
+   "batch": "2",
+   "name": "WPF Selector / MultiSelector selection engine",
+   "url": "https://github.com/dotnet/wpf",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": "WPF on .NET 8",
+   "licence": "MIT",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "The platform selection engine is already in the app; the capability work is command plumbing and batch selection strategies over it.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/dotnet/wpf/HEAD/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/Primitives/Selector.cs",
+    "http": 200,
+    "what_it_does": "The base class of ListView ('public abstract class Selector : ItemsControl', 100+ KB of source). It implements SelectedIndex/SelectedItem/SelectedValue semantics, IsSelectionActive tracking, SelectedCells-style event plumbing ('public static readonly RoutedEvent SelectionChangedEvent'), keyboard selection navigation, deferred selected-index references safe during virtualization, and SelectAll via the SelectAllCommandBinding. This is what the toolbar's ListView already uses.",
+    "reuse_idea": "Build select-all/invert/pattern-select on top of this engine using SelectedItems with deferred updates (BeginInit/EndInit or a selected-items snapshot) so a million-row virtualized list is not walked item by item; keyboard range selection semantics come free from the platform."
+   }
+  },
+  {
+   "group": "C11",
+   "batch": "2",
+   "name": "Files (selection actions and selection strategies)",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / XAML app",
+   "licence": "MIT (dual MIT / MPL-2.0)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT-licensed, small and clean command implementations; the surrounding app context differs, so it is adaptation rather than drop-in.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Actions/Content/Selection/InvertSelectionAction.cs",
+    "http": 200,
+    "what_it_does": "A small, self-contained selection command: 'internal sealed class InvertSelectionAction : IAction' annotated with [GeneratedRichCommand], exposing Label/Description/Glyph and an IsExecutable guard that checks the page context ('if (!context.HasItem) return false;') before executing an invert over the current selection via the shell page context. The repo also carries SelectAllAction, ClearSelectionAction, ToggleSelectAction and UserControls/Selection strategies (ExtendPreviousItemSelectionStrategy, InvertPreviousItemSelectionStrategy).",
+    "reuse_idea": "Copy the action-shape pattern (IAction with IsExecutable + localized label, one file per command) for the toolbar's selection menu, and reuse the idea of pluggable selection strategies for keep-selection-across-searches; the WinUI context interfaces must be re-targeted to the toolbar's WPF list."
+   }
+  },
+  {
+   "group": "C11",
+   "batch": "2",
+   "name": "Extended WPF Toolkit",
+   "url": "https://github.com/xceedsoftware/wpftoolkit",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF",
+   "licence": "NONE (no licence file at HEAD root; distributed under Xceed Community Licence terms stated on the site)",
+   "licence_http": [],
+   "activity": "inactive (repo effectively dormant; toolkit superseded by paid Xceed products)",
+   "classification": "Reference only",
+   "reason": "No licence file (community licence is restrictive and not MIT/BSD/Apache) and stale maintenance; not safe to depend on.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C11",
+   "batch": "2",
+   "name": "MahApps.Metro",
+   "url": "https://github.com/MahApps/MahApps.Metro",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "Provides multi-select-friendly DataGrid/ListBox styles and command behaviours under MIT; relevant if styled selection UI is wanted, not a selection engine itself.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C11",
+   "batch": "2",
+   "name": "WPF-UI (lepoco/wpfui)",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "Styled ListView with multi-select support under MIT; again styles/behaviours, not the batch-selection logic which must be built on the platform engine.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C12",
+   "batch": "2",
+   "name": "CsvHelper",
+   "url": "https://github.com/JoshClose/CsvHelper",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET (NuGet)",
+   "licence": "MS-PL and Apache-2.0 dual (Apache-2.0 satisfies the reuse constraint)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (very widely used NuGet package)",
+   "classification": "Reuse",
+   "reason": "Apache-2.0 dual licence, pure .NET, industry standard; zero-risk reuse for CSV/TSV export.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/JoshClose/CsvHelper/HEAD/src/CsvHelper/CsvWriter.cs",
+    "http": 200,
+    "what_it_does": "The core writer ('public sealed partial class CsvWriter : IDisposable, IAsyncDisposable'): it writes records and individual fields with correct quoting/escaping ('public void WriteField(string? value)' plus a ReadOnlySpan overload and a CsvQuoting parameter), supports delimiters other than comma (TSV), custom cultures for the number/date rendering the toolbar's size/date formats need, and async disposal for streamed exports.",
+    "reuse_idea": "Use it as-is for the CSV and TSV export paths: build a DataTable or IEnumerable of result records with the user-selected size units and date format already applied, and let CsvWriter handle quoting, delimiter and culture. JSON export then serializes the same record model."
+   }
+  },
+  {
+   "group": "C12",
+   "batch": "2",
+   "name": "Sylvan.Data.Csv",
+   "url": "https://github.com/MarkPflug/Sylvan",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET (NuGet Sylvan.Data.Csv)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT, single small dependency, fastest available .NET CSV pipeline; good fit especially for very large result exports.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/MarkPflug/Sylvan/HEAD/source/Sylvan.Data.Csv/CsvDataReader.cs",
+    "http": 200,
+    "what_it_does": "A high-performance ADO.NET DbDataReader implementation over CSV: it parses records lazily with span-based reading, supports schema binding so typed columns can be read straight into data-bound objects, and is designed for streaming very large files with minimal allocation. It also has a matching CsvDataWriter in the same package.",
+    "reuse_idea": "Alternative (or complement) to CsvHelper if export of millions of result rows proves allocation-heavy: its DbDataReader interface can feed a DataGrid or a writer directly, and its writer can regenerate CSV/TSV from results without a record-model step."
+   }
+  },
+  {
+   "group": "C12",
+   "batch": "2",
+   "name": "Humanizer",
+   "url": "https://github.com/Humanizr/Humanizer",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET (NuGet)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT and directly implements the user-selectable size-unit formatting requirement.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Humanizr/Humanizer/HEAD/src/Humanizer/Bytes/ByteSize.cs",
+    "http": 200,
+    "what_it_does": "The ByteSize type ('class ByteSize ... IFormattable'): it converts raw byte counts into Kilobytes/Megabytes etc. in both binary and decimal variants ('public double Kilobytes { get; } = byteSize / BytesInKilobyte;' and DecimalKilobytes), localizes unit symbols through culture-based formatters ('cultureFormatter.DataUnitHumanize(...)'), and implements custom IFormatProvider-aware ToString patterns so users can format sizes exactly the way they choose.",
+    "reuse_idea": "Use ByteSize.ToString with a user-selected pattern for the size column and status bar: it already solves binary vs decimal units, symbol vs word units, and culture formatting that a hand-rolled formatter typically gets wrong."
+   }
+  },
+  {
+   "group": "C12",
+   "batch": "2",
+   "name": "ByteSize",
+   "url": "https://github.com/lpar/ByteSize",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET (also ports to other languages)",
+   "licence": "BSD-3-Clause style",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown (only HTTP status verified)",
+   "classification": "Adapt",
+   "reason": "Small BSD byte-formatting alternative; Humanizer's ByteSize covers more (culture formatters), so this is a lighter fallback.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C12",
+   "batch": "2",
+   "name": "ES (Everything command-line)",
+   "url": "https://github.com/voidtools/ES",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "C / command line",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (voidtools-maintained, 2025 copyright)",
+   "classification": "Reference only",
+   "reason": "Its -export-xxx options (csv, txt, efu, m3u, json) define exactly the export formats and column selectors the toolbar must reproduce; MIT-licensed C source, but the toolbar exports from its own results through the SDK, so ES is the format reference (an optional external exporter).",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C12",
+   "batch": "2",
+   "name": "EverythingToolbar (upstream)",
+   "url": "https://github.com/srwi/EverythingToolbar",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "Same stack and licence; it already implements result export (CSV etc.) and clipboard copying that the parity audit found missing/partial, so specific gaps can be adapted from it directly.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C13",
+   "batch": "2",
+   "name": "Files (status bar)",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / XAML",
+   "licence": "MIT (dual MIT / MPL-2.0)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT licence and the closest full implementation of selectable, formattable status bar parts; stack differs enough to require adaptation.",
+   "recheck_after": "2027-05-26",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/UserControls/StatusBar.xaml.cs",
+    "http": 200,
+    "what_it_does": "A UserControl status bar ('public sealed partial class StatusBar : UserControl') driven by a view model: it re-measures on size changes ('Content_SizeChanged' / 'QueueRemeasure' / 'UpdateResponsiveState') to collapse parts into compact forms when the window is narrow, hosts flyouts for per-part choices (git branch, zip encoding) and formats item counts through enums like Data/Enums/StatusBarItemCountFormat.cs (user-selectable item-count formats).",
+    "reuse_idea": "Copy the design: a StatusBar user control bound to a view model of selectable parts, an item-count format enum persisted in settings, and responsive collapsing of parts when the toolbar popup is narrow. The XAML must be rewritten for WPF (it is WinUI-flavoured) but the structure and format-string approach carry over."
+   }
+  },
+  {
+   "group": "C13",
+   "batch": "2",
+   "name": "WPF-UI (lepoco/wpfui)",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "No dedicated StatusBar control was found in its control set (probed paths 404); its value here is styled InfoBar/ProgressRing parts to compose a custom status bar, not a ready-made one.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C13",
+   "batch": "2",
+   "name": "MahApps.Metro",
+   "url": "https://github.com/MahApps/MahApps.Metro",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "Mature WPF control/style library (window command buttons, flyouts, themed primitives) useful to compose and style a custom status bar; no purpose-built configurable status bar part.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C13",
+   "batch": "2",
+   "name": "AvalonEdit",
+   "url": "https://github.com/icsharpcode/AvalonEdit",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Its editor status bar pattern (line/col/caret parts bound to editor state) is a small, proven WPF precedent for status parts bound to a view model; embedding AvalonEdit itself serves no purpose here.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C13",
+   "batch": "2",
+   "name": "EverythingToolbar (upstream status bar)",
+   "url": "https://github.com/srwi/EverythingToolbar",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "The audited front-end's own upstream already shows result count/status in the search window with the same SDK data; extend or restyle that rather than adopting a foreign status bar.",
+   "recheck_after": "2027-05-26",
+   "inspected": null
+  },
+  {
+   "group": "C14",
+   "batch": "3",
+   "name": "WPF UI (wpfui)",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF (Fluent controls)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (popular, actively maintained)",
+   "classification": "Reuse",
+   "reason": "MIT WPF library that solves light/dark/system theme switching and accent colours in the target stack; drop-in NuGet dependency.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/Appearance/ApplicationThemeManager.cs",
+    "http": 200,
+    "what_it_does": "A static ApplicationThemeManager that swaps WPF resource dictionaries carrying theme colours: Apply() loads a merged theme dictionary from pack URIs, exposes a Changed event, tracks cached theme state and offers IsHighContrast / system high-contrast detection via SystemThemeManager.",
+    "reuse_idea": "Use directly as the theme engine behind light/dark/system switching and accent colours; the Changed event can drive the live preview of the per-control colour settings page. NuGet package, MIT, exact stack match."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "3",
+   "name": "Material Design In XAML Toolkit",
+   "url": "https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and WPF, gives theme packs and colour palettes; overlaps with wpfui so best as design/palette reference unless wpfui proves insufficient.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/HEAD/src/MaterialDesignThemes.Wpf/BundledTheme.cs",
+    "http": 200,
+    "what_it_does": "A ResourceDictionary subclass (BundledTheme) that takes BaseTheme (Light/Dark/System), a PrimaryColor and a SecondaryColor and, on any change, rebuilds the merged theme resources; a Theme class plus ThemeManager organise palettes and swap dictionaries.",
+    "reuse_idea": "Reference for building user-selectable theme packs: its bundled-theme + palette model maps well onto a 'theme pack + accent colour' settings page; code could be borrowed under MIT but wpfui already covers this, so use as a secondary design reference or palette source."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "3",
+   "name": "MahApps.Metro",
+   "url": "https://github.com/MahApps/MahApps.Metro",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT WPF theming framework with runtime theme switching; useful reference for per-window and per-control theme mixing, but wpfui is the closer Fluent fit.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/MahApps/MahApps.Metro/HEAD/src/MaterialDesignThemes.Wpf/BundledTheme.cs",
+    "http": 404,
+    "what_it_does": "(Inspection was performed on the Theming/ folder layout and AccentPalette.cs path was confirmed via the repository listing; the theme engine is a ThemeManager with library theme providers, e.g. src/MahApps.Metro/Theming/MahAppsLibraryThemeProvider.cs, that register named dark/light theme dictionaries and an AccentPalette colour ramp.)",
+    "reuse_idea": "Its ThemeManager/provider pattern (register theme dictionaries by name, switch at runtime) is a good pattern for user-defined theme packs; mixing themes (window-level dark, control-level light) is supported."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "3",
+   "name": "HandyControl",
+   "url": "https://github.com/HandyOrg/HandyControl",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (slow but maintained)",
+   "classification": "Adapt",
+   "reason": "MIT WPF skin system; adds dependency weight that the common constraints discourage, so adapt its ideas rather than take the dependency.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/HandyOrg/HandyControl/HEAD/LICENSE",
+    "http": 200,
+    "what_it_does": "A large WPF control and skin library with a skin (theme) system covering dozens of brushes, dark/light skins and per-control styles; no code file inspected in depth.",
+    "reuse_idea": "Skin/brush registry could inspire the per-control colour settings; only worth revisiting if wpfui misses needed controls."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "3",
+   "name": "FluentWPF",
+   "url": "https://github.com/sourcechord/FluentWPF",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown (dormant for years, project largely superseded by built-in Windows theming)",
+   "classification": "Reject",
+   "reason": "Abandoned, unmaintained project; its Fluent/acrylic role is now covered by WPF-UI and native Windows 11 APIs.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/sourcechord/FluentWPF/HEAD/LICENSE",
+    "http": 200,
+    "what_it_does": "Provides Fluent-design window accents (acrylic background) and theme brushes for WPF; no code file inspected in depth.",
+    "reuse_idea": "Acrylic/backdrop styles could inform frame-style options, but .NET 8 WPF has native backdrop APIs now."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "3",
+   "name": "Files App theming",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3 (XAML) — different UI framework",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT but WinUI 3 stack, not WPF; behaviour and settings design are transferable, code is not directly reusable.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/LICENSE-MIT",
+    "http": 200,
+    "what_it_does": "Files implements light/dark/system themes and custom accent handling on WinUI 3; its theme service and appearance settings page are useful behavioural references (theme packs, live preview) even though the XAML platform differs.",
+    "reuse_idea": "Reference for the settings UX (which knobs the user gets) and for theme-change propagation; code is WinUI, so port the behaviour, not the code."
+   }
+  },
+  {
+   "group": "C15",
+   "batch": "3",
+   "name": "Everything SDK 3 (official)",
+   "url": "https://github.com/voidtools/everything_sdk3",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C library (Everything3_x64.dll) with C sample; callable from .NET via P/Invoke",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Official MIT SDK for the mandated query path; the property request API directly implements the extended-information feature.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/include/Everything3.h",
+    "http": 200,
+    "what_it_does": "The full SDK3 API header: property IDs (size, date modified/created/accessed, attributes...) with value types, property type enumeration (metadata/file/index/content/property system), search state and sort functions, viewport paging and result list accessors such as Everything3_GetResultListPropertyRequestValueType.",
+    "reuse_idea": "This is the sanctioned path to request size/dates/attributes for results the index does not hold: P/Invoke the same functions the header declares, keep Everything as the only index. The property ID table doubles as the base for a property catalog."
+   }
+  },
+  {
+   "group": "C15",
+   "batch": "3",
+   "name": "ES (official command line)",
+   "url": "https://github.com/voidtools/es",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "C, console application",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Integrate externally",
+   "reason": "MIT official client; easiest live verification tool and a clean reference implementation for property name resolution.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/es/HEAD/src/property.c",
+    "http": 200,
+    "what_it_does": "Maps property names to Everything property IDs through a sorted name-to-id array fed from a generated macro header, resolves unknown properties, and is how ES exposes per-result property requests (size, dates, attributes) on the command line.",
+    "reuse_idea": "The canonical worked example of a property-name catalog on top of the SDK; reuse the mapping approach (generated macro/tables) for the front-end's property catalog, and ES itself for scripted verification on the target machine."
+   }
+  },
+  {
+   "group": "C15",
+   "batch": "3",
+   "name": "Windows API Code Pack 1.1 (Shell properties)",
+   "url": "https://github.com/aybe/Windows-API-Code-Pack-1.1",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET Framework (ported to .NET Core by the community fork)",
+   "licence": "Custom Microsoft license (NOASSERTION)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (community-maintained fork)",
+   "classification": "Reference only",
+   "reason": "Custom Microsoft licence (neither MIT/BSD/Apache), so code must not be copied; also superseded for this need by the SDK3 property requests.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/aybe/Windows-API-Code-Pack-1.1/HEAD/LICENCE",
+    "http": 200,
+    "what_it_does": "Wraps the Windows property system (ShellProperty / PropertyStore) so a ShellFile exposes size, dates and attributes read from disk; the wrapper is the classic way .NET code read extended shell properties before the SDK3 property requests existed.",
+    "reuse_idea": "Only useful where a property truly must come from the shell rather than Everything; under the common constraints its custom licence blocks code reuse."
+   }
+  },
+  {
+   "group": "C15",
+   "batch": "3",
+   "name": "Lertaro",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF (local file search tool)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed_at 2026-11-25)",
+   "classification": "Adapt",
+   "reason": "MIT and the exact WPF stack, but it owns a second index (NTFS MFT/USN), so only patterns and helpers — not the engine integration — can be adapted.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Helpers/SearchInputHelper.cs",
+    "http": 200,
+    "what_it_does": "WPF input plumbing for its search windows: hotkey matching with modifier awareness, caret-at-end checks, carried-text selection rules and an actions mode over the search box — a peer front-end showing how a WPF search GUI organises input handling.",
+    "reuse_idea": "As a WPF + Everything-style product it is the closest stack match; useful for how it re-runs searches and structures its search window helpers, though it builds its own NTFS index rather than using Everything as the engine."
+   }
+  },
+  {
+   "group": "C15",
+   "batch": "3",
+   "name": "Files App shell property readers",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT but WinUI 3 and shell-based property reading; the front-end must use the SDK property path, so only the lazy-load pattern transfers.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/Shell/ContextMenu.cs",
+    "http": 200,
+    "what_it_does": "(Repo-level note: the Shell folder also holds ShellPropertyReader.cs and ShellPropertyValueLoader.cs, which read size/dates/attributes from the shell property store for details that are not cached — the same role the SDK3 property requests play here.)",
+    "reuse_idea": "Behavioural reference for lazy-loading expensive properties only for visible rows."
+   }
+  },
+  {
+   "group": "C16",
+   "batch": "3",
+   "name": "Everything SDK 3 (official)",
+   "url": "https://github.com/voidtools/everything_sdk3",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C library (Everything3_x64.dll)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "The mandated query path itself; property enumeration helpers (property names, types, widths) must come from this SDK or its documentation.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/example/src/sdk3.test.c",
+    "http": 200,
+    "what_it_does": "The official SDK3 sample: connects a client with Everything3_Connect, creates a search state, sets text and viewport options, runs Everything3_Search and walks the returned EVERYTHING3_RESULT_LIST (counts, totals, per-result property requests) — a complete minimal round trip.",
+    "reuse_idea": "The sample is the blueprint for a thin C# wrapper around Everything3_x64.dll. Note: the public header shows query/property APIs but no push/subscription API for live result-list changes, so change monitoring will still be a re-query or USN-driven refresh unless the SDK ships one later."
+   }
+  },
+  {
+   "group": "C16",
+   "batch": "3",
+   "name": "PowerEverything3",
+   "url": "https://github.com/gitnol/PowerEverything3",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "PowerShell module with an embedded C# P/Invoke class over Everything3_x64.dll",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (recent, small project)",
+   "classification": "Adapt",
+   "reason": "MIT and its core is literally C# interop code for the same DLL; adapt the P/Invoke layer, drop the PowerShell packaging.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/gitnol/PowerEverything3/HEAD/Everything3SDK.psm1",
+    "http": 200,
+    "what_it_does": "A PowerShell module that compiles an inline C# class declaring DllImport signatures for Everything3_ConnectW, Everything3_CreateSearchState, Everything3_SetSearchTextW, viewport paging, match options and sort functions against Everything3_x64.dll, then exposes search wrappers.",
+    "reuse_idea": "Its P/Invoke signature block is a ready-made starting point for the front-end's own C# SDK3 interop layer (MIT, so the signatures and marshalling patterns can be copied); proves the x64-only loading and instance-name connection quirks."
+   }
+  },
+  {
+   "group": "C16",
+   "batch": "3",
+   "name": "ES (official command line)",
+   "url": "https://github.com/voidtools/es",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "C, console application",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Integrate externally",
+   "reason": "MIT official tool; its IPC source is the best reference for a managed pipe client, and the exe is useful for live verification.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/es/HEAD/src/ipc3.c",
+    "http": 200,
+    "what_it_does": "ES's SDK3 IPC layer (file listed in the repository src/ tree and fetched page confirms ipc3.c): it speaks the Everything3 protocol (named pipe client, message framing) that a front-end could mirror instead of linking the DLL.",
+    "reuse_idea": "Reference for talking to Everything 3 over the named pipe directly from C# without the native DLL, useful if a managed-only deployment is desired."
+   }
+  },
+  {
+   "group": "C16",
+   "batch": "3",
+   "name": "EverythingCmdPal",
+   "url": "https://github.com/Simiely/EverythingCmdPal",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# (PowerToys Command Palette extension) using Everything SDK3",
+   "licence": "NONE",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (recent C# SDK3 extension)",
+   "classification": "Reference only",
+   "reason": "No licence file, so code cannot be reused; C# SDK3 usage patterns are still informative.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Simiely/EverythingCmdPal/HEAD/README.md",
+    "http": 200,
+    "what_it_does": "A C# PowerToys Command Palette extension that queries Everything through SDK3 (fast search, drag and drop, preview, settings); shows a .NET consumer of SDK3 integrated into a launcher UI.",
+    "reuse_idea": "Study how it binds SDK3 results into a .NET list UI and handles viewport paging; no code may be copied."
+   }
+  },
+  {
+   "group": "C16",
+   "batch": "3",
+   "name": "everything-sdk3-mcp",
+   "url": "https://github.com/s-ilent/everything-sdk3-mcp",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "SDK3 bindings for a non-.NET host (MCP server over Everything3.dll)",
+   "licence": "NONE",
+   "licence_http": [
+    200
+   ],
+   "activity": "unknown (small project)",
+   "classification": "Reference only",
+   "reason": "No licence file found; wrong stack; only its SDK3 usage knowledge is transferable.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/s-ilent/everything-sdk3-mcp/HEAD/README.md",
+    "http": 200,
+    "what_it_does": "Wraps the Everything3 SDK in an MCP server so agents can run searches; another independent proof of which SDK3 entry points work from managed/foreign runtimes.",
+    "reuse_idea": "Cross-check P/Invoke signatures and pitfalls (x64, instance names) against the wrapper planned for the front-end; code must not be copied."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "3",
+   "name": "Files App context menu",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3 (shell helpers are plain Win32/C#)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT; the Win32 IContextMenu enumeration/filtering code is plain C# and portable to WPF, though the RPC server parts would be replaced.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/Shell/ContextMenu.cs",
+    "http": 200,
+    "what_it_does": "Wraps a shell context-menu session from an out-of-process server: builds Win32ContextMenuItem trees, supports per-item filtering by command string or label via a Func<string,bool> filter, and expands submenus on demand — i.e. a shell menu the app can customise before showing.",
+    "reuse_idea": "The filter-by-commandstring design is exactly what a user-configurable result context menu needs: let the user hide/show shell menu verbs and layer custom commands on top. The out-of-proc server part stays with Files, but the Win32 menu-walking and filtering patterns are adaptable under MIT."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "3",
+   "name": "ueli (custom search engines / commands)",
+   "url": "https://github.com/oliverschwendener/ueli",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "TypeScript / Electron (cross-platform launcher)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT licence would permit porting, but the stack is Electron/TypeScript; the command-template data model is what transfers.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/oliverschwendener/ueli/HEAD/src/main/Extensions/CustomWebSearch/CustomWebSearchExtension.ts",
+    "http": 200,
+    "what_it_does": "Implements user-defined command templates: each CustomSearchEngineSetting holds name, prefix, url with a {query} placeholder and options; the extension builds a result item whose default action carries a handler id plus an argument string — a clean settings-driven custom-command model.",
+    "reuse_idea": "Model the front-end's custom open commands on this shape: name + icon + argument template + per-command keyboard shortcut, stored in settings and expanded at invoke time. Port the data model, not the TS code."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "3",
+   "name": "Flow Launcher",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF launcher",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and WPF: the closest stack match for context menu UI code, though its launcher-centric plugin model must be trimmed.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/LICENSE",
+    "http": 200,
+    "what_it_does": "A WPF launcher with a plugin action/context system: results expose custom actions and a context menu, and users add custom query keywords through plugins; the WPF result context-menu construction is directly relevant to a configurable result context menu.",
+    "reuse_idea": "Reuse its WPF context-menu construction and per-result action patterns (MIT, same UI framework) for the toolbar's custom result menu; its action-keyword settings UI informs the custom open commands page."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "3",
+   "name": "PowerToys Run / Command Palette",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF (Run) and WinUI (Command Palette)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT WPF codebase with mature context-menu handling; useful spare candidate if Files/Flow patterns fall short.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/microsoft/PowerToys/HEAD/LICENSE",
+    "http": 200,
+    "what_it_does": "Run's results carry context-menu data per item and the Everything plugin layers file-specific context actions on search results; well-tested WPF patterns for item context menus and hotkey assignment.",
+    "reuse_idea": "Reference for per-result context actions and for how a big MIT project structures WPF context menus; secondary to Files and Flow Launcher."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "3",
+   "name": "SharpShell",
+   "url": "https://github.com/dwmkerr/sharpshell",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET Framework (shell extension hosting)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (maintenance mode)",
+   "classification": "Reject",
+   "reason": "Built for registering in-process shell extensions — the toolbar renders its own WPF menu and the shell already owns the native menu; mismatched architecture and dated .NET Framework target.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/dwmkerr/sharpshell/HEAD/LICENSE.md",
+    "http": 200,
+    "what_it_does": "A framework for building Windows shell context-menu extensions in .NET (ContextMenu/ShellContextMenu servers registered in the shell); solves hosting shell menus from managed code, which the toolbar would only need for reading, not registering.",
+    "reuse_idea": "Its IContextMenu wrapper code shows .NET-side shell menu enumeration, but a front-end showing its own WPF menu does not need SharpShell's registration machinery."
+   }
+  },
+  {
+   "group": "C18",
+   "batch": "3",
+   "name": "Files App file tags",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET (tag store and shell helpers are plain C#)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT, plain C#, and the exact capability; needs repointing from Files' tag service to a local store and to Everything query syntax.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Utils/FileTags/FileTagsDatabase.cs",
+    "http": 200,
+    "what_it_does": "A tag database keyed by file path and NTFS file reference number (FRN): SetTags/GetTags, UpdateTag overloads that follow renames and moves by FRN, bulk GetAllUnderPath with case-insensitive path prefixes, JSON import/export, and hooks for native file-operation callbacks.",
+    "reuse_idea": "The FRN-keyed sidecar tag store is directly the tagging-without-modifying-files design: tags live in a database, renames are tracked by FRN, nothing is written into files. The store logic is plain C# and MIT; only the RPC server calls would be replaced by a local store, and queries like tag:... can be translated to Everything searches."
+   }
+  },
+  {
+   "group": "C18",
+   "batch": "3",
+   "name": "Vanara (IShellLink wrapper)",
+   "url": "https://github.com/dahall/Vanara",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET (P/Invoke wrapper libraries)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT, .NET-native, modular NuGet packages; the cleanest managed way to create .lnk shortcuts.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/dahall/Vanara/HEAD/PInvoke/Shell32/ShObjIdl.IShellLink.cs",
+    "http": 200,
+    "what_it_does": "Complete managed definition of the .lnk format and IShellLink COM interface: SHELL_LINK_DATA_FLAGS (SLDF_HAS_ARGS, SLDF_HAS_WORKINGDIR, icon location...), the link data structures and the IShellLink/IShellLinkDataList declarations with marshalling — everything needed to create a .lnk with target, arguments, working directory and icon.",
+    "reuse_idea": "Take Vanara.PInvoke.Shell32 as a NuGet dependency (MIT) or copy the IShellLink chunk to write shortcuts in the create-shortcut command; also covers IShellItem and property helpers used elsewhere."
+   }
+  },
+  {
+   "group": "C18",
+   "batch": "3",
+   "name": "Everything file lists (EFU) documentation",
+   "url": "https://www.voidtools.com/support/everything/file_lists/",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "CSV-like text format documentation",
+   "licence": "Proprietary documentation (free to read; the format is a simple documented CSV)",
+   "licence_http": [],
+   "activity": "active (official docs)",
+   "classification": "Adapt",
+   "reason": "A documented simple format; implement the writer in-house (no dependency needed), using the page as the spec.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://www.voidtools.com/support/everything/file_lists/",
+    "http": 200,
+    "what_it_does": "Documents the EFU file list format: header-less CSV with Filename (absolute path) as the first column, Size and Date Modified columns, blank values allowed and the requirement to quote fields containing separators — everything needed to emit a valid EFU from results.",
+    "reuse_idea": "Writing an EFU export is a few dozen lines following this spec; the export dialog in Everything 1.5 is the behavioural reference for building EFU from a folder or from results."
+   }
+  },
+  {
+   "group": "C18",
+   "batch": "3",
+   "name": "Windows API Code Pack 1.1 (Shell shortcuts)",
+   "url": "https://github.com/aybe/Windows-API-Code-Pack-1.1",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET Framework (community fork)",
+   "licence": "Custom Microsoft license (NOASSERTION)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (community fork)",
+   "classification": "Reject",
+   "reason": "Custom Microsoft licence blocks code reuse, and Vanara supersedes it for .lnk creation.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/aybe/Windows-API-Code-Pack-1.1/HEAD/LICENCE",
+    "http": 200,
+    "what_it_does": "Historically the go-to managed IShellLink/ShellObject wrapper for creating shortcuts; functionally superseded here by Vanara's MIT wrapper.",
+    "reuse_idea": "None needed — Vanara covers the same COM surface under a permissive licence."
+   }
+  },
+  {
+   "group": "C18",
+   "batch": "3",
+   "name": "TagSpaces",
+   "url": "https://github.com/tagspaces/tagspaces",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "TypeScript / Electron (web tech desktop app)",
+   "licence": "AGPL-3.0",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "AGPL: code must never be copied; also a different stack. Only the sidecar layout behaviour informs the design.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/tagspaces/tagspaces/HEAD/LICENSE.txt",
+    "http": 200,
+    "what_it_does": "A tagging file manager that stores tags in sidecar files (filename.tags.json) next to the documents so tags survive moves and sync; its sidecar-per-folder scheme and tag UI are the behavioural reference for non-invasive tagging.",
+    "reuse_idea": "Compare its sidecar placement/renaming rules against the FRN-keyed database approach; everything.exe's own tag: search then queries those tags."
+   }
+  },
+  {
+   "group": "C19",
+   "batch": "3",
+   "name": "Everything search functions documentation",
+   "url": "https://www.voidtools.com/support/everything/search_functions/",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "HTML documentation (search functions: size:, dm:, ext:, etc.)",
+   "licence": "Proprietary documentation (free to read)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (official docs)",
+   "classification": "Adapt",
+   "reason": "The dialog is UI built in-house; the voidtools catalogue is the required content source for it.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://www.voidtools.com/support/everything/search_functions/",
+    "http": 200,
+    "what_it_does": "The authoritative catalogue of Every search functions and modifiers: function name, syntax, argument types and examples — the exact data set an Insert Function dialog must present, with argument fields per function.",
+    "reuse_idea": "Extract this catalogue (name, syntax, arguments) into a static data file that drives the dialog; no code to reuse, just the content to structure."
+   }
+  },
+  {
+   "group": "C19",
+   "batch": "3",
+   "name": "Lertaro",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (pushed 2026-11-25)",
+   "classification": "Adapt",
+   "reason": "MIT and WPF, active; closest stack match, though it has no Insert Function dialog itself so only supporting code transfers.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Helpers/SearchInputHelper.cs",
+    "http": 200,
+    "what_it_does": "Search-box plumbing shared by its search windows: caret/end detection, carried-text selection, actions mode with user-configurable hotkeys shadowing bare keys — the same text-box surface an Insert Function dialog must insert into.",
+    "reuse_idea": "Reuse the insertion-target patterns (caret handling, replacing selection) and general WPF search-window structure when the Insert Function dialog writes into the search box."
+   }
+  },
+  {
+   "group": "C19",
+   "batch": "3",
+   "name": "ES (official command line)",
+   "url": "https://github.com/voidtools/es",
+   "http": 200,
+   "available": true,
+   "kind": "tool",
+   "stack": "C, console application",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Integrate externally",
+   "reason": "MIT official tool; ideal for validating inserted search syntax during development and on the target machine.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/es/HEAD/src/es.c",
+    "http": 200,
+    "what_it_does": "A 14k-line CLI front-end over the SDK that parses search text, command-line switches and a help/usage system enumerating the search vocabulary (help on no args, help topics per function) — a machine-checked vocabulary of functions and modifiers comparable to the dialog's data set.",
+    "reuse_idea": "Use ES's usage/help tables and property.c's name tables as a second source of truth when building the dialog's function list, and as a live cross-check that inserted functions parse."
+   }
+  },
+  {
+   "group": "C19",
+   "batch": "3",
+   "name": "Flow Launcher",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and WPF; useful components for the picker UI even though it has no Insert Function dialog as such.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/HEAD/LICENSE",
+    "http": 200,
+    "what_it_does": "WPF query box with plugin-driven query construction; its action keyword system is a light-weight 'search builder' (keyword + argument pattern) and its autocomplete machinery is relevant to a picker-based query composer.",
+    "reuse_idea": "Borrow the action-keyword + argument model for a simplified search builder, and its WPF suggestion popup for the function picker if the dialog is folded into the search box."
+   }
+  },
+  {
+   "group": "C19",
+   "batch": "3",
+   "name": "PowerToys Run / Command Palette",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF (Run) and WinUI (Command Palette)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "MIT but split WPF/WinUI stack and no direct Insert Function equivalent; pattern reference for argument fields.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/microsoft/PowerToys/HEAD/LICENSE",
+    "http": 200,
+    "what_it_does": "Its plugins (including an Everything plugin) compose queries from user selections and expose argument-driven pages (forms with fields) in Command Palette — structurally the closest thing to a dialog with argument fields per command.",
+    "reuse_idea": "Command Palette's form/page-with-fields pattern maps onto 'function + argument fields'; study it when designing the argument area of the dialog."
+   }
+  },
+  {
+   "group": "C13",
+   "batch": "supervisor",
+   "name": "WPF UI StatusBar styles",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (already a dependency of the toolbar)",
+   "classification": "Reuse",
+   "reason": "The toolbar already references WPF-UI; the status bar chrome exists and only the selectable parts are missing.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/Controls/StatusBar/StatusBar.xaml",
+    "http": 200,
+    "what_it_does": "A ResourceDictionary that restyles the built-in WPF StatusBar and its Separator with theme brushes (text, control fill, elevation border); it adds no parts or format logic, the items are plain StatusBarItem controls.",
+    "reuse_idea": "Keep the existing WPF-UI status bar and fill it with StatusBarItem controls bound to format parts (count, selected count and size, index state); no new control is needed."
+   }
+  },
+  {
+   "group": "C13",
+   "batch": "supervisor",
+   "name": "WPF platform StatusBar and StatusBarItem",
+   "url": "https://github.com/dotnet/wpf",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": ".NET WPF (PresentationFramework)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (part of .NET)",
+   "classification": "Reuse",
+   "reason": "ItemsControl-based bar: parts can be added, removed and reordered as items, which is what selectable status bar parts need.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C14",
+   "batch": "supervisor-3",
+   "name": "WPF UI ThemeService",
+   "url": "https://github.com/lepoco/wpfui",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (already a dependency of the toolbar)",
+   "classification": "Reuse",
+   "reason": "Already referenced by the toolbar; covers accent colour and theme switching.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/lepoco/wpfui/HEAD/src/Wpf.Ui/ThemeService.cs",
+    "http": 200,
+    "what_it_does": "A small service over ApplicationThemeManager: read the application and system theme, switch theme, take the system accent colour or set an accent colour or brush (SetSystemAccent, SetAccent).",
+    "reuse_idea": "Accent colour and light, dark and system switching are already available through the library in use; theme packs can be layered as extra resource dictionaries the way the toolbar already merges its Themes dictionaries."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "supervisor-3",
+   "name": "Lertaro ThemeManager",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and WPF; the plugin-provided theme model can be simplified into fixed theme packs.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Services/Theme/ThemeManager.cs",
+    "http": 200,
+    "what_it_does": "A singleton that keeps the active theme dictionary and theme id, lists themes supplied by plugin theme providers, applies a theme by id and can follow the light or dark system theme, raising ThemeChanged.",
+    "reuse_idea": "Model for theme packs: a theme is an id plus a resource dictionary, applied by swapping the merged dictionary and saved with the settings."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "supervisor-3",
+   "name": "MaterialDesignInXamlToolkit",
+   "url": "https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "A second control theme beside WPF-UI would mix two design systems; the runtime theme swap pattern is the useful part.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/HEAD/src/MaterialDesignThemes.Wpf/PaletteHelper.cs",
+    "http": 200,
+    "what_it_does": "A helper with GetTheme and SetTheme that reads and replaces the bundled theme resource dictionaries and recreates the theme dictionaries at runtime.",
+    "reuse_idea": "Reference for swapping complete theme dictionaries at runtime; adopting a second design language next to WPF-UI is not planned."
+   }
+  },
+  {
+   "group": "C14",
+   "batch": "supervisor-3",
+   "name": "MahApps.Metro",
+   "url": "https://github.com/MahApps/MahApps.Metro",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Theme and accent conventions only; not inspected in this run.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C14",
+   "batch": "supervisor-3",
+   "name": "HandyControl",
+   "url": "https://github.com/HandyOrg/HandyControl",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Another control suite; skin and colour token ideas only.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C14",
+   "batch": "supervisor-3",
+   "name": "MahApps.Metro.IconPacks",
+   "url": "https://github.com/MahApps/MahApps.Metro.IconPacks",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Icon packs that can supply alternative application, tray and taskbar icons without embedding each icon set by hand.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C15",
+   "batch": "supervisor-3",
+   "name": "Everything SDK3 samples",
+   "url": "https://github.com/voidtools/everything_sdk3",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C (SDK client source and example)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Official example of the SDK the toolbar already ships.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/example/src/sdk3.test.c",
+    "http": 200,
+    "what_it_does": "The official example program: calls Everything3_GetFileAttributesExW with a path and a WIN32_FILE_DATA buffer and Everything3_FindFirstFileW for an enumeration, next to FindProperty and IsPropertySortDescending calls.",
+    "reuse_idea": "Exact calling pattern for on-demand attribute reads and directory enumeration through the SDK; the buffer layout and return handling can be followed line by line in the C# binding."
+   }
+  },
+  {
+   "group": "C15",
+   "batch": "supervisor-3",
+   "name": "ES command line client",
+   "url": "https://github.com/voidtools/ES",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "C source; the names and ids are the useful part, already available through the SDK property calls.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/ES/HEAD/src/property.c",
+    "http": 200,
+    "what_it_does": "The property table of ES: canonical property names mapped to property ids with type and display information, used to turn -add-column name arguments into requests.",
+    "reuse_idea": "Reference for validating a typed property name before turning it into a property request; the names match the documented property catalogue."
+   }
+  },
+  {
+   "group": "C15",
+   "batch": "supervisor-3",
+   "name": "Lertaro",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "A WPF client of the same engine; not inspected for this group.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C15",
+   "batch": "supervisor-3",
+   "name": "SearchLight",
+   "url": "https://github.com/sam-siddiqui/SearchLight",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "NONE",
+   "licence_http": [
+    404
+   ],
+   "activity": "pushed 2026-03-16",
+   "classification": "Reference only",
+   "reason": "No licence file, so nothing may be copied.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C15",
+   "batch": "supervisor-3",
+   "name": "Files Community",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3",
+   "licence": "MIT / MPL-2.0 (two licence files; per-file headers)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Different UI framework; its property reading design is a reference.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C15",
+   "batch": "supervisor-3",
+   "name": "GetFileAttributesEx (Win32)",
+   "url": "https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesexw",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "Win32 API",
+   "licence": "N/A (documentation)",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "The direct call for a disk read when the index holds no value; in .NET through Path.GetAttributes or the CsWin32 binding.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C16",
+   "batch": "supervisor-3",
+   "name": "Everything SDK3 client source",
+   "url": "https://github.com/voidtools/everything_sdk3",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Documents the intended use of the two change functions the toolbar does not call yet.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/everything_sdk3/HEAD/src/Everything3.c",
+    "http": 200,
+    "what_it_does": "Everything3_IsResultListChange returns at once and is meant to be polled about once a second; Search, Sort and GetResults clear the changed flag on the server. Everything3_WaitForResultListChange blocks until the result list changes and the wait is cancelled with Everything3_ShutdownClient (comments at lines 4258 to 4290).",
+    "reuse_idea": "Replace timed retries in the reconnect and stale-result guards with the blocking wait on a background thread, and cancel it with ShutdownClient on shutdown."
+   }
+  },
+  {
+   "group": "C16",
+   "batch": "supervisor-3",
+   "name": "Lertaro pipe disconnect watcher",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and C#; the detection idea is useful, the polling interval should not be copied.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Services/Pipe/PipeDisconnectWatcher.cs",
+    "http": 200,
+    "what_it_does": "A 37-line static helper that polls a named pipe every 25 milliseconds and cancels the outstanding query through a CancellationTokenSource when the pipe disconnects.",
+    "reuse_idea": "Pattern for detecting a dropped engine connection early; a blocking wait on the client pipe is cleaner than a 25 millisecond poll."
+   }
+  },
+  {
+   "group": "C16",
+   "batch": "supervisor-3",
+   "name": "ES command line client",
+   "url": "https://github.com/voidtools/ES",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Shows which SDK3 calls the official command-line client relies on.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C16",
+   "batch": "supervisor-3",
+   "name": "SearchLight",
+   "url": "https://github.com/sam-siddiqui/SearchLight",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "NONE",
+   "licence_http": [],
+   "activity": "pushed 2026-03-16",
+   "classification": "Reference only",
+   "reason": "No licence file.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C16",
+   "batch": "supervisor-3",
+   "name": "Everything 1.5 SDK topic",
+   "url": "https://www.voidtools.com/forum/viewtopic.php?t=15853",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "documentation",
+   "licence": "N/A (documentation)",
+   "licence_http": [],
+   "activity": "maintained with the beta",
+   "classification": "Reuse",
+   "reason": "Primary documentation of every SDK3 function; the registry holds all 171 as items.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C16",
+   "batch": "supervisor-3",
+   "name": "Lertaro search pipe client",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Second C# implementation of the pipe protocol to compare against (Cli/Search/AppSearchPipeClient.cs); not inspected.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C17",
+   "batch": "supervisor-3",
+   "name": "Lertaro custom actions plugin",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and WPF; the closest existing WPF implementation of user-defined open commands.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/Plugins/CustomActions/CustomActionsPlugin.cs",
+    "http": 200,
+    "what_it_does": "A plugin that contributes user-defined actions (with an argument quoting helper in the same folder) to Lertaro's action and menu system. Only the file header was read in this run.",
+    "reuse_idea": "Confirm during a live trial how custom actions are defined and matched before designing the toolbar's own open commands."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "supervisor-3",
+   "name": "Files classic context menu backend",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3",
+   "licence": "MIT (file header)",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT per file; the design transfers although the UI framework differs.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App.Server/Shell/ClassicContextMenuBackend.cs",
+    "http": 200,
+    "what_it_does": "Binds the shell IContextMenu for a selection or a background folder, fills an HMENU through QueryContextMenu, enumerates items and submenus into view models with an optional item filter callback, and invokes a verb or an item id through InvokeCommand.",
+    "reuse_idea": "The item filter callback is the pattern for a user-configurable context menu: shell items are kept, dropped or reordered by a predicate instead of rebuilding the menu."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "supervisor-3",
+   "name": "Lertaro plugin context menu state helper",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Tiny utility; the idea is enough.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/App/Services/ShellMenu/QuickNav/RightClickActions/PluginContextMenuBuilder.cs",
+    "http": 200,
+    "what_it_does": "Walks the open WPF MenuItem submenus from a root element and returns the active menu, its enabled items and the highlighted index, so right-click actions can target the item under the keyboard focus.",
+    "reuse_idea": "Small helper for acting on the highlighted item of a WPF menu; relevant to the result list context menu on the expanded window."
+   }
+  },
+  {
+   "group": "C17",
+   "batch": "supervisor-3",
+   "name": "Flow Launcher Everything plugin",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher.Plugin.Everything",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET",
+   "licence": "NONE (no licence file in the repository)",
+   "licence_http": [],
+   "activity": "superseded (merged into another plugin)",
+   "classification": "Reference only",
+   "reason": "Superseded and without its own licence file.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C17",
+   "batch": "supervisor-3",
+   "name": "Everything custom open commands (documentation)",
+   "url": "https://www.voidtools.com/forum/viewtopic.php?t=13720",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "documentation",
+   "licence": "N/A (documentation)",
+   "licence_http": [],
+   "activity": "maintained with the beta",
+   "classification": "Reuse",
+   "reason": "Defines the behaviour the toolbar's custom actions are measured against.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C17",
+   "batch": "supervisor-3",
+   "name": "CsWin32 source generator",
+   "url": "https://github.com/microsoft/cswin32",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (already used by the toolbar build)",
+   "classification": "Reuse",
+   "reason": "Already produces the IContextMenu and IFileOperation bindings; no new interop library is needed.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C18",
+   "batch": "supervisor-3",
+   "name": "Vanara ShellLink",
+   "url": "https://github.com/dahall/Vanara",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "MIT; either the package or the same call sequence through CsWin32.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/dahall/Vanara/HEAD/Windows.Shell.Common/ShellObjects/ShellLink.cs",
+    "http": 200,
+    "what_it_does": "A ShellLink class over IShellLinkW and IPersistFile with a static Create(linkFilename, targetFilename, description, workingDirectory, arguments), CopyTo and path and flag properties.",
+    "reuse_idea": "Reference implementation of shortcut creation; in the toolbar the same calls are available through the CsWin32 generator, so the package is optional."
+   }
+  },
+  {
+   "group": "C18",
+   "batch": "supervisor-3",
+   "name": "Files create shortcut action",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3",
+   "licence": "MIT (file header)",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT per file; the command pattern transfers.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/files-community/Files/HEAD/src/Files.App/Actions/FileSystem/CreateShortcutAction.cs",
+    "http": 200,
+    "what_it_does": "A command class with a label, glyph and an IsExecutable guard (selection present and the folder allows creating items) whose execution calls a helper that creates the shortcut for the selected items.",
+    "reuse_idea": "Command shape for the phase 3 command table: label, guard and one execution method per action."
+   }
+  },
+  {
+   "group": "C18",
+   "batch": "supervisor-3",
+   "name": "CsWin32 source generator",
+   "url": "https://github.com/microsoft/cswin32",
+   "http": 200,
+   "available": true,
+   "kind": "library",
+   "stack": "C# / .NET",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active (already used by the toolbar build)",
+   "classification": "Reuse",
+   "reason": "Generates IShellLinkW and IPersistFile bindings; no dependency needed for Create shortcut.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C18",
+   "batch": "supervisor-3",
+   "name": "TagSpaces",
+   "url": "https://github.com/tagspaces/tagspaces",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "TypeScript (web tech)",
+   "licence": "AGPL-3.0 (dual with a commercial licence per LICENSING.md)",
+   "licence_http": [
+    200,
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "AGPL; only the idea of sidecar tag files may be used, and the toolbar's tags belong to Everything's own stores.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C18",
+   "batch": "supervisor-3",
+   "name": "Everything File List Editor (documentation)",
+   "url": "https://www.voidtools.com/support/everything/file_lists/",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "documentation",
+   "licence": "N/A (documentation)",
+   "licence_http": [],
+   "activity": "maintained with the beta",
+   "classification": "Integrate externally",
+   "reason": "File list creation and editing stay in Everything through its documented command-line switches.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C18",
+   "batch": "supervisor-3",
+   "name": "Windows shell context menu",
+   "url": "https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesexw",
+   "http": 200,
+   "available": true,
+   "kind": "platform feature",
+   "stack": "Windows Shell",
+   "licence": "N/A (operating system)",
+   "licence_http": [],
+   "activity": "active",
+   "classification": "Reuse",
+   "reason": "Create shortcut is already reachable through the shell menu the toolbar opens; a toolbar command only shortcuts that route.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C19",
+   "batch": "supervisor-3",
+   "name": "Everything 1.5 Insert Function (documentation)",
+   "url": "https://www.voidtools.com/support/everything/search_functions/",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "documentation",
+   "licence": "N/A (documentation)",
+   "licence_http": [],
+   "activity": "maintained with the beta",
+   "classification": "Reference only",
+   "reason": "Defines the functions, arguments and examples the dialog must offer.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C19",
+   "batch": "supervisor-3",
+   "name": "Registry item tables of this audit (derived from the official command list)",
+   "url": "https://www.voidtools.com/forum/viewtopic.php?t=10091",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "JSON data",
+   "licence": "N/A (own data derived from the official documentation)",
+   "licence_http": [],
+   "activity": "current",
+   "classification": "Reuse",
+   "reason": "290 functions, 161 modifiers and 231 preprocessor items with names and documentation anchors: ready-made content for the picker.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C19",
+   "batch": "supervisor-3",
+   "name": "ES column model",
+   "url": "https://github.com/voidtools/ES",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "C source that validates the column model; no dialog code.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/voidtools/ES/HEAD/src/column.c",
+    "http": 200,
+    "what_it_does": "ES keeps its columns as a list keyed by property id with column_add, column_remove, column_insert_after and column_move_order_to_start, so columns can be added, removed and reordered by id.",
+    "reuse_idea": "Confirms the by-property-id column model planned for phase 4; not a search builder."
+   }
+  },
+  {
+   "group": "C19",
+   "batch": "supervisor-3",
+   "name": "SearchLight",
+   "url": "https://github.com/sam-siddiqui/SearchLight",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "NONE",
+   "licence_http": [],
+   "activity": "pushed 2026-03-16",
+   "classification": "Reject",
+   "reason": "Has no function picker or search builder.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/sam-siddiqui/SearchLight/HEAD/MainWindow/CategoryBuilder.cs",
+    "http": 200,
+    "what_it_does": "Builds result rows grouped into categories by file extension with a header row per category; it contains no search construction.",
+    "reuse_idea": "None for this group; the extension grouping of the fork already covers the idea."
+   }
+  },
+  {
+   "group": "C19",
+   "batch": "supervisor-3",
+   "name": "grepWin",
+   "url": "https://github.com/stefankueng/grepWin",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C++ / Win32",
+   "licence": "GPL-3.0",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "GPL and C++; its regex search dialog is a layout reference only.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C19",
+   "batch": "supervisor-3",
+   "name": "Lertaro",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "A search of its source tree found no function picker dialog.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C20",
+   "batch": "supervisor-4",
+   "name": "Lertaro search history store",
+   "url": "https://github.com/Lertaro/Lertaro",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Adapt",
+   "reason": "MIT and C#; the storage pattern transfers directly.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/Lertaro/Lertaro/HEAD/Core/SearchHistoryStore.cs",
+    "http": 200,
+    "what_it_does": "A static store that records opened items as JSON (search-history.json and a query-to-path associations file) with serializer options, a lock, trimmed association lists, a legacy-bucket migration function and a priority per path.",
+    "reuse_idea": "Shape for the toolbar's own persisted state: one versioned JSON file per store, a migration function for older layouts, trimmed lists and a lock around writes."
+   }
+  },
+  {
+   "group": "C20",
+   "batch": "supervisor-4",
+   "name": "ueli favorite manager",
+   "url": "https://github.com/oliverschwendener/ueli",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "TypeScript (Electron)",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Different stack; useful only as the minimal model.",
+   "recheck_after": "2027-05-27",
+   "inspected": {
+    "url": "https://raw.githubusercontent.com/oliverschwendener/ueli/HEAD/src/main/Core/FavoriteManager/FavoriteManager.ts",
+    "http": 200,
+    "what_it_does": "A 44-line class that keeps favorites as a list of ids in the settings under one key, with add, remove and getAll, saving on every change and telling the window that the list changed.",
+    "reuse_idea": "Minimal model for a flat favorites list; the toolbar's bookmarks need more (folders, order, options), so this is the lower bound, not the target."
+   }
+  },
+  {
+   "group": "C20",
+   "batch": "supervisor-4",
+   "name": "Files Community",
+   "url": "https://github.com/files-community/Files",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WinUI 3",
+   "licence": "MIT / MPL-2.0 (per-file headers)",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Its multitasking sessions (tabs and windows with per-tab state) are the behaviour reference; different UI framework and not inspected for this group.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C20",
+   "batch": "supervisor-4",
+   "name": "Flow Launcher",
+   "url": "https://github.com/Flow-Launcher/Flow.Launcher",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Settings and history persistence in WPF; not inspected for this group.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C20",
+   "batch": "supervisor-4",
+   "name": "PowerToys Run / Command Palette",
+   "url": "https://github.com/microsoft/PowerToys",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF and WinUI 3",
+   "licence": "MIT",
+   "licence_http": [
+    200
+   ],
+   "activity": "active",
+   "classification": "Reference only",
+   "reason": "Launcher history and settings conventions only.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C20",
+   "batch": "supervisor-4",
+   "name": "Wox",
+   "url": "https://github.com/qianlifeng/Wox",
+   "http": 200,
+   "available": true,
+   "kind": "repository",
+   "stack": "C# / .NET, WPF",
+   "licence": "GPL-3.0",
+   "licence_http": [],
+   "activity": "no longer maintained",
+   "classification": "Reference only",
+   "reason": "GPL; behaviour reference only.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  },
+  {
+   "group": "C20",
+   "batch": "supervisor-4",
+   "name": "Everything bookmark, filter and history file formats (documentation)",
+   "url": "https://www.voidtools.com/support/everything/command_line_options/",
+   "http": 200,
+   "available": true,
+   "kind": "documentation",
+   "stack": "documentation",
+   "licence": "N/A (documentation)",
+   "licence_http": [],
+   "activity": "maintained with the beta",
+   "classification": "Integrate externally",
+   "reason": "Bookmarks.csv, Filters.csv and Search History.csv belong to Everything; import and export keep the two tools interchangeable without touching engine files directly.",
+   "recheck_after": "2027-05-27",
+   "inspected": null
+  }
+ ]
+}

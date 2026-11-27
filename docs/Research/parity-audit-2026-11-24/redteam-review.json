@@ -1,0 +1,41 @@
+{
+  "reviewer": "ornith software-architect (red-team, read-only)",
+  "reviewed_at": "2026-11-27",
+  "scope": "consistency / overclaim / underclaim / counting / registry-hygiene review of the published Everything 1.5 parity audit outputs; no source was modified.",
+  "reviewed_files": [
+    "C:/Tools/Search_everything_Levenshtein/EverythingToolbar/docs/everything-1.5-parity-matrix.md",
+    "C:/Tools/Search_everything_Levenshtein/.audit-2026-11-24/REGISTRY-MERGED.json",
+    "C:/Tools/Search_everything_Levenshtein/EverythingToolbar/docs/Research/parity-audit-2026-11-24/SUMMARY.md",
+    "C:/Tools/Search_everything_Levenshtein/.audit-2026-11-24/draft/coverage-metrics.json"
+  ],
+  "challenges": [
+    {
+      "registry_id": null,
+      "locator": "REGISTRY-MERGED.json block containing implementation_status at line 34104 (name: filter select/cycle; Ctrl+D0..D9 selects a filter, Tab/Shift+Tab cycles filters)",
+      "corrected_fields": {
+        "implementation_status": "FULL",
+        "backend_support": "NATIVE",
+        "frontend_exposure": "FULL",
+        "ownership": "Frontend",
+        "missing_functionality": null,
+        "citation_hygiene_issue": "implementation_evidence[2] cites file 'SearchBox.xaml' with lines:null; the entry is explanatory (shared .cs) rather than mechanically locatable"
+      },
+      "audit_note": "Red-team challenge: LOW severity / cosmetic. The feature is correctly FULL and is backed by two concrete, locatable citations (EverythingToolbar/Search/SearchCommands.cs:90-101 and EverythingToolbar.App/Search/SearchState.cs:253), so this is NOT a parity overclaim. It IS a process-hygiene gap against the audit's own claim in SUMMARY.md line 16 that 'every citation checked mechanically against the audited commit': one of three implementation_evidence entries carries lines:null and cannot be mechanically located. Recommended fix: either add real line numbers to the SearchBox.xaml entry or relabel it as an explanatory note (not primary evidence) so the mechanical-citation assertion is not overstated. Status/backend_support/frontend_exposure/ownership are mutually consistent, and missing_functionality is null, so no field-level correction is needed."
+    }
+  ],
+  "notes": {
+    "findings": [
+      "FINDING stale-matrix concern INVALIDATED: the earlier hypothesis that everything-1.5-parity-matrix.md was stale (baseline 4c6142f, FULL 1/PARTIAL 45/DELEGATED 8/BLOCKED 2) is WRONG on re-read. The file header cites commit 403d6c9 and its Coverage section reports FULL 42 / PARTIAL 103 / MISSING 46 / BACKEND_SUPPORTED 74 / DELEGATED 43 / BLOCKED 0 over 308 applicable features (matrix lines 28-51), which matches REGISTRY-MERGED.json, SUMMARY.md and coverage-metrics.json exactly. No stale-data challenge should be published.",
+      "FINDING citation hygiene: a FULL feature carries an implementation_evidence entry with lines:null for SearchBox.xaml (REGISTRY-MERGED.json block at line 34104); two other citations are concrete, so the parity verdict stands but the mechanical-citation claim is slightly overstated."
+    ],
+    "verified": [
+      "VERIFIED matrix vs registry: everything-1.5-parity-matrix.md coverage counts (FULL 42/PARTIAL 103/MISSING 46/BACKEND_SUPPORTED 74/DELEGATED 43/BLOCKED 0, total applicable 308) equal REGISTRY-MERGED.json implementation_status distribution; BLOCKED is 0 in both, so no blocked-row contradiction exists.",
+      "VERIFIED category tables agree: SUMMARY.md lines 37-50 and coverage-metrics.json by_category are identical to each other and consistent with the registry (Search 63/12/10/37/1/3; Results 35/3/19/1/0/12; Properties 28/10/5/2/10/1; File ops 26/8/9/2/2/5; UI 56/4/33/0/1/18; Settings 61/0/6/1/49/5; Bookmarks 20/4/12/0/2/2; SDK 19/1/9/0/9/0).",
+      "VERIFIED denominators: 308 applicable + 12 NOT_APPLICABLE exclusions + 29 fork features (EXTRA 14 + STABILITY 15) = 349 total registry entries; fork status counts FULL 28/PARTIAL 1 reconcile with coverage-metrics.json fork_status_counts.",
+      "VERIFIED backend ownership: coverage-metrics.json backend_owned.count 95 = DELEGATED 31 + BACKEND_SUPPORTED 64 (by_status), consistent with SUMMARY.md line 68 ('95 features owned by the Everything engine').",
+      "VERIFIED FULL-feature field consistency: REGISTRY-MERGED.json block at line 34104 has implementation_status FULL, backend_support NATIVE, frontend_exposure FULL, ownership Frontend, missing_functionality null, recommended_approach null — all four status fields agree; no overclaim.",
+      "VERIFIED command reconciliation totals (from COMMAND-RECON.json reviewed earlier): 604 collapsed commands across ~20 menus summing to 604; collapsed command_ids total 1287; SUMMARY.md line 14 restates these consistently."
+    ]
+  },
+  "summary": "TOTAL challenges=1 spot_checks=5 findings=1"
+}

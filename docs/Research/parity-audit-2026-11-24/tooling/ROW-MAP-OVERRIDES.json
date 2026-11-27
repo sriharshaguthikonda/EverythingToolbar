@@ -1,0 +1,14 @@
+{
+ "forum/t9875": "EXCLUDED: official TODO list of announced, unreleased items; not part of the released 1.5.0.1424b feature set (recheck on new builds)",
+ "forum/t12666": "EXCLUDED: help navigation index; each row points at a document that is audited separately",
+ "forum/t10479": "SDK-015",
+ "forum/t10479#9": "SDK-016",
+ "forum/t10479#83": "SDK-020", "forum/t10479#84": "SDK-020", "forum/t10479#86": "SDK-020", "forum/t10479#93": "SDK-020",
+ "forum/t10479#367": "SDK-020", "forum/t10479#380": "SDK-020",
+ "forum/t10479#125": "SDK-012", "forum/t10479#126": "SDK-012", "forum/t10479#127": "SDK-016",
+ "forum/t10479#131": "SDK-013", "forum/t10479#132": "SDK-013", "forum/t10479#154": "SDK-013", "forum/t10479#155": "SDK-013",
+ "forum/t10479#220": "SDK-013", "forum/t10479#221": "SDK-013", "forum/t10479#222": "SDK-013", "forum/t10479#223": "SDK-013",
+ "forum/t10479#225": "SDK-014", "forum/t10479#227": "SDK-014", "forum/t10479#228": "SDK-014", "forum/t10479#238": "SDK-014", "forum/t10479#239": "SDK-014",
+ "forum/t10479#336": "SDK-016", "forum/t10479#361": "SDK-015", "forum/t10479#362": "SDK-015", "forum/t10479#372": "SDK-015",
+ "forum/t9796#8": "SETTINGS-063", "forum/t9796#9": "SETTINGS-063"
+}
