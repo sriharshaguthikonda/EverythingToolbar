@@ -1,3 +1,4 @@
+using System;
 using EverythingToolbar.App.Search;
 using Xunit;
 
