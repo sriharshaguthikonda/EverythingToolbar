@@ -276,6 +276,72 @@ namespace EverythingToolbar.FuzzySearch.Tests
             var columns = new[] { ResultExporter.NameColumn, ResultExporter.TypeColumn };
             Assert.Equal("Name,Type", ResultExporter.CsvHeaderFor(columns));
         }
+
+        [Fact]
+        public void EscapeJsonString_QuotesAndEscapesControls()
+        {
+            Assert.Equal("null", ResultExporter.EscapeJsonString(null));
+            Assert.Equal("\"plain\"", ResultExporter.EscapeJsonString("plain"));
+            Assert.Equal("\"a\\\"b\"", ResultExporter.EscapeJsonString("a\"b"));
+            Assert.Equal("\"a\\\\b\"", ResultExporter.EscapeJsonString("a\\b"));
+            Assert.Equal("\"a\\nb\"", ResultExporter.EscapeJsonString("a\nb"));
+            Assert.Equal("\"a\\tb\"", ResultExporter.EscapeJsonString("a\tb"));
+            Assert.Equal("\"\\u0001\"", ResultExporter.EscapeJsonString("\u0001"));
+        }
+
+        [Fact]
+        public void WriteTsv_WritesHeaderAndEscapesTabsInFields()
+        {
+            var output = Write(w =>
+                ResultExporter.WriteTsv(
+                    w,
+                    new[] { Result(@"C:\dir\file.txt", size: 12345), Result(@"C:\dir with\tab\file name.txt") }
+                )
+            );
+
+            Assert.Equal(ResultExporter.CsvHeader.Replace(",", "\t"), output.Split('\n')[0]);
+            var rows = output.Split('\n');
+            Assert.Contains("12345", rows[1]);
+            Assert.Contains(@"C:\\dir with\\tab\\file name.txt", rows[2]);
+        }
+
+        [Fact]
+        public void WriteM3u_WritesOneAbsolutePathPerLine()
+        {
+            var output = Write(w =>
+                ResultExporter.WriteM3u(w, new[] { Result(@"C:\music\song1.mp3"), Result(@"C:\music\song2.mp3") })
+            );
+
+            Assert.Equal(@"C:\music\song1.mp3" + "\n" + @"C:\music\song2.mp3" + "\n", output);
+        }
+
+        [Fact]
+        public void WriteJson_WritesArrayOfObjectsWithNullsForUnknowns()
+        {
+            const long filetime = 132244224000000000;
+            var output = Write(w =>
+                ResultExporter.WriteJson(
+                    w,
+                    new[]
+                    {
+                        Result(@"C:\a\one.mp3", size: 999, dateModified: filetime),
+                        Result(@"C:\a\two, ""quoted"".mp3"),
+                    }
+                )
+            );
+
+            Assert.StartsWith("[\n", output, StringComparison.Ordinal);
+            Assert.EndsWith("]\n", output, StringComparison.Ordinal);
+            Assert.Contains("\"filename\":\"C:\\\\a\\\\one.mp3\"", output, StringComparison.Ordinal);
+            Assert.Contains("\"size\":999", output, StringComparison.Ordinal);
+            Assert.Contains("\"filename\":\"C:\\\\a\\\\two, \\\"quoted\\\".mp3\"", output, StringComparison.Ordinal);
+            Assert.Contains("\"size\":null", output, StringComparison.Ordinal);
+            Assert.Contains("\"dateModified\":null", output, StringComparison.Ordinal);
+            // The second object carries the array separator comma; the first does not.
+            var lines = output.Split('\n');
+            Assert.False(lines[1].StartsWith(",", StringComparison.Ordinal));
+            Assert.True(lines[2].StartsWith(",", StringComparison.Ordinal));
+        }
     }
 
     public class ResultsExportServiceTests

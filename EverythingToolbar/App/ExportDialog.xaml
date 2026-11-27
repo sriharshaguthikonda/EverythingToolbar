@@ -45,9 +45,29 @@
         GroupName="ExportFormat" />
       <RadioButton
         x:Name="EfuRadio"
+        Margin="0 0 16 0"
         VerticalContentAlignment="Center"
         Checked="OnFormatChanged"
         Content="EFU"
+        GroupName="ExportFormat" />
+      <RadioButton
+        x:Name="TsvRadio"
+        Margin="0 0 16 0"
+        VerticalContentAlignment="Center"
+        Checked="OnFormatChanged"
+        Content="TSV"
+        GroupName="ExportFormat" />
+      <RadioButton
+        x:Name="M3uRadio"
+        Margin="0 0 16 0"
+        VerticalContentAlignment="Center"
+        Checked="OnFormatChanged"
+        Content="M3U"
+        GroupName="ExportFormat" />
+      <RadioButton
+        VerticalContentAlignment="Center"
+        Checked="OnFormatChanged"
+        Content="JSON"
         GroupName="ExportFormat" />
     </StackPanel>
 

@@ -1378,11 +1378,15 @@ namespace EverythingToolbar
             var dialog = new Microsoft.Win32.SaveFileDialog
             {
                 Title = "Export Search Results",
-                Filter = "CSV file (*.csv)|*.csv|Text file (*.txt)|*.txt|EFU file list (*.efu)|*.efu",
+                Filter =
+                    "CSV file (*.csv)|*.csv|Text file (*.txt)|*.txt|EFU file list (*.efu)|*.efu|TSV file (*.tsv)|*.tsv|M3U playlist (*.m3u)|*.m3u|JSON file (*.json)|*.json",
                 FilterIndex = format switch
                 {
                     ExportFormat.Txt => 2,
                     ExportFormat.Efu => 3,
+                    ExportFormat.Tsv => 4,
+                    ExportFormat.M3u => 5,
+                    ExportFormat.Json => 6,
                     _ => 1,
                 },
                 DefaultExt = ".csv",
@@ -1396,6 +1400,9 @@ namespace EverythingToolbar
             {
                 ExportFormat.Txt => ".txt",
                 ExportFormat.Efu => ".efu",
+                ExportFormat.Tsv => ".tsv",
+                ExportFormat.M3u => ".m3u",
+                ExportFormat.Json => ".json",
                 _ => ".csv",
             };
             if (!Path.HasExtension(dialog.FileName))

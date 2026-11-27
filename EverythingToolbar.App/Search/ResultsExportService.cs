@@ -57,9 +57,12 @@ namespace EverythingToolbar.App.Search
             CancellationToken cancellationToken = default
         )
         {
-            // UTF-8 with BOM for CSV/EFU keeps Excel happy; TXT is BOM-less UTF-8 (documented
-            // choice). The stream stays open (leaveOpen: true); the writer is flushed + disposed.
-            var encoding = format == ExportFormat.Txt ? new UTF8Encoding(false) : new UTF8Encoding(true);
+            // UTF-8 with BOM for CSV/EFU/TSV/JSON keeps Excel happy; TXT and M3U are BOM-less
+            // UTF-8 (documented choice). The stream stays open (leaveOpen: true); the writer is
+            // flushed + disposed.
+            var encoding = format is ExportFormat.Txt or ExportFormat.M3u
+                ? new UTF8Encoding(false)
+                : new UTF8Encoding(true);
             using var writer = new StreamWriter(destination, encoding, bufferSize: 65536, leaveOpen: true);
 
             var totalCount = await _everythingClient.QueryCountAsync(query, PageSize, cancellationToken);
@@ -70,6 +73,10 @@ namespace EverythingToolbar.App.Search
                 writer.WriteLine(ResultExporter.EfuHeader);
             else if (format == ExportFormat.Csv)
                 writer.WriteLine(ResultExporter.CsvHeaderFor(csvColumns ?? ResultExporter.DefaultCsvColumns));
+            else if (format == ExportFormat.Tsv)
+                writer.WriteLine(ResultExporter.TsvHeaderFor(csvColumns ?? ResultExporter.DefaultCsvColumns));
+            else if (format == ExportFormat.Json)
+                writer.WriteLine(ResultExporter.JsonOpen);
 
             var exported = 0;
             for (var startIndex = 0; startIndex < totalCount; startIndex += PageSize)
@@ -86,12 +93,15 @@ namespace EverythingToolbar.App.Search
 
                 foreach (var result in page)
                 {
-                    WriteRow(writer, result, format, csvColumns);
+                    WriteRow(writer, result, format, csvColumns, exported > 0);
                     exported++;
                 }
 
                 progress?.Report(exported);
             }
+
+            if (format == ExportFormat.Json && exported > 0)
+                writer.WriteLine(ResultExporter.JsonClose);
 
             return exported;
         }
@@ -100,7 +110,8 @@ namespace EverythingToolbar.App.Search
             TextWriter writer,
             SearchResult result,
             ExportFormat format,
-            IReadOnlyList<ExportColumn>? csvColumns
+            IReadOnlyList<ExportColumn>? csvColumns,
+            bool needsComma
         )
         {
             switch (format)
@@ -113,6 +124,15 @@ namespace EverythingToolbar.App.Search
                     break;
                 case ExportFormat.Efu:
                     ResultExporter.WriteEfuRow(writer, result);
+                    break;
+                case ExportFormat.Tsv:
+                    ResultExporter.WriteTsvRow(writer, result, csvColumns ?? ResultExporter.DefaultCsvColumns);
+                    break;
+                case ExportFormat.M3u:
+                    ResultExporter.WriteM3uRow(writer, result);
+                    break;
+                case ExportFormat.Json:
+                    ResultExporter.WriteJsonRow(writer, result, needsComma);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(format), format, null);

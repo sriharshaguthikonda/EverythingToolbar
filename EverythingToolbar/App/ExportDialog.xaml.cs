@@ -7,10 +7,11 @@ namespace EverythingToolbar.App
 {
     /// <summary>
     /// Everything-parity Export dialog (v1, English-only strings). Lets the user pick the export
-    /// format (CSV/TXT/EFU) and, for CSV, which columns to include via a checked list whose
-    /// order is the fixed display order of <see cref="ResultExporter.AvailableColumns"/> (the
-    /// checked set is the choice; drag reordering is not offered). TXT/EFU have fixed layouts,
-    /// so the column list is hidden for them. The footer shows the current result count.
+    /// format (CSV/TXT/EFU/TSV/M3U/JSON) and, for CSV and TSV, which columns to include via a
+    /// checked list whose order is the fixed display order of
+    /// <see cref="ResultExporter.AvailableColumns"/> (the checked set is the choice; drag
+    /// reordering is not offered). The other formats have fixed layouts, so the column list is
+    /// hidden for them. The footer shows the current result count.
     /// Export applies the selection via <see cref="SelectedFormat"/>/<see cref="SelectedColumns"/>
     /// and closes with DialogResult = true; the caller then runs the SaveFileDialog and the
     /// streaming export. Esc (IsCancel) closes without exporting.
@@ -52,15 +53,18 @@ namespace EverythingToolbar.App
 
         private void OnFormatChanged(object sender, RoutedEventArgs e)
         {
-            if (CsvRadio.IsChecked == true)
-                SelectedFormat = ExportFormat.Csv;
-            else if (TxtRadio.IsChecked == true)
-                SelectedFormat = ExportFormat.Txt;
-            else
-                SelectedFormat = ExportFormat.Efu;
+            SelectedFormat =
+                CsvRadio.IsChecked == true ? ExportFormat.Csv
+                : TxtRadio.IsChecked == true ? ExportFormat.Txt
+                : EfuRadio.IsChecked == true ? ExportFormat.Efu
+                : TsvRadio.IsChecked == true ? ExportFormat.Tsv
+                : M3uRadio.IsChecked == true ? ExportFormat.M3u
+                : ExportFormat.Json;
 
-            // Only CSV has a selectable column set; TXT/EFU layouts are fixed.
-            ColumnsSection.Visibility = SelectedFormat == ExportFormat.Csv ? Visibility.Visible : Visibility.Collapsed;
+            // CSV and TSV share the selectable column set; the other layouts are fixed.
+            ColumnsSection.Visibility = SelectedFormat is ExportFormat.Csv or ExportFormat.Tsv
+                ? Visibility.Visible
+                : Visibility.Collapsed;
             UpdateExportEnabled();
         }
 
@@ -83,7 +87,7 @@ namespace EverythingToolbar.App
 
         private void OnExportClick(object sender, RoutedEventArgs e)
         {
-            if (SelectedFormat == ExportFormat.Csv)
+            if (SelectedFormat is ExportFormat.Csv or ExportFormat.Tsv)
             {
                 var columns = GetCheckedColumns();
                 if (columns.Count == 0)

@@ -12,6 +12,9 @@ namespace EverythingToolbar.Core.Search
         Csv,
         Txt,
         Efu,
+        Tsv,
+        M3u,
+        Json,
     }
 
     /// <summary>
@@ -123,6 +126,117 @@ namespace EverythingToolbar.Core.Search
         }
 
         /// <summary>
+        /// TSV export (RESULTS-028): same column model as CSV but tab-separated. Tab characters
+        /// inside a field are escaped as the two-character sequence \t so a row is always exactly
+        /// one line.
+        /// </summary>
+        public static string TsvHeaderFor(IReadOnlyList<ExportColumn> columns)
+        {
+            var headers = new string[columns.Count];
+            for (var i = 0; i < columns.Count; i++)
+                headers[i] = EscapeTsvField(columns[i].Header);
+            return string.Join("\t", headers);
+        }
+
+        public static void WriteTsvRow(
+            TextWriter writer,
+            SearchResult result,
+            IReadOnlyList<ExportColumn>? columns = null
+        )
+        {
+            var chosen = columns ?? DefaultCsvColumns;
+            var fields = new string[chosen.Count];
+            for (var i = 0; i < chosen.Count; i++)
+                fields[i] = EscapeTsvField(chosen[i].Value(result));
+            writer.WriteLine(string.Join("\t", fields));
+        }
+
+        private static string EscapeTsvField(string? value)
+        {
+            if (string.IsNullOrEmpty(value))
+                return string.Empty;
+
+            return value.Replace("\\", "\\\\").Replace("\t", "\\t");
+        }
+
+        /// <summary>M3U export (RESULTS-028): one absolute path per line (plain M3U, no EXTINF).</summary>
+        public static void WriteM3uRow(TextWriter writer, SearchResult result)
+        {
+            writer.WriteLine(result.FullPathAndFileName);
+        }
+
+        /// <summary>JSON export (RESULTS-028): a JSON array streamed as one object per row.</summary>
+        public const string JsonOpen = "[";
+        public const string JsonClose = "]";
+
+        public static void WriteJsonRow(TextWriter writer, SearchResult result, bool needsComma)
+        {
+            var dateModified = FileTimeToLocalDateTime(result.DateModified);
+            writer.Write(needsComma ? "," : string.Empty);
+            writer.WriteLine(
+                "{\"filename\":"
+                    + EscapeJsonString(result.FullPathAndFileName)
+                    + ",\"size\":"
+                    + (result.FileSize >= 0 ? result.FileSize.ToString(CultureInfo.InvariantCulture) : "null")
+                    + ",\"dateModified\":"
+                    + EscapeJsonString(dateModified?.ToString("o"))
+                    + ",\"dateCreated\":"
+                    + EscapeJsonString(result.DateCreated?.ToString("o"))
+                    + "}"
+            );
+        }
+
+        /// <summary>Quotes and escapes a string for JSON; null becomes a JSON null literal.</summary>
+        public static string EscapeJsonString(string? value)
+        {
+            if (value is null)
+                return "null";
+
+            var builder = new System.Text.StringBuilder(value.Length + 2);
+            builder.Append('"');
+            foreach (var c in value)
+            {
+                switch (c)
+                {
+                    case '"':
+                        builder.Append("\\\"");
+                        break;
+                    case '\\':
+                        builder.Append("\\\\");
+                        break;
+                    case '\b':
+                        builder.Append("\\b");
+                        break;
+                    case '\f':
+                        builder.Append("\\f");
+                        break;
+                    case '\n':
+                        builder.Append("\\n");
+                        break;
+                    case '\r':
+                        builder.Append("\\r");
+                        break;
+                    case '\t':
+                        builder.Append("\\t");
+                        break;
+                    default:
+                        if (char.IsControl(c))
+                        {
+                            builder.Append("\\u");
+                            builder.Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                        }
+                        else
+                        {
+                            builder.Append(c);
+                        }
+                        break;
+                }
+            }
+            builder.Append('"');
+            return builder.ToString();
+        }
+
+        /// <summary>
         /// CSV export: header line plus one row per item with the EFU column set in
         /// human-readable form (local, sortable dates). RFC 4180 quoting throughout so
         /// spreadsheets round-trip the metadata columns.
@@ -221,6 +335,34 @@ namespace EverythingToolbar.Core.Search
                 default:
                     throw new ArgumentOutOfRangeException(nameof(format), format, null);
             }
+        }
+
+        /// <summary>Whole-enumeration TSV write: header line plus one row per item.</summary>
+        public static void WriteTsv(TextWriter writer, IEnumerable<SearchResult> results)
+        {
+            writer.WriteLine(TsvHeaderFor(DefaultCsvColumns));
+            foreach (var result in results)
+                WriteTsvRow(writer, result);
+        }
+
+        /// <summary>Whole-enumeration M3U write: one absolute path per line.</summary>
+        public static void WriteM3u(TextWriter writer, IEnumerable<SearchResult> results)
+        {
+            foreach (var result in results)
+                WriteM3uRow(writer, result);
+        }
+
+        /// <summary>Whole-enumeration JSON write: a JSON array of one object per item.</summary>
+        public static void WriteJson(TextWriter writer, IEnumerable<SearchResult> results)
+        {
+            writer.WriteLine(JsonOpen);
+            var first = true;
+            foreach (var result in results)
+            {
+                WriteJsonRow(writer, result, needsComma: !first);
+                first = false;
+            }
+            writer.WriteLine(JsonClose);
         }
 
         /// <summary>Combines a FILETIME's high/low parts; zero (unknown) yields null.</summary>
