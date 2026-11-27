@@ -24,14 +24,12 @@ namespace EverythingToolbar.App
         }
 
         private readonly List<PickerEntry> _allEntries;
-        private readonly bool _allowMultiple;
 
         /// <param name="enabledIds">Property ids already enabled as dynamic columns (hidden from the list).</param>
         /// <param name="allowMultiple">False for the Sort By Other... single-pick mode.</param>
         public PropertyPickerDialog(IReadOnlyList<uint> enabledIds, bool allowMultiple = true)
         {
             InitializeComponent();
-            _allowMultiple = allowMultiple;
             PropertyList.SelectionMode = allowMultiple ? SelectionMode.Multiple : SelectionMode.Single;
 
             _allEntries = EverythingBuiltInProperties
