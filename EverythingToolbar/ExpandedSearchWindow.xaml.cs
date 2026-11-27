@@ -214,6 +214,13 @@ namespace EverythingToolbar
         {
             var modifiers = Keyboard.Modifiers;
 
+            // Menu bar (UI-014): pressing Alt brings a hidden menu bar back.
+            if (e.SystemKey == Key.LeftAlt && MainMenuBar.Visibility != Visibility.Visible)
+            {
+                MainMenuBar.Visibility = Visibility.Visible;
+                MenuBarMenuItem.IsChecked = true;
+            }
+
             if (TryHandleNewWindowShortcut(e.Key, modifiers))
             {
                 e.Handled = true;
@@ -269,6 +276,16 @@ namespace EverythingToolbar
             if (modifiers == ModifierKeys.Control && e.Key == Key.Tab)
             {
                 CycleFrameFocus();
+                e.Handled = true;
+                return;
+            }
+
+            // Menu bar (UI-014): Ctrl+M toggles the menu row; Alt shows it again.
+            if (modifiers == ModifierKeys.Control && e.Key == Key.M)
+            {
+                MainMenuBar.Visibility =
+                    MainMenuBar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                MenuBarMenuItem.IsChecked = MainMenuBar.Visibility == Visibility.Visible;
                 e.Handled = true;
                 return;
             }
@@ -840,6 +857,14 @@ namespace EverythingToolbar
         private void OnRefreshClick(object sender, RoutedEventArgs e)
         {
             _searchSession.Refresh();
+        }
+
+        /// <summary>Hideable menu bar (UI-014): Ctrl+M or the View item toggles the menu row.</summary>
+        private void OnToggleMenuBarClick(object sender, RoutedEventArgs e)
+        {
+            MainMenuBar.Visibility =
+                MainMenuBar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+            MenuBarMenuItem.IsChecked = MainMenuBar.Visibility == Visibility.Visible;
         }
 
         /// <summary>Always on top (UI-010): persisted in settings, applied to this window immediately.</summary>

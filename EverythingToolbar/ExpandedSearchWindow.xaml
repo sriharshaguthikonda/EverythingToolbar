@@ -42,6 +42,7 @@
     </Grid.RowDefinitions>
 
     <Menu
+      x:Name="MainMenuBar"
       Grid.Row="0"
       Background="{DynamicResource SearchWindowBackground}"
       Foreground="{DynamicResource SearchResultFileName}">
@@ -159,6 +160,12 @@
           Header="Toggle Preview"
           InputGestureText="Ctrl+P" />
         <MenuItem Click="OnToggleStatusBarClick" Header="Toggle Status Bar" />
+        <MenuItem
+          x:Name="MenuBarMenuItem"
+          Click="OnToggleMenuBarClick"
+          Header="Menu Bar"
+          InputGestureText="Ctrl+M"
+          IsCheckable="True" />
         <MenuItem
           Click="OnRefreshClick"
           Header="Refresh"
