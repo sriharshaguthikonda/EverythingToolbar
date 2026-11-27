@@ -291,6 +291,10 @@
           Header="Advanced Rename…" />
         <MenuItem Click="OnFindDuplicateNamesClick" Header="Find Duplicate Names" />
       </MenuItem>
+      <MenuItem Header="Index">
+        <MenuItem Click="OnForceRescanClick" Header="Force Rescan" />
+        <MenuItem Click="OnReindexClick" Header="Rebuild Index" />
+      </MenuItem>
       <MenuItem
         x:Name="BookmarksMenu"
         Header="Bookmarks"

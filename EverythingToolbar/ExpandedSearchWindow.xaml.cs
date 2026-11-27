@@ -921,6 +921,20 @@ namespace EverythingToolbar
             _searchSession.Refresh();
         }
 
+        /// <summary>
+        /// Index menu (UI-024): rescan and rebuild are delegated to Everything's own command-line
+        /// switches — the index belongs to Everything and is never modified from the toolbar.
+        /// </summary>
+        private void OnForceRescanClick(object sender, RoutedEventArgs e)
+        {
+            _everythingLauncher.Launch(new[] { "-rescan" });
+        }
+
+        private void OnReindexClick(object sender, RoutedEventArgs e)
+        {
+            _everythingLauncher.Launch(new[] { "-reindex" });
+        }
+
         /// <summary>Hideable menu bar (UI-014): Ctrl+M or the View item toggles the menu row.</summary>
         private void OnToggleMenuBarClick(object sender, RoutedEventArgs e)
         {
