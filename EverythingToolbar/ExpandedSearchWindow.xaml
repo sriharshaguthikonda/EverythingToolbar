@@ -96,6 +96,10 @@
           Header="Select All"
           InputGestureText="Ctrl+A" />
         <MenuItem
+          Click="OnEditFindClick"
+          Header="Find and Select…"
+          InputGestureText="Ctrl+Shift+F" />
+        <MenuItem
           x:Name="EditCutMenuItem"
           Click="OnEditCutClick"
           Header="Cut"

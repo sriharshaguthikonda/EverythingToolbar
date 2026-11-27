@@ -243,6 +243,14 @@ namespace EverythingToolbar
                 return;
             }
 
+            // Find and Select (RESULTS-017): window-level so it works from the results list too.
+            if (modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.F)
+            {
+                FindAndSelectFromDialog();
+                e.Handled = true;
+                return;
+            }
+
             if (modifiers == ModifierKeys.Control && e.Key == Key.B)
             {
                 ToggleFolderSidebar();
@@ -368,6 +376,40 @@ namespace EverythingToolbar
         private void OnEditSelectAllClick(object sender, RoutedEventArgs e)
         {
             ResultsView.SelectAllResults();
+        }
+
+        private void OnEditFindClick(object sender, RoutedEventArgs e)
+        {
+            FindAndSelectFromDialog();
+        }
+
+        /// <summary>
+        /// Find and Select (RESULTS-017): asks for a file-name pattern and selects the first
+        /// matching result. Materialized-file-name lookups are capped so a huge result set
+        /// cannot be fully forced through the virtualizing collection.
+        /// </summary>
+        private void FindAndSelectFromDialog()
+        {
+            var dialog = new App.FindDialog { Owner = this };
+            if (dialog.ShowDialog() != true)
+                return;
+
+            var query = dialog.QueryText;
+            if (string.IsNullOrEmpty(query))
+                return;
+
+            const int MaxMaterializedNames = 10000;
+            var count = Math.Min(
+                _searchSession.TotalCount,
+                Math.Min(_searchSession.Results.Count, MaxMaterializedNames)
+            );
+            var names = new List<string>(count);
+            for (var i = 0; i < count; i++)
+                names.Add(_searchSession.Results[i] is Core.Data.SearchResult result ? result.FileName : string.Empty);
+
+            var index = App.Search.FindAndSelectResolver.FindIndex(names, query);
+            if (index >= 0)
+                ResultsView.SelectResultAt(index);
         }
 
         private void OnEditCopyClick(object sender, RoutedEventArgs e)

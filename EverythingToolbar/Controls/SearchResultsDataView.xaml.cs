@@ -764,6 +764,18 @@ namespace EverythingToolbar.Controls
         /// <summary>Select All (RESULTS-016): selects every loaded result in the details view.</summary>
         public void SelectAllResults() => ResultsListView.SelectAll();
 
+        /// <summary>Find and Select (RESULTS-017): selects and scrolls to one result by index.</summary>
+        public void SelectResultAt(int index)
+        {
+            if (index < 0 || index >= ResultsListView.Items.Count)
+                return;
+
+            ResultsListView.SelectedIndex = index;
+            if (ResultsListView.ItemContainerGenerator.ContainerFromIndex(index) is ListViewItem container)
+                container.BringIntoView();
+            FocusSelectedItem();
+        }
+
         /// <summary>
         /// Records the press point so a subsequent move beyond the drag thresholds can start a
         /// file drag of the selected results. Drags are never started from a press on the column
