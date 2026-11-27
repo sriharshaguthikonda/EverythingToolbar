@@ -675,7 +675,29 @@ namespace EverythingToolbar.Controls
 
         private void OnListDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            // Double-clicking the Path column opens the folder (RESULTS-023); anywhere else opens the file.
+            if (IsPathColumnCell(e.OriginalSource as DependencyObject))
+            {
+                _commands.OpenSelectedPath(SelectedResult);
+                return;
+            }
+
             _commands.OpenSelected(SelectedResult);
+        }
+
+        private static bool IsPathColumnCell(DependencyObject? source)
+        {
+            while (source != null)
+            {
+                if (source is TextBlock { Tag: "PathColumn" })
+                    return true;
+
+                source = source is System.Windows.Media.Visual visual
+                    ? System.Windows.Media.VisualTreeHelper.GetParent(visual)
+                    : null;
+            }
+
+            return false;
         }
 
         private void OnListKeyDown(object sender, KeyEventArgs e)

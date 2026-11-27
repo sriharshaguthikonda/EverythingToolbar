@@ -125,6 +125,7 @@
           VerticalAlignment="Center"
           h:HighlightedText.Source="{Binding HighlightedPath, Mode=OneTime}"
           Foreground="{DynamicResource SearchResultPath}"
+          Tag="PathColumn"
           TextTrimming="CharacterEllipsis"
           ToolTip="{Binding Path, Mode=OneTime}" />
       </DataTemplate>
