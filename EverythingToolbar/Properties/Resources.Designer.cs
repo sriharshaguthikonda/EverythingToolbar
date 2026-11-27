@@ -1659,6 +1659,15 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsRestoreDefaultsConfirm", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open settings file.
+        /// </summary>
+        public static string SettingsOpenSettingsFile {
+            get {
+                return ResourceManager.GetString("SettingsOpenSettingsFile", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Language.

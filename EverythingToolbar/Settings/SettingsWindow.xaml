@@ -140,6 +140,10 @@
           Content="{x:Static properties:Resources.SettingsRestoreDefaults}"
           Icon="{ui:SymbolIcon ArrowReset24}" />
         <ui:NavigationViewItem
+          Click="OnOpenSettingsFileClick"
+          Content="{x:Static properties:Resources.SettingsOpenSettingsFile}"
+          Icon="{ui:SymbolIcon DocumentEdit20}" />
+        <ui:NavigationViewItem
           Click="OnReportABugClicked"
           Content="{x:Static properties:Resources.SettingsReportProblem}"
           Icon="{ui:SymbolIcon Bug24}" />

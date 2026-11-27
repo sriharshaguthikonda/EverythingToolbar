@@ -207,6 +207,24 @@ namespace EverythingToolbar.Settings
         }
 
         /// <summary>
+        /// Open the raw settings file (SETTINGS-027): launches Notepad on the toolbar's
+        /// settings.ini. EverythingToolbar reads changed values back when the file is next
+        /// reloaded (or after a restart, since the ini is the Config.Net source of truth).
+        /// </summary>
+        private void OnOpenSettingsFileClick(object sender, RoutedEventArgs e)
+        {
+            var iniPath = System.IO.Path.Combine(App.Helpers.ConfigPaths.GetConfigDirectory(), "settings.ini");
+            System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = "notepad.exe",
+                    Arguments = "\"" + iniPath + "\"",
+                    UseShellExecute = true,
+                }
+            );
+        }
+
+        /// <summary>
         /// Restore default settings (SETTINGS-029): confirmed in place, then every declared
         /// setting is written back to its default; the proxy persists the values and the bound
         /// pages update live. A few options (UI language) note that a restart applies them fully.

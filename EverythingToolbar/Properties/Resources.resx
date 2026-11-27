@@ -609,6 +609,9 @@
   <data name="SettingsRestoreDefaultsConfirm" xml:space="preserve">
     <value>Reset every setting to its default value? Options like the UI language apply fully after a restart.</value>
   </data>
+  <data name="SettingsOpenSettingsFile" xml:space="preserve">
+    <value>Open settings file</value>
+  </data>
   <data name="SettingsSystemContextMenuDefaultHelp" xml:space="preserve">
     <value>Show the Windows context menu when right-clicking a result</value>
   </data>
