@@ -703,10 +703,15 @@ namespace EverythingToolbar.Controls
             }
         }
 
+        /// <summary>Raised after any selection change so hosts can show selection summaries.</summary>
+        public event EventHandler? SelectionSummaryChanged;
+
         private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (ResultsListView.SelectedItem != null)
                 ResultsListView.ScrollIntoView(ResultsListView.SelectedItem);
+
+            SelectionSummaryChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void OnListDoubleClick(object sender, MouseButtonEventArgs e)

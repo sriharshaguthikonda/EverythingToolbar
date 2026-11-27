@@ -83,6 +83,24 @@ namespace EverythingToolbar
             Closed += OnWindowClosed;
         }
 
+        /// <summary>Status bar selection summary (RESULTS-019): count and total size of the selection.</summary>
+        private void OnSelectionSummaryChanged(object? sender, EventArgs e)
+        {
+            long totalSize = 0;
+            var count = 0;
+            foreach (var result in ResultsView.GetSelectedResults())
+            {
+                if (result is null)
+                    continue;
+
+                count++;
+                if (result.FileSize >= 0)
+                    totalSize += result.FileSize;
+            }
+
+            SelectionStatusText.Text = App.Search.SelectionStatusText.Build(count, totalSize);
+        }
+
         private void SchedulePlacementSave()
         {
             if (!_persistWindowPlacement)
@@ -110,6 +128,8 @@ namespace EverythingToolbar
             ApplyBookmarkBarVisibility();
             ApplyViewMenuChecks();
             Topmost = _settings.IsAlwaysOnTopEnabled;
+
+            ResultsView.SelectionSummaryChanged += OnSelectionSummaryChanged;
         }
 
         private void OnWindowClosed(object? sender, EventArgs e)

@@ -577,6 +577,11 @@
             <Run Text="{Binding Source={markup:Service {x:Type appsearch:SearchSession}}, Path=StatusCountText, Mode=OneWay}" />
           </TextBlock>
           <TextBlock
+            x:Name="SelectionStatusText"
+            Margin="8 0 0 0"
+            VerticalAlignment="Center"
+            Foreground="{DynamicResource SearchResultPath}" />
+          <TextBlock
             VerticalAlignment="Center"
             Foreground="{DynamicResource SearchResultPath}"
             Text="Searching…">
