@@ -12,25 +12,37 @@ namespace EverythingToolbar.FuzzySearch.Tests
         [Fact]
         public void SearchBoxGoesToResultsWhenSidebarHidden()
         {
-            Assert.Equal(FrameFocusTarget.Results, FrameFocusCycleResolver.Next(FrameFocusTarget.SearchBox, sidebarVisible: false));
+            Assert.Equal(
+                FrameFocusTarget.Results,
+                FrameFocusCycleResolver.Next(FrameFocusTarget.SearchBox, sidebarVisible: false)
+            );
         }
 
         [Fact]
         public void SearchBoxGoesToSidebarWhenVisible()
         {
-            Assert.Equal(FrameFocusTarget.Sidebar, FrameFocusCycleResolver.Next(FrameFocusTarget.SearchBox, sidebarVisible: true));
+            Assert.Equal(
+                FrameFocusTarget.Sidebar,
+                FrameFocusCycleResolver.Next(FrameFocusTarget.SearchBox, sidebarVisible: true)
+            );
         }
 
         [Fact]
         public void SidebarGoesToResults()
         {
-            Assert.Equal(FrameFocusTarget.Results, FrameFocusCycleResolver.Next(FrameFocusTarget.Sidebar, sidebarVisible: true));
+            Assert.Equal(
+                FrameFocusTarget.Results,
+                FrameFocusCycleResolver.Next(FrameFocusTarget.Sidebar, sidebarVisible: true)
+            );
         }
 
         [Fact]
         public void ResultsWrapBackToSearchBox()
         {
-            Assert.Equal(FrameFocusTarget.SearchBox, FrameFocusCycleResolver.Next(FrameFocusTarget.Results, sidebarVisible: false));
+            Assert.Equal(
+                FrameFocusTarget.SearchBox,
+                FrameFocusCycleResolver.Next(FrameFocusTarget.Results, sidebarVisible: false)
+            );
         }
     }
 }
