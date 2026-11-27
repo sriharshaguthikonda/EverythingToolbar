@@ -211,6 +211,30 @@ namespace EverythingToolbar.Controls
             e.Handled = true;
         }
 
+        /// <summary>
+        /// Drag and drop onto the search box (UI-044): dropping a file searches for its exact
+        /// file name (Everything parity); a text drop searches for the text itself.
+        /// </summary>
+        private void OnDrop(object sender, DragEventArgs e)
+        {
+            string? term = null;
+            if (
+                e.Data.GetDataPresent(DataFormats.FileDrop)
+                && e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } paths
+            )
+                term = System.IO.Path.GetFileName(paths[0].TrimEnd('\\'));
+            else if (e.Data.GetDataPresent(DataFormats.UnicodeText))
+                term = e.Data.GetData(DataFormats.UnicodeText) as string;
+
+            if (string.IsNullOrEmpty(term))
+                return;
+
+            UpdateSearchTerm(term);
+            TextBox.Focus();
+            TextBox.CaretIndex = TextBox.Text.Length;
+            e.Handled = true;
+        }
+
         private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(ISettings.IsShowQuickToggles))

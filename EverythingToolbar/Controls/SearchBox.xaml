@@ -51,7 +51,9 @@
   </UserControl.Resources>
   <TextBox
     Name="TextBox"
+    AllowDrop="True"
     CaretBrush="{DynamicResource TextBoxForegroundActive}"
+    Drop="OnDrop"
     GotKeyboardFocus="OnGotKeyboardFocus"
     LostKeyboardFocus="OnLostKeyboardFocus"
     PreviewKeyDown="OnPreviewKeyDown"
