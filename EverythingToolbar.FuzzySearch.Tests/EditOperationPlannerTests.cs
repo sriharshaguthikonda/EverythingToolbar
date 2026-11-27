@@ -117,6 +117,11 @@ namespace EverythingToolbar.FuzzySearch.Tests
             [Theory]
             [InlineData(EditFileAction.Copy, System.Windows.Input.Key.C, System.Windows.Input.ModifierKeys.Control)]
             [InlineData(EditFileAction.Cut, System.Windows.Input.Key.X, System.Windows.Input.ModifierKeys.Control)]
+            [InlineData(
+                EditFileAction.SelectAll,
+                System.Windows.Input.Key.A,
+                System.Windows.Input.ModifierKeys.Control
+            )]
             [InlineData(EditFileAction.Paste, System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.Control)]
             [InlineData(EditFileAction.Delete, System.Windows.Input.Key.Delete, System.Windows.Input.ModifierKeys.None)]
             [InlineData(
@@ -146,6 +151,8 @@ namespace EverythingToolbar.FuzzySearch.Tests
             [Theory]
             [InlineData(System.Windows.Input.Key.C, System.Windows.Input.ModifierKeys.None)]
             [InlineData(System.Windows.Input.Key.C, System.Windows.Input.ModifierKeys.Shift)]
+            [InlineData(System.Windows.Input.Key.A, System.Windows.Input.ModifierKeys.None)]
+            [InlineData(System.Windows.Input.Key.A, System.Windows.Input.ModifierKeys.Shift)]
             [InlineData(
                 System.Windows.Input.Key.C,
                 System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Alt

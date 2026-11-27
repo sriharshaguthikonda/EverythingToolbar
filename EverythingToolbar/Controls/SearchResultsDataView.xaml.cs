@@ -728,6 +728,9 @@ namespace EverythingToolbar.Controls
             var selection = GetSelectedResults();
             switch (action)
             {
+                case EditFileAction.SelectAll:
+                    ResultsListView.SelectAll();
+                    break;
                 case EditFileAction.Cut:
                     _editOperations.Cut(selection);
                     break;
@@ -757,6 +760,9 @@ namespace EverythingToolbar.Controls
             e.Handled = true;
             return true;
         }
+
+        /// <summary>Select All (RESULTS-016): selects every loaded result in the details view.</summary>
+        public void SelectAllResults() => ResultsListView.SelectAll();
 
         /// <summary>
         /// Records the press point so a subsequent move beyond the drag thresholds can start a

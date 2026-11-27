@@ -351,6 +351,7 @@ namespace EverythingToolbar
             // clipboard (Everything re-evaluates the same way).
             var selection = ResultsView.GetSelectedResults();
             var canAct = _editOperations.CanActOnSelection(selection);
+            EditSelectAllMenuItem.IsEnabled = _searchSession.TotalCount > 0;
             EditCutMenuItem.IsEnabled = canAct;
             EditCopyMenuItem.IsEnabled = canAct;
             EditCopyNameMenuItem.IsEnabled = canAct;
@@ -362,6 +363,11 @@ namespace EverythingToolbar
         private void OnEditCutClick(object sender, RoutedEventArgs e)
         {
             _editOperations.Cut(ResultsView.GetSelectedResults());
+        }
+
+        private void OnEditSelectAllClick(object sender, RoutedEventArgs e)
+        {
+            ResultsView.SelectAllResults();
         }
 
         private void OnEditCopyClick(object sender, RoutedEventArgs e)

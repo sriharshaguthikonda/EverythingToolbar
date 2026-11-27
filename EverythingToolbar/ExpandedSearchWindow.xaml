@@ -91,6 +91,11 @@
         Header="Edit"
         SubmenuOpened="OnEditSubmenuOpened">
         <MenuItem
+          x:Name="EditSelectAllMenuItem"
+          Click="OnEditSelectAllClick"
+          Header="Select All"
+          InputGestureText="Ctrl+A" />
+        <MenuItem
           x:Name="EditCutMenuItem"
           Click="OnEditCutClick"
           Header="Cut"

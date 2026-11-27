@@ -8,6 +8,7 @@ namespace EverythingToolbar.Platform.Shell
     public enum EditFileAction
     {
         None,
+        SelectAll,
         Cut,
         Copy,
         Paste,
@@ -106,6 +107,9 @@ namespace EverythingToolbar.Platform.Shell
         /// </summary>
         public static EditFileAction MapGesture(Key key, ModifierKeys modifiers)
         {
+            if (key == Key.A && modifiers == ModifierKeys.Control)
+                return EditFileAction.SelectAll;
+
             if (key == Key.F2)
                 return modifiers == ModifierKeys.None ? EditFileAction.Rename : EditFileAction.None;
 
