@@ -585,6 +585,12 @@
   <data name="SettingsThumbnailsHelp" xml:space="preserve">
     <value>Show thumbnails for image files</value>
   </data>
+  <data name="SettingsAlternateRows" xml:space="preserve">
+    <value>Alternate row colors</value>
+  </data>
+  <data name="SettingsAlternateRowsHelp" xml:space="preserve">
+    <value>Shade every second row in the results list to make columns easier to read</value>
+  </data>
   <data name="SettingsSystemContextMenuDefaultHelp" xml:space="preserve">
     <value>Show the Windows context menu when right-clicking a result</value>
   </data>

@@ -32,6 +32,20 @@ namespace EverythingToolbar.Controls
             set => SetValue(SelectedResultProperty, value);
         }
 
+        /// <summary>Drives the alternate-row style trigger (RESULTS-011).</summary>
+        public static readonly DependencyProperty AlternateRowsActiveProperty = DependencyProperty.Register(
+            nameof(AlternateRowsActive),
+            typeof(bool),
+            typeof(SearchResultsDataView),
+            new PropertyMetadata(false)
+        );
+
+        public bool AlternateRowsActive
+        {
+            get => (bool)GetValue(AlternateRowsActiveProperty);
+            set => SetValue(AlternateRowsActiveProperty, value);
+        }
+
         private SearchSession _session = null!;
         private SearchState _searchState = null!;
         private SearchCommands _commands = null!;
@@ -222,6 +236,7 @@ namespace EverythingToolbar.Controls
             ApplyColumnVisibilityFromSettings();
             AttachColumnLayoutTracking();
             ApplyViewMode();
+            ApplyAlternateRowsSetting();
             UpdateSortGlyphs();
         }
 
@@ -258,6 +273,13 @@ namespace EverythingToolbar.Controls
         {
             if (e.PropertyName is nameof(ISettings.ResultViewMode) or nameof(ISettings.IsThumbnailsView))
                 ApplyViewMode();
+            if (e.PropertyName is nameof(ISettings.IsAlternateRowColorEnabled))
+                ApplyAlternateRowsSetting();
+        }
+
+        private void ApplyAlternateRowsSetting()
+        {
+            AlternateRowsActive = _settings.IsAlternateRowColorEnabled;
         }
 
         private void OnSearchStateChanged(object? sender, PropertyChangedEventArgs e)

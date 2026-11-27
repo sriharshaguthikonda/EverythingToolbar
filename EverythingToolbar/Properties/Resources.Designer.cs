@@ -1587,6 +1587,24 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsThumbnailsHelp", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alternate row colors.
+        /// </summary>
+        public static string SettingsAlternateRows {
+            get {
+                return ResourceManager.GetString("SettingsAlternateRows", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Shade every second row in the results list to make columns easier to read.
+        /// </summary>
+        public static string SettingsAlternateRowsHelp {
+            get {
+                return ResourceManager.GetString("SettingsAlternateRowsHelp", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Language.

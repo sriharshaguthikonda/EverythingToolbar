@@ -88,6 +88,9 @@ namespace EverythingToolbar.App
         bool IsShowQuickToggles { get; set; }
 
         [Option(DefaultValue = false)]
+        bool IsAlternateRowColorEnabled { get; set; }
+
+        [Option(DefaultValue = false)]
         bool IsEnableHistory { get; set; }
 
         [Option(DefaultValue = false)]

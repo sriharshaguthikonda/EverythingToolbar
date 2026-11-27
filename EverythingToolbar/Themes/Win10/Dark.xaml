@@ -63,6 +63,7 @@
 
   <SolidColorBrush x:Key="SearchResultBackgroundHover" Color="#1dffffff" />
   <SolidColorBrush x:Key="SearchResultBackgroundActive" Color="#2effffff" />
+  <SolidColorBrush x:Key="SearchResultBackgroundAlternate" Color="#0affffff" />
   <SolidColorBrush x:Key="PreviewActionButtonBackgroundHover" Color="#0effffff" />
   <SolidColorBrush x:Key="PreviewActionButtonBackgroundActive" Color="#12ffffff" />
   <SolidColorBrush x:Key="SearchResultFileName" Color="#D8D8D8" />
