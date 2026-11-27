@@ -70,14 +70,16 @@ public sealed class ThemeServiceNavigationViewTransitionTests
 
     private static void RunTransitionStress(ISettings settings)
     {
-        var application = Application.Current
-            ?? throw new InvalidOperationException("The WPF test host is not running.");
+        var application =
+            Application.Current ?? throw new InvalidOperationException("The WPF test host is not running.");
         var dispatcher = application.Dispatcher;
 
         // AppWindow registration changes application-level WPF-UI dictionaries. Save the test
         // process state so this diagnostic does not contaminate the shared WpfTestHost.
         var previousApplicationTheme = ApplicationThemeManager.GetAppTheme();
-        var previousApplicationDictionaries = application.Resources.MergedDictionaries.Cast<ResourceDictionary>().ToArray();
+        var previousApplicationDictionaries = application
+            .Resources.MergedDictionaries.Cast<ResourceDictionary>()
+            .ToArray();
         if (
             previousApplicationTheme == ApplicationTheme.Unknown
             && previousApplicationDictionaries.Any(dictionary => dictionary is ThemesDictionary)
@@ -187,10 +189,7 @@ public sealed class ThemeServiceNavigationViewTransitionTests
         };
         window.Loaded += loadedHandler;
 
-        var timer = new DispatcherTimer(DispatcherPriority.Background)
-        {
-            Interval = TimeSpan.FromMilliseconds(15),
-        };
+        var timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(15) };
         timer.Tick += (_, _) =>
         {
             if (dispatcherException != null)
@@ -236,9 +235,7 @@ public sealed class ThemeServiceNavigationViewTransitionTests
         {
             targetTheme = completedCycles % 2 == 0 ? Theme.Dark : Theme.Light;
             navigationView.IsPaneOpen = !navigationView.IsPaneOpen;
-            navigationView.Navigate(
-                completedCycles % 2 == 0 ? typeof(TransitionPageTwo) : typeof(TransitionPageOne)
-            );
+            navigationView.Navigate(completedCycles % 2 == 0 ? typeof(TransitionPageTwo) : typeof(TransitionPageOne));
 
             waitingForThemeChange = true;
             cycleClock.Restart();
@@ -330,22 +327,23 @@ public sealed class ThemeServiceNavigationViewTransitionTests
         Assert.False(timedOut, "The navigation/theme stress loop did not finish within twelve seconds.");
         Assert.True(initialLightThemeVerified, "The production-style Loaded registration did not apply Light.xaml.");
         Assert.Equal(TransitionCycles, completedCycles);
-        Assert.True(repeatedRegistrationCompleted, "The same root was not registered a second time during the stress run.");
+        Assert.True(
+            repeatedRegistrationCompleted,
+            "The same root was not registered a second time during the stress run."
+        );
         Assert.Contains(
             window.Resources.MergedDictionaries,
-            dictionary => dictionary.Source?.OriginalString.Contains("/Light.xaml", StringComparison.OrdinalIgnoreCase) == true
+            dictionary =>
+                dictionary.Source?.OriginalString.Contains("/Light.xaml", StringComparison.OrdinalIgnoreCase) == true
         );
         Assert.Single(window.Resources.MergedDictionaries.OfType<ControlsDictionary>());
         Assert.Single(window.Resources.MergedDictionaries.OfType<ThemesDictionary>());
         Assert.Single(
             window.Resources.MergedDictionaries,
-            dictionary => dictionary.Source?.OriginalString.Contains("/Controls.xaml", StringComparison.OrdinalIgnoreCase)
-                == true
+            dictionary =>
+                dictionary.Source?.OriginalString.Contains("/Controls.xaml", StringComparison.OrdinalIgnoreCase) == true
         );
-        Assert.Single(
-            window.Resources.MergedDictionaries,
-            dictionary => dictionary.Contains("SearchWindowBackground")
-        );
+        Assert.Single(window.Resources.MergedDictionaries, dictionary => dictionary.Contains("SearchWindowBackground"));
         Assert.Equal(
             SystemParameters.HighContrast ? 1 : 0,
             window.Resources.MergedDictionaries.Count(dictionary => dictionary.Contains("AccentColor"))
@@ -354,20 +352,22 @@ public sealed class ThemeServiceNavigationViewTransitionTests
         Assert.Single(taskbarSurface.Resources.MergedDictionaries.OfType<ThemesDictionary>());
         Assert.Single(
             taskbarSurface.Resources.MergedDictionaries,
-            dictionary => dictionary.Source?.OriginalString.Contains("/Controls.xaml", StringComparison.OrdinalIgnoreCase)
-                == true
+            dictionary =>
+                dictionary.Source?.OriginalString.Contains("/Controls.xaml", StringComparison.OrdinalIgnoreCase) == true
         );
         Assert.Single(
             taskbarSurface.Resources.MergedDictionaries,
-            dictionary => !ReferenceEquals(dictionary, unrelatedOwnerResources)
-                && dictionary.Contains("SearchWindowBackground")
+            dictionary =>
+                !ReferenceEquals(dictionary, unrelatedOwnerResources) && dictionary.Contains("SearchWindowBackground")
         );
         Assert.Single(
             taskbarSurface.Resources.MergedDictionaries,
-            dictionary => !ReferenceEquals(dictionary, unrelatedOwnerResources)
-                && dictionary.Contains("AccentColor")
+            dictionary => !ReferenceEquals(dictionary, unrelatedOwnerResources) && dictionary.Contains("AccentColor")
         );
-        Assert.Contains(taskbarSurface.Resources.MergedDictionaries, dictionary => ReferenceEquals(dictionary, unrelatedOwnerResources));
+        Assert.Contains(
+            taskbarSurface.Resources.MergedDictionaries,
+            dictionary => ReferenceEquals(dictionary, unrelatedOwnerResources)
+        );
         Assert.Equal(System.Windows.Media.Brushes.Magenta, unrelatedOwnerResources["AccentColor"]);
         Assert.Equal(System.Windows.Media.Brushes.Cyan, unrelatedOwnerResources["SearchWindowBackground"]);
         Assert.True(stateRestoreException is null, stateRestoreException?.ToString());
@@ -376,7 +376,7 @@ public sealed class ThemeServiceNavigationViewTransitionTests
     private static bool ContainsThemeLayer(FrameworkElement root, string variant) =>
         root.Resources.MergedDictionaries.Any(dictionary =>
             dictionary.Source?.OriginalString.Contains("/" + variant + ".xaml", StringComparison.OrdinalIgnoreCase)
-                == true
+            == true
         );
 
     private sealed class ThemeServiceProvider(ThemeService themeService) : IServiceProvider
@@ -386,26 +386,29 @@ public sealed class ThemeServiceNavigationViewTransitionTests
 
     private sealed class TransitionPageProvider : INavigationViewPageProvider
     {
-        public object? GetPage(Type pageType) => pageType == typeof(TransitionPageOne)
-            ? new TransitionPageOne()
-            : pageType == typeof(TransitionPageTwo) ? new TransitionPageTwo() : null;
+        public object? GetPage(Type pageType) =>
+            pageType == typeof(TransitionPageOne) ? new TransitionPageOne()
+            : pageType == typeof(TransitionPageTwo) ? new TransitionPageTwo()
+            : null;
     }
 
     private sealed class TransitionPageOne : Page
     {
-        public TransitionPageOne() => Content = new Border
-        {
-            Padding = new Thickness(24),
-            Child = new System.Windows.Controls.TextBlock { Text = "Search settings", FontSize = 20 },
-        };
+        public TransitionPageOne() =>
+            Content = new Border
+            {
+                Padding = new Thickness(24),
+                Child = new System.Windows.Controls.TextBlock { Text = "Search settings", FontSize = 20 },
+            };
     }
 
     private sealed class TransitionPageTwo : Page
     {
-        public TransitionPageTwo() => Content = new Border
-        {
-            Padding = new Thickness(24),
-            Child = new System.Windows.Controls.TextBlock { Text = "Appearance settings", FontSize = 20 },
-        };
+        public TransitionPageTwo() =>
+            Content = new Border
+            {
+                Padding = new Thickness(24),
+                Child = new System.Windows.Controls.TextBlock { Text = "Appearance settings", FontSize = 20 },
+            };
     }
 }

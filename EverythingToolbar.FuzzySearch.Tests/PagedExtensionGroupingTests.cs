@@ -12,8 +12,8 @@ using EverythingToolbar.Core.Data;
 using EverythingToolbar.Core.Platform;
 using EverythingToolbar.Core.Search;
 using EverythingToolbar.Core.Services;
-using EverythingToolbar.FuzzySearch.Tests.Support;
 using EverythingToolbar.FuzzySearch;
+using EverythingToolbar.FuzzySearch.Tests.Support;
 using Xunit;
 
 namespace EverythingToolbar.FuzzySearch.Tests

@@ -7,8 +7,8 @@ using System.Windows.Controls;
 using System.Windows.Threading;
 using System.Xml.Serialization;
 using EverythingToolbar.App;
-using EverythingToolbar.App.Services;
 using EverythingToolbar.App.Search;
+using EverythingToolbar.App.Services;
 using EverythingToolbar.FuzzySearch.Tests.Support;
 using EverythingToolbar.Markup;
 using EverythingToolbar.Services;
@@ -225,8 +225,10 @@ public sealed class SearchHistoryMenuTests
 
                     var windows = Application.Current!.Windows.OfType<ExpandedSearchWindow>().ToArray();
                     Assert.Equal(2, windows.Length);
-                    var primaryWindow = Assert.Single(windows, window =>
-                        ReferenceEquals(WindowServiceContext.GetRequiredProvider(window), services.PrimaryServices)
+                    var primaryWindow = Assert.Single(
+                        windows,
+                        window =>
+                            ReferenceEquals(WindowServiceContext.GetRequiredProvider(window), services.PrimaryServices)
                     );
                     var secondaryWindow = Assert.Single(windows, window => !ReferenceEquals(window, primaryWindow));
                     var primaryState = services.PrimaryServices.GetRequiredService<SearchState>();

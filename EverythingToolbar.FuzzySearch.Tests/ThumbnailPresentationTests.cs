@@ -143,10 +143,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
                 {
                     ItemsSource = results,
                     ItemContainerStyle = rowStyle,
-                    View = new GridView
-                    {
-                        Columns = { new GridViewColumn { CellTemplate = nameTemplate } },
-                    },
+                    View = new GridView { Columns = { new GridViewColumn { CellTemplate = nameTemplate } } },
                 };
                 using (var host = new LayoutHost(details))
                 {
@@ -193,7 +190,12 @@ namespace EverythingToolbar.FuzzySearch.Tests
                 GroupHeader: extension
             );
 
-        private static void AssertGroupHeader(ListView list, int index, string expectedText, Visibility expectedVisibility)
+        private static void AssertGroupHeader(
+            ListView list,
+            int index,
+            string expectedText,
+            Visibility expectedVisibility
+        )
         {
             var container = list.ItemContainerGenerator.ContainerFromIndex(index);
             Assert.NotNull(container);

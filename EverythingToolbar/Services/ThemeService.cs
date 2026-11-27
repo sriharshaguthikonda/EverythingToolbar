@@ -358,7 +358,8 @@ namespace EverythingToolbar.Services
             var controlsDictionary = registration.Resources.ControlsDictionary;
             if (controlsDictionary == null || !root.Resources.MergedDictionaries.Contains(controlsDictionary))
             {
-                controlsDictionary = root.Resources.MergedDictionaries.OfType<ControlsDictionary>().LastOrDefault()
+                controlsDictionary =
+                    root.Resources.MergedDictionaries.OfType<ControlsDictionary>().LastOrDefault()
                     ?? controlsDictionary;
                 if (controlsDictionary == null)
                     controlsDictionary = new ControlsDictionary();

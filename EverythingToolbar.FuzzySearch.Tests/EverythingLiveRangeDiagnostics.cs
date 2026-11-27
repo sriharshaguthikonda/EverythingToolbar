@@ -151,8 +151,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
                 var noExtension = Assert.Single(rows, row => row.FileName == "probe-no-extension");
                 Assert.True(string.IsNullOrEmpty(noExtension.Extension));
 
-                var caseVariants = rows
-                    .Select((row, index) => (row, index))
+                var caseVariants = rows.Select((row, index) => (row, index))
                     .Where(pair =>
                         string.Equals(pair.row.Extension, "GroupProbe", StringComparison.Ordinal)
                         || string.Equals(pair.row.Extension, "groupprobe", StringComparison.Ordinal)
@@ -180,10 +179,11 @@ namespace EverythingToolbar.FuzzySearch.Tests
                                 Path.GetDirectoryName(fullFixturePath),
                                 fullTestDir,
                                 StringComparison.OrdinalIgnoreCase
-                            )
-                            || !string.Equals(Path.GetFileName(fullFixturePath), fileName, StringComparison.Ordinal)
+                            ) || !string.Equals(Path.GetFileName(fullFixturePath), fileName, StringComparison.Ordinal)
                         )
-                            throw new InvalidOperationException("Refusing to delete an unverified grouping fixture file.");
+                            throw new InvalidOperationException(
+                                "Refusing to delete an unverified grouping fixture file."
+                            );
 
                         if (!File.Exists(fullFixturePath))
                             continue;

@@ -87,10 +87,7 @@ namespace EverythingToolbar.Launcher
                 if (_pendingOpenSearchWindow)
                 {
                     _pendingOpenSearchWindow = false;
-                    Dispatcher?.BeginInvoke(
-                        () => _controller.ShowExpanded(),
-                        DispatcherPriority.ApplicationIdle
-                    );
+                    Dispatcher?.BeginInvoke(() => _controller.ShowExpanded(), DispatcherPriority.ApplicationIdle);
                 }
 
                 _settings.PropertyChanged += async (_, e) =>

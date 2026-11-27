@@ -24,7 +24,11 @@ namespace EverythingToolbar.FuzzySearch.Tests
         [Fact]
         public void Snapshot_RemembersNormalChrome()
         {
-            var snapshot = new WindowChromeSnapshot(WindowStyle.SingleBorderWindow, ResizeMode.CanResize, WindowState.Normal);
+            var snapshot = new WindowChromeSnapshot(
+                WindowStyle.SingleBorderWindow,
+                ResizeMode.CanResize,
+                WindowState.Normal
+            );
 
             Assert.Equal(WindowStyle.SingleBorderWindow, snapshot.Style);
             Assert.Equal(ResizeMode.CanResize, snapshot.Resize);

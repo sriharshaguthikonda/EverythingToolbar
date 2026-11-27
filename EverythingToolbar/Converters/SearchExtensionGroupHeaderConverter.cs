@@ -11,7 +11,9 @@ namespace EverythingToolbar.Converters
     {
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
             value is string extension && extension.Length > 0
-                ? extension[0] == '.' ? extension : "." + extension
+                ? extension[0] == '.'
+                    ? extension
+                    : "." + extension
                 : Resources.SearchResultsGroupNoExtension;
 
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
