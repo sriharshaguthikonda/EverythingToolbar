@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text.Json;
 using EverythingToolbar.App.Helpers;
 using EverythingToolbar.Core.Data;
-using EverythingToolbar.Core.Search;
 
 namespace EverythingToolbar.App.Search
 {

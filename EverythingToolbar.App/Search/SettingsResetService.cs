@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Reflection;
 using Config.Net;
 
 namespace EverythingToolbar.App.Search

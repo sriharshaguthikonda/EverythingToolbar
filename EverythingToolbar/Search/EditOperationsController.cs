@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using EverythingToolbar.App;
 using EverythingToolbar.Core.Data;
 using EverythingToolbar.Core.Platform;
 using EverythingToolbar.Platform.Shell;

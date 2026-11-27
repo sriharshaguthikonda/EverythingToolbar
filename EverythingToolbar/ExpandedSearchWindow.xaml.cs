@@ -9,7 +9,6 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using EverythingToolbar.Core.Data;
-using EverythingToolbar.Core.Services;
 using EverythingToolbar.Markup;
 using EverythingToolbar.Search;
 using Microsoft.Extensions.DependencyInjection;
