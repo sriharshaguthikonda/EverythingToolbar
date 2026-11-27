@@ -295,6 +295,27 @@ namespace EverythingToolbar.Controls
             ResultsListView.Focus();
         }
 
+        /// <summary>
+        /// Focus next/previous selected (RESULTS-027): moves keyboard focus (not the selection)
+        /// to the neighbouring selected row, wrapping; keeps the multi-selection intact.
+        /// </summary>
+        private void FocusNeighborSelected(List<int> sortedIndices, bool backwards)
+        {
+            var current = ResultsListView.SelectedIndex;
+            var next = backwards
+                ? sortedIndices.LastOrDefault(i => i < current, sortedIndices[^1])
+                : sortedIndices.FirstOrDefault(i => i > current, sortedIndices[0]);
+
+            if (
+                next == current
+                || ResultsListView.ItemContainerGenerator.ContainerFromIndex(next) is not ListViewItem container
+            )
+                return;
+
+            container.BringIntoView();
+            Keyboard.Focus(container);
+        }
+
         private void OnSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName is nameof(ISettings.ResultViewMode) or nameof(ISettings.IsThumbnailsView))
@@ -729,6 +750,23 @@ namespace EverythingToolbar.Controls
 
             if (TryHandleTypeAhead(e))
                 return;
+
+            // Focus next/previous selected (RESULTS-027): with multiple rows selected, Tab walks
+            // the selected items; the filter cycle keeps working for single/no selection.
+            if (e.Key == Key.Tab && Keyboard.Modifiers is ModifierKeys.None or ModifierKeys.Shift)
+            {
+                var indices = ResultsListView
+                    .SelectedItems.Cast<object>()
+                    .Select(item => ResultsListView.Items.IndexOf(item))
+                    .OrderBy(i => i)
+                    .ToList();
+                if (indices.Count > 1)
+                {
+                    FocusNeighborSelected(indices, backwards: Keyboard.Modifiers == ModifierKeys.Shift);
+                    e.Handled = true;
+                    return;
+                }
+            }
 
             // ListView's spatial navigation understands the wrap panel and extended selection.
             // The shared search-box commands move by one result, which is wrong for grid rows.
