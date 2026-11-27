@@ -306,6 +306,32 @@ namespace EverythingToolbar.Controls
             args.Handled = true;
         }
 
+        /// <summary>
+        /// Insert Function (SEARCH-047): opens the catalogue dialog and inserts the
+        /// chosen function with its colon at the caret, so the user only types the
+        /// value. Focus returns to the box either way.
+        /// </summary>
+        private void OnInsertFunctionClicked(object sender, RoutedEventArgs args)
+        {
+            var dialog = new SearchFunctionDialog { Owner = Window.GetWindow(this) };
+            if (dialog.ShowDialog() == true && dialog.SelectedFunction is { } function)
+            {
+                var (text, caret) = SearchTextInsertion.InsertAtCaret(
+                    TextBox.Text,
+                    TextBox.CaretIndex,
+                    function.Name + ":"
+                );
+                _isInternalTextChange = true;
+                TextBox.Text = text;
+                TextBox.CaretIndex = caret;
+                SearchTerm = text;
+                _isInternalTextChange = false;
+            }
+
+            TextBox.Focus();
+            args.Handled = true;
+        }
+
         private void OnCopyClicked(object sender, RoutedEventArgs args)
         {
             TextBox.Copy();

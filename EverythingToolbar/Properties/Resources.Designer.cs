@@ -276,6 +276,15 @@ namespace EverythingToolbar.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Insert Function...
+        /// </summary>
+        public static string ContextMenuInsertFunction {
+            get {
+                return ResourceManager.GetString("ContextMenuInsertFunction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Properties.
         /// </summary>
         public static string ContextMenuProperties {

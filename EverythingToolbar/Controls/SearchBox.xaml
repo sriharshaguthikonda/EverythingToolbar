@@ -178,6 +178,7 @@
           Header="{x:Static properties:Resources.ContextMenuPaste}"
           Icon="&#xE77F;" />
         <MenuItem Click="OnPasteAndSearchClicked" Header="{x:Static properties:Resources.ContextMenuPasteAndSearch}" />
+        <MenuItem Click="OnInsertFunctionClicked" Header="{x:Static properties:Resources.ContextMenuInsertFunction}" />
       </ContextMenu>
     </TextBox.ContextMenu>
   </TextBox>
