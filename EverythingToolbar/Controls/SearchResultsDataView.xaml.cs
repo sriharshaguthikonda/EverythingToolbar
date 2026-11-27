@@ -390,6 +390,13 @@ namespace EverythingToolbar.Controls
             reset.Click += OnResetColumnsClick;
             menu.Items.Add(reset);
 
+            var duplicates = BuildFindDuplicatesMenu();
+            if (duplicates is not null)
+            {
+                menu.Items.Add(new Separator());
+                menu.Items.Add(duplicates);
+            }
+
             if (_dynamicColumns.Count > 0)
             {
                 menu.Items.Add(new Separator());
@@ -571,6 +578,43 @@ namespace EverythingToolbar.Controls
             _settings.DynamicPropertyColumns = merged;
             ApplyDynamicPropertyColumns();
             ScheduleColumnLayoutSave();
+        }
+
+        /// <summary>
+        /// Find Duplicates submenu (SEARCH-052): one entry per current column that
+        /// resolves to a dupe:&lt;property&gt; search, omitted entirely when none do.
+        /// </summary>
+        private MenuItem? BuildFindDuplicatesMenu()
+        {
+            if (ResultsListView.View is not GridView gridView)
+                return null;
+
+            var duplicates = new MenuItem { Header = "Find Duplicates" };
+            foreach (var column in gridView.Columns)
+            {
+                if (!_columnKeys.TryGetValue(column, out var key))
+                    continue;
+                if (DuplicateSearchResolver.TryBuildSearchTerm(key) is null)
+                    continue;
+
+                var item = new MenuItem { Header = column.Header?.ToString() ?? key, Tag = column };
+                item.Click += OnFindDuplicatesClick;
+                duplicates.Items.Add(item);
+            }
+
+            return duplicates.Items.Count > 0 ? duplicates : null;
+        }
+
+        private void OnFindDuplicatesClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is not MenuItem item || item.Tag is not GridViewColumn column)
+                return;
+            if (_searchState == null || !_columnKeys.TryGetValue(column, out var key))
+                return;
+            if (DuplicateSearchResolver.TryBuildSearchTerm(key) is not { } searchTerm)
+                return;
+
+            _searchState.SearchTerm = searchTerm;
         }
 
         private void RebuildHeaderContextMenu()
