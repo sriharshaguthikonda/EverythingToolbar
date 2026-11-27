@@ -183,6 +183,23 @@
           Header="Fullscreen"
           InputGestureText="F11"
           IsCheckable="True" />
+        <MenuItem
+          x:Name="WindowSizeMenu"
+          Header="Window Size"
+          SubmenuOpened="OnWindowSizeSubmenuOpened">
+          <MenuItem
+            Click="OnWindowSizeClick"
+            Header="Small (720 × 480)"
+            Tag="720,480" />
+          <MenuItem
+            Click="OnWindowSizeClick"
+            Header="Default (1100 × 700)"
+            Tag="1100,700" />
+          <MenuItem
+            Click="OnWindowSizeClick"
+            Header="Large (1400 × 900)"
+            Tag="1400,900" />
+        </MenuItem>
         <Separator />
         <MenuItem
           x:Name="DetailsViewMenuItem"

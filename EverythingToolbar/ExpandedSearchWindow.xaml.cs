@@ -181,6 +181,44 @@ namespace EverythingToolbar
             Keyboard.Focus(SearchBox);
         }
 
+        /// <summary>Window size presets (UI-006): apply a preset from the View > Window Size submenu.</summary>
+        private void OnWindowSizeSubmenuOpened(object sender, RoutedEventArgs e)
+        {
+            var isNormal =
+                WindowState == WindowState.Normal
+                && !App.Search.WindowFullscreenLogic.IsFullscreen(WindowStyle, WindowState);
+            foreach (var item in WindowSizeMenu.Items.OfType<MenuItem>())
+            {
+                var matches =
+                    isNormal
+                    && item.Tag is string tag
+                    && App.Search.WindowSizePreset.TryParse(tag, out var preset)
+                    && Math.Abs(ActualWidth - preset.Width) < 8
+                    && Math.Abs(ActualHeight - preset.Height) < 8;
+                item.IsChecked = matches;
+            }
+        }
+
+        private void OnWindowSizeClick(object sender, RoutedEventArgs e)
+        {
+            if (
+                sender is not MenuItem { Tag: string tag }
+                || !App.Search.WindowSizePreset.TryParse(tag, out var preset)
+            )
+                return;
+
+            if (WindowState != WindowState.Normal)
+                WindowState = WindowState.Normal;
+
+            WindowStyle = WindowStyle.SingleBorderWindow;
+            _preFullscreenChrome = null;
+            ResizeMode = ResizeMode.CanResize;
+
+            Width = preset.Width;
+            Height = preset.Height;
+            ApplyViewMenuChecks();
+        }
+
         /// <summary>Frame focus cycling (UI-052): Ctrl+Tab walks the window's focusable frames.</summary>
         private void CycleFrameFocus()
         {
