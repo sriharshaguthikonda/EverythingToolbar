@@ -397,6 +397,13 @@ namespace EverythingToolbar.Controls
                 menu.Items.Add(duplicates);
             }
 
+            var searchFor = BuildSearchForMenu();
+            if (searchFor is not null)
+            {
+                menu.Items.Add(new Separator());
+                menu.Items.Add(searchFor);
+            }
+
             if (_dynamicColumns.Count > 0)
             {
                 menu.Items.Add(new Separator());
@@ -581,6 +588,43 @@ namespace EverythingToolbar.Controls
         }
 
         /// <summary>
+        /// Search For submenu (SEARCH-063): one entry per current column that starts a
+        /// search restricted to that column's property, omitted entirely when none do.
+        /// </summary>
+        private MenuItem? BuildSearchForMenu()
+        {
+            if (ResultsListView.View is not GridView gridView)
+                return null;
+
+            var searchFor = new MenuItem { Header = "Search For" };
+            foreach (var column in gridView.Columns)
+            {
+                if (!_columnKeys.TryGetValue(column, out var key))
+                    continue;
+                if (ColumnPropertySearchResolver.TryBuildPropertySearchTerm(key) is null)
+                    continue;
+
+                var item = new MenuItem { Header = column.Header?.ToString() ?? key, Tag = column };
+                item.Click += OnSearchForPropertyClick;
+                searchFor.Items.Add(item);
+            }
+
+            return searchFor.Items.Count > 0 ? searchFor : null;
+        }
+
+        private void OnSearchForPropertyClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is not MenuItem item || item.Tag is not GridViewColumn column)
+                return;
+            if (_searchState == null || !_columnKeys.TryGetValue(column, out var key))
+                return;
+            if (ColumnPropertySearchResolver.TryBuildPropertySearchTerm(key) is not { } searchTerm)
+                return;
+
+            _searchState.SearchTerm = searchTerm;
+        }
+
+        /// <summary>
         /// Find Duplicates submenu (SEARCH-052): one entry per current column that
         /// resolves to a dupe:&lt;property&gt; search, omitted entirely when none do.
         /// </summary>
@@ -594,7 +638,7 @@ namespace EverythingToolbar.Controls
             {
                 if (!_columnKeys.TryGetValue(column, out var key))
                     continue;
-                if (DuplicateSearchResolver.TryBuildSearchTerm(key) is null)
+                if (ColumnPropertySearchResolver.TryBuildDuplicatesTerm(key) is null)
                     continue;
 
                 var item = new MenuItem { Header = column.Header?.ToString() ?? key, Tag = column };
@@ -611,7 +655,7 @@ namespace EverythingToolbar.Controls
                 return;
             if (_searchState == null || !_columnKeys.TryGetValue(column, out var key))
                 return;
-            if (DuplicateSearchResolver.TryBuildSearchTerm(key) is not { } searchTerm)
+            if (ColumnPropertySearchResolver.TryBuildDuplicatesTerm(key) is not { } searchTerm)
                 return;
 
             _searchState.SearchTerm = searchTerm;
