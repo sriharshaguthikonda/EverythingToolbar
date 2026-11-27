@@ -22,6 +22,7 @@ namespace EverythingToolbar.App.Search
         public bool SupportsExtensionGrouping => _inner.SupportsExtensionGrouping;
         public bool SupportsPropertyDiscovery => _inner.SupportsPropertyDiscovery;
         public bool SupportsSortOrderOptions => _inner.SupportsSortOrderOptions;
+        public bool SupportsPropertySort => _inner.SupportsPropertySort;
 
         public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property) =>
             _inner.TryFindProperty(canonicalName, out property);

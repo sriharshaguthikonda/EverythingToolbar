@@ -673,6 +673,17 @@ namespace EverythingToolbar
                 SortByMenu.Items.Add(foldersFirstMenu);
             }
 
+            // Sort By Other... (RESULTS-006): pick any built-in property through the
+            // catalogue picker and sort by it (SDK3 pipe only; the SDK2 path cannot
+            // express property sorts).
+            if (_searchState.SupportsPropertySort)
+            {
+                SortByMenu.Items.Add(new Separator());
+                var otherItem = new MenuItem { Header = "Other..." };
+                otherItem.Click += OnSortByOtherItemClick;
+                SortByMenu.Items.Add(otherItem);
+            }
+
             // Everything 1.5 multi-sort: secondary and tertiary sorts are applied after the
             // primary. The state is session-only; the header glyph and header-click cycling
             // remain primary-only.
@@ -770,6 +781,17 @@ namespace EverythingToolbar
                 return;
 
             _searchState.GroupBy = groupBy;
+        }
+
+        private void OnSortByOtherItemClick(object sender, RoutedEventArgs e)
+        {
+            var dialog = new PropertyPickerDialog([], allowMultiple: false) { Owner = this };
+            if (dialog.ShowDialog() != true)
+                return;
+
+            var selectedIds = dialog.SelectedIds;
+            if (selectedIds.Count == 1)
+                _searchState.SetPropertySort(selectedIds[0], descending: false);
         }
 
         private void OnSortOptionItemClick(object sender, RoutedEventArgs e)

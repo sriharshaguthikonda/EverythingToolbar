@@ -606,6 +606,7 @@ namespace EverythingToolbar.Platform.Search
 
         public bool SupportsPropertyDiscovery => true;
         public bool SupportsSortOrderOptions => true;
+        public bool SupportsPropertySort => true;
 
         public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property)
         {

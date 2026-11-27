@@ -23,6 +23,7 @@ namespace EverythingToolbar.App.Search
         public SortBy EffectiveSortBy => _useSettingsSortKey ? SortBy : Filter.SortBy ?? SortBy;
         public uint? EffectiveSortPropertyId => _localSortPropertyId;
         public bool SupportsSortOrderOptions => _everythingClient.SupportsSortOrderOptions;
+        public bool SupportsPropertySort => _everythingClient.SupportsPropertySort;
         public bool IsSortDescending => _localSortDescending ?? _settings.IsSortDescending;
         public bool EffectiveIsSortDescending =>
             _localSortPropertyId is not null ? (_localSortDescending ?? false)

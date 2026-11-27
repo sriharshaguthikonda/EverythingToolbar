@@ -14,6 +14,7 @@ namespace EverythingToolbar.Platform.Search
         public bool SupportsExtensionGrouping => Active.SupportsExtensionGrouping;
         public bool SupportsPropertyDiscovery => Active.SupportsPropertyDiscovery;
         public bool SupportsSortOrderOptions => Active.SupportsSortOrderOptions;
+        public bool SupportsPropertySort => Active.SupportsPropertySort;
 
         public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property) =>
             Active.TryFindProperty(canonicalName, out property);

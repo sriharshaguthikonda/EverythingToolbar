@@ -24,10 +24,15 @@ namespace EverythingToolbar.App
         }
 
         private readonly List<PickerEntry> _allEntries;
+        private readonly bool _allowMultiple;
 
-        public PropertyPickerDialog(IReadOnlyList<uint> enabledIds)
+        /// <param name="enabledIds">Property ids already enabled as dynamic columns (hidden from the list).</param>
+        /// <param name="allowMultiple">False for the Sort By Other... single-pick mode.</param>
+        public PropertyPickerDialog(IReadOnlyList<uint> enabledIds, bool allowMultiple = true)
         {
             InitializeComponent();
+            _allowMultiple = allowMultiple;
+            PropertyList.SelectionMode = allowMultiple ? SelectionMode.Multiple : SelectionMode.Single;
 
             _allEntries = EverythingBuiltInProperties
                 .All.Where(property =>
@@ -44,6 +49,7 @@ namespace EverythingToolbar.App
                 })
                 .ToList();
             PropertyList.ItemsSource = _allEntries;
+            OkButton.IsEnabled = false;
 
             Loaded += (_, _) => FilterBox.Focus();
         }
@@ -69,6 +75,11 @@ namespace EverythingToolbar.App
             foreach (var entry in PropertyList.Items.Cast<PickerEntry>().Where(entry => selectedIds.Contains(entry.Id)))
                 PropertyList.SelectedItems.Add(entry);
 
+            OkButton.IsEnabled = PropertyList.SelectedItems.Count > 0;
+        }
+
+        private void OnPropertyListSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
             OkButton.IsEnabled = PropertyList.SelectedItems.Count > 0;
         }
 
