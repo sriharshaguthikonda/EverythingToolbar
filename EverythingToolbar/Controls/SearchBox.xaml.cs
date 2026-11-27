@@ -204,6 +204,13 @@ namespace EverythingToolbar.Controls
             _isInternalTextChange = false;
         }
 
+        private void OnClearClicked(object sender, RoutedEventArgs e)
+        {
+            UpdateSearchTerm(string.Empty);
+            TextBox.Focus();
+            e.Handled = true;
+        }
+
         private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(ISettings.IsShowQuickToggles))

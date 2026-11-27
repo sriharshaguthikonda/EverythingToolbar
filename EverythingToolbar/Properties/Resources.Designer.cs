@@ -157,6 +157,15 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("ContextMenuCopy", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Clear search.
+        /// </summary>
+        public static string SearchBoxClear {
+            get {
+                return ResourceManager.GetString("SearchBoxClear", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Copy.

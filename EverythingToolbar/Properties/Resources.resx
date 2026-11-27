@@ -123,6 +123,9 @@
   <data name="ContextMenuCopy" xml:space="preserve">
     <value>Copy</value>
   </data>
+  <data name="SearchBoxClear" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
   <data name="ContextMenuCopyFile" xml:space="preserve">
     <value>Copy</value>
   </data>
