@@ -295,6 +295,17 @@ namespace EverythingToolbar.Controls
             TextBox.Paste();
         }
 
+        /// <summary>Paste and Search (UI-026): replaces the search term with the clipboard text.</summary>
+        private void OnPasteAndSearchClicked(object sender, RoutedEventArgs args)
+        {
+            if (System.Windows.Clipboard.ContainsText())
+                UpdateSearchTerm(System.Windows.Clipboard.GetText());
+
+            TextBox.Focus();
+            TextBox.CaretIndex = TextBox.Text.Length;
+            args.Handled = true;
+        }
+
         private void OnCopyClicked(object sender, RoutedEventArgs args)
         {
             TextBox.Copy();

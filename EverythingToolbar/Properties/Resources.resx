@@ -156,6 +156,9 @@
   <data name="ContextMenuPaste" xml:space="preserve">
     <value>Paste</value>
   </data>
+  <data name="ContextMenuPasteAndSearch" xml:space="preserve">
+    <value>Paste and Search</value>
+  </data>
   <data name="ContextMenuProperties" xml:space="preserve">
     <value>Properties</value>
   </data>

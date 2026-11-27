@@ -265,6 +265,15 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("ContextMenuPaste", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Paste and Search.
+        /// </summary>
+        public static string ContextMenuPasteAndSearch {
+            get {
+                return ResourceManager.GetString("ContextMenuPasteAndSearch", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Properties.
