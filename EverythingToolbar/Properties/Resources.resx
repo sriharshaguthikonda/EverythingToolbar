@@ -615,6 +615,24 @@
   <data name="SettingsOpenSettingsFile" xml:space="preserve">
     <value>Open settings file</value>
   </data>
+  <data name="SettingsExportSettings" xml:space="preserve">
+    <value>Export settings...</value>
+  </data>
+  <data name="SettingsImportSettings" xml:space="preserve">
+    <value>Import settings...</value>
+  </data>
+  <data name="SettingsImportInvalid" xml:space="preserve">
+    <value>The selected file does not look like an EverythingToolbar settings file (no key=value entries found).</value>
+  </data>
+  <data name="SettingsImportConfirm" xml:space="preserve">
+    <value>Replace the current settings with the selected file? Import applies after a restart.</value>
+  </data>
+  <data name="SettingsImportDone" xml:space="preserve">
+    <value>Settings imported. Restart EverythingToolbar to apply them.</value>
+  </data>
+  <data name="SettingsImportSettingsTitle" xml:space="preserve">
+    <value>Import Settings</value>
+  </data>
   <data name="SettingsSystemContextMenuDefaultHelp" xml:space="preserve">
     <value>Show the Windows context menu when right-clicking a result</value>
   </data>

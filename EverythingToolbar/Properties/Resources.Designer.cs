@@ -1677,6 +1677,60 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsOpenSettingsFile", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Export settings....
+        /// </summary>
+        public static string SettingsExportSettings {
+            get {
+                return ResourceManager.GetString("SettingsExportSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import settings....
+        /// </summary>
+        public static string SettingsImportSettings {
+            get {
+                return ResourceManager.GetString("SettingsImportSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected file does not look like an EverythingToolbar settings file (no keyvalue entries found)..
+        /// </summary>
+        public static string SettingsImportInvalid {
+            get {
+                return ResourceManager.GetString("SettingsImportInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace the current settings with the selected file? Import applies after a restart..
+        /// </summary>
+        public static string SettingsImportConfirm {
+            get {
+                return ResourceManager.GetString("SettingsImportConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings imported. Restart EverythingToolbar to apply them..
+        /// </summary>
+        public static string SettingsImportDone {
+            get {
+                return ResourceManager.GetString("SettingsImportDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import Settings.
+        /// </summary>
+        public static string SettingsImportSettingsTitle {
+            get {
+                return ResourceManager.GetString("SettingsImportSettingsTitle", resourceCulture);
+            }
+        }
+        
         
         /// <summary>
         ///   Looks up a localized string similar to Language.

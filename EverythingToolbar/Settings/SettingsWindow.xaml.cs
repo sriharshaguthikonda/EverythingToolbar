@@ -213,7 +213,7 @@ namespace EverythingToolbar.Settings
         /// </summary>
         private void OnOpenSettingsFileClick(object sender, RoutedEventArgs e)
         {
-            var iniPath = System.IO.Path.Combine(App.Helpers.ConfigPaths.GetConfigDirectory(), "settings.ini");
+            var iniPath = SettingsIniPath();
             System.Diagnostics.Process.Start(
                 new System.Diagnostics.ProcessStartInfo
                 {
@@ -222,6 +222,78 @@ namespace EverythingToolbar.Settings
                     UseShellExecute = true,
                 }
             );
+        }
+
+        /// <summary>The Config.Net source of truth for every settings page.</summary>
+        private static string SettingsIniPath()
+        {
+            return System.IO.Path.Combine(App.Helpers.ConfigPaths.GetConfigDirectory(), "settings.ini");
+        }
+
+        /// <summary>
+        /// Export settings (SETTINGS-023): saves a copy of the live settings.ini to a
+        /// user-chosen location. The ini is the complete Config.Net source of truth, so
+        /// the copy is a complete backup of the toolbar's settings.
+        /// </summary>
+        private void OnExportSettingsClick(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = Properties.Resources.SettingsExportSettings,
+                Filter = "INI file (*.ini)|*.ini",
+                DefaultExt = ".ini",
+                FileName = "settings.ini",
+            };
+            if (dialog.ShowDialog(this) != true)
+                return;
+
+            System.IO.File.Copy(SettingsIniPath(), dialog.FileName, overwrite: false);
+        }
+
+        /// <summary>
+        /// Import settings (SETTINGS-023): validates the chosen file, confirms the
+        /// replacement, then copies it over the live settings.ini. Config.Net reads the
+        /// imported values at the next reload or restart.
+        /// </summary>
+        private async void OnImportSettingsClick(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = Properties.Resources.SettingsImportSettingsTitle,
+                Filter = "INI file (*.ini)|*.ini",
+                DefaultExt = ".ini",
+            };
+            if (dialog.ShowDialog(this) != true)
+                return;
+
+            if (!EverythingToolbar.Core.Data.SettingsIniValidator.IsValidImportFile(dialog.FileName))
+            {
+                await Controls
+                    .FluentMessageBox.CreateError(
+                        Properties.Resources.SettingsImportInvalid,
+                        Properties.Resources.SettingsImportSettingsTitle
+                    )
+                    .ShowDialogAsync();
+                return;
+            }
+
+            var result = await Controls
+                .FluentMessageBox.CreateYesNo(
+                    Properties.Resources.SettingsImportConfirm,
+                    Properties.Resources.SettingsImportSettingsTitle
+                )
+                .ShowDialogAsync();
+            if (result != Wpf.Ui.Controls.MessageBoxResult.Primary)
+                return;
+
+            System.IO.File.Copy(dialog.FileName, SettingsIniPath(), overwrite: true);
+
+            await Controls
+                .FluentMessageBox.CreateRegular(
+                    Properties.Resources.SettingsImportDone,
+                    Properties.Resources.SettingsImportSettingsTitle
+                )
+                .ShowDialogAsync();
         }
 
         /// <summary>
