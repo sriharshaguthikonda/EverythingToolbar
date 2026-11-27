@@ -6,7 +6,7 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
-using EverythingToolbar.Controls;
+using EverythingToolbar.Helpers;
 using EverythingToolbar.Services;
 using Windows.Win32;
 using Windows.Win32.Foundation;
