@@ -181,6 +181,35 @@ namespace EverythingToolbar
             Keyboard.Focus(SearchBox);
         }
 
+        /// <summary>Frame focus cycling (UI-052): Ctrl+Tab walks the window's focusable frames.</summary>
+        private void CycleFrameFocus()
+        {
+            var sidebarVisible = NavigationSidebar.Visibility == Visibility.Visible;
+
+            App.Search.FrameFocusTarget current;
+            if (SearchBox.IsKeyboardFocusWithin)
+                current = FrameFocusTarget.SearchBox;
+            else if (NavigationSidebar.IsKeyboardFocusWithin && sidebarVisible)
+                current = FrameFocusTarget.Sidebar;
+            else
+                current = FrameFocusTarget.Results;
+
+            var next = App.Search.FrameFocusCycleResolver.Next(current, sidebarVisible);
+            switch (next)
+            {
+                case FrameFocusTarget.SearchBox:
+                    FocusSearchBox();
+                    break;
+                case FrameFocusTarget.Sidebar:
+                    NavigationSidebar.Focus();
+                    Keyboard.Focus(NavigationSidebar);
+                    break;
+                case FrameFocusTarget.Results:
+                    ResultsView.FocusResultsFrame();
+                    break;
+            }
+        }
+
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)
         {
             var modifiers = Keyboard.Modifiers;
@@ -232,6 +261,14 @@ namespace EverythingToolbar
             if (e.Key == Key.F5 && modifiers == ModifierKeys.None)
             {
                 _searchSession.Refresh();
+                e.Handled = true;
+                return;
+            }
+
+            // Frame focus cycling (UI-052): Ctrl+Tab walks search box → sidebar → results.
+            if (modifiers == ModifierKeys.Control && e.Key == Key.Tab)
+            {
+                CycleFrameFocus();
                 e.Handled = true;
                 return;
             }

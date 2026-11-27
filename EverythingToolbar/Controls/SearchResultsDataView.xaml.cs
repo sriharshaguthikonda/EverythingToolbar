@@ -280,6 +280,21 @@ namespace EverythingToolbar.Controls
             );
         }
 
+        /// <summary>
+        /// Frame focus cycling (UI-052): move keyboard focus into the results frame — the selected
+        /// row when one exists, otherwise the list itself.
+        /// </summary>
+        public void FocusResultsFrame()
+        {
+            if (ResultsListView.Items.Count > 0 && ResultsListView.SelectedIndex >= 0)
+            {
+                FocusSelectedItem();
+                return;
+            }
+
+            ResultsListView.Focus();
+        }
+
         private void OnSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName is nameof(ISettings.ResultViewMode) or nameof(ISettings.IsThumbnailsView))
