@@ -38,12 +38,11 @@
     ]
   },
   "sourceState": {
-    "commit": "7fa109a80fe601cc6500a5c81d66468ac8097b4a",
+    "commit": "b1aaa4ce4a4b8a6f96c15a4916d5f0fe45ac914d",
     "branch": "feat/standalone-window",
-    "dirty": true,
-    "generatedForCommit": "7fa109a80fe601cc6500a5c81d66468ac8097b4a",
-    "sourceFingerprint": "55fd6d11ee1ed22cc148d61214c8987e163cd8743e020de487ca08ad863a8dfe",
-    "dirtyReason": "uncommitted changes in .serena/.gitignore, .serena/memories/memory_maintenance.md, .serena/project.yml (+2 more)"
+    "dirty": false,
+    "generatedForCommit": "b1aaa4ce4a4b8a6f96c15a4916d5f0fe45ac914d",
+    "sourceFingerprint": "d67225126dcbb5c61025c5f608b47032676b8d1029a2ed0256acb3e7375d605a"
   },
   "policy": {
     "profile": "basic",
@@ -55,7 +54,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-11-08T07:56:37.851410Z",
+  "generatedAt": "2026-11-27T20:36:28.808756Z",
   "toolRuns": [
     {
       "id": "repomix.basic",
@@ -118,7 +117,7 @@
     "level3": "symbols",
     "level4": "fullExport"
   },
-  "staleness": "dirty",
+  "staleness": "current",
   "security": {
     "ignorePolicy": ".repo-map-ignore",
     "secretScanStatus": "skipped",
