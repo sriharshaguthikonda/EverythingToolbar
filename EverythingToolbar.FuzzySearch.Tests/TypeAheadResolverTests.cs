@@ -35,7 +35,8 @@ namespace EverythingToolbar.FuzzySearch.Tests
         [Fact]
         public void MatchesCaseInsensitivelyFromSelection()
         {
-            Assert.Equal(2, TypeAheadResolver.FindIndex(Names, "b", 1));
+            Assert.Equal(1, TypeAheadResolver.FindIndex(Names, "b", 1));
+            Assert.Equal(2, TypeAheadResolver.FindIndex(Names, "br", 1));
         }
 
         [Fact]
