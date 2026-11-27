@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using EverythingToolbar.Core.Helpers;
 using FILETIME = System.Runtime.InteropServices.ComTypes.FILETIME;
 
@@ -20,7 +21,11 @@ namespace EverythingToolbar.Core.Data
         DateTime? DateRun = null,
         uint? RunCount = null,
         bool IsGroupStart = false,
-        string? GroupHeader = null
+        string? GroupHeader = null,
+        // Text of the dynamic property columns (C01) requested through
+        // SearchQuery.ExtraPropertyIds. Null when none were requested. Not part of the
+        // positional record equality (rows are compared by their core fields).
+        IReadOnlyDictionary<uint, string>? DynamicProperties = null
     )
     {
         public string Path => System.IO.Path.GetDirectoryName(FullPathAndFileName) ?? "";

@@ -18,6 +18,10 @@ namespace EverythingToolbar.Core.Search
         IReadOnlyList<(SortBy SortBy, bool Descending)>? SecondarySorts = null,
         // Non-collapsible group boundaries are only meaningful when the client has ordered the
         // complete result set by the same key before paging.
-        SearchGroupBy GroupBy = SearchGroupBy.None
+        SearchGroupBy GroupBy = SearchGroupBy.None,
+        // Dynamic property columns (C01): extra property ids to request for this query.
+        // Null when absent. List identity participates in record equality, like
+        // SecondarySorts (the list is compared by reference, not element-wise).
+        IReadOnlyList<uint>? ExtraPropertyIds = null
     );
 }

@@ -57,6 +57,7 @@ namespace EverythingToolbar.FuzzySearch.Tests.Support
             CancellationToken cancellationToken
         )
         {
+            LastQuery = query;
             RangeQueries++;
             LastRangeStartIndex = startIndex;
             LastRangePageSize = pageSize;
@@ -67,14 +68,28 @@ namespace EverythingToolbar.FuzzySearch.Tests.Support
             return MatchingPaths(query.SearchText)
                 .Skip(startIndex)
                 .Take(pageSize)
-                .Select(path => new SearchResult(
-                    path,
-                    Path.GetFileName(path),
-                    path,
-                    IsFile: true,
-                    FileSize: 0,
-                    default
-                ))
+                .Select(path =>
+                {
+                    // Dynamic property columns: deterministic fake text for requested ids.
+                    IReadOnlyDictionary<uint, string>? dynamicProperties = null;
+                    if (query.ExtraPropertyIds is { Count: > 0 } extraIds)
+                    {
+                        dynamicProperties = extraIds.ToDictionary(
+                            id => id,
+                            id => $"prop-{id}:{Path.GetFileName(path)}"
+                        );
+                    }
+
+                    return new SearchResult(
+                        path,
+                        Path.GetFileName(path),
+                        path,
+                        IsFile: true,
+                        FileSize: 0,
+                        default,
+                        DynamicProperties: dynamicProperties
+                    );
+                })
                 .ToList();
         }
 

@@ -40,6 +40,26 @@ namespace EverythingToolbar.Platform.Search
         private const uint PropertyIdDateRun = 11;
         private const uint PropertyIdPathAndName = 240;
 
+        // Property ids requested for every query and mapped to dedicated SearchResult
+        // fields; anything else in the result list's property-request list is a dynamic
+        // property column.
+        private static readonly HashSet<uint> FixedPropertyRequestIds = new()
+        {
+            PropertyIdName,
+            PropertyIdPath,
+            PropertyIdSize,
+            PropertyIdExtension,
+            PropertyIdTypeName,
+            PropertyIdDateModified,
+            PropertyIdDateCreated,
+            PropertyIdDateAccessed,
+            PropertyIdAttributes,
+            PropertyIdDateRecentlyChanged,
+            PropertyIdRunCount,
+            PropertyIdDateRun,
+            PropertyIdPathAndName,
+        };
+
         private readonly object _gate = new();
         private string _instanceName = string.Empty;
         private IntPtr _client;
@@ -319,6 +339,11 @@ namespace EverythingToolbar.Platform.Search
                 Everything3_AddSearchPropertyRequest(searchState, PropertyIdDateRecentlyChanged);
                 Everything3_AddSearchPropertyRequest(searchState, PropertyIdRunCount);
                 Everything3_AddSearchPropertyRequest(searchState, PropertyIdDateRun);
+                if (query.ExtraPropertyIds != null)
+                {
+                    foreach (var extraPropertyId in query.ExtraPropertyIds)
+                        Everything3_AddSearchPropertyRequest(searchState, extraPropertyId);
+                }
                 Everything3_SetSearchViewportOffset(searchState, offset);
                 Everything3_SetSearchViewportCount(searchState, (nuint)pageSize);
 
@@ -375,6 +400,7 @@ namespace EverythingToolbar.Platform.Search
                 );
                 var dateRun = DateCreatedFromNative(Everything3_GetResultDateRun(_resultList, i));
                 var runCount = Everything3_GetResultRunCount(_resultList, i);
+                var dynamicProperties = ReadDynamicPropertiesLocked(i, buffer);
 
                 results.Add(
                     new SearchResult(
@@ -391,7 +417,8 @@ namespace EverythingToolbar.Platform.Search
                         dateAccessed,
                         dateRecentlyChanged,
                         dateRun,
-                        runCount == uint.MaxValue ? null : runCount
+                        runCount == uint.MaxValue ? null : runCount,
+                        DynamicProperties: dynamicProperties
                     )
                 );
             }
@@ -408,6 +435,38 @@ namespace EverythingToolbar.Platform.Search
                 PathBufferLength
             );
             return new string(buffer, 0, (int)Math.Min(length, PathBufferLength - 1));
+        }
+
+        // Dynamic property columns: the result list records every requested property id, so
+        // the extras beyond the built-in columns are discovered from the list itself and
+        // read as Everything-formatted display text. Long values truncate at the shared
+        // path buffer length.
+        private unsafe IReadOnlyDictionary<uint, string>? ReadDynamicPropertiesLocked(nuint index, char* buffer)
+        {
+            var requestCount = (int)Everything3_GetResultListPropertyRequestCount(_resultList);
+            if (requestCount <= FixedPropertyRequestIds.Count)
+                return null;
+
+            Dictionary<uint, string>? properties = null;
+            for (var requestIndex = 0; requestIndex < requestCount; requestIndex++)
+            {
+                var propertyId = Everything3_GetResultListPropertyRequestPropertyId(_resultList, (nuint)requestIndex);
+                if (FixedPropertyRequestIds.Contains(propertyId))
+                    continue;
+
+                var length = Everything3_GetResultPropertyTextFormattedW(
+                    _resultList,
+                    index,
+                    propertyId,
+                    buffer,
+                    PathBufferLength
+                );
+                var text = new string(buffer, 0, (int)Math.Min(length, PathBufferLength - 1));
+                properties ??= new Dictionary<uint, string>();
+                properties[propertyId] = text;
+            }
+
+            return properties;
         }
 
         private static FILETIME ToFileTime(ulong fileTime)
@@ -661,6 +720,24 @@ namespace EverythingToolbar.Platform.Search
 
         [DllImport("Everything3.dll")]
         private static extern uint Everything3_GetPropertyDefaultWidth(IntPtr client, uint propertyId);
+
+        [DllImport("Everything3.dll")]
+        private static extern nuint Everything3_GetResultListPropertyRequestCount(IntPtr resultList);
+
+        [DllImport("Everything3.dll")]
+        private static extern uint Everything3_GetResultListPropertyRequestPropertyId(
+            IntPtr resultList,
+            nuint propertyIndex
+        );
+
+        [DllImport("Everything3.dll")]
+        private static extern unsafe nuint Everything3_GetResultPropertyTextFormattedW(
+            IntPtr resultList,
+            nuint resultIndex,
+            uint propertyId,
+            char* lpString,
+            nuint maxCountInWchars
+        );
 
         [DllImport("Everything3.dll")]
         private static extern IntPtr Everything3_CreateSearchState();
