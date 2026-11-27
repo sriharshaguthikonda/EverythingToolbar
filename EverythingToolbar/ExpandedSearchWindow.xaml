@@ -146,6 +146,18 @@
           Header="Toggle Preview"
           InputGestureText="Ctrl+P" />
         <MenuItem Click="OnToggleStatusBarClick" Header="Toggle Status Bar" />
+        <MenuItem
+          x:Name="AlwaysOnTopMenuItem"
+          Click="OnToggleAlwaysOnTopClick"
+          Header="Always on Top"
+          InputGestureText="Ctrl+Alt+T"
+          IsCheckable="True" />
+        <MenuItem
+          x:Name="FullscreenMenuItem"
+          Click="OnToggleFullscreenClick"
+          Header="Fullscreen"
+          InputGestureText="F11"
+          IsCheckable="True" />
         <Separator />
         <MenuItem
           x:Name="DetailsViewMenuItem"

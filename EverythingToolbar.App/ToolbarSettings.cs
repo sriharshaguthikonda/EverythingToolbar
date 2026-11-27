@@ -91,6 +91,9 @@ namespace EverythingToolbar.App
         bool IsAlternateRowColorEnabled { get; set; }
 
         [Option(DefaultValue = false)]
+        bool IsAlwaysOnTopEnabled { get; set; }
+
+        [Option(DefaultValue = false)]
         bool IsEnableHistory { get; set; }
 
         [Option(DefaultValue = false)]

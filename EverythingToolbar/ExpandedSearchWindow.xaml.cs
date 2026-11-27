@@ -109,6 +109,7 @@ namespace EverythingToolbar
             ApplyFolderSidebarVisibility(_settings.IsFolderSidebarEnabled);
             ApplyBookmarkBarVisibility();
             ApplyViewMenuChecks();
+            Topmost = _settings.IsAlwaysOnTopEnabled;
         }
 
         private void OnWindowClosed(object? sender, EventArgs e)
@@ -208,6 +209,20 @@ namespace EverythingToolbar
             if (modifiers == ModifierKeys.Control && e.Key == Key.S)
             {
                 ExportResults();
+                e.Handled = true;
+                return;
+            }
+
+            if (e.Key == Key.F11)
+            {
+                ToggleFullscreen();
+                e.Handled = true;
+                return;
+            }
+
+            if (modifiers == (ModifierKeys.Control | ModifierKeys.Alt) && e.Key == Key.T)
+            {
+                SetAlwaysOnTop(!Topmost);
                 e.Handled = true;
                 return;
             }
@@ -682,11 +697,60 @@ namespace EverythingToolbar
             SmallIconsViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.SmallIcons;
             LargeIconsViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.LargeIcons;
             ThumbnailsViewMenuItem.IsChecked = selected == App.SearchResultsViewMode.Thumbnails;
+            AlwaysOnTopMenuItem.IsChecked = Topmost;
+            FullscreenMenuItem.IsChecked = App.Search.WindowFullscreenLogic.IsFullscreen(WindowStyle, WindowState);
         }
 
         private void OnToggleFolderSidebarClick(object sender, RoutedEventArgs e)
         {
             ToggleFolderSidebar();
+        }
+
+        /// <summary>Always on top (UI-010): persisted in settings, applied to this window immediately.</summary>
+        private void OnToggleAlwaysOnTopClick(object sender, RoutedEventArgs e)
+        {
+            SetAlwaysOnTop(!Topmost);
+        }
+
+        private void SetAlwaysOnTop(bool enabled)
+        {
+            _settings.IsAlwaysOnTopEnabled = enabled;
+            Topmost = enabled;
+            ApplyViewMenuChecks();
+        }
+
+        /// <summary>Fullscreen (UI-009): chromeless maximized; leaving restores the pre-fullscreen chrome.</summary>
+        private void OnToggleFullscreenClick(object sender, RoutedEventArgs e)
+        {
+            ToggleFullscreen();
+        }
+
+        private WindowChromeSnapshot? _preFullscreenChrome;
+
+        private void ToggleFullscreen()
+        {
+            if (App.Search.WindowFullscreenLogic.IsFullscreen(WindowStyle, WindowState))
+            {
+                var snapshot =
+                    _preFullscreenChrome
+                    ?? new WindowChromeSnapshot(
+                        WindowStyle.SingleBorderWindow,
+                        ResizeMode.CanResize,
+                        WindowState.Normal
+                    );
+                WindowStyle = snapshot.Style;
+                ResizeMode = snapshot.Resize;
+                WindowState = snapshot.State;
+                _preFullscreenChrome = null;
+            }
+            else
+            {
+                _preFullscreenChrome = new WindowChromeSnapshot(WindowStyle, ResizeMode, WindowState);
+                WindowStyle = WindowStyle.None;
+                ResizeMode = ResizeMode.NoResize;
+                WindowState = WindowState.Maximized;
+            }
+            ApplyViewMenuChecks();
         }
 
         private void ToggleFolderSidebar()
@@ -916,7 +980,11 @@ namespace EverythingToolbar
                 {
                     // A TextBlock header bypasses WPF access-key parsing, so underscores in a
                     // query stay visible while Tag preserves the exact term for selection.
-                    var item = new MenuItem { Header = new TextBlock { Text = searchTerm }, Tag = searchTerm };
+                    var item = new MenuItem
+                    {
+                        Header = new TextBlock { Text = searchTerm },
+                        Tag = searchTerm,
+                    };
                     item.Click += OnHistoryItemClick;
                     HistoryMenu.Items.Add(item);
                 }
