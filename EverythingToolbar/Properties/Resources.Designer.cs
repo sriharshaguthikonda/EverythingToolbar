@@ -1632,6 +1632,24 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsRenameNameOnlyHelp", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Restore default settings.
+        /// </summary>
+        public static string SettingsRestoreDefaults {
+            get {
+                return ResourceManager.GetString("SettingsRestoreDefaults", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset every setting to its default value? Options like the UI language apply fully after a restart..
+        /// </summary>
+        public static string SettingsRestoreDefaultsConfirm {
+            get {
+                return ResourceManager.GetString("SettingsRestoreDefaultsConfirm", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Language.

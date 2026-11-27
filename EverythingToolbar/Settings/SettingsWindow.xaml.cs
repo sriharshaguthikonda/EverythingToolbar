@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
@@ -40,6 +40,7 @@ namespace EverythingToolbar.Settings
     {
         private static readonly List<SettingsPageDescriptor> ExternalPages = new();
         private readonly IEverythingClient _everythingClient = Ioc.Default.GetRequiredService<IEverythingClient>();
+        private readonly ISettings _settings = Ioc.Default.GetRequiredService<ISettings>();
         private readonly IReadOnlyList<SettingsSearchEntry> _searchCatalog = SettingsSearchIndex.Build();
 
         public static void RegisterPage(SettingsPageDescriptor descriptor)
@@ -205,12 +206,31 @@ namespace EverythingToolbar.Settings
             }
         }
 
+        /// <summary>
+        /// Restore default settings (SETTINGS-029): confirmed in place, then every declared
+        /// setting is written back to its default; the proxy persists the values and the bound
+        /// pages update live. A few options (UI language) note that a restart applies them fully.
+        /// </summary>
+        private async void OnRestoreDefaultsClicked(object sender, RoutedEventArgs e)
+        {
+            var result = await Controls
+                .FluentMessageBox.CreateYesNo(
+                    Properties.Resources.SettingsRestoreDefaultsConfirm,
+                    Properties.Resources.SettingsRestoreDefaults
+                )
+                .ShowDialogAsync();
+
+            if (result != Wpf.Ui.Controls.MessageBoxResult.Primary)
+                return;
+
+            App.Search.SettingsResetService.ResetToDefaults(_settings);
+        }
+
         private void OnReportABugClicked(object sender, RoutedEventArgs e)
         {
             string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "";
             string everythingVersion = _everythingClient.GetEverythingVersion().ToString();
             string osVersion = Environment.OSVersion.ToString();
-
             string url =
                 $"https://github.com/srwi/EverythingToolbar/issues/new?template=bug_report.yml"
                 + $"&version={HttpUtility.UrlEncode(version)}"

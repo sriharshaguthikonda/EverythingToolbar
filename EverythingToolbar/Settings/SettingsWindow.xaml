@@ -136,6 +136,10 @@
       </ui:NavigationView.MenuItems>
       <ui:NavigationView.FooterMenuItems>
         <ui:NavigationViewItem
+          Click="OnRestoreDefaultsClicked"
+          Content="{x:Static properties:Resources.SettingsRestoreDefaults}"
+          Icon="{ui:SymbolIcon ArrowReset24}" />
+        <ui:NavigationViewItem
           Click="OnReportABugClicked"
           Content="{x:Static properties:Resources.SettingsReportProblem}"
           Icon="{ui:SymbolIcon Bug24}" />
