@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -6,9 +6,7 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
-using EverythingToolbar.App;
 using EverythingToolbar.Controls;
-using EverythingToolbar.Helpers;
 using EverythingToolbar.Services;
 using Windows.Win32;
 using Windows.Win32.Foundation;
