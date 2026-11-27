@@ -137,6 +137,7 @@ namespace EverythingToolbar.FuzzySearch.Tests.Support
         public bool GetIsFastSort(SortBy sortBy, bool descending) => false;
 
         public bool SupportsPropertyDiscovery { get; set; }
+        public bool SupportsSortOrderOptions { get; set; } = true;
 
         /// <summary>Canned property catalog keyed by canonical name (case-insensitive) for discovery tests.</summary>
         public Dictionary<string, EverythingPropertyInfo> PropertyCatalog { get; } =

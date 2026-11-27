@@ -22,6 +22,7 @@ namespace EverythingToolbar.App.Search
         public SortBy SortBy => _localSortBy ?? (SortBy)_settings.SortBy;
         public SortBy EffectiveSortBy => _useSettingsSortKey ? SortBy : Filter.SortBy ?? SortBy;
         public uint? EffectiveSortPropertyId => _localSortPropertyId;
+        public bool SupportsSortOrderOptions => _everythingClient.SupportsSortOrderOptions;
         public bool IsSortDescending => _localSortDescending ?? _settings.IsSortDescending;
         public bool EffectiveIsSortDescending =>
             _localSortPropertyId is not null ? (_localSortDescending ?? false)
@@ -34,6 +35,14 @@ namespace EverythingToolbar.App.Search
         // a settings change updates only its corresponding flag. Setters never write back to
         // settings, so toggles and tab switches
         // (RestoreSnapshot) stay side-effect-free with respect to the persisted ini.
+        // Sort order options (RESULTS-008): mirrored from settings, rebuilds the search
+        // when the Sort By menu writes a new value into the ini-backed proxy.
+        [ObservableProperty]
+        private bool _isSortMixFilesAndFolders;
+
+        [ObservableProperty]
+        private int _sortFoldersFirst;
+
         private bool _isMatchCase;
         private bool _isMatchPath;
         private bool _isMatchWholeWord;
@@ -496,7 +505,9 @@ namespace EverythingToolbar.App.Search
                 SecondarySorts: groupingPlan.SecondarySorts,
                 GroupBy: groupingPlan.EffectiveGroupBy,
                 ExtraPropertyIds: GetExtraPropertyIds(),
-                SortPropertyIdOverride: _localSortPropertyId
+                SortPropertyIdOverride: _localSortPropertyId,
+                SortMixFilesAndFolders: IsSortMixFilesAndFolders,
+                SortFoldersFirst: SortFoldersFirst
             );
         }
 
@@ -709,6 +720,8 @@ namespace EverythingToolbar.App.Search
         /// </summary>
         internal void ApplyFlagsFrom(ISettings settings)
         {
+            IsSortMixFilesAndFolders = settings.IsSortMixFilesAndFolders;
+            SortFoldersFirst = settings.SortFoldersFirst;
             IsMatchCase = settings.IsMatchCase;
             IsMatchPath = settings.IsMatchPath;
             IsMatchWholeWord = settings.IsMatchWholeWord;
@@ -754,6 +767,12 @@ namespace EverythingToolbar.App.Search
                     break;
                 case nameof(ISettings.IsHideResultOmissions):
                     IsHideResultOmissions = _settings.IsHideResultOmissions;
+                    break;
+                case nameof(ISettings.IsSortMixFilesAndFolders):
+                    IsSortMixFilesAndFolders = _settings.IsSortMixFilesAndFolders;
+                    break;
+                case nameof(ISettings.SortFoldersFirst):
+                    SortFoldersFirst = _settings.SortFoldersFirst;
                     break;
                 case nameof(ISettings.SortBy):
                     OnPropertyChanged(nameof(SortBy));

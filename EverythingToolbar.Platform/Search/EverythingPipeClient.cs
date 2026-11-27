@@ -315,6 +315,8 @@ namespace EverythingToolbar.Platform.Search
                 Everything3_SetSearchHideResultOmissions(searchState, query.HideResultOmissions);
                 var sortPropertyId = query.SortPropertyIdOverride ?? ToPropertyId(query.SortBy);
                 Everything3_AddSearchSort(searchState, sortPropertyId, !query.SortDescending);
+                Everything3_SetSearchSortMix(searchState, query.SortMixFilesAndFolders);
+                Everything3_SetSearchFoldersFirst(searchState, (uint)Math.Clamp(query.SortFoldersFirst, 0, 3));
                 // Everything 1.5 supports up to three sorts (primary + secondary + tertiary);
                 // the SDK3 API applies them in AddSearchSort call order. Truncate beyond two
                 // secondary sorts rather than sending an unsupported deeper sort chain.
@@ -603,6 +605,7 @@ namespace EverythingToolbar.Platform.Search
         }
 
         public bool SupportsPropertyDiscovery => true;
+        public bool SupportsSortOrderOptions => true;
 
         public bool TryFindProperty(string canonicalName, out EverythingPropertyInfo property)
         {
@@ -721,6 +724,12 @@ namespace EverythingToolbar.Platform.Search
 
         [DllImport("Everything3.dll")]
         private static extern uint Everything3_GetPropertyDefaultWidth(IntPtr client, uint propertyId);
+
+        [DllImport("Everything3.dll")]
+        private static extern bool Everything3_SetSearchSortMix(IntPtr searchState, bool sortMix);
+
+        [DllImport("Everything3.dll")]
+        private static extern bool Everything3_SetSearchFoldersFirst(IntPtr searchState, uint foldersFirstType);
 
         [DllImport("Everything3.dll")]
         private static extern nuint Everything3_GetResultListPropertyRequestCount(IntPtr resultList);

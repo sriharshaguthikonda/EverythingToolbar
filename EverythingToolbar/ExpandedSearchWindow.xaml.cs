@@ -633,6 +633,46 @@ namespace EverythingToolbar
                 }
             );
 
+            // Sort order options (RESULTS-008), SDK3-only: Mix files and folders plus
+            // the Folders First mode. Persisted in the ini; SearchState mirrors them and
+            // the search rebuilds through the settings-change notifications.
+            if (_searchState.SupportsSortOrderOptions)
+            {
+                SortByMenu.Items.Add(new Separator());
+                SortByMenu.Items.Add(
+                    new MenuItem
+                    {
+                        Header = "Mix Files and Folders",
+                        IsCheckable = true,
+                        IsChecked = _settings.IsSortMixFilesAndFolders,
+                        Tag = "MixFilesAndFolders",
+                    }
+                );
+
+                var foldersFirstMenu = new MenuItem { Header = "Folders First" };
+                var foldersFirstModes = new (int Mode, string Name)[]
+                {
+                    (0, "When Sorting Ascending"),
+                    (1, "Always"),
+                    (2, "Never"),
+                    (3, "When Sorting Descending"),
+                };
+                foreach (var (mode, name) in foldersFirstModes)
+                {
+                    var modeItem = new MenuItem
+                    {
+                        Header = name,
+                        IsCheckable = true,
+                        IsChecked = _settings.SortFoldersFirst == mode,
+                        Tag = $"FoldersFirst:{mode}",
+                    };
+                    modeItem.Click += OnSortOptionItemClick;
+                    foldersFirstMenu.Items.Add(modeItem);
+                }
+
+                SortByMenu.Items.Add(foldersFirstMenu);
+            }
+
             // Everything 1.5 multi-sort: secondary and tertiary sorts are applied after the
             // primary. The state is session-only; the header glyph and header-click cycling
             // remain primary-only.
@@ -730,6 +770,20 @@ namespace EverythingToolbar
                 return;
 
             _searchState.GroupBy = groupBy;
+        }
+
+        private void OnSortOptionItemClick(object sender, RoutedEventArgs e)
+        {
+            switch ((sender as FrameworkElement)?.Tag as string)
+            {
+                case "MixFilesAndFolders":
+                    _settings.IsSortMixFilesAndFolders = !_settings.IsSortMixFilesAndFolders;
+                    break;
+                case { } foldersFirst when foldersFirst.StartsWith("FoldersFirst:", StringComparison.Ordinal):
+                    if (int.TryParse(foldersFirst["FoldersFirst:".Length..], out var mode))
+                        _settings.SortFoldersFirst = mode;
+                    break;
+            }
         }
 
         private void OnSortByItemClick(object sender, RoutedEventArgs e)

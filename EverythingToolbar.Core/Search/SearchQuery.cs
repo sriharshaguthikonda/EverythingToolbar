@@ -26,6 +26,12 @@ namespace EverythingToolbar.Core.Search
         // Sort by a raw Everything property id instead of the SortBy enum (PROPERTY-014,
         // dynamic property columns). Null when absent; only the SDK3 pipe client uses it,
         // and the SDK2 fallback then sorts by the unchanged SortBy value.
-        uint? SortPropertyIdOverride = null
+        uint? SortPropertyIdOverride = null,
+        // Sort order options (RESULTS-008): Mix files and folders plus the Folders
+        // First mode (0 = when sort ascending, 1 = always, 2 = never, 3 = when sort
+        // descending; Everything's defaults). Only the SDK3 pipe client applies them;
+        // the SDK2 fallback ignores them.
+        bool SortMixFilesAndFolders = false,
+        int SortFoldersFirst = 0
     );
 }

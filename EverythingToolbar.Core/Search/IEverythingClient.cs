@@ -17,6 +17,9 @@ namespace EverythingToolbar.Core.Search
         /// <summary>Whether this backend can discover properties by canonical name (SDK3 pipe only).</summary>
         bool SupportsPropertyDiscovery => false;
 
+        /// <summary>Whether this backend applies the sort order options (mix files and folders, folders first).</summary>
+        bool SupportsSortOrderOptions => false;
+
         /// <summary>
         /// Resolve a canonical property name (for example "date-modified") to its property info.
         /// Returns false when the backend does not support discovery or the name is unknown.

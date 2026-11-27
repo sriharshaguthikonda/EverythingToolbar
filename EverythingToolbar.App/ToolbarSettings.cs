@@ -260,6 +260,14 @@ namespace EverythingToolbar.App
 
         [Option(DefaultValue = "")]
         string DynamicPropertyColumns { get; set; }
+
+        [Option(DefaultValue = false)]
+        bool IsSortMixFilesAndFolders { get; set; }
+
+        // Folders First mode: 0 = when sort ascending, 1 = always, 2 = never,
+        // 3 = when sort descending (Everything's own default is 0).
+        [Option(DefaultValue = 0)]
+        int SortFoldersFirst { get; set; }
     }
 
     public enum SearchResultsViewMode
