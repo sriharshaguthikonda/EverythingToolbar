@@ -100,6 +100,10 @@
           Header="Find and Select…"
           InputGestureText="Ctrl+Shift+F" />
         <MenuItem
+          Click="OnEditFindNextClick"
+          Header="Find Next"
+          InputGestureText="F3" />
+        <MenuItem
           x:Name="EditCutMenuItem"
           Click="OnEditCutClick"
           Header="Cut"

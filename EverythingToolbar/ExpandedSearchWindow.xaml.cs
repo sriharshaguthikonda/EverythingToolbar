@@ -288,6 +288,14 @@ namespace EverythingToolbar
                 return;
             }
 
+            // Find Next (RESULTS-026): F3 repeats the last find from just past the selection.
+            if (e.Key == Key.F3 && modifiers == ModifierKeys.None)
+            {
+                FindNextResult();
+                e.Handled = true;
+                return;
+            }
+
             if (modifiers == ModifierKeys.Control && e.Key == Key.B)
             {
                 ToggleFolderSidebar();
@@ -420,9 +428,15 @@ namespace EverythingToolbar
             FindAndSelectFromDialog();
         }
 
+        private void OnEditFindNextClick(object sender, RoutedEventArgs e)
+        {
+            FindNextResult();
+        }
+
         /// <summary>
         /// Find and Select (RESULTS-017): asks for a file-name pattern and selects the first
-        /// matching result. Materialized-file-name lookups are capped so a huge result set
+        /// matching result. The query is remembered so Find Next (RESULTS-026, F3) continues
+        /// from the selection. Materialized-file-name lookups are capped so a huge result set
         /// cannot be fully forced through the virtualizing collection.
         /// </summary>
         private void FindAndSelectFromDialog()
@@ -435,17 +449,40 @@ namespace EverythingToolbar
             if (string.IsNullOrEmpty(query))
                 return;
 
+            _lastFindQuery = query;
+            ApplyFindAndSelect(query, startIndex: 0);
+        }
+
+        private string? _lastFindQuery;
+
+        /// <summary>Find Next (RESULTS-026): re-applies the last find from just past the selection; without one, opens the find dialog.</summary>
+        private void FindNextResult()
+        {
+            if (string.IsNullOrEmpty(_lastFindQuery))
+            {
+                FindAndSelectFromDialog();
+                return;
+            }
+
+            ApplyFindAndSelect(_lastFindQuery, _searchSession.SelectedIndex + 1);
+        }
+
+        private void ApplyFindAndSelect(string query, int startIndex)
+        {
             const int MaxMaterializedNames = 10000;
             var count = Math.Min(
                 _searchSession.TotalCount,
                 Math.Min(_searchSession.Results.Count, MaxMaterializedNames)
             );
-            var names = new List<string>(count);
-            for (var i = 0; i < count; i++)
+            if (startIndex >= count)
+                return;
+
+            var names = new List<string>(count - startIndex);
+            for (var i = startIndex; i < count; i++)
                 names.Add(_searchSession.Results[i] is Core.Data.SearchResult result ? result.FileName : string.Empty);
 
-            var index = App.Search.FindAndSelectResolver.FindIndex(names, query);
-            if (index >= 0)
+            var index = App.Search.FindAndSelectResolver.FindIndex(names, query) + startIndex;
+            if (index >= startIndex)
                 ResultsView.SelectResultAt(index);
         }
 
