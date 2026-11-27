@@ -450,6 +450,11 @@ namespace EverythingToolbar
             FindNextResult();
         }
 
+        private void OnEditInvertSelectionClick(object sender, RoutedEventArgs e)
+        {
+            ResultsView.InvertSelection();
+        }
+
         /// <summary>
         /// Find and Select (RESULTS-017): asks for a file-name pattern and selects the first
         /// matching result. The query is remembered so Find Next (RESULTS-026, F3) continues

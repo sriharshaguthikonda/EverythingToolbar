@@ -853,6 +853,26 @@ namespace EverythingToolbar.Controls
         /// <summary>Select All (RESULTS-016): selects every loaded result in the details view.</summary>
         public void SelectAllResults() => ResultsListView.SelectAll();
 
+        /// <summary>
+        /// Invert selection (RESULTS-018): toggles selection for every materialized item, capped
+        /// like Find and Select so a huge result set is not fully forced through the collection.
+        /// </summary>
+        public void InvertSelection()
+        {
+            const int MaxMaterializedItems = 10000;
+            var count = Math.Min(ResultsListView.Items.Count, MaxMaterializedItems);
+            for (var i = 0; i < count; i++)
+            {
+                if (ResultsListView.Items[i] is not object item)
+                    continue;
+
+                if (ResultsListView.SelectedItems.Contains(item))
+                    ResultsListView.SelectedItems.Remove(item);
+                else
+                    ResultsListView.SelectedItems.Add(item);
+            }
+        }
+
         private static bool IsTypeAheadKey(Key key) =>
             key is (>= Key.A and <= Key.Z) or (>= Key.D0 and <= Key.D9) or Key.Space;
 
