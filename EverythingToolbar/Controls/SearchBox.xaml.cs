@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -114,6 +115,8 @@ namespace EverythingToolbar.Controls
         private bool _isInternalTextChange;
         private SearchBoxViewModel _viewModel = null!;
         private bool _hasViewModel;
+        private System.Windows.Controls.Primitives.Popup? _completionPopup;
+        private ListBox? _completionList;
 
         public SearchBox()
         {
@@ -160,6 +163,45 @@ namespace EverythingToolbar.Controls
             if (!_hasViewModel)
                 return;
 
+            // Complete Word (UI-056): while the list is open it owns the arrow, Enter, Tab and Escape keys.
+            if (_completionPopup is { IsOpen: true })
+            {
+                if (Keyboard.Modifiers == ModifierKeys.None && e.Key == Key.Down)
+                {
+                    MoveCompletionSelection(1);
+                    e.Handled = true;
+                    return;
+                }
+
+                if (Keyboard.Modifiers == ModifierKeys.None && e.Key == Key.Up)
+                {
+                    MoveCompletionSelection(-1);
+                    e.Handled = true;
+                    return;
+                }
+
+                if (Keyboard.Modifiers == ModifierKeys.None && (e.Key == Key.Enter || e.Key == Key.Tab))
+                {
+                    AcceptCompletion();
+                    e.Handled = true;
+                    return;
+                }
+
+                if (e.Key == Key.Escape)
+                {
+                    _completionPopup.IsOpen = false;
+                    e.Handled = true;
+                    return;
+                }
+            }
+
+            if (Keyboard.Modifiers == ModifierKeys.Control && (e.Key == Key.Space || e.SystemKey == Key.Space))
+            {
+                ShowCompletions();
+                e.Handled = true;
+                return;
+            }
+
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.Up)
             {
                 UpdateSearchTerm(_viewModel.PreviousHistoryTerm());
@@ -193,6 +235,124 @@ namespace EverythingToolbar.Controls
 
             if (_viewModel.TryHandleResultsGesture(e.Key, e.SystemKey, Keyboard.Modifiers))
                 e.Handled = true;
+        }
+
+        /// <summary>
+        /// Complete Word (UI-056): Ctrl+Space lists what the word at the caret can become — the
+        /// documented functions and modifiers plus the children of the typed folder — and the
+        /// chosen entry replaces that word.
+        /// </summary>
+        private void ShowCompletions()
+        {
+            EnsureCompletionPopup();
+            var token = App.Search.SearchCompletion.TokenAt(TextBox.Text, TextBox.CaretIndex);
+            var candidates = new List<App.Search.SearchCompletion.Candidate>(
+                App.Search.SearchCompletion.FromCatalogues(token.Text)
+            );
+            foreach (var candidate in App.Search.SearchCompletion.FromDirectory(token.Text))
+            {
+                if (candidates.Count >= App.Search.SearchCompletion.DefaultMaxResults)
+                    break;
+
+                candidates.Add(candidate);
+            }
+
+            var list = _completionList!;
+            list.Items.Clear();
+            var descriptionBrush =
+                TryFindResource("SearchResultPath") as System.Windows.Media.Brush ?? System.Windows.Media.Brushes.Gray;
+            foreach (var candidate in candidates)
+            {
+                var line = new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis };
+                line.Inlines.Add(
+                    new System.Windows.Documents.Run(candidate.Insert) { FontWeight = FontWeights.SemiBold }
+                );
+                line.Inlines.Add(
+                    new System.Windows.Documents.Run("   " + candidate.Description)
+                    {
+                        FontSize = 11,
+                        Foreground = descriptionBrush,
+                    }
+                );
+                list.Items.Add(new ListBoxItem { Content = line, Tag = candidate });
+            }
+
+            if (list.Items.Count == 0)
+            {
+                _completionPopup!.IsOpen = false;
+                return;
+            }
+
+            list.SelectedIndex = 0;
+            _completionPopup!.IsOpen = true;
+            TextBox.Focus();
+        }
+
+        private void EnsureCompletionPopup()
+        {
+            if (_completionPopup is not null)
+                return;
+
+            _completionList = new ListBox
+            {
+                MinWidth = 240,
+                MaxWidth = 520,
+                MaxHeight = 280,
+                Background = System.Windows.Media.Brushes.Transparent,
+                BorderThickness = new Thickness(0),
+            };
+            _completionList.PreviewMouseLeftButtonUp += (_, _) => AcceptCompletion();
+
+            var border = new Border
+            {
+                Child = _completionList,
+                Padding = new Thickness(4),
+                Margin = new Thickness(0, 4, 0, 0),
+                CornerRadius = new CornerRadius(4),
+                BorderThickness = new Thickness(1),
+            };
+            border.SetResourceReference(Border.BackgroundProperty, "ApplicationBackgroundBrush");
+            border.SetResourceReference(Border.BorderBrushProperty, "SearchResultPath");
+
+            _completionPopup = new System.Windows.Controls.Primitives.Popup
+            {
+                Child = border,
+                PlacementTarget = TextBox,
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+                StaysOpen = false,
+                AllowsTransparency = true,
+                Focusable = false,
+            };
+        }
+
+        private void AcceptCompletion()
+        {
+            if (
+                _completionList?.SelectedItem
+                is not ListBoxItem { Tag: App.Search.SearchCompletion.Candidate candidate }
+            )
+                return;
+
+            var token = App.Search.SearchCompletion.TokenAt(TextBox.Text, TextBox.CaretIndex);
+            var (text, caret) = App.Search.SearchCompletion.Apply(TextBox.Text, token, candidate.Insert);
+            _completionPopup!.IsOpen = false;
+            _isInternalTextChange = true;
+            TextBox.Text = text;
+            TextBox.CaretIndex = caret;
+            SearchTerm = text;
+            _isInternalTextChange = false;
+            TextBox.Focus();
+        }
+
+        private void MoveCompletionSelection(int delta)
+        {
+            if (_completionList is not { Items.Count: > 0 })
+                return;
+
+            var index =
+                (_completionList.SelectedIndex + delta + _completionList.Items.Count) % _completionList.Items.Count;
+            _completionList.SelectedIndex = index;
+            _completionList.ScrollIntoView(_completionList.SelectedItem);
         }
 
         private void UpdateSearchTerm(string newSearchTerm)
