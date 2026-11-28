@@ -1,4 +1,4 @@
-<Page
+﻿<Page
   x:Class="EverythingToolbar.Settings.UserInterface"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -147,6 +147,48 @@
                 MinWidth="280"
                 PlaceholderText="{x:Static properties:Resources.SettingsWindowTitleFormatPlaceholder}"
                 Text="{Binding Settings.WindowTitleFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </controls:SettingItem.SettingContent>
+          </controls:SettingItem>
+        </Border>
+        <Border
+          Padding="16"
+          Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+          BorderThickness="1 1 1 0"
+          CornerRadius="0,0,0,0">
+          <controls:SettingItem Title="{x:Static properties:Resources.SettingsStatusBarFormat}" HelpText="{x:Static properties:Resources.SettingsStatusBarFormatHelp}">
+            <controls:SettingItem.SettingContent>
+              <ui:TextBox
+                MinWidth="280"
+                PlaceholderText="{x:Static properties:Resources.SettingsStatusBarFormatPlaceholder}"
+                Text="{Binding Settings.StatusBarFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </controls:SettingItem.SettingContent>
+          </controls:SettingItem>
+        </Border>
+        <Border
+          Padding="16"
+          Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+          BorderThickness="1 1 1 0"
+          CornerRadius="0,0,0,0">
+          <controls:SettingItem Title="{x:Static properties:Resources.SettingsStatusBarSelectedItemFormat}" HelpText="{x:Static properties:Resources.SettingsStatusBarSelectedItemFormatHelp}">
+            <controls:SettingItem.SettingContent>
+              <ui:TextBox MinWidth="280" Text="{Binding Settings.StatusBarSelectedItemFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </controls:SettingItem.SettingContent>
+          </controls:SettingItem>
+        </Border>
+        <Border
+          Padding="16"
+          Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+          BorderThickness="1 1 1 0"
+          CornerRadius="0,0,0,0">
+          <controls:SettingItem Title="{x:Static properties:Resources.SettingsStatusBarSelectionFormat}" HelpText="{x:Static properties:Resources.SettingsStatusBarSelectionFormatHelp}">
+            <controls:SettingItem.SettingContent>
+              <ui:TextBox
+                MinWidth="280"
+                PlaceholderText="{x:Static properties:Resources.SettingsStatusBarSelectionFormatPlaceholder}"
+                Text="{Binding Settings.StatusBarSelectionFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </controls:SettingItem.SettingContent>
           </controls:SettingItem>
         </Border>

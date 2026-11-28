@@ -81,11 +81,18 @@ namespace EverythingToolbar
             Loaded += OnWindowLoaded;
             Closed += OnWindowClosed;
             _searchState.PropertyChanged += OnSearchStatePropertyChanged;
-            Activated += (_, _) => UpdateWindowTitle();
+            Activated += (_, _) =>
+            {
+                UpdateWindowTitle();
+                RefreshStatusBar();
+            };
         }
 
-        /// <summary>Status bar selection summary (RESULTS-019): count and total size of the selection.</summary>
-        private void OnSelectionSummaryChanged(object? sender, EventArgs e)
+        /// <summary>Status bar selection summary (RESULTS-019, UI-032): rendered from the status bar formats.</summary>
+        private void OnSelectionSummaryChanged(object? sender, EventArgs e) => UpdateSelectionStatusText();
+
+        /// <summary>Re-renders the selection part of the status bar for the current selection.</summary>
+        private void UpdateSelectionStatusText()
         {
             long totalSize = 0;
             var count = 0;
@@ -99,7 +106,63 @@ namespace EverythingToolbar
                     totalSize += result.FileSize;
             }
 
-            SelectionStatusText.Text = App.Search.SelectionStatusText.Build(count, totalSize);
+            SelectionStatusText.Text = App.Search.StatusBarFormat.RenderForSelection(
+                _settings.StatusBarFormat,
+                _settings.StatusBarSelectedItemFormat,
+                _settings.StatusBarSelectionFormat,
+                BuildStatusBarValues(count, totalSize)
+            );
+        }
+
+        /// <summary>Re-renders both status bar texts, e.g. after a format setting changed.</summary>
+        private void RefreshStatusBar()
+        {
+            _searchSession.RefreshStatusText();
+            UpdateSelectionStatusText();
+        }
+
+        private static bool IsRunningAsAdmin()
+        {
+            var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+            return new System.Security.Principal.WindowsPrincipal(identity).IsInRole(
+                System.Security.Principal.WindowsBuiltInRole.Administrator
+            );
+        }
+
+        private static string CurrentVersion()
+        {
+            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            return version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "";
+        }
+
+        /// <summary>
+        /// Status bar values (UI-032): counts and size for the given selection; everything else comes
+        /// from the session, the search state and this window.
+        /// </summary>
+        private App.Search.StatusBarFormat.Values BuildStatusBarValues(int selectionCount, long totalSelectionSizeBytes)
+        {
+            return new App.Search.StatusBarFormat.Values(
+                ResultCount: _searchSession.TotalCount,
+                SelectionCount: selectionCount,
+                TotalSelectionSizeBytes: totalSelectionSizeBytes,
+                QueryMilliseconds: _searchSession.LastQueryMilliseconds,
+                Search: _searchState.SearchTerm ?? "",
+                Version: CurrentVersion(),
+                Instance: _settings.InstanceName ?? "",
+                IsMaximized: WindowState == WindowState.Maximized,
+                IsOnTop: Topmost,
+                View: App.ResultViewModeSettings.GetMode(_settings) == App.SearchResultsViewMode.Thumbnails ? "1" : "0",
+                IsMatchCase: _searchState.IsMatchCase,
+                IsMatchDiacritics: _searchState.IsMatchDiacritics,
+                IsMatchPath: _searchState.IsMatchPath,
+                IsMatchWholeWords: _searchState.IsMatchWholeWord,
+                IsMatchPrefix: _searchState.IsMatchPrefix,
+                IsMatchSuffix: _searchState.IsMatchSuffix,
+                IsIgnorePunctuation: _searchState.IsIgnorePunctuation,
+                IsIgnoreWhitespace: _searchState.IsIgnoreWhitespace,
+                IsMatchRegex: _searchState.IsRegExEnabled,
+                IsAdmin: IsRunningAsAdmin()
+            );
         }
 
         /// <summary>Re-renders the title when the search, the filter or a match toggle changes (UI-005).</summary>
@@ -125,18 +188,13 @@ namespace EverythingToolbar
         /// <summary>Applies the WindowTitleFormat setting (UI-005); the match flags come from the search state.</summary>
         private void UpdateWindowTitle()
         {
-            var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
-            var isAdmin = new System.Security.Principal.WindowsPrincipal(identity).IsInRole(
-                System.Security.Principal.WindowsBuiltInRole.Administrator
-            );
-            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
             Title = App.Search.WindowTitleFormat.Render(
                 _settings.WindowTitleFormat,
                 new App.Search.WindowTitleFormat.Values(
                     Search: _searchState.SearchTerm ?? "",
                     Filter: _searchState.Filter?.Name ?? "",
                     Directory: "",
-                    Version: version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "",
+                    Version: CurrentVersion(),
                     Instance: _settings.InstanceName ?? "",
                     IsMatchCase: _searchState.IsMatchCase,
                     IsMatchDiacritics: _searchState.IsMatchDiacritics,
@@ -147,7 +205,7 @@ namespace EverythingToolbar
                     IsIgnorePunctuation: _searchState.IsIgnorePunctuation,
                     IsIgnoreWhitespace: _searchState.IsIgnoreWhitespace,
                     IsMatchRegex: _searchState.IsRegExEnabled,
-                    IsAdmin: isAdmin
+                    IsAdmin: IsRunningAsAdmin()
                 )
             );
         }
@@ -180,6 +238,14 @@ namespace EverythingToolbar
             ApplyViewMenuChecks();
             Topmost = _settings.IsAlwaysOnTopEnabled;
             UpdateWindowTitle();
+
+            _searchSession.StatusCountFormatter = (_, _) =>
+                App.Search.StatusBarFormat.Render(
+                    _settings.StatusBarFormat,
+                    App.Search.StatusBarFormat.DefaultNoSelectionFormat,
+                    BuildStatusBarValues(0, 0)
+                );
+            RefreshStatusBar();
 
             ResultsView.SelectionSummaryChanged += OnSelectionSummaryChanged;
         }

@@ -1668,6 +1668,77 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsWindowTitleFormatPlaceholder", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Status bar format.
+        /// </summary>
+        public static string SettingsStatusBarFormat {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Shown while nothing is selected. Variables: $o result count, $s search, $query-milliseconds: last search time, $is-maximized:, $isontop:, $view: and the $match-* flags. $variable?{text} adds text only while the variable is not empty.
+        /// </summary>
+        public static string SettingsStatusBarFormatHelp {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarFormatHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to $o objects$query-milliseconds:?{ ($query-milliseconds: ms)}.
+        /// </summary>
+        public static string SettingsStatusBarFormatPlaceholder {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarFormatPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Status bar format for one selected item.
+        /// </summary>
+        public static string SettingsStatusBarSelectedItemFormat {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarSelectedItemFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Shown while exactly one item is selected; empty shows nothing. Uses the same variables as the status bar format.
+        /// </summary>
+        public static string SettingsStatusBarSelectedItemFormatHelp {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarSelectedItemFormatHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Status bar format for multiple selected items.
+        /// </summary>
+        public static string SettingsStatusBarSelectionFormat {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarSelectionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Shown while two or more items are selected. Uses the status bar variables plus $x selection count, $selection-count-plain: ungrouped count and $total-selection-size:.
+        /// </summary>
+        public static string SettingsStatusBarSelectionFormatHelp {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarSelectionFormatHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to $selection-count-plain: items selected$total-selection-size:?{, $total-selection-size:}.
+        /// </summary>
+        public static string SettingsStatusBarSelectionFormatPlaceholder {
+            get {
+                return ResourceManager.GetString("SettingsStatusBarSelectionFormatPlaceholder", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to Select the file name only when renaming.
@@ -2542,7 +2613,6 @@ namespace EverythingToolbar.Properties {
             }
         }
 
-
         /// <summary>
         ///   Looks up a localized string similar to {0}.
         /// </summary>
@@ -2606,7 +2676,6 @@ namespace EverythingToolbar.Properties {
             }
         }
 
-
         /// <summary>
         ///   Looks up a localized string similar to Maximum spelling index distance.
         /// </summary>
@@ -2615,7 +2684,6 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsTypoMaxIndexDistance", resourceCulture);
             }
         }
-
 
         /// <summary>
         ///   Looks up a localized string similar to SettingsTypoMaxIndexDistanceHelp.
@@ -2626,7 +2694,6 @@ namespace EverythingToolbar.Properties {
             }
         }
 
-
         /// <summary>
         ///   Looks up a localized string similar to Long-word correction distance.
         /// </summary>
@@ -2635,7 +2702,6 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsTypoLongWordDistance", resourceCulture);
             }
         }
-
 
         /// <summary>
         ///   Looks up a localized string similar to SettingsTypoLongWordDistanceHelp.
@@ -2646,7 +2712,6 @@ namespace EverythingToolbar.Properties {
             }
         }
 
-
         /// <summary>
         ///   Looks up a localized string similar to Allow larger distance from.
         /// </summary>
@@ -2655,7 +2720,6 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsTypoLongWordThreshold", resourceCulture);
             }
         }
-
 
         /// <summary>
         ///   Looks up a localized string similar to SettingsTypoLongWordThresholdHelp.
@@ -2666,7 +2730,6 @@ namespace EverythingToolbar.Properties {
             }
         }
 
-
         /// <summary>
         ///   Looks up a localized string similar to characters.
         /// </summary>
@@ -2675,7 +2738,6 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsTypoLongWordThresholdUnit", resourceCulture);
             }
         }
-
 
         /// <summary>
         ///   Looks up a localized string similar to Rebuild spelling index.

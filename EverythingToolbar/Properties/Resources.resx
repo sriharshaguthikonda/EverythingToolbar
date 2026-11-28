@@ -612,6 +612,30 @@
   <data name="SettingsWindowTitleFormatPlaceholder" xml:space="preserve">
     <value>$t$s?{ - $s}</value>
   </data>
+  <data name="SettingsStatusBarFormat" xml:space="preserve">
+    <value>Status bar format</value>
+  </data>
+  <data name="SettingsStatusBarFormatHelp" xml:space="preserve">
+    <value>Shown while nothing is selected. Variables: $o result count, $s search, $query-milliseconds: last search time, $is-maximized:, $isontop:, $view: and the $match-* flags. $variable?{text} adds text only while the variable is not empty</value>
+  </data>
+  <data name="SettingsStatusBarFormatPlaceholder" xml:space="preserve">
+    <value>$o objects$query-milliseconds:?{ ($query-milliseconds: ms)}</value>
+  </data>
+  <data name="SettingsStatusBarSelectedItemFormat" xml:space="preserve">
+    <value>Status bar format for one selected item</value>
+  </data>
+  <data name="SettingsStatusBarSelectedItemFormatHelp" xml:space="preserve">
+    <value>Shown while exactly one item is selected; empty shows nothing. Uses the same variables as the status bar format</value>
+  </data>
+  <data name="SettingsStatusBarSelectionFormat" xml:space="preserve">
+    <value>Status bar format for multiple selected items</value>
+  </data>
+  <data name="SettingsStatusBarSelectionFormatHelp" xml:space="preserve">
+    <value>Shown while two or more items are selected. Uses the status bar variables plus $x selection count, $selection-count-plain: ungrouped count and $total-selection-size:</value>
+  </data>
+  <data name="SettingsStatusBarSelectionFormatPlaceholder" xml:space="preserve">
+    <value>$selection-count-plain: items selected$total-selection-size:?{, $total-selection-size:}</value>
+  </data>
   <data name="SettingsRenameNameOnly" xml:space="preserve">
     <value>Select the file name only when renaming</value>
   </data>

@@ -51,7 +51,18 @@ namespace EverythingToolbar.App.Search
         /// <summary>Wall time in milliseconds of the count query that produced the current result set; null until the first count query completes.</summary>
         public int? LastQueryMilliseconds { get; private set; }
 
-        public string StatusCountText => Core.Data.StatusBarText.CountAndLatency(TotalCount, LastQueryMilliseconds);
+        /// <summary>
+        /// Optional override for the status count text (UI-032): receives the total result count
+        /// and the last count-query latency. Null keeps the built-in "N objects (M ms)" text.
+        /// </summary>
+        public Func<int, int?, string>? StatusCountFormatter { get; set; }
+
+        public string StatusCountText =>
+            StatusCountFormatter?.Invoke(TotalCount, LastQueryMilliseconds)
+            ?? Core.Data.StatusBarText.CountAndLatency(TotalCount, LastQueryMilliseconds);
+
+        /// <summary>Re-raises <see cref="StatusCountText"/> after its format changed.</summary>
+        public void RefreshStatusText() => OnPropertyChanged(nameof(StatusCountText));
 
         public bool IsBusy => _collection is { IsBusy: true };
 
