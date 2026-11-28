@@ -88,6 +88,7 @@ namespace EverythingToolbar
             {
                 UpdateWindowTitle();
                 RefreshStatusBar();
+                ApplyZoom(_settings.ZoomPercent, resizeWindow: false);
             };
         }
 
@@ -394,14 +395,16 @@ namespace EverythingToolbar
         private void SetZoom(int percent) => ApplyZoom(percent, resizeWindow: true);
 
         /// <summary>
-        /// Scales the window content to the zoom level. A normal-state window is resized by the
+        /// Scales the window content to the zoom level times the UI scale. A normal-state window is resized by the
         /// same ratio so the whole layout stays visible; the level is persisted.
         /// </summary>
         private void ApplyZoom(int percent, bool resizeWindow)
         {
             percent = App.Search.ZoomLevel.Clamp(percent);
             var oldFactor = _zoomScale.ScaleX;
-            var factor = App.Search.ZoomLevel.ToScaleFactor(percent);
+            // The UI scale (UI-008) multiplies the zoom level.
+            var factor =
+                App.Search.ZoomLevel.ToScaleFactor(percent) * Math.Clamp(_settings.UiScalePercent, 50, 500) / 100.0;
             if (resizeWindow && WindowState == WindowState.Normal && oldFactor > 0)
             {
                 var ratio = factor / oldFactor;

@@ -288,6 +288,10 @@ namespace EverythingToolbar.App
         // Zoom level of the standalone window in percent (UI-007); see ZoomLevel for the steps.
         [Option(DefaultValue = 100)]
         int ZoomPercent { get; set; }
+
+        // UI scale in percent (UI-008): multiplies the zoom, 50 to 500.
+        [Option(DefaultValue = 100)]
+        int UiScalePercent { get; set; }
     }
 
     public enum SearchResultsViewMode

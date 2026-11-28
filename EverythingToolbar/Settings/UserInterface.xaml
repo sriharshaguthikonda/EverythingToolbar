@@ -388,6 +388,22 @@
           Padding="16"
           Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
           BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+          BorderThickness="1 1 1 1"
+          CornerRadius="0,0,8,8">
+          <controls:SettingItem Title="{x:Static properties:Resources.SettingsUiScale}" HelpText="{x:Static properties:Resources.SettingsUiScaleHelp}">
+            <controls:SettingItem.SettingContent>
+              <ui:NumberBox
+                Width="120"
+                Maximum="500"
+                Minimum="50"
+                Value="{Binding Settings.UiScalePercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </controls:SettingItem.SettingContent>
+          </controls:SettingItem>
+        </Border>
+        <Border
+          Padding="16"
+          Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
           BorderThickness="1 1 1 0"
           CornerRadius="0">
           <controls:SettingItem Title="{x:Static properties:Resources.SettingsWindowModeDefault}">

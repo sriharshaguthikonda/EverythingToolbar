@@ -636,6 +636,12 @@
   <data name="SettingsStatusBarSelectionFormatPlaceholder" xml:space="preserve">
     <value>$selection-count-plain: items selected$total-selection-size:?{, $total-selection-size:}</value>
   </data>
+  <data name="SettingsUiScale" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="SettingsUiScaleHelp" xml:space="preserve">
+    <value>Size of the window's controls and fonts in percent, 50 to 500. Applied when the search window is next activated</value>
+  </data>
   <data name="SettingsRenameNameOnly" xml:space="preserve">
     <value>Select the file name only when renaming</value>
   </data>

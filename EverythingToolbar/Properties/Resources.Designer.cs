@@ -1741,6 +1741,24 @@ namespace EverythingToolbar.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Scale.
+        /// </summary>
+        public static string SettingsUiScale {
+            get {
+                return ResourceManager.GetString("SettingsUiScale", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Size of the window's controls and fonts in percent, 50 to 500. Applied when the search window is next activated.
+        /// </summary>
+        public static string SettingsUiScaleHelp {
+            get {
+                return ResourceManager.GetString("SettingsUiScaleHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Select the file name only when renaming.
         /// </summary>
         public static string SettingsRenameNameOnly {
