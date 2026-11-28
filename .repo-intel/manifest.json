@@ -38,11 +38,11 @@
     ]
   },
   "sourceState": {
-    "commit": "2ad755f7199652877de7d222c5c23864fd9dfc1b",
+    "commit": "450f69e66c4cadd390c1338e7a5ecce8dc589f69",
     "branch": "feat/standalone-window",
     "dirty": false,
-    "generatedForCommit": "2ad755f7199652877de7d222c5c23864fd9dfc1b",
-    "sourceFingerprint": "80907e1b408f9790c3d3ebdfd3ead3a89b9f9df27461668c97de7f66f37242bd"
+    "generatedForCommit": "450f69e66c4cadd390c1338e7a5ecce8dc589f69",
+    "sourceFingerprint": "23f247004d1107ae1d17daa3c2e25b6091b9818f2fe4c9ac0b1709e8c6febf75"
   },
   "policy": {
     "profile": "basic",
@@ -54,7 +54,7 @@
     "allowGraphPilots": false,
     "runOnPush": false
   },
-  "generatedAt": "2026-11-27T22:28:30.611423Z",
+  "generatedAt": "2026-11-28T17:09:42.069377Z",
   "toolRuns": [
     {
       "id": "repomix.basic",
