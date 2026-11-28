@@ -56,5 +56,30 @@ namespace EverythingToolbar.FuzzySearch.Tests
         {
             Assert.Equal(-1, FindAndSelectResolver.FindIndex(Names, "missing"));
         }
+
+        /// <summary>
+        /// Step-backwards matching (SEARCH-048): index of the last match before a start index.
+        /// </summary>
+        [Theory]
+        [InlineData(4, "alpha", 2)]
+        [InlineData(2, "alpha", 0)]
+        [InlineData(3, "ALPHA", 2)]
+        [InlineData(4, "zzz", -1)]
+        [InlineData(4, "", -1)]
+        [InlineData(4, null, -1)]
+        [InlineData(99, "alpha", 2)]
+        [InlineData(0, "alpha", -1)]
+        [InlineData(-3, "alpha", -1)]
+        public void FindLastIndexBeforeStepsBackwards(int before, string? query, int expected)
+        {
+            var names = new[] { "alpha.txt", "beta.txt", "alpha2.txt", "gamma.txt" };
+            Assert.Equal(expected, FindAndSelectResolver.FindLastIndexBefore(names, query, before));
+        }
+
+        [Fact]
+        public void FindLastIndexBeforeHandlesAnEmptyList()
+        {
+            Assert.Equal(-1, FindAndSelectResolver.FindLastIndexBefore(Array.Empty<string>(), "a", 5));
+        }
     }
 }

@@ -27,5 +27,25 @@ namespace EverythingToolbar.App.Search
 
             return -1;
         }
+
+        /// <summary>
+        /// Index of the last file name containing <paramref name="query"/> before
+        /// <paramref name="beforeIndex"/> (searched from the end), or -1 when nothing matches.
+        /// Used for stepping backwards through the matches of a find bar.
+        /// </summary>
+        public static int FindLastIndexBefore(IReadOnlyList<string> fileNames, string? query, int beforeIndex)
+        {
+            if (fileNames is not { Count: > 0 } || string.IsNullOrEmpty(query))
+                return -1;
+
+            for (var i = Math.Min(beforeIndex, fileNames.Count) - 1; i >= 0; i--)
+            {
+                var name = fileNames[i];
+                if (name is not null && name.Contains(query, StringComparison.OrdinalIgnoreCase))
+                    return i;
+            }
+
+            return -1;
+        }
     }
 }
