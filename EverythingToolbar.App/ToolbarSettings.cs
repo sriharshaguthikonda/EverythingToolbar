@@ -284,6 +284,10 @@ namespace EverythingToolbar.App
             DefaultValue = "$selection-count-plain: items selected$total-selection-size:?{, $total-selection-size:}"
         )]
         string StatusBarSelectionFormat { get; set; }
+
+        // Zoom level of the standalone window in percent (UI-007); see ZoomLevel for the steps.
+        [Option(DefaultValue = 100)]
+        int ZoomPercent { get; set; }
     }
 
     public enum SearchResultsViewMode
