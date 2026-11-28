@@ -268,6 +268,10 @@ namespace EverythingToolbar.App
         // 3 = when sort descending (Everything's own default is 0).
         [Option(DefaultValue = 0)]
         int SortFoldersFirst { get; set; }
+
+        // Window title format (UI-005) in Everything's $variable syntax; see WindowTitleFormat.
+        [Option(DefaultValue = "$t$s?{ - $s}")]
+        string WindowTitleFormat { get; set; }
     }
 
     public enum SearchResultsViewMode
