@@ -1643,6 +1643,33 @@ namespace EverythingToolbar.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Window title format.
+        /// </summary>
+        public static string SettingsWindowTitleFormat {
+            get {
+                return ResourceManager.GetString("SettingsWindowTitleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Uses the same $variables as Everything: $s search, $a filter, $v version, $i instance, $t app name, the $match-* and $ignore-* flags and $is-admin:. $variable?{text} adds text only while the variable is not empty.
+        /// </summary>
+        public static string SettingsWindowTitleFormatHelp {
+            get {
+                return ResourceManager.GetString("SettingsWindowTitleFormatHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to $t$s?{ - $s}.
+        /// </summary>
+        public static string SettingsWindowTitleFormatPlaceholder {
+            get {
+                return ResourceManager.GetString("SettingsWindowTitleFormatPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Select the file name only when renaming.
         /// </summary>
         public static string SettingsRenameNameOnly {

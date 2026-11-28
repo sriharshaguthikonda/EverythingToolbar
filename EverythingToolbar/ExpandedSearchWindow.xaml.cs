@@ -80,6 +80,8 @@ namespace EverythingToolbar
 
             Loaded += OnWindowLoaded;
             Closed += OnWindowClosed;
+            _searchState.PropertyChanged += OnSearchStatePropertyChanged;
+            Activated += (_, _) => UpdateWindowTitle();
         }
 
         /// <summary>Status bar selection summary (RESULTS-019): count and total size of the selection.</summary>
@@ -98,6 +100,56 @@ namespace EverythingToolbar
             }
 
             SelectionStatusText.Text = App.Search.SelectionStatusText.Build(count, totalSize);
+        }
+
+        /// <summary>Re-renders the title when the search, the filter or a match toggle changes (UI-005).</summary>
+        private void OnSearchStatePropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (
+                e.PropertyName
+                is nameof(App.Search.SearchState.SearchTerm)
+                    or nameof(App.Search.SearchState.Filter)
+                    or nameof(App.Search.SearchState.IsMatchCase)
+                    or nameof(App.Search.SearchState.IsMatchDiacritics)
+                    or nameof(App.Search.SearchState.IsMatchPath)
+                    or nameof(App.Search.SearchState.IsMatchWholeWord)
+                    or nameof(App.Search.SearchState.IsMatchPrefix)
+                    or nameof(App.Search.SearchState.IsMatchSuffix)
+                    or nameof(App.Search.SearchState.IsIgnorePunctuation)
+                    or nameof(App.Search.SearchState.IsIgnoreWhitespace)
+                    or nameof(App.Search.SearchState.IsRegExEnabled)
+            )
+                UpdateWindowTitle();
+        }
+
+        /// <summary>Applies the WindowTitleFormat setting (UI-005); the match flags come from the search state.</summary>
+        private void UpdateWindowTitle()
+        {
+            var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+            var isAdmin = new System.Security.Principal.WindowsPrincipal(identity).IsInRole(
+                System.Security.Principal.WindowsBuiltInRole.Administrator
+            );
+            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            Title = App.Search.WindowTitleFormat.Render(
+                _settings.WindowTitleFormat,
+                new App.Search.WindowTitleFormat.Values(
+                    Search: _searchState.SearchTerm ?? "",
+                    Filter: _searchState.Filter?.Name ?? "",
+                    Directory: "",
+                    Version: version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "",
+                    Instance: _settings.InstanceName ?? "",
+                    IsMatchCase: _searchState.IsMatchCase,
+                    IsMatchDiacritics: _searchState.IsMatchDiacritics,
+                    IsMatchPath: _searchState.IsMatchPath,
+                    IsMatchWholeWords: _searchState.IsMatchWholeWord,
+                    IsMatchPrefix: _searchState.IsMatchPrefix,
+                    IsMatchSuffix: _searchState.IsMatchSuffix,
+                    IsIgnorePunctuation: _searchState.IsIgnorePunctuation,
+                    IsIgnoreWhitespace: _searchState.IsIgnoreWhitespace,
+                    IsMatchRegex: _searchState.IsRegExEnabled,
+                    IsAdmin: isAdmin
+                )
+            );
         }
 
         private void SchedulePlacementSave()
@@ -127,12 +179,14 @@ namespace EverythingToolbar
             ApplyBookmarkBarVisibility();
             ApplyViewMenuChecks();
             Topmost = _settings.IsAlwaysOnTopEnabled;
+            UpdateWindowTitle();
 
             ResultsView.SelectionSummaryChanged += OnSelectionSummaryChanged;
         }
 
         private void OnWindowClosed(object? sender, EventArgs e)
         {
+            _searchState.PropertyChanged -= OnSearchStatePropertyChanged;
             _placementSaveTimer.Stop();
             if (_persistWindowPlacement)
                 SavePlacement();

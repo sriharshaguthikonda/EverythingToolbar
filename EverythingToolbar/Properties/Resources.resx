@@ -603,6 +603,15 @@
   <data name="SettingsAlternateRowsHelp" xml:space="preserve">
     <value>Shade every second row in the results list to make columns easier to read</value>
   </data>
+  <data name="SettingsWindowTitleFormat" xml:space="preserve">
+    <value>Window title format</value>
+  </data>
+  <data name="SettingsWindowTitleFormatHelp" xml:space="preserve">
+    <value>Uses the same $variables as Everything: $s search, $a filter, $v version, $i instance, $t app name, the $match-* and $ignore-* flags and $is-admin:. $variable?{text} adds text only while the variable is not empty</value>
+  </data>
+  <data name="SettingsWindowTitleFormatPlaceholder" xml:space="preserve">
+    <value>$t$s?{ - $s}</value>
+  </data>
   <data name="SettingsRenameNameOnly" xml:space="preserve">
     <value>Select the file name only when renaming</value>
   </data>
