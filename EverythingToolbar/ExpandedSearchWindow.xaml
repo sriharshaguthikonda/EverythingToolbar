@@ -100,6 +100,10 @@
           Click="OnEditFindClick"
           Header="Find and Select…"
           InputGestureText="Ctrl+Shift+F" />
+        <MenuItem
+          Click="OnFindBarClick"
+          Header="Find Bar"
+          InputGestureText="Ctrl+Alt+F" />
         <MenuItem Click="OnEditInvertSelectionClick" Header="Invert Selection" />
         <MenuItem
           Click="OnEditFindNextClick"
@@ -645,6 +649,14 @@
               </Style>
             </TextBlock.Style>
           </TextBlock>
+          <TextBox
+            x:Name="FindBarBox"
+            Width="220"
+            Margin="8 0 0 0"
+            VerticalAlignment="Center"
+            KeyDown="OnFindBarKeyDown"
+            TextChanged="OnFindBarTextChanged"
+            Visibility="Collapsed" />
         </StackPanel>
         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
           <StackPanel.Resources>

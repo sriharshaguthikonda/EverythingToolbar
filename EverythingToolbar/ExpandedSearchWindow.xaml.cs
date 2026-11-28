@@ -42,6 +42,7 @@ namespace EverythingToolbar
         private readonly App.Search.EverythingSearchLauncher _everythingLauncher;
         private CancellationTokenSource? _exportCts;
         private readonly DispatcherTimer _placementSaveTimer;
+        private readonly DispatcherTimer _findBarTimer;
         private readonly System.Windows.Media.ScaleTransform _zoomScale = new(1, 1);
         private Point _toolbarDragOrigin;
         private bool _toolbarDragArmed;
@@ -79,6 +80,14 @@ namespace EverythingToolbar
             {
                 _placementSaveTimer.Stop();
                 SavePlacement();
+            };
+
+            // Findbar (SEARCH-048): typing applies after a short pause.
+            _findBarTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+            _findBarTimer.Tick += (_, _) =>
+            {
+                _findBarTimer.Stop();
+                ApplyFindBarQuery();
             };
             StateChanged += (_, _) => SchedulePlacementSave();
             LocationChanged += (_, _) => SchedulePlacementSave();
@@ -586,6 +595,14 @@ namespace EverythingToolbar
                 return;
             }
 
+            // Findbar (SEARCH-048): Ctrl+Alt+F shows the find bar.
+            if (modifiers == (ModifierKeys.Control | ModifierKeys.Alt) && e.Key == Key.F)
+            {
+                ShowFindBar();
+                e.Handled = true;
+                return;
+            }
+
             // Menu bar (UI-014): Ctrl+M toggles the menu row; Alt shows it again.
             if (modifiers == ModifierKeys.Control && e.Key == Key.M)
             {
@@ -793,6 +810,78 @@ namespace EverythingToolbar
             }
 
             ApplyFindAndSelect(_lastFindQuery, _searchSession.SelectedIndex + 1);
+        }
+
+        /// <summary>Findbar (SEARCH-048): Edit > Find Bar and Ctrl+Alt+F show the bar.</summary>
+        private void OnFindBarClick(object sender, RoutedEventArgs e) => ShowFindBar();
+
+        private void ShowFindBar()
+        {
+            FindBarBox.Visibility = Visibility.Visible;
+            FindBarBox.Text = _lastFindQuery ?? string.Empty;
+            FindBarBox.Focus();
+            FindBarBox.CaretIndex = FindBarBox.Text.Length;
+        }
+
+        private void OnFindBarTextChanged(object sender, TextChangedEventArgs e)
+        {
+            _findBarTimer.Stop();
+            _findBarTimer.Start();
+        }
+
+        /// <summary>Typing in the bar selects the first matching result after a short pause.</summary>
+        private void ApplyFindBarQuery()
+        {
+            _lastFindQuery = FindBarBox.Text;
+            if (string.IsNullOrEmpty(_lastFindQuery))
+                return;
+
+            ApplyFindAndSelect(_lastFindQuery, startIndex: 0);
+            FindBarBox.Focus();
+            FindBarBox.CaretIndex = FindBarBox.Text.Length;
+        }
+
+        /// <summary>Enter steps to the next match, Shift+Enter to the previous one, Escape hides the bar.</summary>
+        private void OnFindBarKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                FindBarBox.Visibility = Visibility.Collapsed;
+                _findBarTimer.Stop();
+                FocusSearchBox();
+                e.Handled = true;
+                return;
+            }
+
+            if (e.Key != Key.Enter || string.IsNullOrEmpty(FindBarBox.Text))
+                return;
+
+            _findBarTimer.Stop();
+            _lastFindQuery = FindBarBox.Text;
+            if (Keyboard.Modifiers == ModifierKeys.Shift)
+                ApplyFindAndSelectPrevious();
+            else
+                FindNextResult();
+
+            e.Handled = true;
+            FindBarBox.Focus();
+            FindBarBox.CaretIndex = FindBarBox.Text.Length;
+        }
+
+        /// <summary>Selects the last match before the current selection.</summary>
+        private void ApplyFindAndSelectPrevious()
+        {
+            var end = Math.Min(_searchSession.SelectedIndex, _searchSession.Results.Count);
+            if (end <= 0)
+                return;
+
+            var names = new List<string>(end);
+            for (var i = 0; i < end; i++)
+                names.Add(_searchSession.Results[i] is Core.Data.SearchResult result ? result.FileName : string.Empty);
+
+            var index = App.Search.FindAndSelectResolver.FindLastIndexBefore(names, _lastFindQuery, end);
+            if (index >= 0)
+                ResultsView.SelectResultAt(index);
         }
 
         private void ApplyFindAndSelect(string query, int startIndex)
