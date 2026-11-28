@@ -1,6 +1,6 @@
 # Everything 1.5 parity matrix
 
-Audited 2026-11-24 to 2026-11-27 against commit `403d6c92bd4f` on branch `feat/standalone-window` (fork version 3.5.2.0). Reference Everything: **1.5.0.1424b Beta** (installed build is identical), stable line 1.4.1.1032, ES 1.1.1.40. Upstream `srwi/EverythingToolbar` develop `1260a08 (2026-11-01)`; the fork is 133 commits ahead of merge-base `4752441` and 7 behind.
+Audited 2026-11-24 to 2026-11-29 against commit `403d6c92bd4f` on branch `feat/standalone-window` (fork version 3.5.2.0). Reference Everything: **1.5.0.1424b Beta** (installed build is identical), stable line 1.4.1.1032, ES 1.1.1.40. Upstream `srwi/EverythingToolbar` develop `1260a08 (2026-11-01)`; the fork is 133 commits ahead of merge-base `4752441` and 7 behind.
 
 Canonical data: [feature registry](everything-1.5-feature-registry.json) (one entry per stable ID), [documented item tables](everything-1.5-feature-items.json), [documentation coverage ledger](Research/parity-audit-2026-11-24/doc-coverage-ledger.md). Every count and status below is generated from the registry by `Research/parity-audit-2026-11-24/tooling/render_docs.py`. Companion documents: [command reconciliation](Research/parity-audit-2026-11-24/ui-command-reconciliation.md), [SDK capability matrix](Research/parity-audit-2026-11-24/sdk-capability-matrix.md), [test inventory](Research/parity-audit-2026-11-24/test-inventory.md), [prior-art recommendations](Research/parity-audit-2026-11-24/prior-art-recommendations.md), [audit summary](Research/parity-audit-2026-11-24/SUMMARY.md).
 
@@ -27,28 +27,28 @@ Parity counts exclude the fork's own requirements and enhancements (29 features 
 
 | Measure | Count | Percent of 308 applicable features |
 | --- | ---: | ---: |
-| Fully implemented natively (FULL) | 42 | 13.6% |
-| Implemented natively in whole or part (FULL + PARTIAL) | 145 | 47.1% |
-| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 188 | 61.0% |
-| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 120 | 39.0% |
-| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 145 | 47.1% |
+| Fully implemented natively (FULL) | 48 | 15.6% |
+| Implemented natively in whole or part (FULL + PARTIAL) | 153 | 49.7% |
+| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 196 | 63.6% |
+| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 112 | 36.4% |
+| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 153 | 49.7% |
 | With at least one named unit test | 73 | 23.7% |
 
-Status counts: **FULL** 42, **PARTIAL** 103, **MISSING** 46, **BACKEND_SUPPORTED** 74, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
+Status counts: **FULL** 48, **PARTIAL** 105, **MISSING** 39, **BACKEND_SUPPORTED** 73, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
 
 ### Coverage by category
 
 | Category | Applicable | FULL | PARTIAL | MISSING | BACKEND_SUPPORTED | DELEGATED | BLOCKED | UNKNOWN | Native full | Native any | Accessible |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Search | 63 | 12 | 10 | 3 | 1 | 37 | 0 | 0 | 19.0% | 34.9% | 93.7% |
-| Results and sorting | 35 | 3 | 19 | 12 | 0 | 1 | 0 | 0 | 8.6% | 62.9% | 65.7% |
-| Properties | 28 | 10 | 5 | 1 | 10 | 2 | 0 | 0 | 35.7% | 53.6% | 60.7% |
+| Results and sorting | 35 | 7 | 21 | 6 | 0 | 1 | 0 | 0 | 20.0% | 80.0% | 82.9% |
+| Properties | 28 | 11 | 5 | 0 | 10 | 2 | 0 | 0 | 39.3% | 57.1% | 64.3% |
 | File operations | 26 | 8 | 9 | 5 | 2 | 2 | 0 | 0 | 30.8% | 65.4% | 73.1% |
 | User interface | 56 | 4 | 33 | 18 | 1 | 0 | 0 | 0 | 7.1% | 66.1% | 66.1% |
 | Settings, indexing and backend | 61 | 0 | 6 | 5 | 49 | 1 | 0 | 0 | 0.0% | 9.8% | 11.5% |
 | Bookmarks, filters, sessions and history | 20 | 4 | 12 | 2 | 2 | 0 | 0 | 0 | 20.0% | 80.0% | 80.0% |
-| SDK, IPC and command line | 19 | 1 | 9 | 0 | 9 | 0 | 0 | 0 | 5.3% | 52.6% | 52.6% |
-| **Total** | **308** | **42** | **103** | **46** | **74** | **43** | **0** | **0** | **13.6%** | **47.1%** | **61.0%** |
+| SDK, IPC and command line | 19 | 2 | 9 | 0 | 8 | 0 | 0 | 0 | 10.5% | 57.9% | 57.9% |
+| **Total** | **308** | **48** | **105** | **39** | **73** | **43** | **0** | **0** | **15.6%** | **49.7%** | **63.6%** |
 
 ### Coverage by surface
 
@@ -57,7 +57,7 @@ Compact is the toolbar popup; expanded is the standalone search window. Each fea
 | Surface | Expected | FULL | PARTIAL | MISSING | BACKEND_SUPPORTED | DELEGATED | BLOCKED | UNKNOWN | Native full | Native any | Accessible | Implemented on the surface |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | compact | 117 | 25 | 44 | 9 | 3 | 36 | 0 | 0 | 21.4% | 59.0% | 89.7% | 103 |
-| expanded | 223 | 41 | 88 | 41 | 13 | 40 | 0 | 0 | 18.4% | 57.8% | 75.8% | 189 |
+| expanded | 223 | 46 | 90 | 34 | 13 | 40 | 0 | 0 | 20.6% | 61.0% | 78.9% | 189 |
 
 ### Documented item tables
 
@@ -164,9 +164,9 @@ Features that stand for a family of documented items carry the item count; the i
 | RESULTS-003 | Add, remove and reorder columns | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml.cs:296-328` `SearchResultsDataView.xaml.cs:412-565` | Add Column... / Add Columns... picker for arbitrary Everything properties; Show advanced properties in the column picker | 3 |
 | RESULTS-004 | Column width persistence and auto size | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml.cs:515-565` `ColumnLayoutPersistence.cs:75-104` | Auto size all columns to fit (Alt+2 equivalent) | 3 |
 | RESULTS-005 | Sort by column header click | 1.4+1.5 | FULL | NATIVE | FULL | Shared | src, unit | `SearchResultsDataView.xaml.cs:271-289, 620-635` `EverythingIpcClient.cs:260` | Click cycle is not sorted, ascending, descending, back to default. Only the 13 fixed sort keys can be chosen by header click. | - |
-| RESULTS-006 | Sort By submenu | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml.cs:368-523` `SortMenuItems.cs:15-30` | Sort By > Other... picker for arbitrary advanced properties | 3 |
-| RESULTS-007 | Advanced sort (primary, secondary, tertiary) | 1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src, unit | `ExpandedSearchWindow.xaml.cs:414-497` `EverythingPipeClient.cs:296-306` | Advanced Sort... dialog with secondary/tertiary order selection; Shift-click column header to set secondary sort | 3 |
-| RESULTS-008 | Sort order options | 1.5 | MISSING | NATIVE | NONE | Frontend | src | `ExpandedSearchWindow.xaml.cs:368-452` `EverythingPipeClient.cs:537-541` | Mix files and folders; Folders first; Randomize; settings for natural sort and improved Unicode sort | 3 |
+| RESULTS-006 | Sort By submenu | 1.4+1.5 | FULL | NATIVE | PARTIAL | Frontend | src, unit | `PropertyPickerDialog.xaml.cs:17` | No live run yet (roadmap phase 9). Other... requires the SDK3 pipe; the SDK2 client keeps the fixed sort list. | - |
+| RESULTS-007 | Advanced sort (primary, secondary, tertiary) | 1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src, unit | `SecondarySortShiftResolver.cs:14` | Advanced Sort dialog for secondary and tertiary order. | 3 |
+| RESULTS-008 | Sort order options | 1.5 | PARTIAL | NATIVE | NONE | Frontend | src | `ToolbarSettings.cs:265` `SearchState.cs:529` | Randomize sort; natural sort and improved Unicode sort settings. | 3 |
 | RESULTS-009 | Fast property sort | 1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `SettingsControlViewModel.cs:32-43` | Fast sort is enabled per property in Everything's own Options dialog; the toolbar shows only a 'Fast sorting not enabled' message. | 2 |
 | RESULTS-010 | Highlighted search terms | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `HighlightedText.cs:26-61` `SearchResultsDataView.xaml:94,109` | Configurable highlight color per Fonts and colors; Show highlighted search terms on/off option | 4 |
 | RESULTS-011 | Alternate row color | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `SearchResultsDataView.xaml:34-73` `SearchResultsView.xaml:62-124` | Odd/even alternating row background; Alternate row color setting | 4 |
@@ -174,19 +174,19 @@ Features that stand for a family of documented items carry the item count; the i
 | RESULTS-013 | Full row select | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml:34-62` `SearchResultsView.xaml:75-110` | Full row select on/off setting | 4 |
 | RESULTS-014 | Single click open | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchResultsView.xaml.cs:330-343` `SearchResultsDataView.xaml.cs:643-646` | Single-click open in the expanded window; Hover-selects-item behavior in single-click mode | 4 |
 | RESULTS-015 | Underline icon titles | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `ThumbnailResults.xaml:34-122` `SearchResultsDataView.xaml.cs:150-194` | Underline icon titles option (always/only on hover) for icon and thumbnail views | 4 |
-| RESULTS-016 | Selection management | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml.cs:637-643, 862-875` `SearchSession.cs:75-81` | Keep selection across search changes (Clear selection on search = off); Select all command | 4 |
-| RESULTS-017 | Find and Select | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchState.cs:264-272` | No Find and Select / Select Filter dialog that selects existing results matching a partial filename (or path-containing) pattern on the expanded windo… | 3 |
+| RESULTS-016 | Selection management | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml.cs:1137` `EditOperationPlanner.cs:11` | Keep the selection across search changes (Everything's 'Clear selection on search = off'). | 4 |
+| RESULTS-017 | Find and Select | 1.5 | PARTIAL | N/A | FULL | Frontend | src | `FindAndSelectResolver.cs:16` `FindDialog.xaml:2` | Select all matching results at once instead of the first match. | 3 |
 | RESULTS-018 | Select special result | 1.5 | MISSING | N/A | NONE | Frontend | src | `SortBy.cs:31-54` | No way to select the most-run, last-run, top, bottom or random result; only a Run Count column/sort exists. | 3 |
-| RESULTS-019 | Status bar selection and size info | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:513-560` | Show selected item text (statusbar_selected_item_format equivalent) and total selection/total size in the status bar, on both surfaces. | 3 |
+| RESULTS-019 | Status bar selection and size info | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SelectionStatusText.cs:12` `StatusBarFormat.cs:57` | Total result size in the status bar with no selection; the compact popup surface. | 3 |
 | RESULTS-020 | Read extended information | 1.5 | MISSING | PARTIAL | NONE | Shared | src, unit | `SearchResult.cs:17-60` `Everything3.h:286-288` | Optionally, on-disk fallback for extended info when the backend does not return it. | 3 |
 | RESULTS-021 | Hide results when the search is empty | 1.4+1.5 | FULL | N/A | FULL | Frontend | src, unit | `SearchSession.cs:182-188` | - | - |
 | RESULTS-022 | Close window on execute | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchCommands.cs:148-195` | A 'Close window on execute' option that lets the user keep the window open after opening an item. | 3 |
-| RESULTS-023 | Open path by double-clicking the path column | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchResultsDataView.xaml.cs:643-646` | Double-clicking a cell in the path column does not open that folder; it opens the file like any other column. | 3 |
+| RESULTS-023 | Open path by double-clicking the path column | 1.5 | FULL | N/A | FULL | Frontend | src | `SearchResultsDataView.xaml.cs:987` | No live run yet (roadmap phase 9). Expanded details view only. | - |
 | RESULTS-024 | Automatically scroll view | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsView.xaml.cs:151-172` | Drag-outside auto-scroll with an enable/disable option as described by the Everything option. | 3 |
-| RESULTS-025 | Refresh | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml.cs:190-240` | No F5 (or any) refresh command re-issues the current search or refetches properties in either surface. | 4 |
-| RESULTS-026 | Find, find next and go to | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml.cs:214-221` | No findbar at the bottom of the result list, no find next/previous (F3/Shift+F3), no match highlighting or go-to-item. | 4 |
-| RESULTS-027 | Focus next and previous selected | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchResultsDataView.xaml.cs:648-691` | No F4/Shift+F4 shortcuts to move keyboard focus between selected items. | 4 |
-| RESULTS-028 | Export results | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:78-82` `ResultExporter.cs:10-15` | M3U, TSV and JSON export formats documented for Everything are absent; export-selection-only is not offered. | 4 |
+| RESULTS-025 | Refresh | 1.4+1.5 | FULL | N/A | FULL | Frontend | src | `SearchSession.cs:65` `ExpandedSearchWindow.xaml.cs:561` | No live run yet (roadmap phase 9). Expanded window only. | - |
+| RESULTS-026 | Find, find next and go to | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml.cs:804` `ExpandedSearchWindow.xaml.cs:845` | Find bar on Ctrl+F; match highlighting; Shift+F3 for the previous match; go-to-item. | 4 |
+| RESULTS-027 | Focus next and previous selected | 1.5 | FULL | N/A | FULL | Frontend | src | `SelectedFocusHop.cs:17` `SearchResultsDataView.xaml.cs:277` | No live run yet (roadmap phase 9). Expanded details view only. | - |
+| RESULTS-028 | Export results | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ResultsExportService.cs:18` `ResultExporter.cs:162` | Export of the selection only. | 4 |
 | RESULTS-029 | Size standard and size format | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `FileSizeFormatter.cs:5-28` | No user-facing options for size standard (JEDEC/IEC/Metric) or size format (Auto/Bytes/KB/MB); behaviour is fixed to 1024-based auto units. | 4 |
 | RESULTS-030 | Column header context menu | 1.5 | PARTIAL | PARTIAL | PARTIAL | Shared | src, unit | `SearchResultsDataView.xaml.cs:296-317` | No 'Add column' from an arbitrary property list, no search-for-property and no find-duplicated-properties entries in the header context menu. | 4 |
 | RESULTS-031 | Thumbnails and icons for file list items | 1.4+1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src, unit | `ExpandedSearchWindow.xaml.cs:539-546` | Thumbnails for real files come from the Windows shell and are shown in the expanded window only. File list (EFU) results are never rendered by the too… | - |
@@ -211,9 +211,9 @@ Features that stand for a family of documented items carry the item count; the i
 | PROPERTY-009 | Attributes property | 1.4+1.5 | FULL | NATIVE | FULL | Shared | src, unit | `SearchResult.cs:59-60` `EverythingPipeClient.cs:315, 396, 474-480` | Compact popup shows no attributes; attribute display string is the .NET FileAttributes enum text, not Everything's attribute letter string (e.g. 'RHS'… | - |
 | PROPERTY-010 | Run count and date run properties | 1.4+1.5 | FULL | NATIVE | FULL | Shared | src, unit | `SearchResult.cs:20-21, 58` `EverythingPipeClient.cs:316-318, 398-402` | Columns only; run-count behaviours are tracked under ACTION-018, ACTION-028 and BOOKMARK-015. | - |
 | PROPERTY-011 | File list filename property | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src, unit | `SortBy.cs:13, 33, 53` `EverythingPipeClient.cs:493` | File List Filename display column; filelist: search syntax. | 3 |
-| PROPERTY-012 | Property system (add any property column) | 1.5 | MISSING | NATIVE | NONE | Frontend | src, unit | `EverythingPipeClient.cs:308-318` `SearchResultsDataView.xaml.cs:76-115` | Property picker and dynamic property columns for any Windows or Everything property | 3 |
+| PROPERTY-012 | Property system (add any property column) | 1.5 | PARTIAL | NATIVE | FULL | Frontend | src, unit | `PropertyPickerDialog.xaml.cs:17` `SearchResultsDataView.xaml.cs:471` | Properties outside the built-in catalogue; an explicit per-property show/hide toggle. | 3 |
 | PROPERTY-013 | Search by property | 1.5 | DELEGATED | NATIVE | DELEGATED | Shared | src | `SearchResultsDataView.xaml.cs:296-319` | Works only when typed; no property picker builds the search. | - |
-| PROPERTY-014 | Sort by property | 1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src, unit | `SearchResultsDataView.xaml.cs:271-289` `EverythingIpcClient.cs:461-464` | Header-click sort for arbitrary properties and the View > Sort By submenu only covers the same fixed set (EverythingToolbar.Core/Data/SortMenuItems.cs… | 4 |
+| PROPERTY-014 | Sort by property | 1.5 | FULL | NATIVE | PARTIAL | Shared | src, unit | `SearchQuery.cs:29` `SortCycle.cs:7` | No live run yet (roadmap phase 9). Dynamic-property sort requires the SDK3 pipe; the SDK2 client falls back to a name sort. | - |
 | PROPERTY-015 | Find duplicated property values | 1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src, unit | `ExpandedSearchWindow.xaml.cs:578-585` `EverythingLauncherArguments.cs:12-15` | Per-property duplicate command in the header context menu and status-bar DUPE chip with click-to-restore. | 3 |
 | PROPERTY-016 | Property indexing | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | src | `EverythingIpcClient.cs:461-464` | - | 2 |
 | PROPERTY-017 | Update indexed properties | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | src | `EverythingSearchLauncher.cs:1-60` | - | 2 |
@@ -227,7 +227,7 @@ Features that stand for a family of documented items carry the item count; the i
 | PROPERTY-025 | .metadata.efu property sidecar | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | src, unit | `ResultExporter.cs:181-206, 91` | Do not confuse the export-as-efu feature with the .metadata.efu sidecar property store; the latter is owned by Everything. | 2 |
 | PROPERTY-026 | Media and document metadata properties | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | src | `Everything3.h:142-155` `EverythingPipeClient.cs:29-41, 309-321` | No metadata columns, no prop: search-function entry points in the query builder. | 4 |
 | PROPERTY-027 | Link type and link target properties | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | src | `Everything3.h:134, 293, 335` `EverythingImporter.cs:262, 354-355` | Link-type and link-target properties are neither requested (EverythingPipeClient.cs:309-321) nor rendered. | 4 |
-| PROPERTY-028 | Property catalogue | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src, unit | `Everything3.h:129-444` `EverythingPipeClient.cs:29-41, 309-321` | No property picker, no prop: search-function support, no per-property gathering settings passthrough to Everything's own Options. | 4 |
+| PROPERTY-028 | Property catalogue | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src, unit | `EverythingBuiltInProperties.cs:21` `SearchQuery.cs:25` | prop: search-function support; per-property gathering settings. | 4 |
 
 ### File operations
 
@@ -403,7 +403,7 @@ Features that stand for a family of documented items carry the item count; the i
 | BOOKMARK-005 | Multiple searches in one bookmark | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchBookmark.cs:16-25` | Several searches in one bookmark, run in order or shown as combined results | 5 |
 | BOOKMARK-006 | Bookmark import and export | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src, unit | `SearchBookmarkStore.cs:117-193` `ExpandedSearchWindow.xaml` | No export of the toolbar's own bookmarks.json; only import from Everything's Bookmarks.csv is supported. | 5 |
 | BOOKMARK-007 | Organize filters | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `DefaultFilterProvider.cs:27-97` `EverythingFilterProvider.cs:77-143` | No in-toolbar Organize Filters dialog: filters cannot be created, edited, copied or deleted inside the toolbar; only reordering of built-in or importe… | 5 |
-| BOOKMARK-008 | Select, next and previous filter | 1.4+1.5 | FULL | NATIVE | FULL | Frontend | src | `SearchCommands.cs:90-101` `SearchState.cs:253` | The toolbar uses Ctrl+D0..D9 and Tab/Shift+Tab rather than Everything's native Ctrl+K and bracket keys, but select/next/previous all work. | - |
+| BOOKMARK-008 | Select, next and previous filter | 1.4+1.5 | FULL | NATIVE | FULL | Frontend | src | `SearchCommands.cs:90-101` `SearchState.cs:253-272` | The toolbar uses Ctrl+D0..D9 and Tab/Shift+Tab rather than Everything's native Ctrl+K and bracket keys, but select/next/previous all work. | - |
 | BOOKMARK-009 | Filter import and export | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `EverythingFilterProvider.cs:77-143` | Import from Everything Filters.csv works; the toolbar has no filter export and no create/edit/organize UI. | 5 |
 | BOOKMARK-010 | Search history recording | 1.4+1.5 | FULL | NATIVE | FULL | Frontend | src, unit | `SearchHistory.cs:18-22` `SearchHistory.cs:127-141` | - | - |
 | BOOKMARK-011 | Search history suggestions | 1.4+1.5 | NOT_APPLICABLE | N/A | N/A | Frontend | src, unit | `SearchHistory.cs:191-192` `SearchBox.xaml` | No inline typing-time search-suggestion dropdown. | - |
@@ -424,7 +424,7 @@ Features that stand for a family of documented items carry the item count; the i
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
 | SDK-001 | SDK3 named-pipe transport | 1.5 | FULL | NATIVE | FULL | Shared | src, unit | `EverythingPipeClient.cs:51-62` `EverythingPipeClient.cs:64-81` | Live-integration tests require a running Everything 1.5 instance; no unit test exercises TryConnectLocked in isolation. | - |
 | SDK-002 | SDK2 window-message transport | 1.4 | PARTIAL | NATIVE | PARTIAL | Shared | src, unit | `EverythingIpcClient.cs:291-327` `EverythingIpcClient.cs:365-398` | No unit test for the router's selection/fallback logic; the live test needs a running Everything 1.4/1.5. | 8 |
-| SDK-003 | SDK3 property discovery | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Shared | src | `EverythingPipeClient.cs:478-495` `EverythingPipeClient.cs:537-543` | Everything3_FindPropertyW/UTF8/A, Everything3_GetPropertyName*, Everything3_GetPropertyCanonicalName*, and default-width lookups are not imported; cus… | 8 |
+| SDK-003 | SDK3 property discovery | 1.5 | FULL | NATIVE | PARTIAL | Shared | src | `IEverythingClient.cs:30` `EverythingPipeClient.cs:619` | No live run yet (roadmap phase 9). Exercised only through the property picker and the dynamic columns. | - |
 | SDK-004 | SDK3 live result monitoring | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Shared | src | `EverythingPipeClient.cs:345-399` `EverythingPipeClient.cs:262-334` | Push-based live result updates; the toolbar deliberately polls on query. | 8 |
 | SDK-005 | SDK3 run history and folder size calls | 1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `EverythingPipeClient.cs:528-535` `SearchResultActions.cs:28,42,60` | Folder-size queries (Everything3_GetFolderSizeFromFilename*) are absent. | 8 |
 | SDK-006 | ES command line: search options | 1.4+1.5 | BACKEND_SUPPORTED | N/A | NONE | External integra… | src | `FileLauncherAdapter.cs:32-35` `EverythingPipeClient.cs:578-588` | No es.exe integration surface exists; by design. | 8 |
@@ -451,13 +451,13 @@ Features that stand for a family of documented items carry the item count; the i
 These features are FULL or PARTIAL by source inspection. None was run in this audit; each needs a live check on an elevated launcher before release.
 
 - **Search:** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063
-- **Results and sorting:** RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-009, RESULTS-010, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-024, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036
-- **Properties:** PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028
+- **Results and sorting:** RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036
+- **Properties:** PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028
 - **File operations:** ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028
 - **User interface:** UI-001, UI-002, UI-003, UI-012, UI-015, UI-016, UI-017, UI-018, UI-019, UI-021, UI-022, UI-023, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-045, UI-046, UI-047, UI-048, UI-050, UI-053, UI-054, UI-055
 - **Settings, indexing and backend:** SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061
 - **Bookmarks, filters, sessions and history:** BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020
-- **SDK, IPC and command line:** SDK-001, SDK-002, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
+- **SDK, IPC and command line:** SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
 
 ## Backend-owned features
 

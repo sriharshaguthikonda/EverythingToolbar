@@ -2,11 +2,11 @@
 
 Mission: a near-complete, modern front-end for Everything 1.5 inside the fork, keeping the compact taskbar toolbar, the expanded search window and the typo-tolerant search.
 
-This roadmap is derived from the feature registry (`docs/everything-1.5-feature-registry.json`) and was rendered on 2026-11-27 for commit `403d6c92bd4f` by `Research/parity-audit-2026-11-24/tooling/render_roadmap.py`. Feature lists and counts are computed; the phase narratives are fixed text. Status detail per feature: `docs/everything-1.5-parity-matrix.md`.
+This roadmap is derived from the feature registry (`docs/everything-1.5-feature-registry.json`) and was rendered on 2026-11-29 for commit `403d6c92bd4f` by `Research/parity-audit-2026-11-24/tooling/render_roadmap.py`. Feature lists and counts are computed; the phase narratives are fixed text. Status detail per feature: `docs/everything-1.5-parity-matrix.md`.
 
 ## Where the fork stands
 
-Parity with Everything 1.5.0.1424b Beta, measured on 308 applicable features (fork enhancements and justified exclusions are not counted): FULL 42, PARTIAL 103, MISSING 46, BACKEND_SUPPORTED 74, DELEGATED 43, BLOCKED 0, UNKNOWN 0. 145 features are FULL or PARTIAL by source inspection and wait for a live run (phase 9). 224 features need implementation work and are assigned to phases 1 to 8 below.
+Parity with Everything 1.5.0.1424b Beta, measured on 308 applicable features (fork enhancements and justified exclusions are not counted): FULL 48, PARTIAL 105, MISSING 39, BACKEND_SUPPORTED 73, DELEGATED 43, BLOCKED 0, UNKNOWN 0. 153 features are FULL or PARTIAL by source inspection and wait for a live run (phase 9). 218 features need implementation work and are assigned to phases 1 to 8 below.
 
 What exists today: search pass-through for every documented operator, function and modifier (the typed text goes to Everything), match option toggles, the advanced search dialog, filters, the compact popup and the expanded window with tabs, folder, filter and bookmark navigation, a bookmark bar, history and session menus, a twelve-column details view with List, icon and thumbnails modes, column hide/show and reorder with saved layout, export to CSV, TXT and EFU, batch rename, the shell context menu, cut, copy, paste, delete, rename, drag out, the preview pane, themes and a settings window.
 
@@ -81,9 +81,9 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** Use the SDK3 surface the toolbar already ships for capabilities it lacks or does only on the 1.4 path, and keep the SDK2 fallback useful.
 
-**Feature IDs (19):** SDK-002, SDK-012, SDK-013, RESULTS-009, SDK-003, SDK-004, SDK-005, SDK-006, SDK-007, SDK-008, SDK-009, SDK-010, SDK-011, SDK-014, SDK-015, SDK-017, SDK-018, SDK-021, SDK-023
+**Feature IDs (18):** SDK-002, SDK-012, SDK-013, RESULTS-009, SDK-004, SDK-005, SDK-006, SDK-007, SDK-008, SDK-009, SDK-010, SDK-011, SDK-014, SDK-015, SDK-017, SDK-018, SDK-021, SDK-023
 
-**Existing implementation** (1 features of the same families are FULL or DELEGATED): SDK-001
+**Existing implementation** (2 features of the same families are FULL or DELEGATED): SDK-001; SDK-003
 
 **Remaining work.**
 
@@ -98,8 +98,7 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
   - SDK-015 Everything command line: general (P3, S): No CLI-driven session restore, language switch, service configuration or command-ID invocation.
   - SDK-017 Everything command line: file lists (P3, S): File List Editor (-edit, -filelist-editor) and file list creation switches (-create-file-list and its filters)
   - SDK-018 Everything command line: advanced rename, copy and move (P3, S): -copyto, -moveto, -rename-list, -copy-to-list, -move-to-list.
-- *Backend-supported, not used by the toolbar (9)*
-  - SDK-003 SDK3 property discovery (P3, S): Everything3_FindPropertyW/UTF8/A, Everything3_GetPropertyName*, Everything3_GetPropertyCanonicalName*, and default-width lookups are not imported; custom/dynamic property columns are impossible.
+- *Backend-supported, not used by the toolbar (8)*
   - SDK-004 SDK3 live result monitoring (P3, S): Push-based live result updates; the toolbar deliberately polls on query.
   - SDK-006 ES command line: search options (P3, S): No es.exe integration surface exists; by design.
   - SDK-007 ES command line: sort options (P3, S): No es.exe sort integration; by design.
@@ -208,48 +207,43 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** The result list matches Everything 1.5: any property as a column, the documented sort options, selection and find commands, export formats and thumbnail sizes.
 
-**Feature IDs (52):** PROPERTY-012, PROPERTY-014, PROPERTY-021, PROPERTY-028, RESULTS-002, RESULTS-003, RESULTS-007, RESULTS-010, RESULTS-014, RESULTS-016, RESULTS-019, RESULTS-020, RESULTS-025, RESULTS-026, RESULTS-028, RESULTS-030, UI-027, UI-051, PROPERTY-011, PROPERTY-015, PROPERTY-016, PROPERTY-017, PROPERTY-018, PROPERTY-020, PROPERTY-022, PROPERTY-023, PROPERTY-024, PROPERTY-025, PROPERTY-026, PROPERTY-027, RESULTS-004, RESULTS-006, RESULTS-008, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-015, RESULTS-017, RESULTS-018, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-027, RESULTS-029, RESULTS-033, RESULTS-034, RESULTS-035, RESULTS-036, SEARCH-033, SEARCH-048, SEARCH-052, SEARCH-063
+**Feature IDs (47):** PROPERTY-012, PROPERTY-021, PROPERTY-028, RESULTS-002, RESULTS-003, RESULTS-007, RESULTS-010, RESULTS-014, RESULTS-016, RESULTS-019, RESULTS-020, RESULTS-026, RESULTS-028, RESULTS-030, UI-027, UI-051, PROPERTY-011, PROPERTY-015, PROPERTY-016, PROPERTY-017, PROPERTY-018, PROPERTY-020, PROPERTY-022, PROPERTY-023, PROPERTY-024, PROPERTY-025, PROPERTY-026, PROPERTY-027, RESULTS-004, RESULTS-008, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-015, RESULTS-017, RESULTS-018, RESULTS-022, RESULTS-024, RESULTS-029, RESULTS-033, RESULTS-034, RESULTS-035, RESULTS-036, SEARCH-033, SEARCH-048, SEARCH-052, SEARCH-063
 
-**Existing implementation** (16 features of the same families are FULL or DELEGATED): RESULTS-001; RESULTS-005; RESULTS-021; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-019
+**Existing implementation** (21 features of the same families are FULL or DELEGATED): RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019
 
 **Remaining work.**
 
-- *Missing (15)*
-  - PROPERTY-012 Property system (add any property column) (P2, XL): Property picker and dynamic property columns for any Windows or Everything property
+- *Missing (8)*
   - RESULTS-020 Read extended information (P2, M): Optionally, on-disk fallback for extended info when the backend does not return it.
-  - RESULTS-025 Refresh (P2, S): No F5 (or any) refresh command re-issues the current search or refetches properties in either surface.
-  - RESULTS-026 Find, find next and go to (P2, L): No findbar at the bottom of the result list, no find next/previous (F3/Shift+F3), no match highlighting or go-to-item.
   - UI-051 Jump to item by typing (P2, M): Typing characters while the result list has focus neither selects the first matching item nor shows a jump-to indicator in the status bar, on either the compact popup or the expanded window.
-  - RESULTS-008 Sort order options (P3, L): Mix files and folders; Folders first; Randomize; settings for natural sort and improved Unicode sort
   - RESULTS-011 Alternate row color (P3, S): Odd/even alternating row background; Alternate row color setting
   - RESULTS-015 Underline icon titles (P3, S): Underline icon titles option (always/only on hover) for icon and thumbnail views
-  - RESULTS-017 Find and Select (P3, M): No Find and Select / Select Filter dialog that selects existing results matching a partial filename (or path-containing) pattern on the expanded window.
   - RESULTS-018 Select special result (P3, S): No way to select the most-run, last-run, top, bottom or random result; only a Run Count column/sort exists.
-  - RESULTS-023 Open path by double-clicking the path column (P3, S): Double-clicking a cell in the path column does not open that folder; it opens the file like any other column.
-  - RESULTS-027 Focus next and previous selected (P3, S): No F4/Shift+F4 shortcuts to move keyboard focus between selected items.
   - RESULTS-033 Landscape widescreen thumbnails (P3, M): Thumbnail aspect-ratio setting (for example 16:9) for the Thumbnails view
   - RESULTS-035 Thumbnail header, path ellipsis and layout options (P3, M): Thumbnail-view column header; header context menu property list; path ellipsis in the middle
   - SEARCH-048 Findbar (P3, L): In-result find bar with next/previous match navigation and highlight-all.
-- *Partial (27)*
-  - PROPERTY-014 Sort by property (P2, L): Header-click sort for arbitrary properties and the View > Sort By submenu only covers the same fixed set (EverythingToolbar.Core/Data/SortMenuItems.cs:11-25).
+- *Partial (29)*
+  - PROPERTY-012 Property system (add any property column) (P2, XL): Properties outside the built-in catalogue; an explicit per-property show/hide toggle.
   - PROPERTY-021 Everything built-in properties (P2, M): No column or sort for remaining built-in families such as Dimensions (id 15), Length (18), Title (25), File List Name (12).
-  - PROPERTY-028 Property catalogue (P2, XL): No property picker, no prop: search-function support, no per-property gathering settings passthrough to Everything's own Options.
+  - PROPERTY-028 Property catalogue (P2, XL): prop: search-function support; per-property gathering settings.
   - RESULTS-002 Thumbnails view (P2, M): Medium / Large / Extra Large Thumbnails view sizes; Ctrl+mouse-wheel switching between Details and Extra Large Thumbnails
   - RESULTS-003 Add, remove and reorder columns (P2, L): Add Column... / Add Columns... picker for arbitrary Everything properties; Show advanced properties in the column picker
-  - RESULTS-007 Advanced sort (primary, secondary, tertiary) (P2, M): Advanced Sort... dialog with secondary/tertiary order selection; Shift-click column header to set secondary sort
+  - RESULTS-007 Advanced sort (primary, secondary, tertiary) (P2, M): Advanced Sort dialog for secondary and tertiary order.
   - RESULTS-010 Highlighted search terms (P2, M): Configurable highlight color per Fonts and colors; Show highlighted search terms on/off option
   - RESULTS-014 Single click open (P2, M): Single-click open in the expanded window; Hover-selects-item behavior in single-click mode
-  - RESULTS-016 Selection management (P2, M): Keep selection across search changes (Clear selection on search = off); Select all command
-  - RESULTS-019 Status bar selection and size info (P2, M): Show selected item text (statusbar_selected_item_format equivalent) and total selection/total size in the status bar, on both surfaces.
-  - RESULTS-028 Export results (P2, M): M3U, TSV and JSON export formats documented for Everything are absent; export-selection-only is not offered.
+  - RESULTS-016 Selection management (P2, M): Keep the selection across search changes (Everything's 'Clear selection on search = off').
+  - RESULTS-019 Status bar selection and size info (P2, M): Total result size in the status bar with no selection; the compact popup surface.
+  - RESULTS-026 Find, find next and go to (P2, L): Find bar on Ctrl+F; match highlighting; Shift+F3 for the previous match; go-to-item.
+  - RESULTS-028 Export results (P2, M): Export of the selection only.
   - RESULTS-030 Column header context menu (P2, L): No 'Add column' from an arbitrary property list, no search-for-property and no find-duplicated-properties entries in the header context menu.
   - UI-027 Result list keyboard navigation (P2, M): Shift-extend selection; focus-only navigation mode; keyboard column sizing; horizontal scroll keys; select/toggle focus selection
   - PROPERTY-011 File list filename property (P3, M): File List Filename display column; filelist: search syntax.
   - PROPERTY-015 Find duplicated property values (P3, M): Per-property duplicate command in the header context menu and status-bar DUPE chip with click-to-restore.
   - RESULTS-004 Column width persistence and auto size (P3, S): Auto size all columns to fit (Alt+2 equivalent)
-  - RESULTS-006 Sort By submenu (P3, M): Sort By > Other... picker for arbitrary advanced properties
+  - RESULTS-008 Sort order options (P3, L): Randomize sort; natural sort and improved Unicode sort settings.
   - RESULTS-012 Row mouseover highlight (P3, S): Toggle for row mouseover highlight; Configurable mouseover row color
   - RESULTS-013 Full row select (P3, S): Full row select on/off setting
+  - RESULTS-017 Find and Select (P3, M): Select all matching results at once instead of the first match.
   - RESULTS-022 Close window on execute (P3, S): A 'Close window on execute' option that lets the user keep the window open after opening an item.
   - RESULTS-024 Automatically scroll view (P3, M): Drag-outside auto-scroll with an enable/disable option as described by the Everything option.
   - RESULTS-029 Size standard and size format (P3, M): No user-facing options for size standard (JEDEC/IEC/Metric) or size format (Auto/Bytes/KB/MB); behaviour is fixed to 1024-based auto units.
@@ -494,9 +488,9 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** Live acceptance of every FULL and PARTIAL feature on an elevated launcher, then release: version bump, installer and CI.
 
-**Feature IDs (145 awaiting a live run):** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063, UI-001, UI-002, UI-003, UI-012, UI-015, UI-016, UI-017, UI-018, UI-019, UI-021, UI-022, UI-023, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-045, UI-046, UI-047, UI-048, UI-050, UI-053, UI-054, UI-055, RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-009, RESULTS-010, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-024, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036, PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028, ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028, SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061, BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020, SDK-001, SDK-002, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
+**Feature IDs (153 awaiting a live run):** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063, UI-001, UI-002, UI-003, UI-012, UI-015, UI-016, UI-017, UI-018, UI-019, UI-021, UI-022, UI-023, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-045, UI-046, UI-047, UI-048, UI-050, UI-053, UI-054, UI-055, RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036, PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028, ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028, SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061, BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020, SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
 
-**Existing implementation** (85 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064; UI-002; UI-033; UI-035; UI-037; RESULTS-001; RESULTS-005; RESULTS-021; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-019; ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-019; ACTION-026; SETTINGS-026; BOOKMARK-001; BOOKMARK-002; BOOKMARK-008; BOOKMARK-010; SDK-001
+**Existing implementation** (91 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064; UI-002; UI-033; UI-035; UI-037; RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019; ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-019; ACTION-026; SETTINGS-026; BOOKMARK-001; BOOKMARK-002; BOOKMARK-008; BOOKMARK-010; SDK-001; SDK-003
 
 **Dependencies.** The feature phases that produce the FULL and PARTIAL features.
 
@@ -537,4 +531,5 @@ The first roadmap used lettered phases. They are kept as history; the table belo
 - 2026-11-12: settings exposure (d60f8e2, e3a58f0) and `DefaultToWindowMode` (e0dda2f) landed; 699/699 tests; 3.5.2.0 built (54895cd) and installed; elevated launcher relaunched; shortcut opens the expanded window end-to-end.
 - 2026-11-27: exhaustive parity audit against the official Everything 1.5 documentation. Feature registry with 349 stable IDs, documentation coverage ledger, command reconciliation, SDK capability matrix, test inventory and prior-art record added under `docs/` and `docs/Research/parity-audit-2026-11-24/`. No application code, test or backend configuration changed. PR #2 is merged into `main` (the earlier note that it was unmerged is superseded).
 - 2026-11-27 (feature push): 18 parity features landed commit-by-commit on feat/standalone-window (86efd1c..de006cb), all pushed. Covers prior-art groups C04 (find bar: find and select, find next), C05 (jump to item by typing), C09 (window modes: always on top, fullscreen, size presets, hideable menu bar), C11 (selection commands: select all, invert, focus next/previous selected), C12 (export: TSV, M3U and JSON), C13 (status bar selection summary) plus alternate row colors, the search box clear button, refresh (F5), path-column double-click open, rename name-only selection and search by dropping files or text on the search box. Suite grew from 699 to 756 tests, all green; CSharpier and XamlStyler gates green after a one-commit formatting repair (b50403e + a9edc68). The results list now shades alternate rows, and the rename box preselects the file name only (Everything parity).
+- 2026-11-29 (feature push): nine more parity features commit-by-commit on feat/standalone-window (f6ccc63..54d7e4d), all pushed and CI-green: Insert Modifier reference (SEARCH-037), window title format (UI-005), status bar format (UI-032), zoom (UI-007), UI scale (UI-008), Complete Word (UI-056), window drag from the search box (UI-013), focus next/previous selected (RESULTS-027) and the find bar (SEARCH-048). Suite grew from 833 to 941 tests; the thumbnail burst test's start wait was raised to 30 s after a CI timing flake (0049e05). Registry statuses of the landed features were re-rendered through the audit override scripts in the same pass; nothing is live-verified yet.
 

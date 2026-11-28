@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "audit": {
   "audit_date_start": "2026-11-24",
-  "audit_date_end": "2026-11-27",
+  "audit_date_end": "2026-11-29",
   "repository_commit": "403d6c92bd4f9148f6964469586630ab3c0069e5",
   "repository_branch": "feat/standalone-window",
   "fork_version": "3.5.2.0",
@@ -43,20 +43,20 @@
   "parity_features": 320,
   "parity_features_not_applicable_excluded": 12,
   "parity_applicable": 308,
-  "FULL": 42,
-  "PARTIAL": 103,
-  "MISSING": 46,
-  "BACKEND_SUPPORTED": 74,
+  "FULL": 48,
+  "PARTIAL": 105,
+  "MISSING": 39,
+  "BACKEND_SUPPORTED": 73,
   "DELEGATED": 43,
   "BLOCKED": 0,
   "UNKNOWN": 0,
-  "native_full_percent": 13.6,
-  "native_any_percent": 47.1,
-  "accessible_percent": 61.0,
-  "not_accessible": 120,
-  "not_accessible_percent": 39.0,
+  "native_full_percent": 15.6,
+  "native_any_percent": 49.7,
+  "accessible_percent": 63.6,
+  "not_accessible": 112,
+  "not_accessible_percent": 36.4,
   "live_verified": 0,
-  "awaiting_live_acceptance": 145,
+  "awaiting_live_acceptance": 153,
   "with_unit_tests": 73,
   "fork_features_tracked_separately": 29,
   "fork_status_counts": {
@@ -90,9 +90,9 @@
    },
    "Results and sorting": {
     "applicable": 35,
-    "FULL": 3,
-    "PARTIAL": 19,
-    "MISSING": 12,
+    "FULL": 7,
+    "PARTIAL": 21,
+    "MISSING": 6,
     "BACKEND_SUPPORTED": 0,
     "DELEGATED": 1,
     "BLOCKED": 0,
@@ -100,15 +100,15 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 10,
-    "native_full_percent": 8.6,
-    "native_any_percent": 62.9,
-    "accessible_percent": 65.7
+    "native_full_percent": 20.0,
+    "native_any_percent": 80.0,
+    "accessible_percent": 82.9
    },
    "Properties": {
     "applicable": 28,
-    "FULL": 10,
+    "FULL": 11,
     "PARTIAL": 5,
-    "MISSING": 1,
+    "MISSING": 0,
     "BACKEND_SUPPORTED": 10,
     "DELEGATED": 2,
     "BLOCKED": 0,
@@ -116,9 +116,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 13,
-    "native_full_percent": 35.7,
-    "native_any_percent": 53.6,
-    "accessible_percent": 60.7
+    "native_full_percent": 39.3,
+    "native_any_percent": 57.1,
+    "accessible_percent": 64.3
    },
    "File operations": {
     "applicable": 26,
@@ -186,19 +186,19 @@
    },
    "SDK, IPC and command line": {
     "applicable": 19,
-    "FULL": 1,
+    "FULL": 2,
     "PARTIAL": 9,
     "MISSING": 0,
-    "BACKEND_SUPPORTED": 9,
+    "BACKEND_SUPPORTED": 8,
     "DELEGATED": 0,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 9,
-    "native_full_percent": 5.3,
-    "native_any_percent": 52.6,
-    "accessible_percent": 52.6
+    "native_full_percent": 10.5,
+    "native_any_percent": 57.9,
+    "accessible_percent": 57.9
    }
   },
   "by_surface": {
@@ -219,18 +219,18 @@
    },
    "expanded": {
     "expected": 223,
-    "FULL": 41,
-    "PARTIAL": 88,
-    "MISSING": 41,
+    "FULL": 46,
+    "PARTIAL": 90,
+    "MISSING": 34,
     "BACKEND_SUPPORTED": 13,
     "DELEGATED": 40,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 189,
-    "full_percent": 18.4,
-    "any_percent": 57.8,
-    "accessible_percent": 75.8
+    "full_percent": 20.6,
+    "any_percent": 61.0,
+    "accessible_percent": 78.9
    }
   },
   "backend_owned": {
@@ -451,8 +451,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 1,
      "unverified": 0
     },
@@ -1177,8 +1177,8 @@
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 1,
+     "verified": 3,
+     "verified-file": 4,
      "name-only": 1,
      "unverified": 0
     },
@@ -1288,8 +1288,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -2014,8 +2014,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 4,
+     "verified": 1,
+     "verified-file": 5,
      "name-only": 2,
      "unverified": 0
     },
@@ -2132,8 +2132,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 4,
+     "verified": 0,
+     "verified-file": 5,
      "name-only": 3,
      "unverified": 0
     },
@@ -2250,8 +2250,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 4,
+     "verified": 1,
+     "verified-file": 5,
      "name-only": 2,
      "unverified": 0
     },
@@ -2361,8 +2361,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 3,
+     "verified": 0,
+     "verified-file": 5,
      "name-only": 1,
      "unverified": 0
     },
@@ -2472,8 +2472,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 3,
+     "verified": 0,
+     "verified-file": 4,
      "name-only": 1,
      "unverified": 0
     },
@@ -2583,8 +2583,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 3,
+     "verified": 0,
+     "verified-file": 4,
      "name-only": 1,
      "unverified": 0
     },
@@ -2694,8 +2694,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 3,
+     "verified": 0,
+     "verified-file": 4,
      "name-only": 1,
      "unverified": 0
     },
@@ -2805,8 +2805,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 3,
+     "verified": 0,
+     "verified-file": 4,
      "name-only": 1,
      "unverified": 0
     },
@@ -3026,8 +3026,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -3825,8 +3825,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 3,
      "unverified": 0
     },
@@ -4014,8 +4014,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 1,
      "unverified": 0
     },
@@ -4233,8 +4233,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -4624,8 +4624,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -6381,8 +6381,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 1,
+     "verified": 0,
+     "verified-file": 2,
      "name-only": 1,
      "unverified": 0
     },
@@ -7068,8 +7068,8 @@
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 1,
+     "verified": 4,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -7303,8 +7303,8 @@
      }
     ],
     "citation_check": {
-     "verified": 5,
-     "verified-file": 2,
+     "verified": 2,
+     "verified-file": 5,
      "name-only": 0,
      "unverified": 0
     },
@@ -7536,8 +7536,8 @@
      }
     ],
     "citation_check": {
-     "verified": 5,
-     "verified-file": 2,
+     "verified": 4,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -7568,25 +7568,18 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "PARTIAL",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "368-523",
-     "symbol": "OnSortBySubmenuOpened / OnSortByItemClick",
-     "note": "View > Sort By submenu rebuilt on open from SortMenuItems.Items (name, path, size, extension, type, dates, attributes, run count, etc.) with check state mirroring EffectiveSortBy."
-    },
-    {
-     "file": "EverythingToolbar.Core/Data/SortMenuItems.cs",
-     "lines": "15-30",
-     "symbol": "SortMenuItems.Items",
-     "note": "13 sort entries mirroring Everything's View > Sort By labels."
+     "file": "EverythingToolbar/App/PropertyPickerDialog.xaml.cs",
+     "lines": "17",
+     "symbol": "PropertyPickerDialog (single-select)",
+     "note": "Sort By > Other... picks any catalogue property (a3720a7)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.Core/Data/SortMenuItems.cs:15-30 SortMenuItems.Items",
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:368-523 OnSortBySubmenuOpened / OnSortByItemClick"
+    "EverythingToolbar/App/PropertyPickerDialog.xaml.cs:17 PropertyPickerDialog (single-select)"
    ],
    "test_evidence": [
     {
@@ -7607,8 +7600,8 @@
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "No 'Other...' advanced-property sort entry; only the fixed SortBy enum (property sort by any other property not offered).",
-   "missing_functionality": "Sort By > Other... picker for arbitrary advanced properties",
+   "known_limitations": "No live run yet (roadmap phase 9). Other... requires the SDK3 pipe; the SDK2 client keeps the fixed sort list.",
+   "missing_functionality": null,
    "recommended_approach": "Add an 'Other...' item that opens an SDK3 property-ID picker and extends the sort path.",
    "dependencies": [],
    "priority": "P3",
@@ -7625,7 +7618,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -7645,11 +7638,16 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 0,
+     "verified": 8,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -7658,7 +7656,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Supervisor correction 2026-11-26: the Sort By submenu is a native toolbar menu built from SortMenuItems (EverythingToolbar.Core/Data/SortMenuItems.cs:11-25). Everything 1.5 also offers Other... for any property, which is absent, so the feature is PARTIAL rather than DELEGATED.",
+    "note": "Supervisor correction 2026-11-26: the Sort By submenu is a native toolbar menu built from SortMenuItems (EverythingToolbar.Core/Data/SortMenuItems.cs:11-25). Everything 1.5 also offers Other... for any property, which is absent, so the feature is PARTIAL rather than DELEGATED. | Supervisor decision 2026-11-29: landed in a3720a7 - View > Sort By > Other... sorts by any property from the catalogue.",
     "unverified_citations": []
    }
   },
@@ -7683,22 +7681,15 @@
    "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "414-497",
-     "symbol": "AddSecondarySortSection / OnClearSecondarySortsClick",
-     "note": "Sort By submenu includes Secondary Sort and Tertiary Sort sections (each with property + ascending/descending entries) and 'Clear Additional Sorts'; no modal Advanced Sort dialog."
-    },
-    {
-     "file": "EverythingToolbar.Platform/Search/EverythingPipeClient.cs",
-     "lines": "296-306",
-     "symbol": "Everything3_AddSearchSort secondary loop",
-     "note": "Secondary/tertiary sorts forwarded to Everything 1.5 in slot order, truncated beyond two secondary sorts; EverythingToolbar.Core/Search/SearchQuery.cs SecondarySorts@18 carries them."
+     "file": "EverythingToolbar.Core/Data/SecondarySortShiftResolver.cs",
+     "lines": "14",
+     "symbol": "SecondarySortShiftResolver",
+     "note": "Shift-click on a header cycles the secondary sort (f972772)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.Platform/Search/EverythingPipeClient.cs:296-306 Everything3_AddSearchSort secondary loop",
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:414-497 AddSecondarySortSection / OnClearSecondarySortsClick"
+    "EverythingToolbar.Core/Data/SecondarySortShiftResolver.cs:14 SecondarySortShiftResolver"
    ],
    "test_evidence": [
     {
@@ -7719,8 +7710,8 @@
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "Secondary/tertiary sorts exist but only via submenu entries, not an Advanced Sort dialog; shift-clicking a column header does not set a secondary sort (SearchResultsDataView.xaml.cs OnColumnHeaderClick@271 ignores modifiers; grep for shift-click secondary sort found nothing).",
-   "missing_functionality": "Advanced Sort... dialog with secondary/tertiary order selection; Shift-click column header to set secondary sort",
+   "known_limitations": "No live run yet (roadmap phase 9). Built-in column headers only.",
+   "missing_functionality": "Advanced Sort dialog for secondary and tertiary order.",
    "recommended_approach": "Handle Keyboard.Modifiers.Shift in OnColumnHeaderClick to call SearchState.SetSecondarySort(0, ...); optionally add a dialog over the same API.",
    "dependencies": [],
    "priority": "P2",
@@ -7757,21 +7748,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": null
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
      "verified": 6,
-     "verified-file": 1,
+     "verified-file": 4,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Sort plumbing supports primary plus up to 2 secondary sorts and reaches the backend; the documented Advanced Sort dialog and Shift-click entry point are absent.",
-    "unverified_citations": []
+    "note": "Sort plumbing supports primary plus up to 2 secondary sorts and reaches the backend; the documented Advanced Sort dialog and Shift-click entry point are absent. | Supervisor decision 2026-11-29: landed in f972772 - Shift-click on a column header sets the secondary sort. The Advanced Sort dialog is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SecondarySortShiftResolverTests.cs SecondarySortShiftResolverTests"
+    ]
    }
   },
   {
@@ -7820,39 +7818,32 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "368-452",
-     "symbol": "OnSortBySubmenuOpened",
-     "note": "Sort By submenu contains only property items, a Reset Sort entry, secondary/tertiary sections, 'Clear Additional Sorts' and the extension-grouping submenu — none of the documented order options. Repo greps for 'Mix files', 'mixFilesFolders', 'folders first', 'FoldersFirst', 'randomize/randomise', 'natural' and 'unicode sort' across EverythingToolbar/, Core/, App/, Platform/ returned zero hits."
+     "file": "EverythingToolbar.App/ToolbarSettings.cs",
+     "lines": "265",
+     "symbol": "IsSortMixFilesAndFolders / SortFoldersFirst",
+     "note": "Persisted sort order options (3e2850d)."
     },
     {
-     "file": "EverythingToolbar.Platform/Search/EverythingPipeClient.cs",
-     "lines": "537-541",
-     "symbol": "Everything3_IsPropertyFastSort / GetIsFastSort",
-     "note": "Fast-sort capability is queried internally (extension grouping gating) but no user-facing fast-sort or mix-files option is exposed; mix files/folders itself is an Everything application option not settable through the toolbar."
+     "file": "EverythingToolbar.App/Search/SearchState.cs",
+     "lines": "529",
+     "symbol": "SearchState sort options",
+     "note": "Applied to the query (3e2850d)."
     },
     {
-     "file": "EverythingSDK3/include/Everything3.h",
-     "lines": "976",
-     "symbol": "Everything3_SetSearchSortMix: per-query mix of files and folders, declared and never called by the toolbar",
-     "note": null
-    },
-    {
-     "file": "EverythingSDK3/include/Everything3.h",
-     "lines": "973",
-     "symbol": "Everything3_SetSearchFoldersFirst: per-query folders-first ordering, declared and never called by the toolbar",
-     "note": null
+     "file": "EverythingToolbar.Core/Search/IEverythingClient.cs",
+     "lines": "21",
+     "symbol": "SetSearchSortMix",
+     "note": "SDK3 calls used for the options (3e2850d)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingSDK3/include/Everything3.h:973 Everything3_SetSearchFoldersFirst: per-query folders-first ordering, declared and never called by the toolbar",
-    "EverythingSDK3/include/Everything3.h:976 Everything3_SetSearchSortMix: per-query mix of files and folders, declared and never called by the toolbar",
-    "EverythingToolbar.Platform/Search/EverythingPipeClient.cs:537-541 Everything3_IsPropertyFastSort / GetIsFastSort",
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:368-452 OnSortBySubmenuOpened"
+    "EverythingToolbar.App/Search/SearchState.cs:529 SearchState sort options",
+    "EverythingToolbar.App/ToolbarSettings.cs:265 IsSortMixFilesAndFolders / SortFoldersFirst",
+    "EverythingToolbar.Core/Search/IEverythingClient.cs:21 SetSearchSortMix"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
@@ -7861,8 +7852,8 @@
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "None of mix files and folders, folders first, randomize, natural sort or improved Unicode sort is implemented or surfaced; results order is entirely whatever Everything returns for the forwarded sort.",
-   "missing_functionality": "Mix files and folders; Folders first; Randomize; settings for natural sort and improved Unicode sort",
+   "known_limitations": "No live run yet (roadmap phase 9). SDK3 pipe only; the entries are hidden on the SDK2 client.",
+   "missing_functionality": "Randomize sort; natural sort and improved Unicode sort settings.",
    "recommended_approach": "Add Mix files and folders and Folders first checkable entries to the Sort By submenu backed by Everything3_SetSearchSortMix and Everything3_SetSearchFoldersFirst on the SDK3 path; on the SDK2 path map them to the equivalent sort flags or hide them. Randomize: hand off the Randomize search command or leave documented as unsupported.",
    "dependencies": [],
    "priority": "P3",
@@ -7899,21 +7890,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 6,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Natural/Unicode ordering happens at the backend; the documented toggleable Mix / Folders-first / Randomize options are not exposed. | Supervisor check 2026-11-26: Mix files and folders, Folders first and Randomize are entries of Everything's View > Sort By submenu (forum/t9791). The SDK3 header declares Everything3_SetSearchSortMix and Everything3_SetSearchFoldersFirst per query and the toolbar calls neither; no randomize call exists in the header, so Randomize has no SDK route (UNKNOWN) and would need a search command hand-off. Natural sort and improved Unicode sort are Everything-wide options with no toolbar setting.",
-    "unverified_citations": []
+    "note": "Natural/Unicode ordering happens at the backend; the documented toggleable Mix / Folders-first / Randomize options are not exposed. | Supervisor check 2026-11-26: Mix files and folders, Folders first and Randomize are entries of Everything's View > Sort By submenu (forum/t9791). The SDK3 header declares Everything3_SetSearchSortMix and Everything3_SetSearchFoldersFirst per query and the toolbar calls neither; no randomize call exists in the header, so Randomize has no SDK route (UNKNOWN) and would need a search command hand-off. Natural sort and improved Unicode sort are Everything-wide options with no toolbar setting. | Supervisor decision 2026-11-29: landed in 3e2850d - View > Sort By gains Mix Files and Folders and Folders First. Randomize and the natural/Unicode sort settings are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SortOrderOptionsSettingsPersistenceTests.cs SortOrderOptionsSettingsPersistenceTests"
+    ]
    }
   },
   {
@@ -7993,8 +7991,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -8372,8 +8370,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -8468,8 +8466,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -8606,21 +8604,21 @@
    "implementation_evidence": [
     {
      "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
-     "lines": "637-643, 862-875",
-     "symbol": "SelectedResults / GetSelectedResults / OnSelectionChanged",
-     "note": "Expanded view uses SelectionMode=Extended (SearchResultsDataView.xaml:171), tracks multi-selection for shell context menu, drag (DragSelectionBuilder.BuildFilePaths, line 782) and edit gestures (TryHandleEditGesture, line 691). Selection is bound TwoWay to SearchSession.SelectedIndex (xaml:169)."
+     "lines": "1137",
+     "symbol": "SelectAllResults",
+     "note": "Ctrl+A and Edit > Select All select every loaded result (db95998)."
     },
     {
-     "file": "EverythingToolbar.App/Search/SearchSession.cs",
-     "lines": "75-81",
-     "symbol": "ClearSelection / AutoSelect",
-     "note": "Selection is explicitly cleared whenever results reset: SearchResultsView.xaml.cs OnResultsReset (lines 201-206) calls Session.AutoSelect, which sets SelectedIndex = IsAutoSelectFirstResult ? 0 : -1. So the toolbar always behaves like Everything's 'Clear selection on search' checked; there is no option to keep the selection across searches, and there is no Select All command (grep 'SelectAll' in results code: none)."
+     "file": "EverythingToolbar.Platform/Shell/EditOperationPlanner.cs",
+     "lines": "11",
+     "symbol": "EditOperationPlanner (SelectAll)",
+     "note": "Ctrl+A maps to SelectAll except while a text box has focus (db95998)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/Search/SearchSession.cs:75-81 ClearSelection / AutoSelect",
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:637-643, 862-875 SelectedResults / GetSelectedResults / OnSelectionChanged"
+    "EverythingToolbar.Platform/Shell/EditOperationPlanner.cs:11 EditOperationPlanner (SelectAll)",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:1137 SelectAllResults"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
@@ -8630,8 +8628,8 @@
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "Multi-select, extend, drag and shell-menu on selection exist, but selection is always cleared when the search changes (no 'keep selection' option) and no Select All (Ctrl+A on results) command exists.",
-   "missing_functionality": "Keep selection across search changes (Clear selection on search = off); Select all command",
+   "known_limitations": "No live run yet (roadmap phase 9). The selection is still cleared when the search changes; expanded window only.",
+   "missing_functionality": "Keep the selection across search changes (Everything's 'Clear selection on search = off').",
    "recommended_approach": "Add a settings flag consulted in OnResultsReset/AutoSelect to preserve the previous selection when the result set updates, and wire Ctrl+A to select the extended range.",
    "dependencies": [],
    "priority": "P2",
@@ -8663,21 +8661,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 1,
+     "verified": 3,
+     "verified-file": 4,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "We keep selection across search-text changes and clear it only when the sort/group ordering changes; the documented per-search-change clear with a disable toggle is absent.",
-    "unverified_citations": []
+    "note": "We keep selection across search-text changes and clear it only when the sort/group ordering changes; the documented per-search-change clear with a disable toggle is absent. | Supervisor decision 2026-11-29: landed in db95998 - Select All (Ctrl+A, Edit menu) added. The keep-selection option is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/EditOperationPlannerTests.cs EditOperationPlannerTests"
+    ]
    }
   },
   {
@@ -8698,28 +8703,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.App/Search/SearchState.cs",
-     "lines": "264-272",
-     "symbol": "SelectFilterFromIndex",
-     "note": "Only a filter switcher exists: SelectFilterFromIndex sets Filter to another Everything filter; it does not select results matching a pattern. Greps for 'find and select', 'FindAndSelect', 'select matching results', 'SelectFilter' found no dialog: hits were only ShortcutSelectFilter resource (Properties/Resources.Designer.cs:1774), the shortcut binding (Settings/Shortcuts.xaml:202) and filter cycling (Search/SearchCommands.cs:93). No UI selects a subset of existing results."
+     "file": "EverythingToolbar.App/Search/FindAndSelectResolver.cs",
+     "lines": "16",
+     "symbol": "FindAndSelectResolver.FindIndex",
+     "note": "Case-insensitive substring match on file names (fd74239)."
+    },
+    {
+     "file": "EverythingToolbar/App/FindDialog.xaml",
+     "lines": "2",
+     "symbol": "FindDialog",
+     "note": "Find and Select dialog (fd74239)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "887",
+     "symbol": "ApplyFindAndSelect",
+     "note": "Selects the first matching result and scrolls it into view (fd74239)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/Search/SearchState.cs:264-272 SelectFilterFromIndex"
+    "EverythingToolbar.App/Search/FindAndSelectResolver.cs:16 FindAndSelectResolver.FindIndex",
+    "EverythingToolbar/App/FindDialog.xaml:2 FindDialog",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:887 ApplyFindAndSelect"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": null,
-   "missing_functionality": "No Find and Select / Select Filter dialog that selects existing results matching a partial filename (or path-containing) pattern on the expanded window.",
+   "known_limitations": "No live run yet (roadmap phase 9). The dialog selects one match at a time, not every match.",
+   "missing_functionality": "Select all matching results at once instead of the first match.",
    "recommended_approach": "Add a Select Filter dialog for the expanded window that runs the entered pattern as a secondary query over current results and selects the matches (or maps it to an Everything select command via the SDK if available).",
    "dependencies": [],
    "priority": "P3",
@@ -8749,21 +8768,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 1,
      "name-only": 0,
-     "unverified": 1
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": null,
-    "unverified_citations": []
+    "note": "Supervisor decision 2026-11-29: landed in fd74239 - Find and Select dialog (Ctrl+Shift+F) selects the first match; selecting all matches is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/FindAndSelectResolverTests.cs FindAndSelectResolverTests"
+    ]
    }
   },
   {
@@ -8885,15 +8911,29 @@
    "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "513-560",
-     "symbol": "StatusBar",
-     "note": "Expanded window has a status bar bound to SearchSession.StatusCountText, a Searching indicator, FallbackHint and export status. SearchSession.StatusCountText (EverythingToolbar.App/Search/SearchSession.cs:54) formats only TotalCount + query latency via StatusBarText.CountAndLatency (EverythingToolbar.Core/Data/StatusBarText.cs:9-15). Nothing binds selected-item details or total selection size; SelectedResult (SearchSession.cs:66) is used by the preview pane, not the status bar. Compact SearchWindow.xaml has no status bar. Greps for 'total size', 'selected item status', 'SelectedSize' found no implementation."
+     "file": "EverythingToolbar.App/Search/SelectionStatusText.cs",
+     "lines": "12",
+     "symbol": "SelectionStatusText.Build",
+     "note": "'N items selected' plus the total size when known (de006cb)."
+    },
+    {
+     "file": "EverythingToolbar.App/Search/StatusBarFormat.cs",
+     "lines": "57",
+     "symbol": "StatusBarFormat.RenderForSelection",
+     "note": "Configurable status bar formats for nothing / one / several selected items (d4cabef)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "113",
+     "symbol": "UpdateSelectionStatusText",
+     "note": "Status bar selection text (d4cabef)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml:513-560 StatusBar"
+    "EverythingToolbar.App/Search/SelectionStatusText.cs:12 SelectionStatusText.Build",
+    "EverythingToolbar.App/Search/StatusBarFormat.cs:57 StatusBarFormat.RenderForSelection",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:113 UpdateSelectionStatusText"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
@@ -8903,8 +8943,8 @@
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "Status bar shows only result count and query latency; no selected item info, no total size (selected or all results).",
-   "missing_functionality": "Show selected item text (statusbar_selected_item_format equivalent) and total selection/total size in the status bar, on both surfaces.",
+   "known_limitations": "No live run yet (roadmap phase 9). The total result size is not shown when nothing is selected; expanded window only.",
+   "missing_functionality": "Total result size in the status bar with no selection; the compact popup surface.",
    "recommended_approach": "Extend the expanded StatusBar (and optionally the compact popup) with selected-item and selection-size text computed from SelectedResults()/SelectedResult.",
    "dependencies": [],
    "priority": "P2",
@@ -8937,21 +8977,29 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 4,
+     "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Result count and query latency are displayed; neither the selected item nor the total selection size is.",
-    "unverified_citations": []
+    "note": "Result count and query latency are displayed; neither the selected item nor the total selection size is. | Supervisor decision 2026-11-29: landed in de006cb, d4cabef - selection count and size, and configurable status bar formats. Total size and the compact popup are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SelectionStatusTextTests.cs SelectionStatusTextTests",
+     "test not found: EverythingToolbar.FuzzySearch.Tests/StatusBarFormatTests.cs StatusBarFormatTests"
+    ]
    }
   },
   {
@@ -9222,8 +9270,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -9254,28 +9302,28 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
      "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
-     "lines": "643-646",
-     "symbol": "OnListDoubleClick",
-     "note": "The only double-click handler is OnListDoubleClick which calls _commands.OpenSelected(SelectedResult) - it opens the item regardless of which column was clicked; there is no per-cell handling of the path column (ColumnPath defined at SearchResultsDataView.xaml:185). Greps for 'double click path', 'path column', 'OpenPath double' found no differentiation; SearchResultsView.xaml.cs OpenWithMouseClick (lines 347-366) likewise opens the item, with Ctrl+click opening the path via modifier only, not column position."
+     "lines": "987",
+     "symbol": "Path cell double-click",
+     "note": "Double-clicking the path cell opens the containing folder; other cells still open the file (2522c61)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:643-646 OnListDoubleClick"
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:987 Path cell double-click"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": null,
-   "missing_functionality": "Double-clicking a cell in the path column does not open that folder; it opens the file like any other column.",
+   "known_limitations": "No live run yet (roadmap phase 9). Expanded details view only.",
+   "missing_functionality": null,
    "recommended_approach": "In the details-view double-click handler, hit-test the GridViewColumnHeader/cell and call OpenSelectedPath when the click is in the path column.",
    "dependencies": [],
    "priority": "P3",
@@ -9292,7 +9340,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -9307,11 +9355,16 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
      "verified": 1,
-     "verified-file": 0,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 1
     },
@@ -9320,7 +9373,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": null,
+    "note": "Supervisor decision 2026-11-29: landed in 2522c61 - double-click on the path column opens the folder.",
     "unverified_citations": []
    }
   },
@@ -9432,28 +9485,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
+     "file": "EverythingToolbar.App/Search/SearchSession.cs",
+     "lines": "65",
+     "symbol": "SearchSession.Refresh",
+     "note": "Re-issues the current search and drops every cached result page (1f8c854)."
+    },
+    {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "190-240",
-     "symbol": "OnPreviewKeyDown",
-     "note": "Handles Escape, Ctrl+S, Ctrl+F, Ctrl+B, Ctrl+P, Ctrl+D; no Key.F5 and no refresh path. Repo-wide grep for 'Key.F5', 'Key.Refresh', 'F5' and 'ctrl+r' found only ToolbarControl.xaml.cs:167 handling Alt+F4 to prevent an Explorer crash; Ctrl+R (SearchCommands.cs:84) toggles regex, not refresh. Searched spellings: F5, Key.F5, Key.Refresh, refresh, requery, refetch."
+     "lines": "561",
+     "symbol": "OnPreviewKeyDown (F5)",
+     "note": "F5 triggers the refresh window-wide; the search text is untouched (1f8c854)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:190-240 OnPreviewKeyDown"
+    "EverythingToolbar.App/Search/SearchSession.cs:65 SearchSession.Refresh",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:561 OnPreviewKeyDown (F5)"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": null,
-   "missing_functionality": "No F5 (or any) refresh command re-issues the current search or refetches properties in either surface.",
+   "known_limitations": "No live run yet (roadmap phase 9). Expanded window only.",
+   "missing_functionality": null,
    "recommended_approach": "Add a Key.F5 handler in ExpandedSearchWindow.OnPreviewKeyDown (and an Edit/View menu item) that rebuilds the current search session query.",
    "dependencies": [],
    "priority": "P2",
@@ -9468,7 +9528,7 @@
     "implemented": []
    },
    "items": null,
-   "roadmap_phase": 4,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -9483,11 +9543,16 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 0,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 1
     },
@@ -9496,7 +9561,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Depends on: SearchState/SearchSession rebuild",
+    "note": "Depends on: SearchState/SearchSession rebuild | Supervisor decision 2026-11-29: landed in 1f8c854 - F5 and a View menu command re-run the current query and refresh the status bar without changing the search text.",
     "unverified_citations": []
    }
   },
@@ -9525,28 +9590,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "214-221",
-     "symbol": "OnPreviewKeyDown",
-     "note": "Ctrl+F calls FocusSearchBox() instead of opening a findbar; no F3/Shift+F3 handlers exist. Repo-wide grep for 'FindNext', 'FindPrevious', 'findbar', 'quick find', 'highlightall', 'GoTo' and 'Key.F3' returned no hits in app code. Searched spellings: findbar, FindBar, find next, FindNext, Key.F3, QuickFind, HighlightAll, GoTo."
+     "lines": "804",
+     "symbol": "FindNextResult",
+     "note": "F3 repeats the last find from just past the selection (bf558a0)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "845",
+     "symbol": "OnFindBarKeyDown",
+     "note": "Find bar: Enter next match, Shift+Enter previous, Escape closes (59d51ce, 54d7e4d)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
+     "lines": "653",
+     "symbol": "FindBarBox",
+     "note": "Find bar text box in the status row (54d7e4d)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:214-221 OnPreviewKeyDown"
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:804 FindNextResult",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:845 OnFindBarKeyDown",
+    "EverythingToolbar/ExpandedSearchWindow.xaml:653 FindBarBox"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": null,
-   "missing_functionality": "No findbar at the bottom of the result list, no find next/previous (F3/Shift+F3), no match highlighting or go-to-item.",
+   "known_limitations": "No live run yet (roadmap phase 9). The find bar opens with Ctrl+Alt+F (Ctrl+F still focuses the search box); typing selects the first match instead of highlighting all matches.",
+   "missing_functionality": "Find bar on Ctrl+F; match highlighting; Shift+F3 for the previous match; go-to-item.",
    "recommended_approach": "Implement a findbar control under the results list that filters/highlights current results and binds F3/Shift+F3 to next/previous match.",
    "dependencies": [],
    "priority": "P2",
@@ -9576,21 +9655,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 3,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Depends on: RESULTS-025 refresh infrastructure not required; highlight Adorner for result items",
-    "unverified_citations": []
+    "note": "Depends on: RESULTS-025 refresh infrastructure not required; highlight Adorner for result items | Supervisor decision 2026-11-29: landed in bf558a0, 59d51ce, 54d7e4d - F3 find next and an in-window find bar. Ctrl+F, highlighting, Shift+F3 and go-to-item are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/FindAndSelectResolverTests.cs FindAndSelectResolverTests"
+    ]
    }
   },
   {
@@ -9611,28 +9697,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
+     "file": "EverythingToolbar.App/Search/SelectedFocusHop.cs",
+     "lines": "17",
+     "symbol": "SelectedFocusHop.FindIndex",
+     "note": "Next/previous selected index with wrap-around (450f69e)."
+    },
+    {
      "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
-     "lines": "648-691",
-     "symbol": "OnListKeyDown",
-     "note": "Key handling on the results list covers edit gestures only; no F4/Shift+F4 selection navigation. Repo-wide grep for 'Key.F4' found only the Alt+F4 guard in ToolbarControl.xaml.cs:167. Searched spellings: F4, Key.F4, Shift+F4, FocusSelectedItem callers (FocusSelectedItem@241 is invoked on load/selection, not via F4)."
+     "lines": "277",
+     "symbol": "FocusAdjacentSelected",
+     "note": "F4 / Shift+F4 move the keyboard focus between selected rows without changing the selection (450f69e)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:648-691 OnListKeyDown"
+    "EverythingToolbar.App/Search/SelectedFocusHop.cs:17 SelectedFocusHop.FindIndex",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:277 FocusAdjacentSelected"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": null,
-   "missing_functionality": "No F4/Shift+F4 shortcuts to move keyboard focus between selected items.",
+   "known_limitations": "No live run yet (roadmap phase 9). Expanded details view only.",
+   "missing_functionality": null,
    "recommended_approach": "Handle Key.F4 with/without Shift in OnListKeyDown to move selection among currently selected indices.",
    "dependencies": [],
    "priority": "P3",
@@ -9647,7 +9740,7 @@
     "implemented": []
    },
    "items": null,
-   "roadmap_phase": 4,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -9662,21 +9755,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": null,
-    "unverified_citations": []
+    "note": "Supervisor decision 2026-11-29: landed in a8213b1, 450f69e - F4 and Shift+F4 (and Tab / Shift+Tab with several rows selected) move the focus between the selected rows.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SelectedFocusHopTests.cs SelectedFocusHopTests"
+    ]
    }
   },
   {
@@ -9707,22 +9807,29 @@
    "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "78-82",
-     "symbol": "ExportMenuItem",
-     "note": "File > Export… menu item with Ctrl+S gesture; OnExportClick (ExpandedSearchWindow.xaml.cs:1026) and ExportResults (1231) run ResultsExportService.ExportAsync; Ctrl+S handled at ExpandedSearchWindow.xaml.cs:208-215."
+     "file": "EverythingToolbar.App/Search/ResultsExportService.cs",
+     "lines": "18",
+     "symbol": "ResultsExportService",
+     "note": "Runs the export for the chosen format (e45afeb)."
     },
     {
      "file": "EverythingToolbar.Core/Search/ResultExporter.cs",
-     "lines": "10-15",
-     "symbol": "ExportFormat",
-     "note": "Only Csv, Txt, Efu members exist; no M3U, TSV or JSON. WriteCsvRow@167, WriteTxtRow@120, WriteEfuRow@188. Filter in ExpandedSearchWindow.xaml.cs:1251 offers *.csv|*.txt|*.efu only."
+     "lines": "162",
+     "symbol": "ResultExporter",
+     "note": "TSV, M3U (one absolute path per line) and streamed JSON writers (e45afeb)."
+    },
+    {
+     "file": "EverythingToolbar/App/ExportDialog.xaml",
+     "lines": "65",
+     "symbol": "ExportDialog",
+     "note": "Format list offers the new formats (e45afeb)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.Core/Search/ResultExporter.cs:10-15 ExportFormat",
-    "EverythingToolbar/ExpandedSearchWindow.xaml:78-82 ExportMenuItem"
+    "EverythingToolbar.App/Search/ResultsExportService.cs:18 ResultsExportService",
+    "EverythingToolbar.Core/Search/ResultExporter.cs:162 ResultExporter",
+    "EverythingToolbar/App/ExportDialog.xaml:65 ExportDialog"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
@@ -9732,8 +9839,8 @@
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "No 'Export selection only' option; CSV column subset offered via ExportDialog (EverythingToolbar/App/ExportDialog.xaml.cs:10-12).",
-   "missing_functionality": "M3U, TSV and JSON export formats documented for Everything are absent; export-selection-only is not offered.",
+   "known_limitations": "No live run yet (roadmap phase 9). Export always covers the whole result set.",
+   "missing_functionality": "Export of the selection only.",
    "recommended_approach": "Add M3U/Tsv/Json members to ExportFormat with writers in ResultExporter and extend the ExportDialog format picker.",
    "dependencies": [],
    "priority": "P2",
@@ -9765,21 +9872,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 3,
+     "verified": 3,
+     "verified-file": 5,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "ExportDialog + ResultsExportService export CSV/TXT/EFU (with a CSV column subset); the documented M3U/TSV/JSON formats and the Export-selection-only option are absent. | Depends on: EverythingToolbar/App/ExportDialog.xaml.cs",
-    "unverified_citations": []
+    "note": "ExportDialog + ResultsExportService export CSV/TXT/EFU (with a CSV column subset); the documented M3U/TSV/JSON formats and the Export-selection-only option are absent. | Depends on: EverythingToolbar/App/ExportDialog.xaml.cs | Supervisor decision 2026-11-29: landed in e45afeb - TSV, M3U and JSON export added next to CSV, TXT and EFU. Selection-only export is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/ResultsExportTests.cs ResultsExportTests"
+    ]
    }
   },
   {
@@ -9967,8 +10081,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 3,
+     "verified": 0,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -10068,8 +10182,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 1
     },
@@ -10362,8 +10476,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 1,
      "unverified": 1
     },
@@ -10486,8 +10600,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 1,
+     "verified": 2,
+     "verified-file": 3,
      "name-only": 3,
      "unverified": 1
     },
@@ -10607,8 +10721,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 2,
+     "verified": 2,
+     "verified-file": 4,
      "name-only": 2,
      "unverified": 0
     },
@@ -10704,8 +10818,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -10812,8 +10926,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 1,
      "unverified": 0
     },
@@ -10924,8 +11038,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 2,
      "unverified": 0
     },
@@ -11024,8 +11138,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -11165,8 +11279,8 @@
      }
     ],
     "citation_check": {
-     "verified": 9,
-     "verified-file": 1,
+     "verified": 6,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -11294,8 +11408,8 @@
      }
     ],
     "citation_check": {
-     "verified": 8,
-     "verified-file": 0,
+     "verified": 5,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -11414,8 +11528,8 @@
      }
     ],
     "citation_check": {
-     "verified": 7,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -11529,8 +11643,8 @@
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -11654,8 +11768,8 @@
      }
     ],
     "citation_check": {
-     "verified": 8,
-     "verified-file": 0,
+     "verified": 4,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -11779,8 +11893,8 @@
      }
     ],
     "citation_check": {
-     "verified": 7,
-     "verified-file": 0,
+     "verified": 6,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -11897,8 +12011,8 @@
      }
     ],
     "citation_check": {
-     "verified": 5,
-     "verified-file": 1,
+     "verified": 3,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -11936,32 +12050,39 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.Platform/Search/EverythingPipeClient.cs",
-     "lines": "308-318",
-     "symbol": "BuildSearchState fixed property requests",
-     "note": "Only a fixed set of 13 properties is requested; the SDK supports arbitrary ones (Everything3_AddSearchPropertyRequest with any property id; EverythingSDK3/include/Everything3.h defines hundreds of ids, e.g. DATE_TAKEN=52 at line 181, FILE_LIST_PATH_AND_NAME=263 at line 392), but the toolbar never queries them. Greps for 'GetPropertyNames', 'Everything3_GetProperty', 'property system', 'Add column' and 'advanced propert' over all .cs/.xaml and docs found only docs/parity/2026-11-05/MASTER-TASK.md lines 281, 405 ('Property columns', 'More native Everything property columns') — planned, not implemented."
+     "file": "EverythingToolbar/App/PropertyPickerDialog.xaml.cs",
+     "lines": "17",
+     "symbol": "PropertyPickerDialog",
+     "note": "Searchable property picker (6d29f67)."
     },
     {
      "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
-     "lines": "76-115",
-     "symbol": "_columnSortMap / _columnVisibility dictionaries",
-     "note": "Column set is hardcoded to 13 fixed columns with fixed keys; BuildHeaderContextMenu (line 296) offers hide/show only for those, no 'Add column...' for arbitrary properties."
+     "lines": "471",
+     "symbol": "Add Property Column command",
+     "note": "Column header menu entry that opens the picker (6d29f67)."
     },
     {
-     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml",
-     "lines": "178-277",
-     "symbol": "GridView columns",
-     "note": "Closed XAML column list; no dynamic column generation."
+     "file": "EverythingToolbar.Core/Data/DynamicPropertyColumnState.cs",
+     "lines": "12",
+     "symbol": "DynamicPropertyColumnState",
+     "note": "Enabled dynamic columns persisted as ids (6d29f67)."
+    },
+    {
+     "file": "EverythingToolbar/Markup/DynamicPropertyTextConverter.cs",
+     "lines": "14",
+     "symbol": "DynamicPropertyTextConverter",
+     "note": "Cell text for dynamic columns (6d29f67)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.Platform/Search/EverythingPipeClient.cs:308-318 BuildSearchState fixed property requests",
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:76-115 _columnSortMap / _columnVisibility dictionaries",
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml:178-277 GridView columns"
+    "EverythingToolbar.Core/Data/DynamicPropertyColumnState.cs:12 DynamicPropertyColumnState",
+    "EverythingToolbar/App/PropertyPickerDialog.xaml.cs:17 PropertyPickerDialog",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:471 Add Property Column command",
+    "EverythingToolbar/Markup/DynamicPropertyTextConverter.cs:14 DynamicPropertyTextConverter"
    ],
    "test_evidence": [
     {
@@ -11976,13 +12097,13 @@
     }
    ],
    "backend_support": "NATIVE",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "The toolbar requests a fixed set of 13 properties (EverythingToolbar.Platform/Search/EverythingPipeClient.cs:309-321) and defines its columns in XAML.",
-   "missing_functionality": "Property picker and dynamic property columns for any Windows or Everything property",
+   "known_limitations": "No live run yet (roadmap phase 9). Properties come from the generated built-in catalogue; at most 32 dynamic columns; SDK3 pipe only.",
+   "missing_functionality": "Properties outside the built-in catalogue; an explicit per-property show/hide toggle.",
    "recommended_approach": "Add an Everything3_EnumerateProperties-driven picker; request chosen ids via Everything3_AddSearchPropertyRequest, render dynamic GridViewColumns, persist via ColumnLayoutPersistence with the property id as key.",
    "dependencies": [],
    "priority": "P2",
@@ -12019,21 +12140,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 4,
+     "verified": 10,
      "verified-file": 2,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Depends on: Everything 1.5 pipe client; Everything3 property enumeration API | Supervisor decision 2026-11-26: the documented feature is adding any Windows or Everything property as a column. The toolbar cannot add a column; its fixed, hide/show column set is counted under RESULTS-003. Counting that set here as well would double count it and overstate this feature, so it is MISSING.",
-    "unverified_citations": []
+    "note": "Depends on: Everything 1.5 pipe client; Everything3 property enumeration API | Supervisor decision 2026-11-26: the documented feature is adding any Windows or Everything property as a column. The toolbar cannot add a column; its fixed, hide/show column set is counted under RESULTS-003. Counting that set here as well would double count it and overstate this feature, so it is MISSING. | Supervisor decision 2026-11-29: landed in 6d29f67 - any catalogue property can be added as a column with order and width persisted. Properties beyond the catalogue and the show/hide toggle are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/DynamicPropertyColumnStateTests.cs DynamicPropertyColumnStateTests"
+    ]
    }
   },
   {
@@ -12117,8 +12245,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 0,
+     "verified": 0,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -12149,32 +12277,39 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "PARTIAL",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
+     "file": "EverythingToolbar.Core/Search/SearchQuery.cs",
+     "lines": "29",
+     "symbol": "SearchQuery.SortPropertyIdOverride",
+     "note": "Sort by a raw property id (a029d9a)."
+    },
+    {
+     "file": "EverythingToolbar.Core/Data/SortCycle.cs",
+     "lines": "7",
+     "symbol": "SortCycle",
+     "note": "Sort cycle for property sorts (a029d9a)."
+    },
+    {
+     "file": "EverythingToolbar.App/Search/SearchState.cs",
+     "lines": "528",
+     "symbol": "SearchState.SetPropertySort",
+     "note": "Tracks the sorted property id (a029d9a)."
+    },
+    {
      "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
-     "lines": "271-289",
-     "symbol": "OnColumnHeaderClick",
-     "note": "Clicking a column header cycles ascending/descending/default via SortCycle and pushes the sort into SearchState; sort keys limited to _columnSortMap (lines 76, 269)."
-    },
-    {
-     "file": "EverythingToolbar.Platform/Search/EverythingIpcClient.cs",
-     "lines": "461-464",
-     "symbol": "GetIsFastSort",
-     "note": "Everything_SetSort at line 260 applies the sort via Everything IPC; Everything_IsFastSort is queried so fast-sort availability of the chosen sort is known."
-    },
-    {
-     "file": "EverythingToolbar.Core/Data/SortBy.cs",
-     "lines": "3-18",
-     "symbol": "SortBy",
-     "note": "Fixed enum of 13 built-in sorts (Name..DateRun); arbitrary 1.5 properties (length, dimensions, width, ...) are not sortable."
+     "lines": "373",
+     "symbol": "Dynamic header click sort",
+     "note": "Clicking a dynamic column header sorts by that property (a029d9a)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.Core/Data/SortBy.cs:3-18 SortBy",
-    "EverythingToolbar.Platform/Search/EverythingIpcClient.cs:461-464 GetIsFastSort",
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:271-289 OnColumnHeaderClick"
+    "EverythingToolbar.App/Search/SearchState.cs:528 SearchState.SetPropertySort",
+    "EverythingToolbar.Core/Data/SortCycle.cs:7 SortCycle",
+    "EverythingToolbar.Core/Search/SearchQuery.cs:29 SearchQuery.SortPropertyIdOverride",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:373 Dynamic header click sort"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
@@ -12184,8 +12319,8 @@
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "Sort restricted to the 13 built-in SortBy values; the 1.5 'sort by any property' story (arbitrary Windows Property System properties) is absent. Compact popup list view has no column headers.",
-   "missing_functionality": "Header-click sort for arbitrary properties and the View > Sort By submenu only covers the same fixed set (EverythingToolbar.Core/Data/SortMenuItems.cs:11-25).",
+   "known_limitations": "No live run yet (roadmap phase 9). Dynamic-property sort requires the SDK3 pipe; the SDK2 client falls back to a name sort.",
+   "missing_functionality": null,
    "recommended_approach": "Extend the sort pipeline to accept property IDs (SDK3 property IDs already defined, e.g. EverythingSDK3/include/Everything3.h:129-145) once the SDK3 client path is wired.",
    "dependencies": [],
    "priority": "P2",
@@ -12202,7 +12337,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 4,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -12217,21 +12352,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
      "verified": 4,
-     "verified-file": 0,
+     "verified-file": 4,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Depends on: Everything sort IPC",
-    "unverified_citations": []
+    "note": "Depends on: Everything sort IPC | Supervisor decision 2026-11-29: landed in a029d9a - sorting by any property from a dynamic column header and from Sort By > Other....",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SortCyclePropertyTests.cs SortCyclePropertyTests"
+    ]
    }
   },
   {
@@ -12323,8 +12465,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -13095,8 +13237,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 1,
+     "verified": 2,
+     "verified-file": 0,
      "name-only": 0,
      "unverified": 0
     },
@@ -13293,8 +13435,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -13516,29 +13658,29 @@
    "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingSDK3/include/Everything3.h",
-     "lines": "129-444",
-     "symbol": "EVERYTHING3_PROPERTY_ID_* catalogue",
-     "note": "The bundled SDK header enumerates 419 EVERYTHING3_PROPERTY_ID constants covering the documented 408-property catalogue families (Windows Property System, audio/image/video/document/file/index/program/search, ADS, hard links, etc.), and the P/Invoke surface (Everything3_AddSearchPropertyRequest at EverythingPipeClient.cs:600, Everything3_GetResultPropertyTextHighlightedW at 635) can retrieve them generically."
+     "file": "EverythingToolbar.Core/Data/EverythingBuiltInProperties.cs",
+     "lines": "21",
+     "symbol": "EverythingBuiltInProperties",
+     "note": "Generated catalogue of the 417 built-in property ids (15d700a)."
     },
     {
-     "file": "EverythingToolbar.Platform/Search/EverythingPipeClient.cs",
-     "lines": "29-41, 309-321",
-     "symbol": "PropertyId constants + property requests",
-     "note": "The toolbar requests only 13 ids (12 built-ins plus PathAndName=240) out of the catalogue."
+     "file": "EverythingToolbar.Core/Search/SearchQuery.cs",
+     "lines": "25",
+     "symbol": "SearchQuery.ExtraPropertyIds",
+     "note": "Extra property ids requested with the search (fcb3e4b)."
     },
     {
-     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml",
-     "lines": "179-263",
-     "symbol": "GridView columns",
-     "note": "Expanded details view offers 12 fixed columns with per-user visibility/order persisted via ColumnLayoutPersistence (EverythingToolbar.Core/Data/ColumnLayoutPersistence.cs:13-105) and ColumnVisibilityState (EverythingToolbar.Core/Data/ColumnVisibilityState.cs:18-75); there is no generic 'add any property as a column' mechanism."
+     "file": "EverythingToolbar.Core/Data/SearchResult.cs",
+     "lines": "28",
+     "symbol": "SearchResult.DynamicProperties",
+     "note": "Formatted text of the requested properties (fcb3e4b)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingSDK3/include/Everything3.h:129-444 EVERYTHING3_PROPERTY_ID_* catalogue",
-    "EverythingToolbar.Platform/Search/EverythingPipeClient.cs:29-41, 309-321 PropertyId constants + property requests",
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml:179-263 GridView columns"
+    "EverythingToolbar.Core/Data/EverythingBuiltInProperties.cs:21 EverythingBuiltInProperties",
+    "EverythingToolbar.Core/Data/SearchResult.cs:28 SearchResult.DynamicProperties",
+    "EverythingToolbar.Core/Search/SearchQuery.cs:25 SearchQuery.ExtraPropertyIds"
    ],
    "test_evidence": [
     {
@@ -13558,8 +13700,8 @@
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Column set is a hardcoded list of 12 built-ins; users cannot pick arbitrary catalogue properties as columns, sort keys, or search with prop: syntax. Compact popup (SearchResultsView.xaml) shows name/path style rows only and has no property columns.",
-   "missing_functionality": "No property picker, no prop: search-function support, no per-property gathering settings passthrough to Everything's own Options.",
+   "known_limitations": "No live run yet (roadmap phase 9). Built-in catalogue only.",
+   "missing_functionality": "prop: search-function support; per-property gathering settings.",
    "recommended_approach": "Add a property registry keyed by Everything3 property id that drives both the column picker (persisted via existing ColumnLayoutPersistence) and ToPropertyId sort mapping.",
    "dependencies": [],
    "priority": "P2",
@@ -13599,21 +13741,29 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 5,
+     "verified": 10,
      "verified-file": 0,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Only the fixed ~12-property subset is exposed as columns/sorts against the documented 408-item catalogue. | Depends on: Everything 1.5a service; Everything property gathering settings (owned by Everything Options) | Supervisor note 2026-11-26: this entry is the family summary for the 408 documented properties (item table property_catalogue). 12 are shown as columns and any property is searchable by typing; the detail is in PROPERTY-012, PROPERTY-021, PROPERTY-022, PROPERTY-023, PROPERTY-026 and PROPERTY-027.",
-    "unverified_citations": []
+    "note": "Only the fixed ~12-property subset is exposed as columns/sorts against the documented 408-item catalogue. | Depends on: Everything 1.5a service; Everything property gathering settings (owned by Everything Options) | Supervisor note 2026-11-26: this entry is the family summary for the 408 documented properties (item table property_catalogue). 12 are shown as columns and any property is searchable by typing; the detail is in PROPERTY-012, PROPERTY-021, PROPERTY-022, PROPERTY-023, PROPERTY-026 and PROPERTY-027. | Supervisor decision 2026-11-29: landed in 15d700a, fcb3e4b, 6d29f67 - property catalogue, dynamic property request and the picker. prop: and gathering settings are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/DynamicPropertyQueryTests.cs DynamicPropertyQueryTests",
+     "test not found: EverythingToolbar.FuzzySearch.Tests/EverythingBuiltInPropertiesTests.cs EverythingBuiltInPropertiesTests"
+    ]
    }
   },
   {
@@ -13713,8 +13863,8 @@
      }
     ],
     "citation_check": {
-     "verified": 7,
-     "verified-file": 1,
+     "verified": 6,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -14436,8 +14586,8 @@
      }
     ],
     "citation_check": {
-     "verified": 13,
-     "verified-file": 1,
+     "verified": 12,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -14556,8 +14706,8 @@
      }
     ],
     "citation_check": {
-     "verified": 9,
-     "verified-file": 0,
+     "verified": 7,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -14742,8 +14892,8 @@
      }
     ],
     "citation_check": {
-     "verified": 5,
-     "verified-file": 1,
+     "verified": 4,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -14844,8 +14994,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 4,
+     "verified": 1,
+     "verified-file": 5,
      "name-only": 0,
      "unverified": 0
     },
@@ -15128,8 +15278,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 2,
+     "verified": 2,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -15237,8 +15387,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 2,
+     "verified": 3,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -15628,8 +15778,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 3,
+     "verified": 1,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -15714,8 +15864,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 1,
+     "verified": 0,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -15886,8 +16036,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 1,
+     "verified": 0,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -16071,8 +16221,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 0,
+     "verified": 0,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -16734,8 +16884,8 @@
      }
     ],
     "citation_check": {
-     "verified": 7,
-     "verified-file": 3,
+     "verified": 6,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -16860,8 +17010,8 @@
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 2,
+     "verified": 4,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 1
     },
@@ -17178,8 +17328,8 @@
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 1,
+     "verified": 5,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -17465,8 +17615,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 1,
+     "verified": 0,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -17770,8 +17920,8 @@
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 0,
+     "verified": 5,
+     "verified-file": 1,
      "name-only": 3,
      "unverified": 0
     },
@@ -17858,8 +18008,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 1,
+     "verified": 0,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -18144,8 +18294,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -18242,8 +18392,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -18341,8 +18491,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -18440,8 +18590,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -18538,8 +18688,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -18637,8 +18787,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -18736,8 +18886,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 0,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -18834,8 +18984,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -18932,8 +19082,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -19030,8 +19180,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 0,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -19244,8 +19394,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 3,
+     "verified": 1,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -19366,8 +19516,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -19701,8 +19851,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 1,
+     "verified": 3,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -19807,8 +19957,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 1,
+     "verified": 2,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -19930,8 +20080,8 @@
      }
     ],
     "citation_check": {
-     "verified": 5,
-     "verified-file": 1,
+     "verified": 3,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -20046,8 +20196,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 2,
+     "verified": 2,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -20155,8 +20305,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -20288,8 +20438,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 4,
+     "verified": 2,
+     "verified-file": 6,
      "name-only": 0,
      "unverified": 0
     },
@@ -20405,8 +20555,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 3,
+     "verified": 2,
+     "verified-file": 5,
      "name-only": 0,
      "unverified": 0
     },
@@ -21112,8 +21262,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 2,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -21214,8 +21364,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 2,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -21337,8 +21487,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 5,
      "name-only": 0,
      "unverified": 0
     },
@@ -21461,8 +21611,8 @@
      }
     ],
     "citation_check": {
-     "verified": 7,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -21585,8 +21735,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -21702,8 +21852,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 2,
+     "verified": 3,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -21888,8 +22038,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -22085,8 +22235,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 1,
+     "verified": 0,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -22746,8 +22896,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -22943,8 +23093,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -23223,8 +23373,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 0,
+     "verified": 0,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -23509,8 +23659,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -27387,8 +27537,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 1,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -28126,8 +28276,8 @@
      }
     ],
     "citation_check": {
-     "verified": 1,
-     "verified-file": 0,
+     "verified": 0,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -28499,8 +28649,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -28699,8 +28849,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -29139,27 +29289,22 @@
     {
      "file": "EverythingToolbar/Search/SearchCommands.cs",
      "lines": "90-101",
-     "symbol": "Ctrl+D0..D9 calls _searchState.SelectFilterFromIndex; Tab and Shift+Tab call _searchState.CycleFilters(+1/-1)",
+     "symbol": "TranslateResultsGesture: Ctrl+D0 to Ctrl+D9 call _searchState.SelectFilterFromIndex; Tab and Shift+Tab call _searchState.CycleFilters(+1/-1)",
      "note": null
     },
     {
      "file": "EverythingToolbar.App/Search/SearchState.cs",
-     "lines": "253",
-     "symbol": "CycleFilters and :264 SelectFilterFromIndex implement next/previous selection",
-     "note": null
-    },
-    {
-     "file": "SearchBox.xaml",
-     "lines": null,
-     "symbol": ".cs is shared by the compact popup and expanded window, so filter select/cycle work on both surfaces",
+     "lines": "253-272",
+     "symbol": "SearchState: CycleFilters and SelectFilterFromIndex implement next, previous and direct filter selection",
      "note": null
     }
    ],
-   "evidence_notes": [],
+   "evidence_notes": [
+    "The SearchBox control is shared by the compact popup and the expanded window, so filter select and cycle work on both surfaces (explanatory note; the two citations above carry the evidence)"
+   ],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/Search/SearchState.cs:253 CycleFilters and :264 SelectFilterFromIndex implement next/previous selection",
-    "EverythingToolbar/Search/SearchCommands.cs:90-101 Ctrl+D0..D9 calls _searchState.SelectFilterFromIndex; Tab and Shift+Tab call _searchState.CycleFilters(+1/-1)",
-    "SearchBox.xaml .cs is shared by the compact popup and expanded window, so filter select/cycle work on both surfaces"
+    "EverythingToolbar.App/Search/SearchState.cs:253-272 SearchState: CycleFilters and SelectFilterFromIndex implement next, previous and direct filter selection",
+    "EverythingToolbar/Search/SearchCommands.cs:90-101 TranslateResultsGesture: Ctrl+D0 to Ctrl+D9 call _searchState.SelectFilterFromIndex; Tab and Shift+Tab call _searchState.CycleFilters(+1/-1)"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
@@ -29198,11 +29343,16 @@
       "pass": "first",
       "worker": "ornith software-architect",
       "status": "FULL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": null
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 1
     },
@@ -29212,9 +29362,7 @@
     "supervisor_correction": null,
     "confidence": "high",
     "note": null,
-    "unverified_citations": [
-     "evidence file not tracked: SearchBox.xaml"
-    ]
+    "unverified_citations": []
    }
   },
   {
@@ -29898,8 +30046,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 0,
+     "verified": 2,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -30602,8 +30750,8 @@
      }
     ],
     "citation_check": {
-     "verified": 5,
-     "verified-file": 0,
+     "verified": 3,
+     "verified-file": 2,
      "name-only": 2,
      "unverified": 0
     },
@@ -30784,35 +30932,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "BACKEND_SUPPORTED",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.Platform/Search/EverythingPipeClient.cs",
-     "lines": "478-495",
-     "symbol": "ToPropertyId",
-     "note": "Property IDs are a fixed hardcoded mapping (constants PropertyIdName=0 .. PropertyIdPathAndName=240 at lines 29-41); no property discovery."
+     "file": "EverythingToolbar.Core/Search/IEverythingClient.cs",
+     "lines": "30",
+     "symbol": "TryFindProperty / TryGetPropertyInfo",
+     "note": "Property discovery on the client interface (b1aaa4c)."
     },
     {
      "file": "EverythingToolbar.Platform/Search/EverythingPipeClient.cs",
-     "lines": "537-543",
-     "symbol": "GetIsFastSort",
-     "note": "The only property-metadata call used: Everything3_IsPropertyFastSort (DllImport at line 567)."
+     "lines": "619",
+     "symbol": "Everything3_FindPropertyW",
+     "note": "SDK3 property calls imported and used (b1aaa4c)."
+    },
+    {
+     "file": "EverythingToolbar.Core/Search/EverythingPropertyInfo.cs",
+     "lines": "7",
+     "symbol": "EverythingPropertyInfo",
+     "note": "Property name, type and width record (b1aaa4c)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.Platform/Search/EverythingPipeClient.cs:478-495 ToPropertyId",
-    "EverythingToolbar.Platform/Search/EverythingPipeClient.cs:537-543 GetIsFastSort"
+    "EverythingToolbar.Core/Search/EverythingPropertyInfo.cs:7 EverythingPropertyInfo",
+    "EverythingToolbar.Core/Search/IEverythingClient.cs:30 TryFindProperty / TryGetPropertyInfo",
+    "EverythingToolbar.Platform/Search/EverythingPipeClient.cs:619 Everything3_FindPropertyW"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Shared",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "0 of the documented property-discovery items are used. Grep for 'FindProperty', 'GetPropertyName', 'GetFolderSize', 'GetRunCount' and 'Notification' across all *.cs returned no SDK3 property-discovery imports in EverythingToolbar.Platform; the only hits are toolbar-native files (UpdateBanner, SearchWindowController, ToolbarSettings) unrelated to the SDK.",
-   "missing_functionality": "Everything3_FindPropertyW/UTF8/A, Everything3_GetPropertyName*, Everything3_GetPropertyCanonicalName*, and default-width lookups are not imported; custom/dynamic property columns are impossible.",
+   "known_limitations": "No live run yet (roadmap phase 9). Exercised only through the property picker and the dynamic columns.",
+   "missing_functionality": null,
    "recommended_approach": "If custom-property columns are wanted, import Everything3_FindPropertyW and cache the id-to-name mapping per connection.",
    "dependencies": [],
    "priority": "P3",
@@ -30825,7 +30980,7 @@
     "implemented": []
    },
    "items": null,
-   "roadmap_phase": 8,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -30840,21 +30995,28 @@
       "pass": "second",
       "worker": "flash verification",
       "status": "BACKEND_SUPPORTED"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 1,
+     "verified": 3,
+     "verified-file": 3,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith backend-architect",
     "first_pass_status": "BACKEND_SUPPORTED",
     "second_pass_correction": null,
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Capability offered by SDK3 but unused. Would enable dynamic/custom-property columns and property-name lookup. No registry/settings feature backs it; enabling it would be a new toolbar capability.",
-    "unverified_citations": []
+    "note": "Capability offered by SDK3 but unused. Would enable dynamic/custom-property columns and property-name lookup. No registry/settings feature backs it; enabling it would be a new toolbar capability. | Supervisor decision 2026-11-29: landed in b1aaa4c - the SDK3 property discovery calls resolve names to ids at runtime.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/PropertyDiscoveryTests.cs PropertyDiscoveryTests"
+    ]
    }
   },
   {
@@ -31036,8 +31198,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -31137,8 +31299,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 2,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -31252,8 +31414,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 3,
+     "verified": 3,
+     "verified-file": 4,
      "name-only": 0,
      "unverified": 0
     },
@@ -31564,9 +31726,9 @@
     ],
     "citation_check": {
      "verified": 3,
-     "verified-file": 0,
+     "verified-file": 1,
      "name-only": 2,
-     "unverified": 1
+     "unverified": 0
     },
     "first_pass_worker": "ornith backend-architect",
     "first_pass_status": "BACKEND_SUPPORTED",
@@ -31671,8 +31833,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -32306,8 +32468,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 2,
+     "verified": 2,
+     "verified-file": 3,
      "name-only": 4,
      "unverified": 0
     },
@@ -32426,8 +32588,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 1,
+     "verified": 1,
+     "verified-file": 3,
      "name-only": 4,
      "unverified": 0
     },
@@ -33004,8 +33166,8 @@
      }
     ],
     "citation_check": {
-     "verified": 9,
-     "verified-file": 0,
+     "verified": 8,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -33135,8 +33297,8 @@
      }
     ],
     "citation_check": {
-     "verified": 10,
-     "verified-file": 0,
+     "verified": 9,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -33510,8 +33672,8 @@
      }
     ],
     "citation_check": {
-     "verified": 11,
-     "verified-file": 1,
+     "verified": 12,
+     "verified-file": 0,
      "name-only": 0,
      "unverified": 0
     },
@@ -33728,8 +33890,8 @@
      }
     ],
     "citation_check": {
-     "verified": 4,
-     "verified-file": 1,
+     "verified": 2,
+     "verified-file": 3,
      "name-only": 0,
      "unverified": 0
     },
@@ -35417,8 +35579,8 @@
      }
     ],
     "citation_check": {
-     "verified": 5,
-     "verified-file": 0,
+     "verified": 4,
+     "verified-file": 1,
      "name-only": 0,
      "unverified": 0
     },
@@ -35639,8 +35801,8 @@
      }
     ],
     "citation_check": {
-     "verified": 7,
-     "verified-file": 1,
+     "verified": 6,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -35855,8 +36017,8 @@
      }
     ],
     "citation_check": {
-     "verified": 6,
-     "verified-file": 0,
+     "verified": 4,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
@@ -35971,8 +36133,8 @@
      }
     ],
     "citation_check": {
-     "verified": 8,
-     "verified-file": 0,
+     "verified": 6,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },
