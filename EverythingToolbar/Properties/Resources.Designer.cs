@@ -285,6 +285,15 @@ namespace EverythingToolbar.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Insert Modifier...
+        /// </summary>
+        public static string ContextMenuInsertModifier {
+            get {
+                return ResourceManager.GetString("ContextMenuInsertModifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Properties.
         /// </summary>
         public static string ContextMenuProperties {

@@ -332,6 +332,31 @@ namespace EverythingToolbar.Controls
             args.Handled = true;
         }
 
+        /// <summary>
+        /// Insert Modifier (SEARCH-037): opens the modifier reference catalogue and inserts
+        /// the chosen modifier with its colon at the caret. Focus returns to the box either way.
+        /// </summary>
+        private void OnInsertModifierClicked(object sender, RoutedEventArgs args)
+        {
+            var dialog = new SearchModifierDialog { Owner = Window.GetWindow(this) };
+            if (dialog.ShowDialog() == true && dialog.SelectedModifier is { } modifier)
+            {
+                var (text, caret) = SearchTextInsertion.InsertAtCaret(
+                    TextBox.Text,
+                    TextBox.CaretIndex,
+                    modifier.Name + ":"
+                );
+                _isInternalTextChange = true;
+                TextBox.Text = text;
+                TextBox.CaretIndex = caret;
+                SearchTerm = text;
+                _isInternalTextChange = false;
+            }
+
+            TextBox.Focus();
+            args.Handled = true;
+        }
+
         private void OnCopyClicked(object sender, RoutedEventArgs args)
         {
             TextBox.Copy();

@@ -162,6 +162,9 @@
   <data name="ContextMenuInsertFunction" xml:space="preserve">
     <value>Insert Function...</value>
   </data>
+  <data name="ContextMenuInsertModifier" xml:space="preserve">
+    <value>Insert Modifier...</value>
+  </data>
   <data name="ContextMenuProperties" xml:space="preserve">
     <value>Properties</value>
   </data>
