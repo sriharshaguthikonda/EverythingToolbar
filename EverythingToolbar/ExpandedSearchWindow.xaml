@@ -200,6 +200,20 @@
             Header="Large (1400 × 900)"
             Tag="1400,900" />
         </MenuItem>
+        <MenuItem Header="Zoom">
+          <MenuItem
+            Click="OnZoomInClick"
+            Header="Zoom In"
+            InputGestureText="Ctrl+=" />
+          <MenuItem
+            Click="OnZoomOutClick"
+            Header="Zoom Out"
+            InputGestureText="Ctrl+-" />
+          <MenuItem
+            Click="OnZoomResetClick"
+            Header="Reset"
+            InputGestureText="Ctrl+0" />
+        </MenuItem>
         <Separator />
         <MenuItem
           x:Name="DetailsViewMenuItem"

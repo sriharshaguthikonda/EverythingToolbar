@@ -42,6 +42,7 @@ namespace EverythingToolbar
         private readonly App.Search.EverythingSearchLauncher _everythingLauncher;
         private CancellationTokenSource? _exportCts;
         private readonly DispatcherTimer _placementSaveTimer;
+        private readonly System.Windows.Media.ScaleTransform _zoomScale = new(1, 1);
 
         public ExpandedSearchWindow(IServiceProvider ownerServices, ExpandedWindowOptions options)
         {
@@ -64,6 +65,8 @@ namespace EverythingToolbar
 
             WindowServiceContext.SetProvider(this, ownerServices);
             InitializeComponent();
+            ((FrameworkElement)Content).LayoutTransform = _zoomScale;
+            ApplyZoom(_settings.ZoomPercent, resizeWindow: false);
             RestoreSavedPlacement();
 
             // Debounced live save: the maximized flag and normal bounds persist even when the
@@ -387,6 +390,38 @@ namespace EverythingToolbar
             }
         }
 
+        /// <summary>Zooms to a level, resizes the window with it and persists the level (UI-007).</summary>
+        private void SetZoom(int percent) => ApplyZoom(percent, resizeWindow: true);
+
+        /// <summary>
+        /// Scales the window content to the zoom level. A normal-state window is resized by the
+        /// same ratio so the whole layout stays visible; the level is persisted.
+        /// </summary>
+        private void ApplyZoom(int percent, bool resizeWindow)
+        {
+            percent = App.Search.ZoomLevel.Clamp(percent);
+            var oldFactor = _zoomScale.ScaleX;
+            var factor = App.Search.ZoomLevel.ToScaleFactor(percent);
+            if (resizeWindow && WindowState == WindowState.Normal && oldFactor > 0)
+            {
+                var ratio = factor / oldFactor;
+                Width = Math.Clamp(Width * ratio, MinWidth, SystemParameters.WorkArea.Width);
+                Height = Math.Clamp(Height * ratio, MinHeight, SystemParameters.WorkArea.Height);
+            }
+
+            _zoomScale.ScaleX = factor;
+            _zoomScale.ScaleY = factor;
+            _settings.ZoomPercent = percent;
+        }
+
+        private void OnZoomInClick(object sender, RoutedEventArgs e) =>
+            SetZoom(App.Search.ZoomLevel.ZoomIn(_settings.ZoomPercent));
+
+        private void OnZoomOutClick(object sender, RoutedEventArgs e) =>
+            SetZoom(App.Search.ZoomLevel.ZoomOut(_settings.ZoomPercent));
+
+        private void OnZoomResetClick(object sender, RoutedEventArgs e) => SetZoom(App.Search.ZoomLevel.DefaultPercent);
+
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)
         {
             var modifiers = Keyboard.Modifiers;
@@ -453,6 +488,28 @@ namespace EverythingToolbar
             if (modifiers == ModifierKeys.Control && e.Key == Key.Tab)
             {
                 CycleFrameFocus();
+                e.Handled = true;
+                return;
+            }
+
+            // Zoom (UI-007): Ctrl+= in, Ctrl+- out, Ctrl+0 reset, as in Everything.
+            if (modifiers == ModifierKeys.Control && (e.Key == Key.Add || e.Key == Key.OemPlus))
+            {
+                SetZoom(App.Search.ZoomLevel.ZoomIn(_settings.ZoomPercent));
+                e.Handled = true;
+                return;
+            }
+
+            if (modifiers == ModifierKeys.Control && (e.Key == Key.Subtract || e.Key == Key.OemMinus))
+            {
+                SetZoom(App.Search.ZoomLevel.ZoomOut(_settings.ZoomPercent));
+                e.Handled = true;
+                return;
+            }
+
+            if (modifiers == ModifierKeys.Control && (e.Key == Key.D0 || e.Key == Key.NumPad0))
+            {
+                SetZoom(App.Search.ZoomLevel.DefaultPercent);
                 e.Handled = true;
                 return;
             }
