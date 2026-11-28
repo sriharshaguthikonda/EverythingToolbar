@@ -43,6 +43,8 @@ namespace EverythingToolbar
         private CancellationTokenSource? _exportCts;
         private readonly DispatcherTimer _placementSaveTimer;
         private readonly System.Windows.Media.ScaleTransform _zoomScale = new(1, 1);
+        private Point _toolbarDragOrigin;
+        private bool _toolbarDragArmed;
 
         public ExpandedSearchWindow(IServiceProvider ownerServices, ExpandedWindowOptions options)
         {
@@ -90,6 +92,9 @@ namespace EverythingToolbar
                 RefreshStatusBar();
                 ApplyZoom(_settings.ZoomPercent, resizeWindow: false);
             };
+            SearchBox.PreviewMouseLeftButtonDown += OnToolbarPreviewMouseLeftButtonDown;
+            PreviewMouseMove += OnToolbarDragMouseMove;
+            PreviewMouseLeftButtonUp += OnToolbarDragMouseUp;
         }
 
         /// <summary>Status bar selection summary (RESULTS-019, UI-032): rendered from the status bar formats.</summary>
@@ -424,6 +429,70 @@ namespace EverythingToolbar
             SetZoom(App.Search.ZoomLevel.ZoomOut(_settings.ZoomPercent));
 
         private void OnZoomResetClick(object sender, RoutedEventArgs e) => SetZoom(App.Search.ZoomLevel.DefaultPercent);
+
+        /// <summary>
+        /// Move window from toolbar drag (UI-013): a press on the blank part of the search box,
+        /// right of the text, arms a window drag instead of a caret placement.
+        /// </summary>
+        private void OnToolbarPreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            _toolbarDragArmed = false;
+            if (IsOverButton(e.OriginalSource as DependencyObject))
+                return;
+
+            var index = SearchBox.TextBox.GetCharacterIndexFromPoint(
+                e.GetPosition(SearchBox.TextBox),
+                snapToText: true
+            );
+            if (index < SearchBox.TextBox.Text.Length)
+                return;
+
+            _toolbarDragArmed = true;
+            _toolbarDragOrigin = e.GetPosition(SearchBox);
+            SearchBox.Focus();
+            e.Handled = true;
+        }
+
+        private void OnToolbarDragMouseMove(object sender, MouseEventArgs e)
+        {
+            if (!_toolbarDragArmed)
+                return;
+
+            if (e.LeftButton != MouseButtonState.Pressed)
+            {
+                _toolbarDragArmed = false;
+                return;
+            }
+
+            var position = e.GetPosition(SearchBox);
+            if (
+                Math.Abs(position.X - _toolbarDragOrigin.X) >= SystemParameters.MinimumHorizontalDragDistance
+                || Math.Abs(position.Y - _toolbarDragOrigin.Y) >= SystemParameters.MinimumVerticalDragDistance
+            )
+            {
+                _toolbarDragArmed = false;
+                if (WindowState == WindowState.Normal)
+                    DragMove();
+            }
+        }
+
+        private void OnToolbarDragMouseUp(object sender, MouseButtonEventArgs e) => _toolbarDragArmed = false;
+
+        /// <summary>True when the press came from a button (quick toggles, clear button), which keep their own behaviour.</summary>
+        private static bool IsOverButton(DependencyObject? source)
+        {
+            while (source is not null)
+            {
+                if (source is System.Windows.Controls.Primitives.ButtonBase)
+                    return true;
+
+                source = source is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
+                    ? System.Windows.Media.VisualTreeHelper.GetParent(source)
+                    : LogicalTreeHelper.GetParent(source);
+            }
+
+            return false;
+        }
 
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)
         {
