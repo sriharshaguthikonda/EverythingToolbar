@@ -272,6 +272,18 @@ namespace EverythingToolbar.App
         // Window title format (UI-005) in Everything's $variable syntax; see WindowTitleFormat.
         [Option(DefaultValue = "$t$s?{ - $s}")]
         string WindowTitleFormat { get; set; }
+
+        // Status bar formats (UI-032): nothing selected, one item selected, several items selected.
+        [Option(DefaultValue = "$o objects$query-milliseconds:?{ ($query-milliseconds: ms)}")]
+        string StatusBarFormat { get; set; }
+
+        [Option(DefaultValue = "")]
+        string StatusBarSelectedItemFormat { get; set; }
+
+        [Option(
+            DefaultValue = "$selection-count-plain: items selected$total-selection-size:?{, $total-selection-size:}"
+        )]
+        string StatusBarSelectionFormat { get; set; }
     }
 
     public enum SearchResultsViewMode

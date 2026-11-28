@@ -1,13 +1,13 @@
 using System;
-using System.Text;
 
 namespace EverythingToolbar.App.Search
 {
     /// <summary>
-    /// Pure formatter for the window title (UI-005): Everything's own $variable title syntax.
-    /// Long ("$search:") and short ("$s") forms, the match-state and is-admin flags as 1/0,
-    /// "$$ $ ? ${ $ }" escapes, and "$var?{text}" conditionals whose text is rendered again.
-    /// Variables this fork does not know render as empty.
+    /// Pure formatter for the window title (UI-005): Everything's own $variable title syntax. The
+    /// rendering engine itself lives in VariableFormat; this class supplies the fork's variables
+    /// and default format to it. Long ("$search:") and short ("$s") forms, the match-state and
+    /// is-admin flags as 1/0, "$$ $ ? ${ $ }" escapes, and "$var?{text}" conditionals whose text
+    /// is rendered again. Variables this fork does not know render as empty.
     /// </summary>
     public static class WindowTitleFormat
     {
@@ -39,129 +39,10 @@ namespace EverythingToolbar.App.Search
         {
             ArgumentNullException.ThrowIfNull(values);
 
-            if (string.IsNullOrWhiteSpace(format))
-                format = DefaultFormat;
-
-            return RenderRange(format, 0, format.Length, values);
-        }
-
-        private static bool IsNameChar(char c) => (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-';
-
-        private static string RenderRange(string s, int start, int end, Values values)
-        {
-            var sb = new StringBuilder();
-
-            for (int i = start; i < end; )
-            {
-                char c = s[i];
-
-                if (c != '$')
-                {
-                    sb.Append(c);
-                    i++;
-                    continue;
-                }
-
-                // Two-character escapes: $$ $? ${ $} -> that literal character.
-                if (i + 1 < end)
-                {
-                    char next = s[i + 1];
-
-                    if (next == '$' || next == '?' || next == '{' || next == '}')
-                    {
-                        sb.Append(next);
-                        i += 2;
-                        continue;
-                    }
-                }
-
-                // Read the variable name: longest run of a-z 0-9 - (ordinal, lowercase only).
-                int j = i + 1;
-
-                while (j < end && IsNameChar(s[j]))
-                    j++;
-
-                string name = s.Substring(i + 1, j - (i + 1));
-
-                if (j < end && s[j] == ':')
-                {
-                    // Long form: consume the colon.
-                    j++;
-                    EmitVariable(sb, Resolve(name, values), s, ref i, j, end, values);
-                }
-                else if (name.Length == 1)
-                {
-                    // Short form.
-                    EmitVariable(sb, Resolve(name, values), s, ref i, j, end, values);
-                }
-                else if (name.Length == 0)
-                {
-                    // $ followed by a non-name character: emit a literal $.
-                    sb.Append('$');
-                    i++;
-                }
-                else
-                {
-                    // Two or more name characters with no colon: unknown token, emit nothing.
-                    i = j;
-                }
-            }
-
-            return sb.ToString();
-        }
-
-        /// <summary>Appends the variable value, unless it is followed by "?{...}" (then only the
-        /// conditional text is emitted, and only when the value is non-empty).</summary>
-        private static void EmitVariable(
-            StringBuilder sb,
-            string value,
-            string s,
-            ref int i,
-            int afterVar,
-            int end,
-            Values values
-        )
-        {
-            if (TryConditional(sb, s, ref i, afterVar, end, values, value))
-                return;
-
-            sb.Append(value);
-        }
-
-        private static bool TryConditional(
-            StringBuilder sb,
-            string s,
-            ref int i,
-            int afterVar,
-            int end,
-            Values values,
-            string variableValue
-        )
-        {
-            if (afterVar + 1 < end && s[afterVar] == '?' && s[afterVar + 1] == '{')
-            {
-                int k = afterVar + 2;
-
-                while (k < end && s[k] != '}')
-                    k++;
-
-                if (k < end)
-                {
-                    // Closing brace found: render the text recursively when the value is non-empty.
-                    if (!string.IsNullOrEmpty(variableValue))
-                        sb.Append(RenderRange(s, afterVar + 2, k, values));
-
-                    i = k + 1;
-                    return true;
-                }
-
-                // No closing brace: consume the rest of the input and emit nothing.
-                i = end;
-                return true;
-            }
-
-            i = afterVar;
-            return false;
+            return VariableFormat.Render(
+                string.IsNullOrWhiteSpace(format) ? DefaultFormat : format,
+                name => Resolve(name, values)
+            );
         }
 
         private static string Resolve(string name, Values values)
