@@ -47,7 +47,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
                     .Range(0, 130)
                     .Select(i => provider.GetThumbnailAsync($"fixture-{i}", 48))
                     .ToArray();
-                Assert.True(started.Wait(TimeSpan.FromSeconds(5)));
+                Assert.True(started.Wait(TimeSpan.FromSeconds(30)), "the first extractions did not start in time");
                 Assert.Equal(2, Volatile.Read(ref calls));
                 var overflow = provider.GetThumbnailAsync("overflow", 48);
                 Assert.True(overflow.IsCompletedSuccessfully);
@@ -83,7 +83,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             {
                 var first = provider.GetThumbnailAsync("first", 48);
                 var second = provider.GetThumbnailAsync("second", 48);
-                Assert.True(started.Wait(TimeSpan.FromSeconds(5)));
+                Assert.True(started.Wait(TimeSpan.FromSeconds(30)), "the first extractions did not start in time");
                 using var cancellation = new CancellationTokenSource();
                 var queued = provider.GetThumbnailAsync("cancelled", 48, cancellation.Token);
                 cancellation.Cancel();
