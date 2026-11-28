@@ -270,6 +270,31 @@ namespace EverythingToolbar.Controls
             _settings.PropertyChanged -= OnSettingsPropertyChanged;
         }
 
+        /// <summary>
+        /// Moves the keyboard focus to the next or previous selected row, wrapping around, and
+        /// scrolls it into view; the selection itself is left untouched (RESULTS-027).
+        /// </summary>
+        public void FocusAdjacentSelected(bool forward)
+        {
+            var indices = new List<int>(ResultsListView.SelectedItems.Count);
+            foreach (var item in ResultsListView.SelectedItems)
+                indices.Add(ResultsListView.Items.IndexOf(item));
+
+            var index = App.Search.SelectedFocusHop.FindIndex(indices, ResultsListView.SelectedIndex, forward);
+            if (index < 0 || index >= ResultsListView.Items.Count)
+                return;
+
+            ResultsListView.ScrollIntoView(ResultsListView.Items[index]);
+            Dispatcher.BeginInvoke(
+                new Action(() =>
+                {
+                    if (ResultsListView.ItemContainerGenerator.ContainerFromIndex(index) is ListViewItem container)
+                        Keyboard.Focus(container);
+                }),
+                DispatcherPriority.Input
+            );
+        }
+
         private void FocusSelectedItem()
         {
             Dispatcher.BeginInvoke(
@@ -988,6 +1013,14 @@ namespace EverythingToolbar.Controls
 
         private void OnListKeyDown(object sender, KeyEventArgs e)
         {
+            // Focus next and previous selected (RESULTS-027): F4 / Shift+F4 hop between the selected rows.
+            if (e.Key == Key.F4)
+            {
+                FocusAdjacentSelected(forward: Keyboard.Modifiers != ModifierKeys.Shift);
+                e.Handled = true;
+                return;
+            }
+
             if (IsContextMenuKey(e) && Keyboard.Modifiers is ModifierKeys.None or ModifierKeys.Shift)
             {
                 ShowShellContextMenuAtSelectedResult();
