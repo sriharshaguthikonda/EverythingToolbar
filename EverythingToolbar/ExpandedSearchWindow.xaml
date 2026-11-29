@@ -140,6 +140,7 @@
           Click="OnEditDeleteClick"
           Header="Delete"
           InputGestureText="Del" />
+        <MenuItem Click="OnSetFileTimeClick" Header="Set File Time…" />
       </MenuItem>
       <MenuItem Header="View">
         <MenuItem

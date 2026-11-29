@@ -1185,6 +1185,39 @@ namespace EverythingToolbar
             _everythingLauncher.Launch(App.Search.EverythingLauncherArguments.BuildFileListArguments(path));
         }
 
+        /// <summary>Set File Time (ACTION-013): applies the dialog's choices to every selected item.</summary>
+        private void OnSetFileTimeClick(object sender, RoutedEventArgs e)
+        {
+            var paths = ResultsView
+                .GetSelectedResults()
+                .Where(result => result is not null)
+                .Select(result => result!.FullPathAndFileName)
+                .ToList();
+            if (paths.Count == 0)
+                return;
+
+            var dialog = new SetFileTimeDialog { Owner = Window.GetWindow(this) };
+            if (dialog.ShowDialog() != true)
+                return;
+
+            var failed = 0;
+            foreach (var path in paths)
+            {
+                if (FileTimeResolver.Apply(path, dialog.Plan) is not null)
+                    failed++;
+            }
+
+            if (failed > 0)
+            {
+                _ = Controls
+                    .FluentMessageBox.CreateError(
+                        $"The file time could not be set for {failed} of {paths.Count} items.",
+                        "Set File Time"
+                    )
+                    .ShowDialogAsync();
+            }
+        }
+
         private void OnBatchRenameClick(object sender, RoutedEventArgs e)
         {
             var paths = ResultsView
