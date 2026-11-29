@@ -6,7 +6,7 @@ This roadmap is derived from the feature registry (`docs/everything-1.5-feature-
 
 ## Where the fork stands
 
-Parity with Everything 1.5.0.1424b Beta, measured on 308 applicable features (fork enhancements and justified exclusions are not counted): FULL 48, PARTIAL 105, MISSING 39, BACKEND_SUPPORTED 73, DELEGATED 43, BLOCKED 0, UNKNOWN 0. 153 features are FULL or PARTIAL by source inspection and wait for a live run (phase 9). 218 features need implementation work and are assigned to phases 1 to 8 below.
+Parity with Everything 1.5.0.1424b Beta, measured on 308 applicable features (fork enhancements and justified exclusions are not counted): FULL 54, PARTIAL 117, MISSING 21, BACKEND_SUPPORTED 73, DELEGATED 43, BLOCKED 0, UNKNOWN 0. 171 features are FULL or PARTIAL by source inspection and wait for a live run (phase 9). 212 features need implementation work and are assigned to phases 1 to 8 below.
 
 What exists today: search pass-through for every documented operator, function and modifier (the typed text goes to Everything), match option toggles, the advanced search dialog, filters, the compact popup and the expanded window with tabs, folder, filter and bookmark navigation, a bookmark bar, history and session menus, a twelve-column details view with List, icon and thumbnails modes, column hide/show and reorder with saved layout, export to CSV, TXT and EFU, batch rename, the shell context menu, cut, copy, paste, delete, rename, drag out, the preview pane, themes and a settings window.
 
@@ -126,31 +126,16 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** The expanded window and the compact popup expose the documented commands, windows, sidebars, menus and shortcuts. Compact and expanded are compared separately: a feature may be complete on one and absent on the other.
 
-**Feature IDs (54):** ACTION-015, ACTION-027, ACTION-028, SEARCH-045, UI-003, UI-012, UI-015, UI-016, UI-023, UI-028, UI-030, UI-043, UI-047, UI-048, UI-052, UI-054, UI-056, ACTION-014, ACTION-017, UI-001, UI-004, UI-005, UI-006, UI-007, UI-008, UI-009, UI-010, UI-011, UI-013, UI-014, UI-017, UI-018, UI-019, UI-021, UI-022, UI-024, UI-025, UI-026, UI-029, UI-031, UI-032, UI-034, UI-036, UI-038, UI-039, UI-040, UI-041, UI-042, UI-044, UI-045, UI-046, UI-050, UI-053, UI-055
+**Feature IDs (49):** ACTION-015, ACTION-027, ACTION-028, SEARCH-045, UI-003, UI-012, UI-015, UI-016, UI-023, UI-028, UI-030, UI-047, UI-048, UI-052, UI-054, UI-056, ACTION-014, UI-001, UI-004, UI-005, UI-006, UI-007, UI-008, UI-011, UI-014, UI-017, UI-018, UI-019, UI-021, UI-022, UI-024, UI-025, UI-026, UI-029, UI-031, UI-032, UI-034, UI-036, UI-038, UI-039, UI-040, UI-041, UI-042, UI-044, UI-045, UI-046, UI-050, UI-053, UI-055
 
-**Existing implementation** (4 features of the same families are FULL or DELEGATED): UI-002; UI-033; UI-035; UI-037
+**Existing implementation** (8 features of the same families are FULL or DELEGATED): UI-002; UI-009; UI-010; UI-013; UI-033; UI-035; UI-037; UI-043
 
 **Remaining work.**
 
-- *Missing (17)*
-  - UI-043 Search box clear button (P2, S): An X button at the right of the search box that clears the current search.
-  - UI-052 Frame focus cycling (P2, S): F6/Shift+F6 focus cycling between search box, result list and sidebars is absent from both surfaces.
-  - UI-056 Complete Word (search box autocomplete) (P2, L): Complete Word on Ctrl+Space for indexed paths, search functions, modifiers, commands, settings and the user's filter and bookmark macros
-  - ACTION-017 Do not select extension when renaming (P3, S): Stem-only initial selection in the rename edit box (and optionally a toolbar setting mirroring Everything's option).
+- *Missing (2)*
   - UI-004 Tab title format (P3, M): Customizable tab caption format ($s, $a, $d, $v, $i, $t, $$ tokens with ?{...} conditional syntax).
-  - UI-005 Window title format (P3, S): /window_title_format equivalent with $search/$s, $a, $d, $version/$v, $instance/$i, $t, $$ tokens on both surfaces.
-  - UI-006 Window size presets and auto fit (P3, M): Alt+1..4 keyboard shortcuts switching between named size presets and an auto-fit-to-content mode.
-  - UI-007 Zoom (P3, M): Ctrl+plus / Ctrl+minus / Ctrl+0 UI zoom on both surfaces.
-  - UI-008 UI scale option (P3, M): A View-menu-style UI scale option (global percent applied to all windows and controls).
-  - UI-009 Fullscreen mode (P3, S): F11 fullscreen toggle and a View > Fullscreen menu option are absent from both the compact popup and the expanded window.
-  - UI-010 Always on top (P3, S): No always-on-top setting or menu toggle exists for either surface; expanded window is a normal Z-order window.
   - UI-011 Window frame styles (P3, M): Everything 1.5 View-menu window frame options (no caption / thin frame / no frame) are not exposed; the expanded window always uses the OS chrome.
-  - UI-013 Move window from toolbar drag (P3, S): The expanded window (and expanded toolbar area) cannot be moved by dragging blank toolbar space; no Window.DragMove call exists anywhere.
-  - UI-014 Hide menu bar (P3, S): No way to hide the menu bar and no right-click-the-caption fallback to reach menu commands.
-  - UI-024 Window menu commands (P3, S): Next Frame / Previous Frame commands and shortcuts
-  - UI-032 Status bar format (P3, M): statusbar_format; statusbar_selected_item_format; statusbar_selection_format; $result-count-style placeholder support
-  - UI-044 Drag and drop onto the search box (P3, S): Drop handler on the search box that turns a dropped file into a query (full path, or basename to mirror /hdrop_file_format=1).
-- *Partial (37)*
+- *Partial (47)*
   - ACTION-015 Result list context menu (P2, M): Toolbar commands on the expanded window's result context menu (Show in Everything, Copy Name, Copy Path, Open Path); Everything's parent-folder submenu for acting on the containing folder
   - ACTION-027 Play, print and run as administrator (P2, M): Dedicated Play and Print menu items (toolbar does not invoke the shell verbs directly; users must open the full Windows context menu).
   - ACTION-028 Open most-run, last-run or path in Everything (P2, S): Open most-run and last-run result commands; 'explore path in Everything' as a distinct action.
@@ -164,18 +149,27 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
   - UI-030 Global hotkeys (P2, M): separate 'New window' hotkey; separate 'Show window' (never-hide) hotkey
   - UI-047 Context menu customization (P2, M): Per-command show/hide/shift-only customization of the results context menu; adding custom properties to the column header menu.
   - UI-048 Custom open commands (P2, M): Custom actions in the expanded window's results menu; keyboard shortcut assignment to custom actions.
+  - UI-052 Frame focus cycling (P2, S): F6 / Shift+F6 as the cycling keys.
   - UI-054 Accessibility: automation names and keyboard reachability (P2, M): Keyboard gestures or access keys for every menu command; automation names on the search box, result list and column headers; a live UI Automation review
+  - UI-056 Complete Word (search box autocomplete) (P2, L): Commands, settings and the user's filter and bookmark macros; Right arrow / backslash acceptance; completion of indexed paths; the compact popup surface.
   - ACTION-014 Drag and drop (P3, S): Right-click drag onto the path column (an Everything 1.5 result-list feature) is absent; only standard outbound drag to other windows exists.
   - UI-001 Search window (P3, M): Menu bar and status bar on the compact surface.
+  - UI-005 Window title format (P3, S): Compact popup surface; the remaining documented variables ($filelist-filename:, $l:, $is-* flags).
+  - UI-006 Window size presets and auto fit (P3, M): Alt+1..Alt+4 shortcuts; an auto-fit-to-content preset.
+  - UI-007 Zoom (P3, M): Compact popup surface.
+  - UI-008 UI scale option (P3, M): Compact popup surface.
+  - UI-014 Hide menu bar (P3, S): Persist the hidden state; right-click on the caption to reach the menu commands.
   - UI-017 Edit menu commands (P3, M): Undo/Redo/Undo History, Select All, Find/Find Next/Find Previous, Go To, Find and Select, Focus Next/Previous Selected
   - UI-018 View menu commands (P3, M): Thumbnail size variants and thumbnail size increase/decrease, window size presets, zoom, refresh, fullscreen
   - UI-019 Search menu commands (P3, S): Organize Filters and Select Filter dialog commands, Next/Previous Filter menu items with shortcuts in the expanded window
   - UI-021 History menu commands (P3, M): Back, Forward, Home commands and a query navigation history per tab; automatic restore of previous session at startup
   - UI-022 Bookmarks menu commands (P3, M): A dedicated Organize Bookmarks dialog (reorder, bulk edit, delete)
+  - UI-024 Window menu commands (P3, S): A Window menu with Next Frame / Previous Frame items.
   - UI-025 Help menu commands (P3, S): Everything Help menu item (opens Everything help / about:keys)
-  - UI-026 Search edit commands (P3, M): Alt+D/Ctrl+E/Ctrl+L focus shortcuts; Ctrl+Backspace delete previous word; Ctrl+Space auto-complete; Ctrl+Shift+V show all search history; paste without punctuation; paste literal space
+  - UI-026 Search edit commands (P3, M): Alt+D / Ctrl+E / Ctrl+L focus shortcuts; Ctrl+Backspace deletes the previous word; Ctrl+Shift+V history; paste without punctuation; paste a literal space.
   - UI-029 Keyboard shortcut customization (P3, L): per-command shortcut assignment; location scoping (Global / Search Edit / Result List); conflict/current-assignment display
   - UI-031 Status bar (P3, M): selection-count part; active-filter part; index/rescanning state part; right-click part context menu; compact-surface status bar
+  - UI-032 Status bar format (P3, M): Preprocessor functions inside formats (e.g. #TEXT:); the compact popup surface.
   - UI-034 Folder sidebar (treeview) (P3, M): Multi-folder selection (Ctrl toggle, Shift range), draggable pane, active-folder statusbar display
   - UI-036 Bookmark sidebar (P3, M): Bookmark sidebar search box and its assignable keyboard shortcut (docs: View / Show Bookmarks shortcut)
   - UI-038 Themes (P3, M): In-app accent colour selection and ready-made theme packs.
@@ -183,6 +177,7 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
   - UI-040 High contrast and Windows 11 appearance (P3, S): User-selectable corner preference (Round / Round Small / Do Not Round)
   - UI-041 Icon customization (P3, S): Loading a custom user icon from %APPDATA%/exe-path Everything.ico (including instance-named variants); icon choice is limited to Dark/Light/Medium.
   - UI-042 Localization (P3, S): No 'download more languages' link/button to the translation project.
+  - UI-044 Drag and drop onto the search box (P3, S): Configurable drop format (full path instead of the file name).
   - UI-045 Search edit focus and selection options (P3, S): Toggleable Select search on mouse click and Focus search on activate settings.
   - UI-046 System tray icon and background run (P3, M): Single-click tray action; explicit run-in-background option.
   - UI-050 About dialog and help (P3, S): Everything's search commands (about:*, /command, /debug, /verbose) are neither implemented in the search box nor explicitly delegated with a documented outcome; help access beyond the About box is absent.
@@ -207,22 +202,20 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** The result list matches Everything 1.5: any property as a column, the documented sort options, selection and find commands, export formats and thumbnail sizes.
 
-**Feature IDs (47):** PROPERTY-012, PROPERTY-021, PROPERTY-028, RESULTS-002, RESULTS-003, RESULTS-007, RESULTS-010, RESULTS-014, RESULTS-016, RESULTS-019, RESULTS-020, RESULTS-026, RESULTS-028, RESULTS-030, UI-027, UI-051, PROPERTY-011, PROPERTY-015, PROPERTY-016, PROPERTY-017, PROPERTY-018, PROPERTY-020, PROPERTY-022, PROPERTY-023, PROPERTY-024, PROPERTY-025, PROPERTY-026, PROPERTY-027, RESULTS-004, RESULTS-008, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-015, RESULTS-017, RESULTS-018, RESULTS-022, RESULTS-024, RESULTS-029, RESULTS-033, RESULTS-034, RESULTS-035, RESULTS-036, SEARCH-033, SEARCH-048, SEARCH-052, SEARCH-063
+**Feature IDs (46):** PROPERTY-012, PROPERTY-021, PROPERTY-028, RESULTS-002, RESULTS-003, RESULTS-007, RESULTS-010, RESULTS-014, RESULTS-016, RESULTS-019, RESULTS-020, RESULTS-026, RESULTS-028, RESULTS-030, UI-027, UI-051, PROPERTY-011, PROPERTY-015, PROPERTY-016, PROPERTY-017, PROPERTY-018, PROPERTY-020, PROPERTY-022, PROPERTY-023, PROPERTY-024, PROPERTY-025, PROPERTY-026, PROPERTY-027, RESULTS-004, RESULTS-008, RESULTS-012, RESULTS-013, RESULTS-015, RESULTS-017, RESULTS-018, RESULTS-022, RESULTS-024, RESULTS-029, RESULTS-033, RESULTS-034, RESULTS-035, RESULTS-036, SEARCH-033, SEARCH-048, SEARCH-052, SEARCH-063
 
-**Existing implementation** (21 features of the same families are FULL or DELEGATED): RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019
+**Existing implementation** (22 features of the same families are FULL or DELEGATED): RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-011; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019
 
 **Remaining work.**
 
-- *Missing (8)*
+- *Missing (6)*
   - RESULTS-020 Read extended information (P2, M): Optionally, on-disk fallback for extended info when the backend does not return it.
-  - UI-051 Jump to item by typing (P2, M): Typing characters while the result list has focus neither selects the first matching item nor shows a jump-to indicator in the status bar, on either the compact popup or the expanded window.
-  - RESULTS-011 Alternate row color (P3, S): Odd/even alternating row background; Alternate row color setting
   - RESULTS-015 Underline icon titles (P3, S): Underline icon titles option (always/only on hover) for icon and thumbnail views
   - RESULTS-018 Select special result (P3, S): No way to select the most-run, last-run, top, bottom or random result; only a Run Count column/sort exists.
   - RESULTS-033 Landscape widescreen thumbnails (P3, M): Thumbnail aspect-ratio setting (for example 16:9) for the Thumbnails view
   - RESULTS-035 Thumbnail header, path ellipsis and layout options (P3, M): Thumbnail-view column header; header context menu property list; path ellipsis in the middle
   - SEARCH-048 Findbar (P3, L): In-result find bar with next/previous match navigation and highlight-all.
-- *Partial (29)*
+- *Partial (30)*
   - PROPERTY-012 Property system (add any property column) (P2, XL): Properties outside the built-in catalogue; an explicit per-property show/hide toggle.
   - PROPERTY-021 Everything built-in properties (P2, M): No column or sort for remaining built-in families such as Dimensions (id 15), Length (18), Title (25), File List Name (12).
   - PROPERTY-028 Property catalogue (P2, XL): prop: search-function support; per-property gathering settings.
@@ -237,6 +230,7 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
   - RESULTS-028 Export results (P2, M): Export of the selection only.
   - RESULTS-030 Column header context menu (P2, L): No 'Add column' from an arbitrary property list, no search-for-property and no find-duplicated-properties entries in the header context menu.
   - UI-027 Result list keyboard navigation (P2, M): Shift-extend selection; focus-only navigation mode; keyboard column sizing; horizontal scroll keys; select/toggle focus selection
+  - UI-051 Jump to item by typing (P2, M): Jump-to indicator in the status bar; the compact popup surface.
   - PROPERTY-011 File list filename property (P3, M): File List Filename display column; filelist: search syntax.
   - PROPERTY-015 Find duplicated property values (P3, M): Per-property duplicate command in the header context menu and status-bar DUPE chip with click-to-restore.
   - RESULTS-004 Column width persistence and auto size (P3, S): Auto size all columns to fit (Alt+2 equivalent)
@@ -329,7 +323,7 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Feature IDs (11):** ACTION-008, ACTION-009, ACTION-025, ACTION-006, ACTION-012, ACTION-013, ACTION-016, ACTION-018, ACTION-020, ACTION-021, ACTION-024
 
-**Existing implementation** (10 features of the same families are FULL or DELEGATED): ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-019; ACTION-026
+**Existing implementation** (11 features of the same families are FULL or DELEGATED): ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-017; ACTION-019; ACTION-026
 
 **Remaining work.**
 
@@ -372,14 +366,13 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Remaining work.**
 
-- *Missing (6)*
+- *Missing (5)*
   - SETTINGS-023 Import and Export Settings wizard (P2, S): Export, import and reset for the toolbar's own settings
   - SETTINGS-027 Edit all settings in Notepad with reload (P3, S): Open settings in editor and reload on file change for the toolbar's settings
   - SETTINGS-028 Settings and data backup (P3, S): Backup and restore of the toolbar's settings and store files
   - SETTINGS-029 Restore default settings (P3, S): Reset the toolbar's settings to their defaults
   - SETTINGS-030 Custom settings filename (P3, S): Custom settings filename or location for the toolbar
-  - UI-020 Index menu commands (P3, L): Entire Index menu: Index Journal, rescan/reindex, pause/resume updates, omit results
-- *Partial (7)*
+- *Partial (8)*
   - SEARCH-057 Home search (P3, M): A configurable saved home search (query, columns, view) applied when a window/tab opens; only default filter and default sort are restored from settings.
   - SETTINGS-002 UI options tab (P3, S): The toolbar exposes equivalents for a minority of the tab's options; see the owning feature IDs for the gaps.
   - SETTINGS-004 Search options tab (P3, S): Only search-as-you-type has a toolbar equivalent; see the owning feature IDs.
@@ -387,6 +380,7 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
   - SETTINGS-009 Keyboard options tab (P3, S): Toolbar shortcut page covers the window hotkey and a few gestures only; see UI-029.
   - SETTINGS-010 History options tab (P3, S): Only the enable toggle has a toolbar equivalent; see BOOKMARK-013 for the retention gaps.
   - SETTINGS-061 Update notification (P3, S): Update check against the fork's own release feed; setting to disable the check
+  - UI-020 Index menu commands (P3, L): Index Journal; pause and resume index updates; omit results.
 - *Backend-supported, not used by the toolbar (51)*
   - SETTINGS-053 Multiple instances (P2, S): -
   - SEARCH-043 Search delay (P3, S): No toolbar setting or UI to configure a search delay.
@@ -488,9 +482,9 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** Live acceptance of every FULL and PARTIAL feature on an elevated launcher, then release: version bump, installer and CI.
 
-**Feature IDs (153 awaiting a live run):** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063, UI-001, UI-002, UI-003, UI-012, UI-015, UI-016, UI-017, UI-018, UI-019, UI-021, UI-022, UI-023, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-045, UI-046, UI-047, UI-048, UI-050, UI-053, UI-054, UI-055, RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036, PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028, ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028, SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061, BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020, SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
+**Feature IDs (171 awaiting a live run):** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063, UI-001, UI-002, UI-003, UI-005, UI-006, UI-007, UI-008, UI-009, UI-010, UI-012, UI-013, UI-014, UI-015, UI-016, UI-017, UI-018, UI-019, UI-020, UI-021, UI-022, UI-023, UI-024, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-032, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-043, UI-044, UI-045, UI-046, UI-047, UI-048, UI-050, UI-051, UI-052, UI-053, UI-054, UI-055, UI-056, RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036, PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028, ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-017, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028, SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061, BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020, SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
 
-**Existing implementation** (91 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064; UI-002; UI-033; UI-035; UI-037; RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019; ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-019; ACTION-026; SETTINGS-026; BOOKMARK-001; BOOKMARK-002; BOOKMARK-008; BOOKMARK-010; SDK-001; SDK-003
+**Existing implementation** (97 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064; UI-002; UI-009; UI-010; UI-013; UI-033; UI-035; UI-037; UI-043; RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-011; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019; ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-017; ACTION-019; ACTION-026; SETTINGS-026; BOOKMARK-001; BOOKMARK-002; BOOKMARK-008; BOOKMARK-010; SDK-001; SDK-003
 
 **Dependencies.** The feature phases that produce the FULL and PARTIAL features.
 

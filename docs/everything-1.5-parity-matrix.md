@@ -27,28 +27,28 @@ Parity counts exclude the fork's own requirements and enhancements (29 features 
 
 | Measure | Count | Percent of 308 applicable features |
 | --- | ---: | ---: |
-| Fully implemented natively (FULL) | 48 | 15.6% |
-| Implemented natively in whole or part (FULL + PARTIAL) | 153 | 49.7% |
-| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 196 | 63.6% |
-| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 112 | 36.4% |
-| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 153 | 49.7% |
+| Fully implemented natively (FULL) | 54 | 17.5% |
+| Implemented natively in whole or part (FULL + PARTIAL) | 171 | 55.5% |
+| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 214 | 69.5% |
+| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 94 | 30.5% |
+| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 171 | 55.5% |
 | With at least one named unit test | 73 | 23.7% |
 
-Status counts: **FULL** 48, **PARTIAL** 105, **MISSING** 39, **BACKEND_SUPPORTED** 73, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
+Status counts: **FULL** 54, **PARTIAL** 117, **MISSING** 21, **BACKEND_SUPPORTED** 73, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
 
 ### Coverage by category
 
 | Category | Applicable | FULL | PARTIAL | MISSING | BACKEND_SUPPORTED | DELEGATED | BLOCKED | UNKNOWN | Native full | Native any | Accessible |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Search | 63 | 12 | 10 | 3 | 1 | 37 | 0 | 0 | 19.0% | 34.9% | 93.7% |
-| Results and sorting | 35 | 7 | 21 | 6 | 0 | 1 | 0 | 0 | 20.0% | 80.0% | 82.9% |
+| Results and sorting | 35 | 8 | 21 | 5 | 0 | 1 | 0 | 0 | 22.9% | 82.9% | 85.7% |
 | Properties | 28 | 11 | 5 | 0 | 10 | 2 | 0 | 0 | 39.3% | 57.1% | 64.3% |
-| File operations | 26 | 8 | 9 | 5 | 2 | 2 | 0 | 0 | 30.8% | 65.4% | 73.1% |
-| User interface | 56 | 4 | 33 | 18 | 1 | 0 | 0 | 0 | 7.1% | 66.1% | 66.1% |
+| File operations | 26 | 9 | 9 | 4 | 2 | 2 | 0 | 0 | 34.6% | 69.2% | 76.9% |
+| User interface | 56 | 8 | 45 | 2 | 1 | 0 | 0 | 0 | 14.3% | 94.6% | 94.6% |
 | Settings, indexing and backend | 61 | 0 | 6 | 5 | 49 | 1 | 0 | 0 | 0.0% | 9.8% | 11.5% |
 | Bookmarks, filters, sessions and history | 20 | 4 | 12 | 2 | 2 | 0 | 0 | 0 | 20.0% | 80.0% | 80.0% |
 | SDK, IPC and command line | 19 | 2 | 9 | 0 | 8 | 0 | 0 | 0 | 10.5% | 57.9% | 57.9% |
-| **Total** | **308** | **48** | **105** | **39** | **73** | **43** | **0** | **0** | **15.6%** | **49.7%** | **63.6%** |
+| **Total** | **308** | **54** | **117** | **21** | **73** | **43** | **0** | **0** | **17.5%** | **55.5%** | **69.5%** |
 
 ### Coverage by surface
 
@@ -56,8 +56,8 @@ Compact is the toolbar popup; expanded is the standalone search window. Each fea
 
 | Surface | Expected | FULL | PARTIAL | MISSING | BACKEND_SUPPORTED | DELEGATED | BLOCKED | UNKNOWN | Native full | Native any | Accessible | Implemented on the surface |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| compact | 117 | 25 | 44 | 9 | 3 | 36 | 0 | 0 | 21.4% | 59.0% | 89.7% | 103 |
-| expanded | 223 | 46 | 90 | 34 | 13 | 40 | 0 | 0 | 20.6% | 61.0% | 78.9% | 189 |
+| compact | 117 | 27 | 50 | 1 | 3 | 36 | 0 | 0 | 23.1% | 65.8% | 96.6% | 103 |
+| expanded | 223 | 52 | 102 | 16 | 13 | 40 | 0 | 0 | 23.3% | 69.1% | 87.0% | 189 |
 
 ### Documented item tables
 
@@ -169,7 +169,7 @@ Features that stand for a family of documented items carry the item count; the i
 | RESULTS-008 | Sort order options | 1.5 | PARTIAL | NATIVE | NONE | Frontend | src | `ToolbarSettings.cs:265` `SearchState.cs:529` | Randomize sort; natural sort and improved Unicode sort settings. | 3 |
 | RESULTS-009 | Fast property sort | 1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `SettingsControlViewModel.cs:32-43` | Fast sort is enabled per property in Everything's own Options dialog; the toolbar shows only a 'Fast sorting not enabled' message. | 2 |
 | RESULTS-010 | Highlighted search terms | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `HighlightedText.cs:26-61` `SearchResultsDataView.xaml:94,109` | Configurable highlight color per Fonts and colors; Show highlighted search terms on/off option | 4 |
-| RESULTS-011 | Alternate row color | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `SearchResultsDataView.xaml:34-73` `SearchResultsView.xaml:62-124` | Odd/even alternating row background; Alternate row color setting | 4 |
+| RESULTS-011 | Alternate row color | 1.4+1.5 | FULL | N/A | FULL | Frontend | src | `ToolbarSettings.cs:91` `SearchResultsDataView.xaml:63` | No live run yet (roadmap phase 9). Expanded details view only. | - |
 | RESULTS-012 | Row mouseover highlight | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchResultsDataView.xaml:57-59` `SearchResultsView.xaml:90-96` | Toggle for row mouseover highlight; Configurable mouseover row color | 4 |
 | RESULTS-013 | Full row select | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml:34-62` `SearchResultsView.xaml:75-110` | Full row select on/off setting | 4 |
 | RESULTS-014 | Single click open | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchResultsView.xaml.cs:330-343` `SearchResultsDataView.xaml.cs:643-646` | Single-click open in the expanded window; Hover-selects-item behavior in single-click mode | 4 |
@@ -249,7 +249,7 @@ Features that stand for a family of documented items carry the item count; the i
 | ACTION-014 | Drag and drop | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchResultsView.xaml.cs:437-487` `SearchResultsDataView.xaml.cs:790` | Right-click drag onto the path column (an Everything 1.5 result-list feature) is absent; only standard outbound drag to other windows exists. | 3 |
 | ACTION-015 | Result list context menu | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `SearchResultsDataView.xaml.cs:652-859` `SearchResultsView.xaml.cs:377-503` | Toolbar commands on the expanded window's result context menu (Show in Everything, Copy Name, Copy Path, Open Path); Everything's parent-folder submen… | 3 |
 | ACTION-016 | External file manager | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `SearchResultActions.cs:55-65` `IShellDialogs.cs:6` | Setting for an external file manager used by Open Path | 6 |
-| ACTION-017 | Do not select extension when renaming | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `RenameDialog.xaml.cs:24-31` | Stem-only initial selection in the rename edit box (and optionally a toolbar setting mirroring Everything's option). | 3 |
+| ACTION-017 | Do not select extension when renaming | 1.4+1.5 | FULL | N/A | FULL | Frontend | src | `RenameSelectionPlanner.cs:7` `RenameDialog.xaml.cs:24` | No live run yet (roadmap phase 9). On by default; switchable in the settings. | - |
 | ACTION-018 | Run count tracking on open | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `SearchResultActions.cs:23-36` `SearchResultActions.cs:23-29` | Set Run Count dialog | 6 |
 | ACTION-019 | Open file list | 1.4+1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `ExpandedSearchWindow.xaml.cs:539-547` `EverythingLauncherArguments.cs:38-45` | Only the expanded window exposes the menu; the compact popup has no Open File List entry. EFU parsing, status-bar file-list name, and Close File List … | - |
 | ACTION-020 | Everything File List Editor | 1.4+1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | src | `ExpandedSearchWindow.xaml.cs:539-547` | Optional menu entry delegating to the Everything File List Editor. | 3 |
@@ -270,34 +270,34 @@ Features that stand for a family of documented items carry the item count; the i
 | UI-002 | New search window and multiple windows | 1.5 | FULL | N/A | FULL | Frontend | src, unit | `ExpandedSearchWindow.xaml.cs:603-616` `SearchWindowController.cs:361-427` | New Tab (Ctrl+T) is implemented in the expanded window rather than as a whole new window like Everything 1.5; multiple windows are supported but only … | - |
 | UI-003 | Tabs | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml.cs:598-646` `ExpandedSearchWindow.xaml:429-445` | Tab context menu commands; drag a tab into a new window; open a bookmark in a new tab | 3 |
 | UI-004 | Tab title format | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchTab.cs:61-61` `SearchTabManager.cs:1-100` | Customizable tab caption format ($s, $a, $d, $v, $i, $t, $$ tokens with ?{...} conditional syntax). | 3 |
-| UI-005 | Window title format | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml:1-43` `SearchWindow.xaml.cs:36-57` | /window_title_format equivalent with $search/$s, $a, $d, $version/$v, $instance/$i, $t, $$ tokens on both surfaces. | 3 |
-| UI-006 | Window size presets and auto fit | 1.5 | MISSING | N/A | NONE | Frontend | src, unit | `WindowPlacementStore.cs:29-86` `SearchWindowPlacement.cs:163-300` | Alt+1..4 keyboard shortcuts switching between named size presets and an auto-fit-to-content mode. | 3 |
-| UI-007 | Zoom | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchBox.xaml.cs:158-197` | Ctrl+plus / Ctrl+minus / Ctrl+0 UI zoom on both surfaces. | 3 |
-| UI-008 | UI scale option | 1.5 | MISSING | N/A | NONE | Frontend | src | `ThemeService.cs:115-259` | A View-menu-style UI scale option (global percent applied to all windows and controls). | 3 |
-| UI-009 | Fullscreen mode | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml.cs:183-315` `AcrylicWindow.cs:123` | F11 fullscreen toggle and a View > Fullscreen menu option are absent from both the compact popup and the expanded window. | 3 |
-| UI-010 | Always on top | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `SearchWindow.xaml.cs:195-213` | No always-on-top setting or menu toggle exists for either surface; expanded window is a normal Z-order window. | 3 |
+| UI-005 | Window title format | 1.5 | PARTIAL | N/A | FULL | Frontend | src | `WindowTitleFormat.cs:38` `ExpandedSearchWindow.xaml.cs:207` | Compact popup surface; the remaining documented variables ($filelist-filename:, $l:, $is-* flags). | 3 |
+| UI-006 | Window size presets and auto fit | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `WindowSizePreset.cs:6` `ExpandedSearchWindow.xaml:191` | Alt+1..Alt+4 shortcuts; an auto-fit-to-content preset. | 3 |
+| UI-007 | Zoom | 1.5 | PARTIAL | N/A | FULL | Frontend | src | `ZoomLevel.cs:11` `ExpandedSearchWindow.xaml.cs:415` | Compact popup surface. | 3 |
+| UI-008 | UI scale option | 1.5 | PARTIAL | N/A | FULL | Frontend | src | `ToolbarSettings.cs:294` `ExpandedSearchWindow.xaml.cs:421` | Compact popup surface. | 3 |
+| UI-009 | Fullscreen mode | 1.5 | FULL | N/A | FULL | Frontend | src | `WindowFullscreenState.cs:12` `ExpandedSearchWindow.xaml.cs:545` | No live run yet (roadmap phase 9). Expanded window only. | - |
+| UI-010 | Always on top | 1.4+1.5 | FULL | N/A | FULL | Frontend | src | `ExpandedSearchWindow.xaml.cs:1366` `ToolbarSettings.cs:94` | No live run yet (roadmap phase 9). Expanded window only. | - |
 | UI-011 | Window frame styles | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml:1-34` | Everything 1.5 View-menu window frame options (no caption / thin frame / no frame) are not exposed; the expanded window always uses the OS chrome. | 3 |
 | UI-012 | Window placement persistence | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml.cs:133-175` `SearchWindow.xaml.cs:131-135` | Compact popup persists size but not position; only the expanded surface matches the documented remember-position-and-size behaviour. | 3 |
-| UI-013 | Move window from toolbar drag | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml:276-291` | The expanded window (and expanded toolbar area) cannot be moved by dragging blank toolbar space; no Window.DragMove call exists anywhere. | 3 |
-| UI-014 | Hide menu bar | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml:37-465` | No way to hide the menu bar and no right-click-the-caption fallback to reach menu commands. | 3 |
+| UI-013 | Move window from toolbar drag | 1.5 | FULL | N/A | FULL | Frontend | src | `ExpandedSearchWindow.xaml.cs:446` | No live run yet (roadmap phase 9). Only the blank part of the search box moves the window. | - |
+| UI-014 | Hide menu bar | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml:169` `ExpandedSearchWindow.xaml.cs:607` | Persist the hidden state; right-click on the caption to reach the menu commands. | 3 |
 | UI-015 | Menu bar and menus | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml:37-465` | Top-level Index, History and Window menus are absent. | 3 |
 | UI-016 | File menu commands | 1.4+1.5 | PARTIAL | PARTIAL | PARTIAL | Shared | src, unit | `ExpandedSearchWindow.xaml.cs:603-622, 353-366, 647-650, 1026-1029` `SearchResultsDataView.xaml.cs:691-723` | No File-menu Exit command, no permanent-delete variant, no File-menu Open File List entry. | 3 |
 | UI-017 | Edit menu commands | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml:89-124` `SearchBox.xaml.cs:262-275` | Undo/Redo/Undo History, Select All, Find/Find Next/Find Previous, Go To, Find and Select, Focus Next/Previous Selected | 3 |
 | UI-018 | View menu commands | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:125-180` `ExpandedSearchWindow.xaml.cs:317-323` | Thumbnail size variants and thumbnail size increase/decrease, window size presets, zoom, refresh, fullscreen | 3 |
 | UI-019 | Search menu commands | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:181-218` `ExpandedSearchWindow.xaml:413-447` | Organize Filters and Select Filter dialog commands, Next/Previous Filter menu items with shortcuts in the expanded window | 3 |
-| UI-020 | Index menu commands | 1.5 | MISSING | NATIVE | NONE | Frontend | src | `ExpandedSearchWindow.xaml:44-254` `ExpandedSearchWindow.xaml.cs:525-532` | Entire Index menu: Index Journal, rescan/reindex, pause/resume updates, omit results | 3 |
+| UI-020 | Index menu commands | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml:313` `ExpandedSearchWindow.xaml.cs:1339` | Index Journal; pause and resume index updates; omit results. | 3 |
 | UI-021 | History menu commands | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:63-70,207-212` `ExpandedSearchWindow.xaml.cs:904-939` | Back, Forward, Home commands and a query navigation history per tab; automatic restore of previous session at startup | 3 |
 | UI-022 | Bookmarks menu commands | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:240-250` `ExpandedSearchWindow.xaml.cs:805-843` | A dedicated Organize Bookmarks dialog (reorder, bulk edit, delete) | 3 |
 | UI-023 | Tools menu commands | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml:219-239` `SettingsControl.xaml.cs:30-36` | Run History... dialog and Debug Console; Options... entry inside the expanded Tools menu | 3 |
-| UI-024 | Window menu commands | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml:44-254` `ExpandedSearchWindow.xaml.cs:183-316` | Next Frame / Previous Frame commands and shortcuts | 3 |
+| UI-024 | Window menu commands | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `FrameFocusCycleResolver.cs:15` `ExpandedSearchWindow.xaml.cs:380` | A Window menu with Next Frame / Previous Frame items. | 3 |
 | UI-025 | Help menu commands | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml:250-252` `ExpandedSearchWindow.xaml.cs:1355-1361` | Everything Help menu item (opens Everything help / about:keys) | 3 |
-| UI-026 | Search edit commands | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchBox.xaml.cs:158-196` `ExpandedSearchWindow.xaml.cs:215-220` | Alt+D/Ctrl+E/Ctrl+L focus shortcuts; Ctrl+Backspace delete previous word; Ctrl+Space auto-complete; Ctrl+Shift+V show all search history; paste withou… | 3 |
+| UI-026 | Search edit commands | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchBox.xaml.cs:459` | Alt+D / Ctrl+E / Ctrl+L focus shortcuts; Ctrl+Backspace deletes the previous word; Ctrl+Shift+V history; paste without punctuation; paste a literal sp… | 3 |
 | UI-027 | Result list keyboard navigation | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchCommands.cs:103-129` `SearchSession.cs:105-152` | Shift-extend selection; focus-only navigation mode; keyboard column sizing; horizontal scroll keys; select/toggle focus selection | 4 |
 | UI-028 | Global window keyboard shortcuts | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml.cs:183-315` `SearchBox.xaml.cs:193-198` | F1 help; F3 focus search; F5 reload; F11 fullscreen; Alt+1/2/3 resize presets; Ctrl+W close window | 3 |
 | UI-029 | Keyboard shortcut customization | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `Shortcuts.xaml.cs:50-85, 191-206` `GlobalShortcutListener.cs:43-66` | per-command shortcut assignment; location scoping (Global / Search Edit / Result List); conflict/current-assignment display | 8 |
 | UI-030 | Global hotkeys | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchHost.cs:44-45` `SearchWindowController.cs:111-128, 98-102` | separate 'New window' hotkey; separate 'Show window' (never-hide) hotkey | 3 |
 | UI-031 | Status bar | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:514-654` `StatusBarText.cs:9-14` | selection-count part; active-filter part; index/rescanning state part; right-click part context menu; compact-surface status bar | 3 |
-| UI-032 | Status bar format | 1.5 | MISSING | N/A | NONE | Frontend | src, unit | `StatusBarText.cs:4-14` `SearchSession.cs:54` | statusbar_format; statusbar_selected_item_format; statusbar_selection_format; $result-count-style placeholder support | 3 |
+| UI-032 | Status bar format | 1.5 | PARTIAL | N/A | FULL | Frontend | src, unit | `StatusBarFormat.cs:43` `SearchSession.cs:58` | Preprocessor functions inside formats (e.g. #TEXT:); the compact popup surface. | 3 |
 | UI-033 | Filter bar | 1.5 | FULL | N/A | FULL | Frontend | src | `FilterSelector.xaml.cs:10-98` `SearchWindow.xaml:50-50` | Filters are shown as tabs in a selector next to the search box with a combo box for overflow; Tab and Shift+Tab cycle them and Ctrl+0 to Ctrl+9 select… | - |
 | UI-034 | Folder sidebar (treeview) | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src | `FolderSidebarView.xaml.cs:25-172` `FolderSidebarView.xaml.cs:74-82` | Multi-folder selection (Ctrl toggle, Shift range), draggable pane, active-folder statusbar display | 4 |
 | UI-035 | Filter sidebar | 1.5 | FULL | N/A | FULL | Frontend | src | `ExpandedSearchWindow.xaml:440-450` `ExpandedSearchWindow.xaml:421-436` | Filters are a tab of the navigation sidebar (ExpandedSearchWindow.xaml:429-482), shown in the same pane as Folders and Bookmarks, not a separate alway… | - |
@@ -308,20 +308,20 @@ Features that stand for a family of documented items carry the item count; the i
 | UI-040 | High contrast and Windows 11 appearance | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `AcrylicWindow.cs:250-270` `ThemeService.cs:59-59` | User-selectable corner preference (Round / Round Small / Do Not Round) | 3 |
 | UI-041 | Icon customization | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `TaskbarIntegration.xaml.cs:58-78` `Utils.cs:82-107` | Loading a custom user icon from %APPDATA%/exe-path Everything.ico (including instance-named variants); icon choice is limited to Dark/Light/Medium. | 3 |
 | UI-042 | Localization | 1.4+1.5 | PARTIAL | N/A | FULL | Frontend | src | `UserInterface.xaml:67-73` `UserInterface.xaml.cs:112-121` | No 'download more languages' link/button to the translation project. | 3 |
-| UI-043 | Search box clear button | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchBox.xaml:1-131` `SearchBox.xaml.cs:158-196` | An X button at the right of the search box that clears the current search. | 3 |
-| UI-044 | Drag and drop onto the search box | 1.5 | MISSING | N/A | NONE | Frontend | src | `SearchBox.xaml:1-131` `SearchResultsView.xaml.cs:471-490` | Drop handler on the search box that turns a dropped file into a query (full path, or basename to mirror /hdrop_file_format=1). | 3 |
+| UI-043 | Search box clear button | 1.5 | FULL | N/A | FULL | Frontend | src | `SearchBox.xaml:11` `SearchBox.xaml.cs:367` | No live run yet (roadmap phase 9). The SearchBox control is shared by the compact popup and the expanded window; neither surface was run live. | - |
+| UI-044 | Drag and drop onto the search box | 1.5 | PARTIAL | N/A | FULL | Frontend | src | `SearchBox.xaml.cs:382` `SearchBox.xaml:54` | Configurable drop format (full path instead of the file name). | 3 |
 | UI-045 | Search edit focus and selection options | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchBox.xaml.cs:238-244` `SearchBox.xaml:15` | Toggleable Select search on mouse click and Focus search on activate settings. | 3 |
 | UI-046 | System tray icon and background run | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `TrayIcon.cs:14-43` `Launcher.cs:200-208` | Single-click tray action; explicit run-in-background option. | 3 |
 | UI-047 | Context menu customization | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml.cs:296-316` `SearchResultsView.xaml:(menu items per slice xaml_menus)` | Per-command show/hide/shift-only customization of the results context menu; adding custom properties to the column header menu. | 3 |
 | UI-048 | Custom open commands | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `CustomActions.xaml.cs:44-76` `SearchResultsView.xaml.cs:382-425` | Custom actions in the expanded window's results menu; keyboard shortcut assignment to custom actions. | 3 |
 | UI-049 | Debug tools | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | src | `ToolbarLogger.cs:28-31` | No Debug submenu on either surface; no UI to enable debug logging, verbose output, show a debug console, or view index statistics. | 3 |
 | UI-050 | About dialog and help | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `ExpandedSearchWindow.xaml.cs:1355-1360` `About.xaml.cs:11-53` | Everything's search commands (about:*, /command, /debug, /verbose) are neither implemented in the search box nor explicitly delegated with a documente… | 3 |
-| UI-051 | Jump to item by typing | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `SearchCommands.cs:33-125` `SearchResultsDataView.xaml:159` | Typing characters while the result list has focus neither selects the first matching item nor shows a jump-to indicator in the status bar, on either t… | 4 |
-| UI-052 | Frame focus cycling | 1.5 | MISSING | N/A | NONE | Frontend | src | `ExpandedSearchWindow.xaml.cs:183-243` | F6/Shift+F6 focus cycling between search box, result list and sidebars is absent from both surfaces. | 3 |
+| UI-051 | Jump to item by typing | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `TypeAheadResolver.cs:11` `SearchResultsDataView.xaml.cs:1192` | Jump-to indicator in the status bar; the compact popup surface. | 4 |
+| UI-052 | Frame focus cycling | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `FrameFocusCycleResolver.cs:15` `ExpandedSearchWindow.xaml.cs:380` | F6 / Shift+F6 as the cycling keys. | 3 |
 | UI-053 | Custom application, tray and taskbar icons | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `TaskbarIntegration.xaml.cs:39-83` `TrayIcon.cs:59-71` | No way to point the app, tray or taskbar icon at an arbitrary user-provided icon file; tray and window icons ignore the chosen preset when it conflict… | 3 |
 | UI-054 | Accessibility: automation names and keyboard reachability | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml:44-254` `ExpandedSearchWindow.xaml` | Keyboard gestures or access keys for every menu command; automation names on the search box, result list and column headers; a live UI Automation revi… | 3 |
 | UI-055 | DPI scaling and multiple monitors | 1.4+1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchWindowPlacement.cs:66-78` `SearchWindowPlacement.cs:107-116` | User interface scale or zoom setting; choice of the monitor for the expanded window | 3 |
-| UI-056 | Complete Word (search box autocomplete) | 1.5 | MISSING | PARTIAL | NONE | Frontend | src | `SearchBox.xaml` `SearchResultsView.xaml` | Complete Word on Ctrl+Space for indexed paths, search functions, modifiers, commands, settings and the user's filter and bookmark macros | 3 |
+| UI-056 | Complete Word (search box autocomplete) | 1.5 | PARTIAL | PARTIAL | PARTIAL | Frontend | src | `SearchCompletion.cs:12` `SearchBox.xaml.cs:245` | Commands, settings and the user's filter and bookmark macros; Right arrow / backslash acceptance; completion of indexed paths; the compact popup surfa… | 3 |
 
 ### Settings, indexing and backend
 
@@ -451,10 +451,10 @@ Features that stand for a family of documented items carry the item count; the i
 These features are FULL or PARTIAL by source inspection. None was run in this audit; each needs a live check on an elevated launcher before release.
 
 - **Search:** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063
-- **Results and sorting:** RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036
+- **Results and sorting:** RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036
 - **Properties:** PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028
-- **File operations:** ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028
-- **User interface:** UI-001, UI-002, UI-003, UI-012, UI-015, UI-016, UI-017, UI-018, UI-019, UI-021, UI-022, UI-023, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-045, UI-046, UI-047, UI-048, UI-050, UI-053, UI-054, UI-055
+- **File operations:** ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-017, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028
+- **User interface:** UI-001, UI-002, UI-003, UI-005, UI-006, UI-007, UI-008, UI-009, UI-010, UI-012, UI-013, UI-014, UI-015, UI-016, UI-017, UI-018, UI-019, UI-020, UI-021, UI-022, UI-023, UI-024, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-032, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-043, UI-044, UI-045, UI-046, UI-047, UI-048, UI-050, UI-051, UI-052, UI-053, UI-054, UI-055, UI-056
 - **Settings, indexing and backend:** SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061
 - **Bookmarks, filters, sessions and history:** BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020
 - **SDK, IPC and command line:** SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018

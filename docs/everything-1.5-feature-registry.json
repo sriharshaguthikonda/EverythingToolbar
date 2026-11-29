@@ -43,20 +43,20 @@
   "parity_features": 320,
   "parity_features_not_applicable_excluded": 12,
   "parity_applicable": 308,
-  "FULL": 48,
-  "PARTIAL": 105,
-  "MISSING": 39,
+  "FULL": 54,
+  "PARTIAL": 117,
+  "MISSING": 21,
   "BACKEND_SUPPORTED": 73,
   "DELEGATED": 43,
   "BLOCKED": 0,
   "UNKNOWN": 0,
-  "native_full_percent": 15.6,
-  "native_any_percent": 49.7,
-  "accessible_percent": 63.6,
-  "not_accessible": 112,
-  "not_accessible_percent": 36.4,
+  "native_full_percent": 17.5,
+  "native_any_percent": 55.5,
+  "accessible_percent": 69.5,
+  "not_accessible": 94,
+  "not_accessible_percent": 30.5,
   "live_verified": 0,
-  "awaiting_live_acceptance": 153,
+  "awaiting_live_acceptance": 171,
   "with_unit_tests": 73,
   "fork_features_tracked_separately": 29,
   "fork_status_counts": {
@@ -90,9 +90,9 @@
    },
    "Results and sorting": {
     "applicable": 35,
-    "FULL": 7,
+    "FULL": 8,
     "PARTIAL": 21,
-    "MISSING": 6,
+    "MISSING": 5,
     "BACKEND_SUPPORTED": 0,
     "DELEGATED": 1,
     "BLOCKED": 0,
@@ -100,9 +100,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 10,
-    "native_full_percent": 20.0,
-    "native_any_percent": 80.0,
-    "accessible_percent": 82.9
+    "native_full_percent": 22.9,
+    "native_any_percent": 82.9,
+    "accessible_percent": 85.7
    },
    "Properties": {
     "applicable": 28,
@@ -122,9 +122,9 @@
    },
    "File operations": {
     "applicable": 26,
-    "FULL": 8,
+    "FULL": 9,
     "PARTIAL": 9,
-    "MISSING": 5,
+    "MISSING": 4,
     "BACKEND_SUPPORTED": 2,
     "DELEGATED": 2,
     "BLOCKED": 0,
@@ -132,15 +132,15 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 6,
-    "native_full_percent": 30.8,
-    "native_any_percent": 65.4,
-    "accessible_percent": 73.1
+    "native_full_percent": 34.6,
+    "native_any_percent": 69.2,
+    "accessible_percent": 76.9
    },
    "User interface": {
     "applicable": 56,
-    "FULL": 4,
-    "PARTIAL": 33,
-    "MISSING": 18,
+    "FULL": 8,
+    "PARTIAL": 45,
+    "MISSING": 2,
     "BACKEND_SUPPORTED": 1,
     "DELEGATED": 0,
     "BLOCKED": 0,
@@ -148,9 +148,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 14,
-    "native_full_percent": 7.1,
-    "native_any_percent": 66.1,
-    "accessible_percent": 66.1
+    "native_full_percent": 14.3,
+    "native_any_percent": 94.6,
+    "accessible_percent": 94.6
    },
    "Settings, indexing and backend": {
     "applicable": 61,
@@ -204,33 +204,33 @@
   "by_surface": {
    "compact": {
     "expected": 117,
-    "FULL": 25,
-    "PARTIAL": 44,
-    "MISSING": 9,
+    "FULL": 27,
+    "PARTIAL": 50,
+    "MISSING": 1,
     "BACKEND_SUPPORTED": 3,
     "DELEGATED": 36,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 103,
-    "full_percent": 21.4,
-    "any_percent": 59.0,
-    "accessible_percent": 89.7
+    "full_percent": 23.1,
+    "any_percent": 65.8,
+    "accessible_percent": 96.6
    },
    "expanded": {
     "expected": 223,
-    "FULL": 46,
-    "PARTIAL": 90,
-    "MISSING": 34,
+    "FULL": 52,
+    "PARTIAL": 102,
+    "MISSING": 16,
     "BACKEND_SUPPORTED": 13,
     "DELEGATED": 40,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 189,
-    "full_percent": 20.6,
-    "any_percent": 61.0,
-    "accessible_percent": 78.9
+    "full_percent": 23.3,
+    "any_percent": 69.1,
+    "accessible_percent": 87.0
    }
   },
   "backend_owned": {
@@ -8118,35 +8118,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml",
-     "lines": "34-73",
-     "symbol": "ResultItemStyle",
-     "note": "Searched 'AlternationCount|AlternatingRowBackground|RowBackground' and 'alternate|odd|even' across *.cs/*.xaml: the only hits are Settings/CustomActions.xaml:107-112 (the custom-actions settings list, unrelated to results). ResultItemStyle sets Background from TemplateBinding with only IsMouseOver and IsSelected triggers; no odd/even alternation exists in SearchResultsDataView.xaml, SearchResultsView.xaml, or Styles/ThumbnailResults.xaml."
+     "file": "EverythingToolbar.App/ToolbarSettings.cs",
+     "lines": "91",
+     "symbol": "IsAlternateRowColorEnabled",
+     "note": "Alternate row color setting (86efd1c)."
     },
     {
-     "file": "EverythingToolbar/Controls/SearchResultsView.xaml",
-     "lines": "62-124",
-     "symbol": "ListViewItemStyle",
-     "note": "Compact popup item style likewise has no AlternationCount or alternating background; SearchResultsView.xaml:129-150 ListView sets no AlternationCount either."
+     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml",
+     "lines": "63",
+     "symbol": "AlternationIndex row background",
+     "note": "Odd and even rows use different backgrounds (86efd1c)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml:34-73 ResultItemStyle",
-    "EverythingToolbar/Controls/SearchResultsView.xaml:62-124 ListViewItemStyle"
+    "EverythingToolbar.App/ToolbarSettings.cs:91 IsAlternateRowColorEnabled",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml:63 AlternationIndex row background"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Alternating row coloring is entirely absent from both surfaces; only hover and selection backgrounds exist.",
-   "missing_functionality": "Odd/even alternating row background; Alternate row color setting",
+   "known_limitations": "No live run yet (roadmap phase 9). Expanded details view only.",
+   "missing_functionality": null,
    "recommended_approach": "Set AlternationCount=2 on the results ListView and add an alternation-index trigger bound to a configurable theme brush, gated by a setting.",
    "dependencies": [],
    "priority": "P3",
@@ -8161,7 +8161,7 @@
     "implemented": []
    },
    "items": null,
-   "roadmap_phase": 4,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -8176,21 +8176,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 2,
+     "verified": 4,
      "verified-file": 0,
      "name-only": 0,
-     "unverified": 1
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": null,
-    "unverified_citations": []
+    "note": "Supervisor decision 2026-11-29: landed in 86efd1c - alternate row colors option (landed together with the audit baseline commit).",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/AlternateRowColorSettingsPersistenceTests.cs AlternateRowColorSettingsPersistenceTests"
+    ]
    }
   },
   {
@@ -15517,28 +15524,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
+     "file": "EverythingToolbar.App/Search/RenameSelectionPlanner.cs",
+     "lines": "7",
+     "symbol": "RenameSelectionPlanner",
+     "note": "Stem-only selection rule (2a76f08)."
+    },
+    {
      "file": "EverythingToolbar/App/RenameDialog.xaml.cs",
-     "lines": "24-31",
-     "symbol": "RenameDialog",
-     "note": "Rename dialog exists but on Loaded calls NameBox.SelectAll(), selecting the full file name including the extension. Greps for 'SelectExtension|select.*extension|extension.*select' and for SelectAll across EverythingToolbar/App, Core, Platform found only 3 SelectAll sites (BookmarkNameDialog.xaml.cs:19, RenameDialog.xaml.cs:27, Controls/SearchBox.xaml.cs:240), none stem-aware; no setting or code path selects the name without the extension."
+     "lines": "24",
+     "symbol": "RenameDialog (RenameSelectionPlanner)",
+     "note": "The rename box applies it (2a76f08)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/App/RenameDialog.xaml.cs:24-31 RenameDialog"
+    "EverythingToolbar.App/Search/RenameSelectionPlanner.cs:7 RenameSelectionPlanner",
+    "EverythingToolbar/App/RenameDialog.xaml.cs:24 RenameDialog (RenameSelectionPlanner)"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "RenameDialog selects the entire name (extension included); the documented 'select only the filename excluding the extension' behavior is absent on every surface.",
-   "missing_functionality": "Stem-only initial selection in the rename edit box (and optionally a toolbar setting mirroring Everything's option).",
+   "known_limitations": "No live run yet (roadmap phase 9). On by default; switchable in the settings.",
+   "missing_functionality": null,
    "recommended_approach": "In RenameDialog Loaded handler, compute the extension offset of _oldFileName (System.IO.Path.GetExtension) and use NameBox.Select(0, length minus extension) unless the name starts with '.' or has no extension.",
    "dependencies": [],
    "priority": "P3",
@@ -15555,7 +15569,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -15570,21 +15584,29 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 2,
      "verified-file": 3,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Depends on: EverythingToolbar/App/RenameDialog.xaml.cs",
-    "unverified_citations": []
+    "note": "Depends on: EverythingToolbar/App/RenameDialog.xaml.cs | Supervisor decision 2026-11-29: landed in 2a76f08 - the rename box preselects the file name only, leaving the extension unselected.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/RenameSelectionPlannerTests.cs RenameSelectionPlannerTests",
+     "test not found: EverythingToolbar.FuzzySearch.Tests/RenameSelectionSettingsPersistenceTests.cs RenameSelectionSettingsPersistenceTests"
+    ]
    }
   },
   {
@@ -17137,35 +17159,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "1-43",
-     "symbol": "Window Title",
-     "note": "Window Title attribute is a static literal; no binding to a format string. Evidence searches: grep -rni 'TitleFormat|title_format|window_title|\\$s?{' across *.cs/*.xaml returned zero matches; grep for '\\$i?' and '\\$a?' returned nothing; Resources.resx designer has no window title format resource."
+     "file": "EverythingToolbar.App/Search/WindowTitleFormat.cs",
+     "lines": "38",
+     "symbol": "WindowTitleFormat.Render",
+     "note": "$variable title syntax with conditionals (7b177c1)."
     },
     {
-     "file": "EverythingToolbar/SearchWindow.xaml.cs",
-     "lines": "36-57",
-     "symbol": "SearchWindow",
-     "note": "Compact popup window sets no custom title format either."
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "207",
+     "symbol": "UpdateWindowTitle",
+     "note": "Title re-rendered on load, activation and search state change (d77d994)."
+    },
+    {
+     "file": "EverythingToolbar/Settings/UserInterface.xaml",
+     "lines": "144",
+     "symbol": "Window title format setting",
+     "note": "Format text box on the settings page (d77d994)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml:1-43 Window Title",
-    "EverythingToolbar/SearchWindow.xaml.cs:36-57 SearchWindow"
+    "EverythingToolbar.App/Search/WindowTitleFormat.cs:38 WindowTitleFormat.Render",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:207 UpdateWindowTitle",
+    "EverythingToolbar/Settings/UserInterface.xaml:144 Window title format setting"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Window caption is static; no /window_title_format search-command parsing.",
-   "missing_functionality": "/window_title_format equivalent with $search/$s, $a, $d, $version/$v, $instance/$i, $t, $$ tokens on both surfaces.",
+   "known_limitations": "No live run yet (roadmap phase 9). The compact popup caption is not formatted; documented variables outside the fork's list render empty.",
+   "missing_functionality": "Compact popup surface; the remaining documented variables ($filelist-filename:, $l:, $is-* flags).",
    "recommended_approach": "Implement token formatter (shared with UI-004), bind ExpandedSearchWindow Title and popup window title to it.",
    "dependencies": [],
    "priority": "P3",
@@ -17199,21 +17228,29 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 2,
+     "verified": 5,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched window_title_format, titleFormat, WindowTitle; none present.",
-    "unverified_citations": []
+    "note": "Searched window_title_format, titleFormat, WindowTitle; none present. | Supervisor decision 2026-11-29: landed in 7b177c1, d77d994 - configurable window title for the standalone window. The compact popup and the remaining variables are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/WindowTitleFormatSettingsPersistenceTests.cs WindowTitleFormatSettingsPersistenceTests",
+     "test not found: EverythingToolbar.FuzzySearch.Tests/WindowTitleFormatTests.cs WindowTitleFormatTests"
+    ]
    }
   },
   {
@@ -17234,39 +17271,25 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.App/Search/WindowPlacementStore.cs",
-     "lines": "29-86",
-     "symbol": "TryParse / Format / ClampToVirtualScreen",
-     "note": "Saved window placement with clamping back on screen covers window sizing/persistence, but there are no named size presets."
-    },
-    {
-     "file": "EverythingToolbar/Behaviors/SearchWindowPlacement.cs",
-     "lines": "163-300",
-     "symbol": "GetTargetWindowSize / ApplyWindowSize",
-     "note": "Programmatic window sizing in DIP exists for the popup; grep for 'Alt.*Key.D1|NumPad1|SizePreset|AutoFit' found no preset/auto-fit mechanism. Key.D1..Key.D9 occurrences (SearchWindow.xaml.cs:60-62, SearchCommands.cs:90-92) are Ctrl+digit filter shortcuts, not Alt size presets."
-    },
-    {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "133-176",
-     "symbol": "RestoreSavedPlacement / SavePlacement",
-     "note": "Expanded window persists manual size/position only."
+     "file": "EverythingToolbar.App/Search/WindowSizePreset.cs",
+     "lines": "6",
+     "symbol": "WindowSizePreset",
+     "note": "Named size presets (068ed8a)."
     },
     {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": null,
-     "symbol": ".cs:193-297 OnPreviewKeyDown: no Alt+1..4 handling",
-     "note": null
+     "lines": "191",
+     "symbol": "WindowSizeMenu",
+     "note": "View > Window Size with Small, Default and Large (068ed8a)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/Search/WindowPlacementStore.cs:29-86 TryParse / Format / ClampToVirtualScreen",
-    "EverythingToolbar/Behaviors/SearchWindowPlacement.cs:163-300 GetTargetWindowSize / ApplyWindowSize",
-    "EverythingToolbar/ExpandedSearchWindow.xaml .cs:193-297 OnPreviewKeyDown: no Alt+1..4 handling",
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:133-176 RestoreSavedPlacement / SavePlacement"
+    "EverythingToolbar.App/Search/WindowSizePreset.cs:6 WindowSizePreset",
+    "EverythingToolbar/ExpandedSearchWindow.xaml:191 WindowSizeMenu"
    ],
    "test_evidence": [
     {
@@ -17281,14 +17304,14 @@
     }
    ],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "Documented Alt+1/Alt+2/Alt+3/Alt+4 small/medium/large/auto-fit presets are absent; only free resize with persisted, screen-clamped placement exists.",
-   "missing_functionality": "Alt+1..4 keyboard shortcuts switching between named size presets and an auto-fit-to-content mode.",
+   "known_limitations": "No live run yet (roadmap phase 9). Three fixed presets in the View menu.",
+   "missing_functionality": "Alt+1..Alt+4 shortcuts; an auto-fit-to-content preset.",
    "recommended_approach": "Add PreviewKeyDown handling for Alt+D1..Alt+D4 in ExpandedSearchWindow setting constant sizes; auto-fit computes from results view desired size.",
    "dependencies": [],
    "priority": "P3",
@@ -17325,21 +17348,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 5,
+     "verified": 9,
      "verified-file": 2,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched Alt\\+1|resizeWindow|windowSizePreset|AutoFit; none present. Placement is DPI-aware but size-only from settings. | Supervisor decision 2026-11-26: the documented feature is the named size presets with Alt+1..4 and auto-fit. The window is freely resizable and its size is saved, but no preset or auto-fit exists, so the feature is missing rather than partial.",
-    "unverified_citations": []
+    "note": "Searched Alt\\+1|resizeWindow|windowSizePreset|AutoFit; none present. Placement is DPI-aware but size-only from settings. | Supervisor decision 2026-11-26: the documented feature is the named size presets with Alt+1..4 and auto-fit. The window is freely resizable and its size is saved, but no preset or auto-fit exists, so the feature is missing rather than partial. | Supervisor decision 2026-11-29: landed in 068ed8a - View > Window Size presets. The Alt+1..4 shortcuts and auto-fit are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/WindowSizePresetTests.cs WindowSizePresetTests"
+    ]
    }
   },
   {
@@ -17360,28 +17390,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Controls/SearchBox.xaml.cs",
-     "lines": "158-197",
-     "symbol": "OnPreviewKeyDown",
-     "note": "No zoom handling. Evidence searches: grep -rni 'zoom' over all *.cs/*.xaml returned zero files; grep for 'Ctrl.*OemPlus|OemPlus|IncreaseZoom|ZoomLevel' returned nothing. Ctrl+0..Ctrl+9 are bound to filters (EverythingToolbar/SearchWindow.xaml.cs:60-62 and Search/SearchCommands.cs:90-92), so a Ctrl+0 zoom reset would also need rebinding."
+     "file": "EverythingToolbar.App/Search/ZoomLevel.cs",
+     "lines": "11",
+     "symbol": "ZoomLevel",
+     "note": "Zoom steps, clamp and scale factor (4a7eb8e)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "415",
+     "symbol": "ApplyZoom",
+     "note": "Scales the window content and resizes with it (f9f4ad3)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
+     "lines": "207",
+     "symbol": "View > Zoom menu",
+     "note": "Zoom In, Zoom Out, Reset (f9f4ad3)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchBox.xaml.cs:158-197 OnPreviewKeyDown"
+    "EverythingToolbar.App/Search/ZoomLevel.cs:11 ZoomLevel",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:415 ApplyZoom",
+    "EverythingToolbar/ExpandedSearchWindow.xaml:207 View > Zoom menu"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Ctrl+0..9 are already taken by filter shortcuts, so implementing documented Ctrl+0 (reset zoom) requires choosing a different key or priority rule.",
-   "missing_functionality": "Ctrl+plus / Ctrl+minus / Ctrl+0 UI zoom on both surfaces.",
+   "known_limitations": "No live run yet (roadmap phase 9). Expanded window only.",
+   "missing_functionality": "Compact popup surface.",
    "recommended_approach": "Add a zoom level setting applied as LayoutTransform/TextFormattingMode scaling on window roots; bind Ctrl+OemPlus/OemMinus and decide conflict policy for Ctrl+0.",
    "dependencies": [],
    "priority": "P3",
@@ -17415,21 +17459,29 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 4,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched zoom, Zoom, Ctrl+plus, Ctrl+minus; none present.",
-    "unverified_citations": []
+    "note": "Searched zoom, Zoom, Ctrl+plus, Ctrl+minus; none present. | Supervisor decision 2026-11-29: landed in 4a7eb8e, f9f4ad3 - Ctrl+= / Ctrl+- / Ctrl+0 and View > Zoom, persisted. The compact popup is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/ZoomLevelTests.cs ZoomLevelTests",
+     "test not found: EverythingToolbar.FuzzySearch.Tests/ZoomSettingsPersistenceTests.cs ZoomSettingsPersistenceTests"
+    ]
    }
   },
   {
@@ -17457,28 +17509,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Services/ThemeService.cs",
-     "lines": "115-259",
-     "symbol": "ThemeService",
-     "note": "Central place where global UI options are applied; it handles themes only, no scale factor. Evidence searches: grep -rni 'scale' across *.cs/*.xaml matched only DPI/placement code (Behaviors/SearchWindowPlacement.cs), Converters/FontSizeFromHeightConverter.cs, TaskbarWindow.xaml.cs, IconProvider.cs - none is a user-facing global scale option; grep for 'UiScale|ScalePercent|LayoutTransform' returned no settings page or option; Settings pages (UserInterface.xaml.cs, Advanced.xaml.cs) expose no scale setting."
+     "file": "EverythingToolbar.App/ToolbarSettings.cs",
+     "lines": "294",
+     "symbol": "UiScalePercent",
+     "note": "Scale setting 50 to 500 (b4359e3)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "421",
+     "symbol": "ApplyZoom (UI scale)",
+     "note": "Scale factor is the zoom times the UI scale (b4359e3)."
+    },
+    {
+     "file": "EverythingToolbar/Settings/UserInterface.xaml",
+     "lines": "393",
+     "symbol": "Scale setting",
+     "note": "Number box on the settings page (b4359e3)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Services/ThemeService.cs:115-259 ThemeService"
+    "EverythingToolbar.App/ToolbarSettings.cs:294 UiScalePercent",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:421 ApplyZoom (UI scale)",
+    "EverythingToolbar/Settings/UserInterface.xaml:393 Scale setting"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Only automatic per-monitor DPI handling (SearchWindowPlacement); no user-set global scale percent.",
-   "missing_functionality": "A View-menu-style UI scale option (global percent applied to all windows and controls).",
+   "known_limitations": "No live run yet (roadmap phase 9). Applied to the expanded window only, re-applied when the window is activated.",
+   "missing_functionality": "Compact popup surface.",
    "recommended_approach": "Add a percent setting in UserInterface settings and apply a shared LayoutTransform/ScaleTransform in ThemeService.ApplyAll so both popup and expanded windows scale.",
    "dependencies": [],
    "priority": "P3",
@@ -17512,21 +17578,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 4,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched UiScale, ScalePercent, GlobalScale, zoom; only DPI/icon scaling present, no user scale setting. | Depends on: UI-007 (zoom shares the same scaling mechanism)",
-    "unverified_citations": []
+    "note": "Searched UiScale, ScalePercent, GlobalScale, zoom; only DPI/icon scaling present, no user scale setting. | Depends on: UI-007 (zoom shares the same scaling mechanism) | Supervisor decision 2026-11-29: landed in b4359e3 - UI scale option multiplying the zoom. The compact popup is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/UiScaleSettingsPersistenceTests.cs UiScaleSettingsPersistenceTests"
+    ]
    }
   },
   {
@@ -17547,35 +17620,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "183-315",
-     "symbol": "OnPreviewKeyDown",
-     "note": "Handles Escape, Ctrl+S/F/B/P/D/T/W, Ctrl+Tab, Ctrl+Shift+E/A/W/U/R; no F11 case. Repo-wide grep for 'fullscreen|full_screen|F11' across *.cs/*.xaml/*.resx returned zero non-obj hits; grep 'Key.F11' zero hits; Resources.resx contains no fullscreen/full screen string. No fullscreen toggle or View menu item exists in our UI."
+     "file": "EverythingToolbar.App/Search/WindowFullscreenState.cs",
+     "lines": "12",
+     "symbol": "WindowFullscreenState",
+     "note": "Pure fullscreen state logic (291d099)."
     },
     {
-     "file": "EverythingToolbar/Controls/AcrylicWindow.cs",
-     "lines": "123",
-     "symbol": "AcrylicWindow: the only borderless window style, used by the compact popup",
-     "note": null
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "545",
+     "symbol": "OnPreviewKeyDown (F11)",
+     "note": "F11 toggles fullscreen; the View menu item reflects it (291d099)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/AcrylicWindow.cs:123 AcrylicWindow: the only borderless window style, used by the compact popup",
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:183-315 OnPreviewKeyDown"
+    "EverythingToolbar.App/Search/WindowFullscreenState.cs:12 WindowFullscreenState",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:545 OnPreviewKeyDown (F11)"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "No fullscreen mode; the expanded window is a fixed chrome window.",
-   "missing_functionality": "F11 fullscreen toggle and a View > Fullscreen menu option are absent from both the compact popup and the expanded window.",
+   "known_limitations": "No live run yet (roadmap phase 9). Expanded window only.",
+   "missing_functionality": null,
    "recommended_approach": "Add an F11 handler in ExpandedSearchWindow.OnPreviewKeyDown plus a View menu checkable item; toggle WindowStyle/WindowState or use WindowChrome-based cover-screen mode.",
    "dependencies": [],
    "priority": "P3",
@@ -17592,7 +17665,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -17612,21 +17685,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
      "verified": 0,
-     "verified-file": 2,
+     "verified-file": 4,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched fullscreen, FullScreen, F11; none present. | Supervisor correction 2026-11-25: fullscreen is a window state of the front-end, not a backend capability. Grep for fullscreen, Key.F11 and WindowStyle.None found only the popup chrome (EverythingToolbar/Controls/AcrylicWindow.cs:123) and the launcher window.",
-    "unverified_citations": []
+    "note": "Searched fullscreen, FullScreen, F11; none present. | Supervisor correction 2026-11-25: fullscreen is a window state of the front-end, not a backend capability. Grep for fullscreen, Key.F11 and WindowStyle.None found only the popup chrome (EverythingToolbar/Controls/AcrylicWindow.cs:123) and the launcher window. | Supervisor decision 2026-11-29: landed in 291d099 - F11 and View > Fullscreen toggle the expanded window.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/WindowFullscreenLogicTests.cs WindowFullscreenLogicTests"
+    ]
    }
   },
   {
@@ -17647,28 +17727,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/SearchWindow.xaml.cs",
-     "lines": "195-213",
-     "symbol": "SetTopmostBelowTaskbar",
-     "note": "Compact popup is placed at HWND_TOPMOST only while shown (via SearchWindowAnimator callback) and dismisses on focus loss (OnLostKeyboardFocus@78, _controller.Dismiss) — this is transient popup behaviour, not a user-facing 'always on top' toggle. Greps 'topmost|always.?on.?top' (*.cs/*.xaml) and 'topmost|always' in Properties/Resources.resx found no setting, menu item or resource for an always-on-top option. EverythingToolbar/TaskbarWindow.xaml:15 Topmost=\"True\" is the taskbar-embedded host window, unrelated."
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "1366",
+     "symbol": "SetAlwaysOnTop",
+     "note": "View menu checkbox and Ctrl+Alt+T keep the window on top (291d099)."
+    },
+    {
+     "file": "EverythingToolbar.App/ToolbarSettings.cs",
+     "lines": "94",
+     "symbol": "IsAlwaysOnTopEnabled",
+     "note": "Persisted setting, applied on window load (291d099)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/SearchWindow.xaml.cs:195-213 SetTopmostBelowTaskbar"
+    "EverythingToolbar.App/ToolbarSettings.cs:94 IsAlwaysOnTopEnabled",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:1366 SetAlwaysOnTop"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Compact popup is forced topmost-below-taskbar with no user toggle; the expanded window is not forced on top.",
-   "missing_functionality": "No always-on-top setting or menu toggle exists for either surface; expanded window is a normal Z-order window.",
+   "known_limitations": "No live run yet (roadmap phase 9). Expanded window only.",
+   "missing_functionality": null,
    "recommended_approach": "Add a settings-backed Topmost flag applied in ExpandedSearchWindow OnSourceInitialized and a View menu checkable item.",
    "dependencies": [],
    "priority": "P3",
@@ -17686,7 +17773,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -17706,21 +17793,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Compact popup always topmost (SetTopmostBelowTaskbar); no toggle and expanded not forced on top. Searched IsTopmost, AlwaysOnTop. | Supervisor decision 2026-11-26: the documented feature is a user choice (never, always, while searching). The compact popup is always kept on top as part of its show animation and the expanded window is never on top; there is no setting, so the feature is missing. Grep for Topmost found only EverythingToolbar/Controls/SearchWindowAnimator.cs:13-53.",
-    "unverified_citations": []
+    "note": "Compact popup always topmost (SetTopmostBelowTaskbar); no toggle and expanded not forced on top. Searched IsTopmost, AlwaysOnTop. | Supervisor decision 2026-11-26: the documented feature is a user choice (never, always, while searching). The compact popup is always kept on top as part of its show animation and the expanded window is never on top; there is no setting, so the feature is missing. Grep for Topmost found only EverythingToolbar/Controls/SearchWindowAnimator.cs:13-53. | Supervisor decision 2026-11-29: landed in 291d099 - checkable Always on Top (View menu, Ctrl+Alt+T), persisted across restarts.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/AlwaysOnTopSettingsPersistenceTests.cs AlwaysOnTopSettingsPersistenceTests"
+    ]
    }
   },
   {
@@ -17952,28 +18046,28 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "276-291",
-     "symbol": "MouseLeftButtonDown handlers",
-     "note": "The only MouseLeftButtonDown handlers in the expanded window are OnTabStripMouseDown (line 276) and OnTabHeaderMouseDown (line 291), which manage tabs, not window dragging. Repo-wide grep for 'DragMove' (*.cs/*.xaml, excluding obj) returned zero hits; grep 'MouseLeftButtonDown|MoveWindow' in ToolbarControl/SearchBox/expanded XAML found no blank-area drag handler. ToolbarControl.xaml.cs OnKeyDown@164 handles keys only."
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "446",
+     "symbol": "OnToolbarPreviewMouseLeftButtonDown",
+     "note": "A press on the blank part of the search box drags the window (d2db511)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml:276-291 MouseLeftButtonDown handlers"
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:446 OnToolbarPreviewMouseLeftButtonDown"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "No drag-anywhere/toolbar-area window move; relies on whatever native chrome the expanded window exposes.",
-   "missing_functionality": "The expanded window (and expanded toolbar area) cannot be moved by dragging blank toolbar space; no Window.DragMove call exists anywhere.",
+   "known_limitations": "No live run yet (roadmap phase 9). Only the blank part of the search box moves the window.",
+   "missing_functionality": null,
    "recommended_approach": "Handle MouseLeftButtonDown on the menu/toolbar chrome area and call Window.DragMove when the click misses interactive controls.",
    "dependencies": [],
    "priority": "P3",
@@ -17990,7 +18084,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -18005,10 +18099,15 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 1,
      "verified-file": 2,
      "name-only": 0,
      "unverified": 0
@@ -18018,7 +18117,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched MoveWindow, DragToMove, dragWindow; none present.",
+    "note": "Searched MoveWindow, DragToMove, dragWindow; none present. | Supervisor decision 2026-11-29: landed in d2db511 - dragging the blank search box area moves the window.",
     "unverified_citations": []
    }
   },
@@ -18040,28 +18139,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "37-465",
-     "symbol": "Menu (Grid.Row 0)",
-     "note": "The top-level WPF Menu is unconditionally visible; there is no View > Hide Menu Bar item and no settings-backed visibility binding. Greps 'showMenuBar|HideMenuBar|menu bar' across *.cs/*.xaml and 'topmost|fullscreen|always' plus a resx scan of Properties/Resources.resx found no menu-bar visibility resource or option; no right-click caption context menu with menu commands exists (the only ContextMenu at line 470 is for results/data targets)."
+     "lines": "169",
+     "symbol": "MenuBarMenuItem",
+     "note": "View > Menu Bar toggles the menu row (8c824fe)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "607",
+     "symbol": "OnPreviewKeyDown (Ctrl+M)",
+     "note": "Ctrl+M toggles the menu row; Alt shows it again (8c824fe)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml:37-465 Menu (Grid.Row 0)"
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:607 OnPreviewKeyDown (Ctrl+M)",
+    "EverythingToolbar/ExpandedSearchWindow.xaml:169 MenuBarMenuItem"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Menus exist as a WPF Menu (Alt-reveal) with no always-visible menu bar and no hide toggle.",
-   "missing_functionality": "No way to hide the menu bar and no right-click-the-caption fallback to reach menu commands.",
+   "known_limitations": "No live run yet (roadmap phase 9). The hidden state is not persisted; every new window starts with the bar visible.",
+   "missing_functionality": "Persist the hidden state; right-click on the caption to reach the menu commands.",
    "recommended_approach": "Add a View > Menu Bar checkable item bound to the Menu.Visibility plus a caption context menu replicating top-level menu entries when hidden.",
    "dependencies": [],
    "priority": "P3",
@@ -18098,10 +18204,15 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 1,
      "name-only": 0,
      "unverified": 0
@@ -18111,7 +18222,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched HideMenuBar, menubar, IsMenuVisible; none present. Expanded window exposes menus but no visible persistent bar to hide. | Supervisor decision 2026-11-26: the expanded window's menu bar (EverythingToolbar/ExpandedSearchWindow.xaml:44-254) is always visible; there is no command or setting to hide it and no right-click-the-caption access.",
+    "note": "Searched HideMenuBar, menubar, IsMenuVisible; none present. Expanded window exposes menus but no visible persistent bar to hide. | Supervisor decision 2026-11-26: the expanded window's menu bar (EverythingToolbar/ExpandedSearchWindow.xaml:44-254) is always visible; there is no command or setting to hide it and no right-click-the-caption access. | Supervisor decision 2026-11-29: landed in 8c824fe - hideable menu bar (Ctrl+M, View menu, Alt restores). Persistence and the caption fallback are still missing.",
     "unverified_citations": []
    }
   },
@@ -18622,35 +18733,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "44-254",
-     "symbol": "Menu (top-level items)",
-     "note": "Top-level menus are File, Edit, View, Search, Tools, Bookmarks, Help - no Index menu exists; no handler for index journal/rescan/reindex/pause/omit anywhere in ExpandedSearchWindow.xaml.cs member list (lines 86-1361)"
+     "lines": "313",
+     "symbol": "Index menu",
+     "note": "Force Rescan and Rebuild Index entries (5562453)."
     },
     {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "525-532",
-     "symbol": "OnToolsSubmenuOpened",
-     "note": "Tools submenu covers Everything/file-list/rename tools only; grep for 'index journal|rescan|reindex|pause|omit' across *.cs/*.xaml/*.resx found no index-management UI (closest hit is Search settings page vocabulary rebuild in Settings/Search.xaml.cs OnRebuildSpellingIndexClicked@113, which is a toolbar-side index, not Everything's)"
+     "lines": "1339",
+     "symbol": "Index commands",
+     "note": "Delegates to Everything.exe with -rescan / -reindex (5562453)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:525-532 OnToolsSubmenuOpened",
-    "EverythingToolbar/ExpandedSearchWindow.xaml:44-254 Menu (top-level items)"
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:1339 Index commands",
+    "EverythingToolbar/ExpandedSearchWindow.xaml:313 Index menu"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Everything 1.5 natively provides Index menu commands (Index Journal..., rescan, reindex, pause/resume updates, omit results) over IPC, but the toolbar exposes none of them on either surface.",
-   "missing_functionality": "Entire Index menu: Index Journal, rescan/reindex, pause/resume updates, omit results",
+   "known_limitations": "No live run yet (roadmap phase 9). Force Rescan and Rebuild Index only, delegated to Everything's own process.",
+   "missing_functionality": "Index Journal; pause and resume index updates; omit results.",
    "recommended_approach": "Use Everything IPC/ES commands (e.g. -pause, -resume, index journal via Everything.exe CLI or IPC messages) behind a new Index menu; omit results can map to the existing filter/exclusion mechanisms",
    "dependencies": [],
    "priority": "P3",
@@ -18685,10 +18796,15 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 1,
      "name-only": 0,
      "unverified": 0
@@ -18698,7 +18814,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched Index Journal, Rescan, Reindex, PauseUpdates; no frontend controls. Backend supports them. | Depends on: Everything IPC client (EverythingToolbar.Platform/Search/EverythingIpcClient.cs)",
+    "note": "Searched Index Journal, Rescan, Reindex, PauseUpdates; no frontend controls. Backend supports them. | Depends on: Everything IPC client (EverythingToolbar.Platform/Search/EverythingIpcClient.cs) | Supervisor decision 2026-11-29: landed in 5562453 - an Index menu delegates rescan and rebuild to Everything (the commit is tagged UI-024). The rest of the Index menu is still missing.",
     "unverified_citations": []
    }
   },
@@ -19016,35 +19132,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "44-254",
-     "symbol": "Menu (top-level items)",
-     "note": "No Window menu among File/Edit/View/Search/Tools/Bookmarks/Help; grep for 'next frame|previous frame|frame' across *.cs/*.xaml/*.resx found no frame-focus navigation"
+     "file": "EverythingToolbar.App/Search/FrameFocusCycleResolver.cs",
+     "lines": "15",
+     "symbol": "FrameFocusCycleResolver",
+     "note": "Next/previous frame order (f0a5dc9)."
     },
     {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "183-316",
-     "symbol": "OnPreviewKeyDown",
-     "note": "Keyboard handling covers tabs (Ctrl+T/N/W, new-window shortcut TryHandleNewWindowShortcut@608) but no next/previous pane cycling between search edit, filters/folders/bookmarks panes and the result list"
+     "lines": "380",
+     "symbol": "CycleFrameFocus",
+     "note": "Ctrl+Tab next frame, Ctrl+Shift+Tab previous frame (f0a5dc9)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:183-316 OnPreviewKeyDown",
-    "EverythingToolbar/ExpandedSearchWindow.xaml:44-254 Menu (top-level items)"
+    "EverythingToolbar.App/Search/FrameFocusCycleResolver.cs:15 FrameFocusCycleResolver",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:380 CycleFrameFocus"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Everything 1.5's Window > Next Frame / Previous Frame (pane focus cycling) has no counterpart; the expanded window does have focusable panes (search box, FolderSidebarView, FilterSelector, results list) that would be the frames to cycle.",
-   "missing_functionality": "Next Frame / Previous Frame commands and shortcuts",
+   "known_limitations": "No live run yet (roadmap phase 9). Next/previous frame exist as keyboard shortcuts only.",
+   "missing_functionality": "A Window menu with Next Frame / Previous Frame items.",
    "recommended_approach": "Implement a focus-cycling helper over the named panes (FocusSearchBox@177, FolderSidebarView, results list) and expose it under a Window menu or as F3/F6-style shortcuts",
    "dependencies": [],
    "priority": "P3",
@@ -19079,21 +19195,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 2,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched Next Frame, Previous Frame, Window menu; none present. Tab/window cycling exists but not frame focus.",
-    "unverified_citations": []
+    "note": "Searched Next Frame, Previous Frame, Window menu; none present. Tab/window cycling exists but not frame focus. | Supervisor decision 2026-11-29: landed in f0a5dc9 - the next/previous frame shortcuts exist. Window menu items are still missing. Commit 5562453 was tagged UI-024 but implements the Index menu (UI-020).",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/FrameFocusCycleResolverTests.cs FrameFocusCycleResolverTests"
+    ]
    }
   },
   {
@@ -19216,21 +19339,14 @@
    "implementation_evidence": [
     {
      "file": "EverythingToolbar/Controls/SearchBox.xaml.cs",
-     "lines": "158-196",
-     "symbol": "OnPreviewKeyDown",
-     "note": "Ctrl+Up/Ctrl+Down walk PreviousHistoryTerm()/NextHistoryTerm() (search history navigation only); Escape dismisses. No autocomplete, no Ctrl+Space completion, no Ctrl+Backspace word delete, no paste variants."
-    },
-    {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "215-220",
-     "symbol": "OnPreviewKeyDown",
-     "note": "Ctrl+F calls FocusSearchBox() — focus search works, but documented Alt+D / Ctrl+E / Ctrl+L are not handled (grep 'SystemKey == Key.D|Key.D &&' found no Alt+D handler)."
+     "lines": "459",
+     "symbol": "OnPasteAndSearchClicked",
+     "note": "Context-menu Paste and Search replaces the term with the clipboard text (27bcf9f)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchBox.xaml.cs:158-196 OnPreviewKeyDown",
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:215-220 OnPreviewKeyDown"
+    "EverythingToolbar/Controls/SearchBox.xaml.cs:459 OnPasteAndSearchClicked"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
@@ -19239,8 +19355,8 @@
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Of the 6 documented items only 2 partially exist: Focus Search Edit (Ctrl+F only, not Alt+D/Ctrl+E/Ctrl+L) and history (Ctrl+Up/Down cycling via SearchBox.xaml.cs:160-172, no 'Show All Search History' Ctrl+Shift+V popup). Missing: Delete Previous Word (Ctrl+Backspace; grep Backspace only hit a comment in StartMenuSearchInterceptor.cs:195), Auto Complete Search (grep AutoComplete/CompleteSearch: no hits), Paste Without Punctuation and Paste literal space (not present; the SearchBox context menu paste is plain paste).",
-   "missing_functionality": "Alt+D/Ctrl+E/Ctrl+L focus shortcuts; Ctrl+Backspace delete previous word; Ctrl+Space auto-complete; Ctrl+Shift+V show all search history; paste without punctuation; paste literal space",
+   "known_limitations": "No live run yet (roadmap phase 9). Paste and Search and Ctrl+Space completion exist; the remaining edit commands do not.",
+   "missing_functionality": "Alt+D / Ctrl+E / Ctrl+L focus shortcuts; Ctrl+Backspace deletes the previous word; Ctrl+Shift+V history; paste without punctuation; paste a literal space.",
    "recommended_approach": "Handle the missing gestures in SearchBox.OnPreviewKeyDown; history popup can reuse existing session history data.",
    "dependencies": [],
    "priority": "P3",
@@ -19277,10 +19393,15 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 2,
      "verified-file": 3,
      "name-only": 0,
      "unverified": 0
@@ -19290,7 +19411,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Ctrl+Up/Down history and focus-on-activate present; auto-complete/paste variants absent. SelectAll() is unconditional at SearchBox.xaml.cs:240.",
+    "note": "Ctrl+Up/Down history and focus-on-activate present; auto-complete/paste variants absent. SelectAll() is unconditional at SearchBox.xaml.cs:240. | Supervisor decision 2026-11-29: landed in 27bcf9f (Paste and Search) and 0ab4b2c (Ctrl+Space completion). The other search edit commands are still missing.",
     "unverified_citations": []
    }
   },
@@ -19883,25 +20004,39 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.Core/Data/StatusBarText.cs",
-     "lines": "4-14",
-     "symbol": "StatusBarText.CountAndLatency",
-     "note": "The only status text formatting is a hardcoded 'N objects (M ms)' string. Greps for 'statusbar_format' (and case-insensitive 'statusbar') across *.cs/*.xaml returned no format-setting; no statusbar_selected_item_format / statusbar_selection_format equivalents, no $result-count placeholder parser."
+     "file": "EverythingToolbar.App/Search/StatusBarFormat.cs",
+     "lines": "43",
+     "symbol": "StatusBarFormat.Render",
+     "note": "Status bar variables for nothing / one / several selected (8a4d61d)."
     },
     {
      "file": "EverythingToolbar.App/Search/SearchSession.cs",
-     "lines": "54",
-     "symbol": "StatusCountText",
-     "note": "StatusCountText => StatusBarText.CountAndLatency(TotalCount, LastQueryMilliseconds) — not configurable; selection does not change it."
+     "lines": "58",
+     "symbol": "StatusCountFormatter",
+     "note": "Injectable status count formatter (d4cabef)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "113",
+     "symbol": "UpdateSelectionStatusText",
+     "note": "Selection part of the status bar (d4cabef)."
+    },
+    {
+     "file": "EverythingToolbar/Settings/UserInterface.xaml",
+     "lines": "159",
+     "symbol": "Status bar format settings",
+     "note": "Three format text boxes on the settings page (d4cabef)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/Search/SearchSession.cs:54 StatusCountText",
-    "EverythingToolbar.Core/Data/StatusBarText.cs:4-14 StatusBarText.CountAndLatency"
+    "EverythingToolbar.App/Search/SearchSession.cs:58 StatusCountFormatter",
+    "EverythingToolbar.App/Search/StatusBarFormat.cs:43 StatusBarFormat.Render",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:113 UpdateSelectionStatusText",
+    "EverythingToolbar/Settings/UserInterface.xaml:159 Status bar format settings"
    ],
    "test_evidence": [
     {
@@ -19911,13 +20046,13 @@
     }
    ],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Everything 1.5 exposes statusbar_format / statusbar_selected_item_format / statusbar_selection_format; the toolbar exposes none of them (searched 'statusbar_format', 'StatusText', 'format' in settings pages — no setting exists). Nothing is surfaced on either surface, hence empty surfaces_implemented.",
-   "missing_functionality": "statusbar_format; statusbar_selected_item_format; statusbar_selection_format; $result-count-style placeholder support",
+   "known_limitations": "No live run yet (roadmap phase 9). The compact popup status text is not formatted; Everything preprocessor functions inside formats are not supported.",
+   "missing_functionality": "Preprocessor functions inside formats (e.g. #TEXT:); the compact popup surface.",
    "recommended_approach": "Add a settings-backed format string evaluated by a placeholder-based formatter (extend StatusBarText), selected per selection count.",
    "dependencies": [],
    "priority": "P3",
@@ -19954,21 +20089,29 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 2,
+     "verified": 7,
      "verified-file": 2,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched statusbar_format, selected_item_format, selection_format, result-count; none present. | Supervisor correction 2026-11-25: a status bar format string is front-end behaviour; the toolbar's status text is fixed (EverythingToolbar.Core/Data/StatusBarText.cs formats 'N objects (ms ms)').",
-    "unverified_citations": []
+    "note": "Searched statusbar_format, selected_item_format, selection_format, result-count; none present. | Supervisor correction 2026-11-25: a status bar format string is front-end behaviour; the toolbar's status text is fixed (EverythingToolbar.Core/Data/StatusBarText.cs formats 'N objects (ms ms)'). | Supervisor decision 2026-11-29: landed in 8a4d61d, d4cabef - three configurable status bar formats. Preprocessor functions and the compact popup are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/StatusBarFormatSettingsPersistenceTests.cs StatusBarFormatSettingsPersistenceTests",
+     "test not found: EverythingToolbar.FuzzySearch.Tests/StatusBarFormatTests.cs StatusBarFormatTests"
+    ]
    }
   },
   {
@@ -21197,35 +21340,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
      "file": "EverythingToolbar/Controls/SearchBox.xaml",
-     "lines": "1-131",
-     "symbol": "(no clear button)",
-     "note": "Searched 'clear', 'ClearButton', 'Glyph' and 'Button' in the full file: the only buttons are the QuickSettingsToggleButtons (match case/word/path toggles, lines 30-60) and the search button; there is no X/clear affordance at the trailing edge."
+     "lines": "11",
+     "symbol": "SearchBoxClearButton",
+     "note": "Clear button style in the shared search box (91eb04e)."
     },
     {
      "file": "EverythingToolbar/Controls/SearchBox.xaml.cs",
-     "lines": "158-196",
-     "symbol": "OnPreviewKeyDown()",
-     "note": "Escape (lines 186-190) only calls Keyboard.ClearFocus() and _viewModel.Dismiss() - it dismisses the popup without clearing the search text; no code path sets SearchTerm/TextBox.Text to empty in response to a user clear action."
+     "lines": "367",
+     "symbol": "OnClearClicked",
+     "note": "Empties the query and refocuses the box (91eb04e)."
+    },
+    {
+     "file": "EverythingToolbar/Converters/TextNotEmptyToVisibilityConverter.cs",
+     "lines": "10",
+     "symbol": "TextNotEmptyToVisibilityConverter",
+     "note": "The button shows only while the box has text (91eb04e)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchBox.xaml.cs:158-196 OnPreviewKeyDown()",
-    "EverythingToolbar/Controls/SearchBox.xaml:1-131 (no clear button)"
+    "EverythingToolbar/Controls/SearchBox.xaml.cs:367 OnClearClicked",
+    "EverythingToolbar/Controls/SearchBox.xaml:11 SearchBoxClearButton",
+    "EverythingToolbar/Converters/TextNotEmptyToVisibilityConverter.cs:10 TextNotEmptyToVisibilityConverter"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Greps run: 'clear' in SearchBox.xaml, SearchBox.xaml.cs, SearchWindow.xaml, ExpandedSearchWindow.xaml (only BindingOperations.ClearBinding and Keyboard.ClearFocus hits); 'ClearButton|clearButton' repo-wide (no hits); 'SearchTerm = |ClearSearch' in SearchBox and ViewModels (only history/text-sync assignments). No clear button and no clear gesture exist on either surface.",
-   "missing_functionality": "An X button at the right of the search box that clears the current search.",
+   "known_limitations": "No live run yet (roadmap phase 9). The SearchBox control is shared by the compact popup and the expanded window; neither surface was run live.",
+   "missing_functionality": null,
    "recommended_approach": "Add a trailing clear Button inside SearchBox.xaml that sets SearchTerm to empty and refocuses the TextBox; visible only when TextBox.Text is non-empty.",
    "dependencies": [],
    "priority": "P2",
@@ -21244,7 +21394,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -21259,10 +21409,15 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 2,
+     "verified": 5,
      "verified-file": 1,
      "name-only": 0,
      "unverified": 0
@@ -21272,7 +21427,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched ClearButton, ClearSearch, x:Name.*Clear; only match-toggle QuickToggleButtons present.",
+    "note": "Searched ClearButton, ClearSearch, x:Name.*Clear; only match-toggle QuickToggleButtons present. | Supervisor decision 2026-11-29: landed in 91eb04e - a clear button at the right of the shared search box.",
     "unverified_citations": []
    }
   },
@@ -21294,35 +21449,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Controls/SearchBox.xaml",
-     "lines": "1-131",
-     "symbol": "(no AllowDrop)",
-     "note": "Repo-wide grep for 'AllowDrop|PreviewDragEnter|DragOver|DataObject' across all *.cs/*.xaml outside obj: the only AllowDrop hit is the settings filter reorder list (EverythingToolbar/Settings/Filters.xaml:74-77). Neither SearchBox.xaml, SearchWindow.xaml nor ExpandedSearchWindow.xaml registers a Drop handler."
+     "file": "EverythingToolbar/Controls/SearchBox.xaml.cs",
+     "lines": "382",
+     "symbol": "Drop handler",
+     "note": "A dropped file searches for its name; dropped text searches for the text (418bd05)."
     },
     {
-     "file": "EverythingToolbar/Controls/SearchResultsView.xaml.cs",
-     "lines": "471-490",
-     "symbol": "TryStartDragDrop()",
-     "note": "The reverse direction exists: results can be dragged OUT of the list (drag out via OnListViewItemMouseMove@442 / touch handlers @450-465), but nothing accepts a drop onto the search box to search the dropped file."
+     "file": "EverythingToolbar/Controls/SearchBox.xaml",
+     "lines": "54",
+     "symbol": "AllowDrop",
+     "note": "The search box accepts drops (418bd05)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchBox.xaml:1-131 (no AllowDrop)",
-    "EverythingToolbar/Controls/SearchResultsView.xaml.cs:471-490 TryStartDragDrop()"
+    "EverythingToolbar/Controls/SearchBox.xaml.cs:382 Drop handler",
+    "EverythingToolbar/Controls/SearchBox.xaml:54 AllowDrop"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Everything itself accepts file drops on its search edit (and supports the /hdrop_file_format basename mode); the toolbar's search box does not handle any drag-drop input. Dropping onto the results list or SearchResultsView is also not registered as an accept target.",
-   "missing_functionality": "Drop handler on the search box that turns a dropped file into a query (full path, or basename to mirror /hdrop_file_format=1).",
+   "known_limitations": "No live run yet (roadmap phase 9). A dropped file is searched by its file name, matching Everything's default; the full-path format is not offered.",
+   "missing_functionality": "Configurable drop format (full path instead of the file name).",
    "recommended_approach": "Set AllowDrop on SearchBox with PreviewDragOver/Drop handlers that insert the dropped file path (or name) into the query.",
    "dependencies": [],
    "priority": "P3",
@@ -21361,10 +21516,15 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 2,
+     "verified": 4,
      "verified-file": 1,
      "name-only": 0,
      "unverified": 0
@@ -21374,7 +21534,7 @@
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched AllowDrop, OnDrop, PreviewDrop; drop targets exist only in result list and Filters settings. | Supervisor correction 2026-11-25: accepting a dropped file in the search box is front-end behaviour. Grep for Drop, AllowDrop, DragEnter and PreviewDrop in SearchBox.xaml(.cs), SearchWindow.xaml(.cs) and ExpandedSearchWindow.xaml(.cs) found nothing.",
+    "note": "Searched AllowDrop, OnDrop, PreviewDrop; drop targets exist only in result list and Filters settings. | Supervisor correction 2026-11-25: accepting a dropped file in the search box is front-end behaviour. Grep for Drop, AllowDrop, DragEnter and PreviewDrop in SearchBox.xaml(.cs), SearchWindow.xaml(.cs) and ExpandedSearchWindow.xaml(.cs) found nothing. | Supervisor decision 2026-11-29: landed in 418bd05 - files and text can be dropped on the search box. The drop format option is still missing.",
     "unverified_citations": []
    }
   },
@@ -22070,42 +22230,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Search/SearchCommands.cs",
-     "lines": "33-125",
-     "symbol": "SearchCommands.TranslateResultsGesture",
-     "note": "The complete result-list key vocabulary is Enter variants, Ctrl+I/B/U/R toggles, Ctrl+digit filter select, Tab filter cycle, and arrow/PageUp/PageDown/Home/End navigation (lines 105-125); no printable-character type-ahead. Greps for 'type.?ahead', 'jump', 'incremental', 'startswith', 'selectfirst' and 'search.?as.?you' across *.cs/*.xaml found only the unrelated 'Search as you type' setting (SearchBox.xaml.cs:152, Resources.SettingsSearchAsYouType) and a comment about scroll jumps; no incremental selection of results by typed prefix and no jump-to text in a status bar."
+     "file": "EverythingToolbar.App/Search/TypeAheadResolver.cs",
+     "lines": "11",
+     "symbol": "TypeAheadResolver",
+     "note": "Prefix match on names, forward from the selection with wrap-around (4a5d85a)."
     },
     {
-     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml",
-     "lines": "159",
-     "symbol": "ListView: IsTextSearchEnabled=False",
-     "note": null
-    },
-    {
-     "file": "EverythingToolbar/Controls/SearchResultsView.xaml",
-     "lines": "137",
-     "symbol": "ListView: IsTextSearchEnabled=False",
-     "note": null
+     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
+     "lines": "1192",
+     "symbol": "Type-ahead key handling",
+     "note": "Typed characters accumulate for one second and jump to the first match (4a5d85a)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml:159 ListView: IsTextSearchEnabled=False",
-    "EverythingToolbar/Controls/SearchResultsView.xaml:137 ListView: IsTextSearchEnabled=False",
-    "EverythingToolbar/Search/SearchCommands.cs:33-125 SearchCommands.TranslateResultsGesture"
+    "EverythingToolbar.App/Search/TypeAheadResolver.cs:11 TypeAheadResolver",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:1192 Type-ahead key handling"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Jump-to relies on the native ListView type-ahead; no explicit jump-to text in the status bar.",
-   "missing_functionality": "Typing characters while the result list has focus neither selects the first matching item nor shows a jump-to indicator in the status bar, on either the compact popup or the expanded window.",
+   "known_limitations": "No live run yet (roadmap phase 9). No jump-to indicator in the status bar; expanded window only.",
+   "missing_functionality": "Jump-to indicator in the status bar; the compact popup surface.",
    "recommended_approach": "Add a type-ahead buffer to the result list key handling that selects the first result whose name starts with the buffer and reflect it in the status bar.",
    "dependencies": [],
    "priority": "P2",
@@ -22144,21 +22297,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Native ListView type-ahead provides jump-to; no explicit implementation or status-bar echo. | Supervisor decision 2026-11-26: the first pass assumed WPF type-ahead provides jump-to, but both result lists disable it (IsTextSearchEnabled=False) and no jump-to text is shown anywhere.",
-    "unverified_citations": []
+    "note": "Native ListView type-ahead provides jump-to; no explicit implementation or status-bar echo. | Supervisor decision 2026-11-26: the first pass assumed WPF type-ahead provides jump-to, but both result lists disable it (IsTextSearchEnabled=False) and no jump-to text is shown anywhere. | Supervisor decision 2026-11-29: landed in 4a5d85a - typing in the results list jumps to the first matching name. The status bar indicator and the compact popup are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/TypeAheadResolverTests.cs TypeAheadResolverTests"
+    ]
    }
   },
   {
@@ -22179,28 +22339,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
+     "file": "EverythingToolbar.App/Search/FrameFocusCycleResolver.cs",
+     "lines": "15",
+     "symbol": "FrameFocusCycleResolver",
+     "note": "Cycle order search box, sidebar, results (f0a5dc9)."
+    },
+    {
      "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
-     "lines": "183-243",
-     "symbol": "OnPreviewKeyDown",
-     "note": "The window-level preview key handler covers Esc, Ctrl+S, Ctrl+F, Ctrl+B, Ctrl+P, Ctrl+D and Ctrl+T/N/W (TryHandleNewWindowShortcut@608); no F6 or Shift+F6 case. Greps for 'F6', 'focus cycl', 'MoveFocus' across *.cs/*.xaml found only SettingsWindow.xaml.cs:151 (unrelated settings-page navigation focus); no KeyBinding with F6 in either XAML surface, so the shortcut is genuinely absent, not merely unlabeled."
+     "lines": "380",
+     "symbol": "CycleFrameFocus",
+     "note": "Ctrl+Tab walks the frames (f0a5dc9)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:183-243 OnPreviewKeyDown"
+    "EverythingToolbar.App/Search/FrameFocusCycleResolver.cs:15 FrameFocusCycleResolver",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:380 CycleFrameFocus"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Partial analogues exist: Ctrl+F focuses the search box (ExpandedSearchWindow.xaml.cs:215-220) and Tab cycles filters (SearchCommands.cs:97-101), but there is no pane-cycling shortcut covering search box, result list and sidebars.",
-   "missing_functionality": "F6/Shift+F6 focus cycling between search box, result list and sidebars is absent from both surfaces.",
+   "known_limitations": "No live run yet (roadmap phase 9). Cycling is bound to Ctrl+Tab and Ctrl+Shift+Tab, not to F6.",
+   "missing_functionality": "F6 / Shift+F6 as the cycling keys.",
    "recommended_approach": "Add F6/Shift+F6 handling in OnPreviewKeyDown that walks a fixed ordered list of focus targets (search box, results, folder sidebar, filters).",
    "dependencies": [],
    "priority": "P2",
@@ -22232,21 +22399,28 @@
       "pass": "second",
       "worker": "flash audit",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 2,
      "verified-file": 2,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Searched F6, FocusFrame, Shift\\+F6; none present. Tab/Shift+Tab cycle filters only.",
-    "unverified_citations": []
+    "note": "Searched F6, FocusFrame, Shift\\+F6; none present. Tab/Shift+Tab cycle filters only. | Supervisor decision 2026-11-29: landed in f0a5dc9 - frame focus cycling with Ctrl+Tab. F6 / Shift+F6 are not bound.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/FrameFocusCycleResolverTests.cs FrameFocusCycleResolverTests"
+    ]
    }
   },
   {
@@ -22631,42 +22805,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Controls/SearchBox.xaml",
-     "lines": null,
-     "symbol": ".cs:158-200 OnPreviewKeyDown: the only search-box keys are Ctrl+Up and Ctrl+Down for history, Enter and Escape; Ctrl+Space is not handled",
-     "note": null
+     "file": "EverythingToolbar.App/Search/SearchCompletion.cs",
+     "lines": "12",
+     "symbol": "SearchCompletion",
+     "note": "Word at the caret and its candidates (d794ebe)."
     },
     {
-     "file": "EverythingToolbar/Controls/SearchResultsView.xaml",
-     "lines": null,
-     "symbol": ".cs:269-276 OnKeyPressed: Space in the compact result list toggles the preview of the selected item",
-     "note": null
-    },
-    {
-     "file": "EverythingSDK3/include/Everything3.h",
-     "lines": "976-980",
-     "symbol": "Everything3_SetSearchSort to Everything3_AddSearchSort: the SDK3 header declares no word-completion or suggestion function",
-     "note": null
+     "file": "EverythingToolbar/Controls/SearchBox.xaml.cs",
+     "lines": "245",
+     "symbol": "ShowCompletions",
+     "note": "Ctrl+Space list with Up/Down, Enter, Tab and Escape (0ab4b2c)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingSDK3/include/Everything3.h:976-980 Everything3_SetSearchSort to Everything3_AddSearchSort: the SDK3 header declares no word-completion or suggestion function",
-    "EverythingToolbar/Controls/SearchBox.xaml .cs:158-200 OnPreviewKeyDown: the only search-box keys are Ctrl+Up and Ctrl+Down for history, Enter and Escape; Ctrl+Space is not handled",
-    "EverythingToolbar/Controls/SearchResultsView.xaml .cs:269-276 OnKeyPressed: Space in the compact result list toggles the preview of the selected item"
+    "EverythingToolbar.App/Search/SearchCompletion.cs:12 SearchCompletion",
+    "EverythingToolbar/Controls/SearchBox.xaml.cs:245 ShowCompletions"
    ],
    "test_evidence": [],
    "backend_support": "PARTIAL",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Nothing of the feature exists. Searches for autocomplete, CompleteWord, suggestion and Key.Space in EverythingToolbar and EverythingToolbar.App found no completion code.",
-   "missing_functionality": "Complete Word on Ctrl+Space for indexed paths, search functions, modifiers, commands, settings and the user's filter and bookmark macros",
+   "known_limitations": "No live run yet (roadmap phase 9). Functions, modifiers and the children of the typed folder only; folder children come from the file system, not the index.",
+   "missing_functionality": "Commands, settings and the user's filter and bookmark macros; Right arrow / backslash acceptance; completion of indexed paths; the compact popup surface.",
    "recommended_approach": "Build completion in the toolbar: paths from prefix queries to Everything (the backend has no completion call), functions, modifiers and commands from the documented lists already held in this registry, settings from the INI key list, macros from the toolbar's own filters and bookmarks. Show a list under the search box, insert with Enter, Right arrow or the path separator. Completion must query exact prefixes, not the typo-tolerant layer.",
    "dependencies": [
     "SEARCH-024",
@@ -22699,21 +22866,28 @@
       "pass": "first",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 2,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "supervisor",
     "first_pass_status": "MISSING",
     "second_pass_correction": null,
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Added by the supervisor 2026-11-26 after the documentation coverage check: the Complete Word topic (forum/t15854, Everything 1.5.0.1384a) had no registry entry.",
-    "unverified_citations": []
+    "note": "Added by the supervisor 2026-11-26 after the documentation coverage check: the Complete Word topic (forum/t15854, Everything 1.5.0.1384a) had no registry entry. | Supervisor decision 2026-11-29: landed in d794ebe, 0ab4b2c - Ctrl+Space completes functions, modifiers and folder names. Commands, settings, macros and the rest are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SearchCompletionTests.cs SearchCompletionTests"
+    ]
    }
   },
   {
