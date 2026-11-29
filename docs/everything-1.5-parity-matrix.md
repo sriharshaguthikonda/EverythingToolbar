@@ -27,14 +27,14 @@ Parity counts exclude the fork's own requirements and enhancements (29 features 
 
 | Measure | Count | Percent of 308 applicable features |
 | --- | ---: | ---: |
-| Fully implemented natively (FULL) | 56 | 18.2% |
-| Implemented natively in whole or part (FULL + PARTIAL) | 176 | 57.1% |
-| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 219 | 71.1% |
-| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 89 | 28.9% |
-| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 176 | 57.1% |
+| Fully implemented natively (FULL) | 57 | 18.5% |
+| Implemented natively in whole or part (FULL + PARTIAL) | 177 | 57.5% |
+| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 220 | 71.4% |
+| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 88 | 28.6% |
+| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 177 | 57.5% |
 | With at least one named unit test | 73 | 23.7% |
 
-Status counts: **FULL** 56, **PARTIAL** 120, **MISSING** 16, **BACKEND_SUPPORTED** 73, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
+Status counts: **FULL** 57, **PARTIAL** 120, **MISSING** 15, **BACKEND_SUPPORTED** 73, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
 
 ### Coverage by category
 
@@ -43,12 +43,12 @@ Status counts: **FULL** 56, **PARTIAL** 120, **MISSING** 16, **BACKEND_SUPPORTED
 | Search | 63 | 13 | 11 | 1 | 1 | 37 | 0 | 0 | 20.6% | 38.1% | 96.8% |
 | Results and sorting | 35 | 8 | 21 | 5 | 0 | 1 | 0 | 0 | 22.9% | 82.9% | 85.7% |
 | Properties | 28 | 11 | 5 | 0 | 10 | 2 | 0 | 0 | 39.3% | 57.1% | 64.3% |
-| File operations | 26 | 9 | 9 | 4 | 2 | 2 | 0 | 0 | 34.6% | 69.2% | 76.9% |
+| File operations | 26 | 10 | 9 | 3 | 2 | 2 | 0 | 0 | 38.5% | 73.1% | 80.8% |
 | User interface | 56 | 8 | 45 | 2 | 1 | 0 | 0 | 0 | 14.3% | 94.6% | 94.6% |
 | Settings, indexing and backend | 61 | 1 | 8 | 2 | 49 | 1 | 0 | 0 | 1.6% | 14.8% | 16.4% |
 | Bookmarks, filters, sessions and history | 20 | 4 | 12 | 2 | 2 | 0 | 0 | 0 | 20.0% | 80.0% | 80.0% |
 | SDK, IPC and command line | 19 | 2 | 9 | 0 | 8 | 0 | 0 | 0 | 10.5% | 57.9% | 57.9% |
-| **Total** | **308** | **56** | **120** | **16** | **73** | **43** | **0** | **0** | **18.2%** | **57.1%** | **71.1%** |
+| **Total** | **308** | **57** | **120** | **15** | **73** | **43** | **0** | **0** | **18.5%** | **57.5%** | **71.4%** |
 
 ### Coverage by surface
 
@@ -57,7 +57,7 @@ Compact is the toolbar popup; expanded is the standalone search window. Each fea
 | Surface | Expected | FULL | PARTIAL | MISSING | BACKEND_SUPPORTED | DELEGATED | BLOCKED | UNKNOWN | Native full | Native any | Accessible | Implemented on the surface |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | compact | 117 | 28 | 50 | 0 | 3 | 36 | 0 | 0 | 23.9% | 66.7% | 97.4% | 103 |
-| expanded | 223 | 53 | 103 | 14 | 13 | 40 | 0 | 0 | 23.8% | 70.0% | 87.9% | 189 |
+| expanded | 223 | 54 | 103 | 13 | 13 | 40 | 0 | 0 | 24.2% | 70.4% | 88.3% | 189 |
 
 ### Documented item tables
 
@@ -245,7 +245,7 @@ Features that stand for a family of documented items carry the item count; the i
 | ACTION-010 | Rename | 1.4+1.5 | FULL | N/A | FULL | Frontend | src | `EditOperationsController.cs:120-136` `SearchResultsDataView.xaml.cs:687-693` | F2 renames one item at a time; a multi-selection is ignored. The rename box selects the whole name including the extension (see ACTION-017). Undo is a… | - |
 | ACTION-011 | Advanced Rename (multi-file rename) | 1.5 | FULL | NATIVE | FULL | Shared | src | `ExpandedSearchWindow.xaml.cs:568-577` `ExpandedSearchWindow.xaml.cs:549-558` | Confirmation: batch rename shows no confirm step; dialog closes after possible changes to prevent stale retries (FileOperationOutcomeTests.BatchDialog… | - |
 | ACTION-012 | Undo, redo and undo history | 1.5 | MISSING | N/A | NONE | Frontend | src | `FileOperationsService.cs:234-236` `EditOperationsController.cs:29-136` | Everything 1.5's Undo System: undo previous operation, redo, view undo history, undo multiple operations — none implemented. | 6 |
-| ACTION-013 | Set file time | 1.5 | MISSING | PARTIAL | NONE | Frontend | src | - | Everything 1.5's Set File Time dialog (set created/modified/accessed timestamps of selected items) is absent. | 6 |
+| ACTION-013 | Set file time | 1.5 | FULL | PARTIAL | FULL | Frontend | src | `FileTimeResolver.cs:11` `SetFileTimeDialog.xaml.cs:12` | No live run yet (roadmap phase 9). The dialog itself has no automated test. | - |
 | ACTION-014 | Drag and drop | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | src | `SearchResultsView.xaml.cs:437-487` `SearchResultsDataView.xaml.cs:790` | Right-click drag onto the path column (an Everything 1.5 result-list feature) is absent; only standard outbound drag to other windows exists. | 3 |
 | ACTION-015 | Result list context menu | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `SearchResultsDataView.xaml.cs:652-859` `SearchResultsView.xaml.cs:377-503` | Toolbar commands on the expanded window's result context menu (Show in Everything, Copy Name, Copy Path, Open Path); Everything's parent-folder submen… | 3 |
 | ACTION-016 | External file manager | 1.4+1.5 | MISSING | N/A | NONE | Frontend | src | `SearchResultActions.cs:55-65` `IShellDialogs.cs:6` | Setting for an external file manager used by Open Path | 6 |
@@ -453,7 +453,7 @@ These features are FULL or PARTIAL by source inspection. None was run in this au
 - **Search:** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-047, SEARCH-048, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063
 - **Results and sorting:** RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036
 - **Properties:** PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028
-- **File operations:** ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-017, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028
+- **File operations:** ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-013, ACTION-014, ACTION-015, ACTION-017, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028
 - **User interface:** UI-001, UI-002, UI-003, UI-005, UI-006, UI-007, UI-008, UI-009, UI-010, UI-012, UI-013, UI-014, UI-015, UI-016, UI-017, UI-018, UI-019, UI-020, UI-021, UI-022, UI-023, UI-024, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-032, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-043, UI-044, UI-045, UI-046, UI-047, UI-048, UI-050, UI-051, UI-052, UI-053, UI-054, UI-055, UI-056
 - **Settings, indexing and backend:** SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-023, SETTINGS-027, SETTINGS-029, SETTINGS-061
 - **Bookmarks, filters, sessions and history:** BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020

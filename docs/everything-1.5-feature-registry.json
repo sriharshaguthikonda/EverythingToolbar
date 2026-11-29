@@ -43,20 +43,20 @@
   "parity_features": 320,
   "parity_features_not_applicable_excluded": 12,
   "parity_applicable": 308,
-  "FULL": 56,
+  "FULL": 57,
   "PARTIAL": 120,
-  "MISSING": 16,
+  "MISSING": 15,
   "BACKEND_SUPPORTED": 73,
   "DELEGATED": 43,
   "BLOCKED": 0,
   "UNKNOWN": 0,
-  "native_full_percent": 18.2,
-  "native_any_percent": 57.1,
-  "accessible_percent": 71.1,
-  "not_accessible": 89,
-  "not_accessible_percent": 28.9,
+  "native_full_percent": 18.5,
+  "native_any_percent": 57.5,
+  "accessible_percent": 71.4,
+  "not_accessible": 88,
+  "not_accessible_percent": 28.6,
   "live_verified": 0,
-  "awaiting_live_acceptance": 176,
+  "awaiting_live_acceptance": 177,
   "with_unit_tests": 73,
   "fork_features_tracked_separately": 29,
   "fork_status_counts": {
@@ -122,9 +122,9 @@
    },
    "File operations": {
     "applicable": 26,
-    "FULL": 9,
+    "FULL": 10,
     "PARTIAL": 9,
-    "MISSING": 4,
+    "MISSING": 3,
     "BACKEND_SUPPORTED": 2,
     "DELEGATED": 2,
     "BLOCKED": 0,
@@ -132,9 +132,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 6,
-    "native_full_percent": 34.6,
-    "native_any_percent": 69.2,
-    "accessible_percent": 76.9
+    "native_full_percent": 38.5,
+    "native_any_percent": 73.1,
+    "accessible_percent": 80.8
    },
    "User interface": {
     "applicable": 56,
@@ -219,18 +219,18 @@
    },
    "expanded": {
     "expected": 223,
-    "FULL": 53,
+    "FULL": 54,
     "PARTIAL": 103,
-    "MISSING": 14,
+    "MISSING": 13,
     "BACKEND_SUPPORTED": 13,
     "DELEGATED": 40,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 189,
-    "full_percent": 23.8,
-    "any_percent": 70.0,
-    "accessible_percent": 87.9
+    "full_percent": 24.2,
+    "any_percent": 70.4,
+    "accessible_percent": 88.3
    }
   },
   "backend_owned": {
@@ -10789,8 +10789,8 @@
      }
     ],
     "citation_check": {
-     "verified": 2,
-     "verified-file": 4,
+     "verified": 3,
+     "verified-file": 3,
      "name-only": 2,
      "unverified": 0
     },
@@ -15197,21 +15197,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
-   "implementation_evidence": [],
-   "evidence_notes": [
-    "No set-file-time code: searched SetFileTime, SetLastWriteTime, SetCreationTime and SetLastAccessTime in every project; no hits outside tests"
+   "implementation_status": "FULL",
+   "implementation_evidence": [
+    {
+     "file": "EverythingToolbar.App/Search/FileTimeResolver.cs",
+     "lines": "11",
+     "symbol": "FileTimeResolver",
+     "note": "Resolves and writes the chosen created, modified and accessed timestamps (3f91a0a)."
+    },
+    {
+     "file": "EverythingToolbar/App/SetFileTimeDialog.xaml.cs",
+     "lines": "12",
+     "symbol": "SetFileTimeDialog",
+     "note": "Per-timestamp choice: No change, another timestamp, Now or Custom (abaa349)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "1189",
+     "symbol": "OnSetFileTimeClick",
+     "note": "Edit > Set File Time applies the plan to every selected item (abaa349)."
+    }
    ],
-   "source_file_and_symbol": [],
+   "evidence_notes": [],
+   "source_file_and_symbol": [
+    "EverythingToolbar.App/Search/FileTimeResolver.cs:11 FileTimeResolver",
+    "EverythingToolbar/App/SetFileTimeDialog.xaml.cs:12 SetFileTimeDialog",
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:1189 OnSetFileTimeClick"
+   ],
    "test_evidence": [],
    "backend_support": "PARTIAL",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Not applicable: no operation exists, so no confirmation, undo (IFileOperation could offer property-write undo only if FOF_ALLOWUNDO were used), cancellation or failure reporting for this feature.",
-   "missing_functionality": "Everything 1.5's Set File Time dialog (set created/modified/accessed timestamps of selected items) is absent.",
+   "known_limitations": "No live run yet (roadmap phase 9). The dialog itself has no automated test.",
+   "missing_functionality": null,
    "recommended_approach": "Add a SetFileTimeDialog and apply timestamps through IFileOperation with SetProperties (SetProperties@859 is already declared in the interop).",
    "dependencies": [],
    "priority": "P3",
@@ -15226,7 +15247,7 @@
     "implemented": []
    },
    "items": null,
-   "roadmap_phase": 6,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -15246,21 +15267,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": null
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 4,
      "verified-file": 0,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "no first pass",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "not fully verified - only front-end source inspected; backend capability assumed from pack doc excerpt",
-    "unverified_citations": []
+    "note": "not fully verified - only front-end source inspected; backend capability assumed from pack doc excerpt | Supervisor decision 2026-11-29: landed in 3f91a0a, abaa349 - Set File Time dialog under Edit with the five documented choices per timestamp.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/FileTimeResolverTests.cs FileTimeResolverTests"
+    ]
    }
   },
   {
@@ -17862,8 +17890,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 1,
+     "verified": 2,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 1
     },
@@ -18865,8 +18893,8 @@
      }
     ],
     "citation_check": {
-     "verified": 3,
-     "verified-file": 1,
+     "verified": 2,
+     "verified-file": 2,
      "name-only": 0,
      "unverified": 0
     },

@@ -380,7 +380,19 @@ SETTINGS = {
         "audit_note": DECIDED + "2ad755f - export and import of the settings file with validation. Stores and a wizard are still missing."},
 }
 
-AREAS = {"results": ("zz-parity-push-results.json", "results", RESULTS), "sdk": ("zz-parity-push-sdk.json", "sdk", SDK), "property": ("zz-parity-push-property.json", "property", PROPERTY), "ui": ("zz-parity-push-ui.json", "ui", UI), "search": ("zz-parity-push-search.json", "search", SEARCH), "settings": ("zz-parity-push-settings.json", "settings", SETTINGS)}
+ACTION = {
+    "ACTION-013": {"implementation_status": "FULL", "frontend_exposure": "FULL",
+        "implementation_evidence": [
+            E("EverythingToolbar.App/Search/FileTimeResolver.cs", 11, "FileTimeResolver", "Resolves and writes the chosen created, modified and accessed timestamps (3f91a0a)."),
+            E("EverythingToolbar/App/SetFileTimeDialog.xaml.cs", 12, "SetFileTimeDialog", "Per-timestamp choice: No change, another timestamp, Now or Custom (abaa349)."),
+            E("EverythingToolbar/ExpandedSearchWindow.xaml.cs", 1189, "OnSetFileTimeClick", "Edit > Set File Time applies the plan to every selected item (abaa349).")],
+        "test_evidence": [E("EverythingToolbar.FuzzySearch.Tests/FileTimeResolverTests.cs", 15, "FileTimeResolverTests", "Resolver and file-writing tests on a temp file (3f91a0a).")],
+        "known_limitations": LIMIT + "The dialog itself has no automated test.",
+        "missing_functionality": None,
+        "audit_note": DECIDED + "3f91a0a, abaa349 - Set File Time dialog under Edit with the five documented choices per timestamp."},
+}
+
+AREAS = {"results": ("zz-parity-push-results.json", "results", RESULTS), "sdk": ("zz-parity-push-sdk.json", "sdk", SDK), "property": ("zz-parity-push-property.json", "property", PROPERTY), "ui": ("zz-parity-push-ui.json", "ui", UI), "search": ("zz-parity-push-search.json", "search", SEARCH), "settings": ("zz-parity-push-settings.json", "settings", SETTINGS), "action": ("zz-parity-push-action.json", "action", ACTION)}
 
 if __name__ == "__main__":
     root = sys.argv[1]

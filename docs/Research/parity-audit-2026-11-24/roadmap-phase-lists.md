@@ -39,11 +39,11 @@ Statuses: PARTIAL 12, MISSING 2, BACKEND_SUPPORTED 2.
 - **BACKEND_SUPPORTED (2):** BOOKMARK-016 Run history dialog, import and export; BOOKMARK-021 Macros file
 - **PARTIAL (12):** BOOKMARK-007 Organize filters; BOOKMARK-017 Sessions; BOOKMARK-004 Bookmark captures columns, sort and view; BOOKMARK-006 Bookmark import and export; BOOKMARK-009 Filter import and export; BOOKMARK-012 Browse search history and back/forward; BOOKMARK-013 Search history retention options; BOOKMARK-014 Search history import and export; BOOKMARK-015 Run history; BOOKMARK-018 Restore previous session; BOOKMARK-019 Per-tab state; BOOKMARK-020 Tab and window state persistence
 
-## Phase 6: File operations and tools (10 features)
+## Phase 6: File operations and tools (9 features)
 
-Statuses: PARTIAL 5, MISSING 4, BACKEND_SUPPORTED 1.
+Statuses: PARTIAL 5, MISSING 3, BACKEND_SUPPORTED 1.
 
-- **MISSING (4):** ACTION-009 Copy to and move to dialogs; ACTION-012 Undo, redo and undo history; ACTION-013 Set file time; ACTION-016 External file manager
+- **MISSING (3):** ACTION-009 Copy to and move to dialogs; ACTION-012 Undo, redo and undo history; ACTION-016 External file manager
 - **BACKEND_SUPPORTED (1):** ACTION-024 Tagging without modifying files
 - **PARTIAL (5):** ACTION-008 Delete and permanent delete; ACTION-025 Operation progress, confirmation and cancellation; ACTION-006 Copy path and copy full path; ACTION-018 Run count tracking on open; ACTION-021 Create file list from folder or results
 
