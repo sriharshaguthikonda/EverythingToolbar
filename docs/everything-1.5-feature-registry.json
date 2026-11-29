@@ -43,20 +43,20 @@
   "parity_features": 320,
   "parity_features_not_applicable_excluded": 12,
   "parity_applicable": 308,
-  "FULL": 54,
-  "PARTIAL": 117,
-  "MISSING": 21,
+  "FULL": 56,
+  "PARTIAL": 120,
+  "MISSING": 16,
   "BACKEND_SUPPORTED": 73,
   "DELEGATED": 43,
   "BLOCKED": 0,
   "UNKNOWN": 0,
-  "native_full_percent": 17.5,
-  "native_any_percent": 55.5,
-  "accessible_percent": 69.5,
-  "not_accessible": 94,
-  "not_accessible_percent": 30.5,
+  "native_full_percent": 18.2,
+  "native_any_percent": 57.1,
+  "accessible_percent": 71.1,
+  "not_accessible": 89,
+  "not_accessible_percent": 28.9,
   "live_verified": 0,
-  "awaiting_live_acceptance": 171,
+  "awaiting_live_acceptance": 176,
   "with_unit_tests": 73,
   "fork_features_tracked_separately": 29,
   "fork_status_counts": {
@@ -74,9 +74,9 @@
   "by_category": {
    "Search": {
     "applicable": 63,
-    "FULL": 12,
-    "PARTIAL": 10,
-    "MISSING": 3,
+    "FULL": 13,
+    "PARTIAL": 11,
+    "MISSING": 1,
     "BACKEND_SUPPORTED": 1,
     "DELEGATED": 37,
     "BLOCKED": 0,
@@ -84,9 +84,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 21,
-    "native_full_percent": 19.0,
-    "native_any_percent": 34.9,
-    "accessible_percent": 93.7
+    "native_full_percent": 20.6,
+    "native_any_percent": 38.1,
+    "accessible_percent": 96.8
    },
    "Results and sorting": {
     "applicable": 35,
@@ -154,9 +154,9 @@
    },
    "Settings, indexing and backend": {
     "applicable": 61,
-    "FULL": 0,
-    "PARTIAL": 6,
-    "MISSING": 5,
+    "FULL": 1,
+    "PARTIAL": 8,
+    "MISSING": 2,
     "BACKEND_SUPPORTED": 49,
     "DELEGATED": 1,
     "BLOCKED": 0,
@@ -164,9 +164,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 0,
-    "native_full_percent": 0.0,
-    "native_any_percent": 9.8,
-    "accessible_percent": 11.5
+    "native_full_percent": 1.6,
+    "native_any_percent": 14.8,
+    "accessible_percent": 16.4
    },
    "Bookmarks, filters, sessions and history": {
     "applicable": 20,
@@ -204,33 +204,33 @@
   "by_surface": {
    "compact": {
     "expected": 117,
-    "FULL": 27,
+    "FULL": 28,
     "PARTIAL": 50,
-    "MISSING": 1,
+    "MISSING": 0,
     "BACKEND_SUPPORTED": 3,
     "DELEGATED": 36,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 103,
-    "full_percent": 23.1,
-    "any_percent": 65.8,
-    "accessible_percent": 96.6
+    "full_percent": 23.9,
+    "any_percent": 66.7,
+    "accessible_percent": 97.4
    },
    "expanded": {
     "expected": 223,
-    "FULL": 52,
-    "PARTIAL": 102,
-    "MISSING": 16,
+    "FULL": 53,
+    "PARTIAL": 103,
+    "MISSING": 14,
     "BACKEND_SUPPORTED": 13,
     "DELEGATED": 40,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 189,
-    "full_percent": 23.3,
-    "any_percent": 69.1,
-    "accessible_percent": 87.0
+    "full_percent": 23.8,
+    "any_percent": 70.0,
+    "accessible_percent": 87.9
    }
   },
   "backend_owned": {
@@ -4168,32 +4168,39 @@
    "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.Core/Data/Filter.cs",
-     "lines": "34-78",
-     "symbol": "GetSearchPrefix",
-     "note": "Emits case:/nocase:, ww:/noww:, path:/nopath:, regex:/noregex:, diacritics:/nodiacritics: always, and prefix:/noprefix:, suffix:/nosuffix:, ignore-punctuation:/no-ignore-punctuation:, ignore-whitespace:/no-ignore-whitespace: only on Everything >= 1.5, wrapped as modifiers<search>."
+     "file": "EverythingToolbar.App/Search/SearchModifierCatalog.cs",
+     "lines": "20",
+     "symbol": "SearchModifierCatalog",
+     "note": "Generated catalogue of the 49 documented modifiers (f6ccc63)."
     },
     {
-     "file": "EverythingToolbar.App/Search/SearchState.cs",
-     "lines": "399-425",
-     "symbol": "GetGlobalModifierPrefix",
-     "note": "Applies the session-level diacritics/prefix/suffix/ignore-punctuation/ignore-whitespace flags as modifier prefixes around the search term; regex mode bypasses them."
+     "file": "EverythingToolbar/App/SearchModifierDialog.xaml.cs",
+     "lines": "15",
+     "symbol": "SearchModifierDialog",
+     "note": "Searchable modifier reference dialog (540c760)."
+    },
+    {
+     "file": "EverythingToolbar/Controls/SearchBox.xaml.cs",
+     "lines": "499",
+     "symbol": "OnInsertModifierClicked",
+     "note": "Insert Modifier... inserts the choice at the caret (540c760)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/Search/SearchState.cs:399-425 GetGlobalModifierPrefix",
-    "EverythingToolbar.Core/Data/Filter.cs:34-78 GetSearchPrefix"
+    "EverythingToolbar.App/Search/SearchModifierCatalog.cs:20 SearchModifierCatalog",
+    "EverythingToolbar/App/SearchModifierDialog.xaml.cs:15 SearchModifierDialog",
+    "EverythingToolbar/Controls/SearchBox.xaml.cs:499 OnInsertModifierClicked"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
-   "frontend_exposure": "PARTIAL",
+   "frontend_exposure": "FULL",
    "ownership": "Shared",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Only the match-flag subset is emitted; the remaining ~60 documented modifiers (all-strings:, binary:, each-line:, hex:, multi-line:, pinyin:, etc.) are available only if the user types them manually.",
-   "missing_functionality": "No UI for the non-flag modifiers; 1.5-only modifiers are silently skipped on Everything 1.4 (BuildSearchTerm@376-397 gates on GetEverythingVersion).",
+   "known_limitations": "No live run yet (roadmap phase 9). Using a 1.5-only modifier with Everything 1.4 gives no warning.",
+   "missing_functionality": "A warning when a 1.5-only modifier is used with Everything 1.4.",
    "recommended_approach": null,
    "dependencies": [],
    "priority": "P3",
@@ -4230,21 +4237,28 @@
       "pass": "second",
       "worker": "flash verification",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 3,
+     "verified": 6,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": null,
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Toolbar owns the match-flag subset as text modifiers; prefix/suffix/punctuation/whitespace are 1.5-gated.",
-    "unverified_citations": []
+    "note": "Toolbar owns the match-flag subset as text modifiers; prefix/suffix/punctuation/whitespace are 1.5-gated. | Supervisor decision 2026-11-29: landed in f6ccc63, 540c760 - Insert Modifier reference dialog over the documented modifiers. The 1.4 warning is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SearchModifierCatalogTests.cs SearchModifierCatalogTests"
+    ]
    }
   },
   {
@@ -5162,28 +5176,42 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Search/SearchCommands.cs",
-     "lines": "35-120",
-     "symbol": "TryHandleSearchGesture",
-     "note": "The full search-edit keyboard handling: Ctrl+I/B/U/R match flags at lines 69-84, Ctrl+D0-9 filter selection at 90-92, Enter/arrows/tab navigation. No Insert Function dialog or function-list UI anywhere (repo-wide grep for 'Insert Function'/'InsertFunction' returns nothing)."
+     "file": "EverythingToolbar.App/Search/SearchFunctionCatalog.cs",
+     "lines": "37",
+     "symbol": "SearchFunctionCatalog",
+     "note": "Generated catalogue of the 204 documented functions (e6cb134)."
+    },
+    {
+     "file": "EverythingToolbar/App/SearchFunctionDialog.xaml.cs",
+     "lines": "15",
+     "symbol": "SearchFunctionDialog",
+     "note": "Filterable catalogue dialog (e6cb134)."
+    },
+    {
+     "file": "EverythingToolbar/Controls/SearchBox.xaml.cs",
+     "lines": "474",
+     "symbol": "OnInsertFunctionClicked",
+     "note": "Insert Function... inserts the choice at the caret (e6cb134)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/Search/SearchCommands.cs:35-120 TryHandleSearchGesture"
+    "EverythingToolbar.App/Search/SearchFunctionCatalog.cs:37 SearchFunctionCatalog",
+    "EverythingToolbar/App/SearchFunctionDialog.xaml.cs:15 SearchFunctionDialog",
+    "EverythingToolbar/Controls/SearchBox.xaml.cs:474 OnInsertFunctionClicked"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Everything's own UI offers the Insert Function dialog; the toolbar cannot reach it.",
-   "missing_functionality": "A browsable/searchable list of search functions with insert into the search box.",
+   "known_limitations": "No live run yet (roadmap phase 9). The catalogue is generated from the Everything 1.5 documentation snapshot.",
+   "missing_functionality": null,
    "recommended_approach": "Ship a static function catalogue (name, description, example) in a dialog that appends the chosen function to SearchTerm.",
    "dependencies": [],
    "priority": "P3",
@@ -5202,7 +5230,7 @@
     ]
    },
    "items": null,
-   "roadmap_phase": 3,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -5222,21 +5250,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": null
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 3,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 1
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": null,
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Backend-only feature; not implemented in the toolbar.",
-    "unverified_citations": []
+    "note": "Backend-only feature; not implemented in the toolbar. | Supervisor decision 2026-11-29: landed in e6cb134 - searchable Insert Function dialog over the documented function catalogue.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SearchTextInsertionTests.cs SearchTextInsertionTests"
+    ]
    }
   },
   {
@@ -5257,28 +5292,35 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/SearchWindow.xaml.cs",
-     "lines": "55-75",
-     "symbol": "OnPreviewKeyDown",
-     "note": "Window-level key handling covers Ctrl+D0-9 filter shortcuts and Alt+Space only; no Ctrl+F findbar, F3/Shift+F3 find-next, or in-result highlight bar exists (repo-wide grep for 'findbar' returns nothing)."
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml.cs",
+     "lines": "845",
+     "symbol": "OnFindBarKeyDown",
+     "note": "Enter next match, Shift+Enter previous, Escape closes (54d7e4d)."
+    },
+    {
+     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
+     "lines": "653",
+     "symbol": "FindBarBox",
+     "note": "Find bar text box in the status row (54d7e4d)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/SearchWindow.xaml.cs:55-75 OnPreviewKeyDown"
+    "EverythingToolbar/ExpandedSearchWindow.xaml.cs:845 OnFindBarKeyDown",
+    "EverythingToolbar/ExpandedSearchWindow.xaml:653 FindBarBox"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "The 1.5 findbar (Ctrl+F, F3/Shift+F3, highlight-all) is Everything's own result-window UI, not reachable from the toolbar.",
-   "missing_functionality": "In-result find bar with next/previous match navigation and highlight-all.",
+   "known_limitations": "No live run yet (roadmap phase 9). Opens with Ctrl+Alt+F (Ctrl+F still focuses the search box); the previous match is Shift+Enter, not Shift+F3; matches are not highlighted.",
+   "missing_functionality": "Ctrl+F as the opening key; Shift+F3 for the previous match; highlight-all.",
    "recommended_approach": "Implement a toolbar-side find overlay that filters/highlights current SearchResult filenames and binds Ctrl+F / F3 / Shift+F3.",
    "dependencies": [],
    "priority": "P3",
@@ -5315,21 +5357,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": null
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 0,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "MISSING",
     "second_pass_correction": "MISSING agrees, but the first pass mislabelled the feature: SEARCH-048 is the Everything 1.5 in-result findbar (Ctrl+F, F3, highlight all), not a generic 'expanded search window'; the toolbar's own SearchBox is unrelated to the documented behaviour.",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Backend-only 1.5 feature; not implemented in the toolbar.",
-    "unverified_citations": []
+    "note": "Backend-only 1.5 feature; not implemented in the toolbar. | Supervisor decision 2026-11-29: landed in 59d51ce, 54d7e4d - find bar with next/previous match navigation. Ctrl+F, Shift+F3 and highlighting are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/FindAndSelectResolverTests.cs FindAndSelectResolverTests"
+    ]
    }
   },
   {
@@ -5647,24 +5696,22 @@
    "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": null,
-     "symbol": ".cs OnFindDuplicateNamesClick@578-584 - menu-driven 'dupe:' query replaces the equivalent of the column-header action, but only for duplicate names",
-     "note": null
+     "file": "EverythingToolbar.App/Search/ColumnPropertySearchResolver.cs",
+     "lines": "53",
+     "symbol": "ColumnPropertySearchResolver (dupe: term)",
+     "note": "dupe:<property> term for the chosen column (53e6c97)."
     },
     {
-     "file": "EverythingToolbar/ExpandedSearchWindow.xaml",
-     "lines": "238",
-     "symbol": "- MenuItem 'Find Duplicate Names' is a window context-menu entry, not a results-column-header command",
-     "note": null
+     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
+     "lines": "441",
+     "symbol": "Find Duplicates submenu",
+     "note": "Column header context menu with one entry per current column (53e6c97)."
     }
    ],
-   "evidence_notes": [
-    "Grep for 'Find Property Duplicates'/'Find Size Duplicates' across the repo returned nothing - no per-column duplicate command exists"
-   ],
+   "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar/ExpandedSearchWindow.xaml .cs OnFindDuplicateNamesClick@578-584 - menu-driven 'dupe:' query replaces the equivalent of the column-header action, but only for duplicate names",
-    "EverythingToolbar/ExpandedSearchWindow.xaml:238 - MenuItem 'Find Duplicate Names' is a window context-menu entry, not a results-column-header command"
+    "EverythingToolbar.App/Search/ColumnPropertySearchResolver.cs:53 ColumnPropertySearchResolver (dupe: term)",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:441 Find Duplicates submenu"
    ],
    "test_evidence": [],
    "backend_support": "NATIVE",
@@ -5673,8 +5720,8 @@
    "verification_level": [
     "Source verified"
    ],
-   "known_limitations": "Only duplicate-name detection is offered, via the window context menu; per-property (size, etc.) duplicate filtering from a column header does not exist, and no DUPE status-bar indicator exists.",
-   "missing_functionality": "Column-header right-click command to filter duplicates of a chosen property, and the DUPE status-bar restore affordance.",
+   "known_limitations": "No live run yet (roadmap phase 9). No way back to the previous results from the status bar; the duplicate search runs in Everything.",
+   "missing_functionality": "Status-bar affordance to restore the results after a duplicate search.",
    "recommended_approach": "Add a 'Find <property> duplicates' entry to the results column header context menu that sets SearchTerm to 'dupe:<property>'.",
    "dependencies": [],
    "priority": "P3",
@@ -5706,21 +5753,28 @@
       "pass": "second",
       "worker": "flash verification",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 1
+     "unverified": 2
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "First pass cited test 'AdvancedSearchQueryTests Attributes_ArePassedThroughUnmodified@95' which does not exist; the real test is Attributes_AreRawPassthrough@299 and it tests query composition, not duplicates. Also, the 'column-header trigger is backend UI' framing missed that the toolbar already offers a menu-driven dupe: equivalent (Find Duplicate Names), making this PARTIAL frontend exposure, not backend-only.",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "dupe: syntax reachable; the column-header trigger is backend UI.",
-    "unverified_citations": []
+    "note": "dupe: syntax reachable; the column-header trigger is backend UI. | Supervisor decision 2026-11-29: landed in 53e6c97 - Find Duplicates on the column header (the resolver later merged into ColumnPropertySearchResolver, 59cdb06). The restore affordance is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/ColumnPropertySearchResolverTests.cs ColumnPropertySearchResolverTests"
+    ]
    }
   },
   {
@@ -6783,22 +6837,22 @@
    "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml",
-     "lines": null,
-     "symbol": ".cs: BuildHeaderContextMenu@296-314 creates a column-header context menu with only visibility toggles and 'Reset Columns' - there is no 'Search for Property' command (read lines 296-335)",
-     "note": null
+     "file": "EverythingToolbar.App/Search/ColumnPropertySearchResolver.cs",
+     "lines": "14",
+     "symbol": "ColumnPropertySearchResolver",
+     "note": "Canonical property name of a column (59cdb06)."
     },
     {
-     "file": "EverythingToolbar.Core/Search/AdvancedSearchQuery.cs",
-     "lines": null,
-     "symbol": ": Compose@38-70 builds property-restricted queries (filename, path, extension, size, dates, attributes), so the resulting functionality is reachable through the Advanced Search dialog (read lines 38-147)",
-     "note": null
+     "file": "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs",
+     "lines": "639",
+     "symbol": "Search For submenu",
+     "note": "Starts a search restricted to the column's property (59cdb06)."
     }
    ],
    "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.Core/Search/AdvancedSearchQuery.cs : Compose@38-70 builds property-restricted queries (filename, path, extension, size, dates, attributes), so the resulting functionality is reachable through the Advanced Search dialog (read lines 38-147)",
-    "EverythingToolbar/Controls/SearchResultsDataView.xaml .cs: BuildHeaderContextMenu@296-314 creates a column-header context menu with only visibility toggles and 'Reset Columns' - there is no 'Search for Property' command (read lines 296-335)"
+    "EverythingToolbar.App/Search/ColumnPropertySearchResolver.cs:14 ColumnPropertySearchResolver",
+    "EverythingToolbar/Controls/SearchResultsDataView.xaml.cs:639 Search For submenu"
    ],
    "test_evidence": [
     {
@@ -6819,8 +6873,8 @@
     "Source verified",
     "Unit tested"
    ],
-   "known_limitations": "The documented trigger (right-click column header, 'Search for Property') does not exist; the equivalent query must be composed manually in the Advanced Search dialog.",
-   "missing_functionality": "A 'Search for Property' item in BuildHeaderContextMenu (SearchResultsDataView.xaml.cs:296) that pre-fills the advanced search with e.g. a size/date property constraint.",
+   "known_limitations": "No live run yet (roadmap phase 9). Inserts the property prefix into the search box instead of opening a pre-filled Advanced Search dialog.",
+   "missing_functionality": "Pre-filling the Advanced Search dialog with the property constraint.",
    "recommended_approach": "Add a context-menu item per property column that opens the Advanced Search dialog pre-filled with that property, reusing AdvancedSearchQuery.Compose.",
    "dependencies": [],
    "priority": "P3",
@@ -6852,21 +6906,28 @@
       "pass": "second",
       "worker": "flash verification",
       "status": "PARTIAL"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 4,
      "verified-file": 2,
      "name-only": 3,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect",
     "first_pass_status": "PARTIAL",
     "second_pass_correction": "First pass said the native column-header action is 'Everything UI in the backend' - it is actually the toolbar's own GridViewColumnHeader context menu (SearchResultsDataView.xaml.cs:210,296) that would need the command; the menu exists but lacks the item. PARTIAL status itself is fair.",
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Dialog covers the functionality; the native column-header trigger is backend UI. | Depends on: Advanced Search dialog (AdvancedSearchDialog.xaml)",
-    "unverified_citations": []
+    "note": "Dialog covers the functionality; the native column-header trigger is backend UI. | Depends on: Advanced Search dialog (AdvancedSearchDialog.xaml) | Supervisor decision 2026-11-29: landed in 59cdb06 - Search For on the column header inserts the property prefix. A pre-filled Advanced Search dialog is still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/ColumnPropertySearchResolverTests.cs ColumnPropertySearchResolverTests"
+    ]
    }
   },
   {
@@ -24942,31 +25003,36 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.App/ToolbarSettings.cs",
-     "lines": "7-251",
-     "symbol": "IToolbarSettings: no import/export/reset wizard; the toolbar persists only its own settings.ini.",
-     "note": null
+     "file": "EverythingToolbar.Core/Data/SettingsIniValidator.cs",
+     "lines": "11",
+     "symbol": "SettingsIniValidator",
+     "note": "Validates an imported settings file (2ad755f)."
+    },
+    {
+     "file": "EverythingToolbar/Settings/SettingsWindow.xaml.cs",
+     "lines": "269",
+     "symbol": "Export / Import settings commands",
+     "note": "Settings-window footer items (2ad755f)."
     }
    ],
-   "evidence_notes": [
-    "Grep for 'import'/'export'/'wizard' in EverythingToolbar/*.cs (source) returned no matches for a settings import/export/reset dialog."
-   ],
+   "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/ToolbarSettings.cs:7-251 IToolbarSettings: no import/export/reset wizard; the toolbar persists only its own settings.ini."
+    "EverythingToolbar.Core/Data/SettingsIniValidator.cs:11 SettingsIniValidator",
+    "EverythingToolbar/Settings/SettingsWindow.xaml.cs:269 Export / Import settings commands"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Documentation only",
     "Source verified"
    ],
-   "known_limitations": "Everything's wizard is engine-owned and unreachable from the toolbar.",
-   "missing_functionality": "Export, import and reset for the toolbar's own settings",
+   "known_limitations": "No live run yet (roadmap phase 9). Covers the settings file only; bookmarks and sessions are not included.",
+   "missing_functionality": "Include the bookmark and session stores in the export; a wizard flow.",
    "recommended_approach": "Add File > Import and Export Settings to the expanded window: export writes settings.ini plus the toolbar's store files, import merges a previous export. Everything's own settings stay in Everything.",
    "dependencies": [],
    "priority": "P2",
@@ -24995,21 +25061,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 1,
+     "verified": 3,
      "verified-file": 0,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect (read-only audit)",
     "first_pass_status": "BACKEND_SUPPORTED",
     "second_pass_correction": null,
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Everything Import and Export Settings wizard is engine config (requires Everything 1.5). The toolbar has no equivalent; it manages its own bookmarks.json/tabs.json/sessions.json/history.xml without an import/export/reset UI. | Supervisor decision 2026-11-27: the documented feature is Everything's Import and Export Settings wizard. The toolbar's own settings (%APPDATA%\\EverythingToolbar\\settings.ini) have no export, import or reset; importing from Everything covers bookmarks, history, sessions and filters only.",
-    "unverified_citations": []
+    "note": "Everything Import and Export Settings wizard is engine config (requires Everything 1.5). The toolbar has no equivalent; it manages its own bookmarks.json/tabs.json/sessions.json/history.xml without an import/export/reset UI. | Supervisor decision 2026-11-27: the documented feature is Everything's Import and Export Settings wizard. The toolbar's own settings (%APPDATA%\\EverythingToolbar\\settings.ini) have no export, import or reset; importing from Everything covers bookmarks, history, sessions and filters only. | Supervisor decision 2026-11-29: landed in 2ad755f - export and import of the settings file with validation. Stores and a wizard are still missing.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SettingsIniValidatorTests.cs SettingsIniValidatorTests"
+    ]
    }
   },
   {
@@ -25303,31 +25376,29 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "PARTIAL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.App/ToolbarSettings.cs",
-     "lines": "7-251",
-     "symbol": ": no INI-edit-and-reload UI.",
-     "note": null
+     "file": "EverythingToolbar/Settings/SettingsWindow.xaml.cs",
+     "lines": "210",
+     "symbol": "Open settings file command",
+     "note": "Launches Notepad on settings.ini (b512ea0)."
     }
    ],
-   "evidence_notes": [
-    "Grep for 'notepad'/'Notepad'/'debug console'/'Debug Console' in EverythingToolbar/*.cs (source) returned no matches; the toolbar never opens Everything.ini for editing."
-   ],
+   "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/ToolbarSettings.cs:7-251 : no INI-edit-and-reload UI."
+    "EverythingToolbar/Settings/SettingsWindow.xaml.cs:210 Open settings file command"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "PARTIAL",
    "ownership": "Frontend",
    "verification_level": [
     "Documentation only",
     "Source verified"
    ],
-   "known_limitations": "Hand edits need an application restart to take effect.",
-   "missing_functionality": "Open settings in editor and reload on file change for the toolbar's settings",
+   "known_limitations": "No live run yet (roadmap phase 9). Values are read back on reload or restart; nothing reloads the running application when the file is saved.",
+   "missing_functionality": "Reload the running application when the settings file is saved.",
    "recommended_approach": "Delegation: opening Everything.ini in Notepad and reloading is Everything's Debug menu feature.",
    "dependencies": [],
    "priority": "P3",
@@ -25356,10 +25427,15 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "PARTIAL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 1,
      "verified-file": 1,
      "name-only": 0,
      "unverified": 0
@@ -25369,7 +25445,7 @@
     "second_pass_correction": null,
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Edit all settings in Notepad with reload is Everything's engine Debug-menu feature. The toolbar does not open or reload Everything.ini. | Supervisor decision 2026-11-27: the toolbar's settings file is a plain INI that can be edited by hand, but there is no command to open it in an editor and no reload on change.",
+    "note": "Edit all settings in Notepad with reload is Everything's engine Debug-menu feature. The toolbar does not open or reload Everything.ini. | Supervisor decision 2026-11-27: the toolbar's settings file is a plain INI that can be edited by hand, but there is no command to open it in an editor and no reload on change. | Supervisor decision 2026-11-29: landed in b512ea0 - the raw settings file can be opened in Notepad. The reload on save is still missing.",
     "unverified_citations": []
    }
   },
@@ -25485,31 +25561,36 @@
     }
    ],
    "runtime_observation": null,
-   "implementation_status": "MISSING",
+   "implementation_status": "FULL",
    "implementation_evidence": [
     {
-     "file": "EverythingToolbar.App/ToolbarSettings.cs",
-     "lines": "7-251",
-     "symbol": ": no reset-to-defaults action.",
-     "note": null
+     "file": "EverythingToolbar.App/Search/SettingsResetService.cs",
+     "lines": "12",
+     "symbol": "SettingsResetService",
+     "note": "Writes every setting back to its declared default (ba80a40)."
+    },
+    {
+     "file": "EverythingToolbar/Settings/SettingsWindow.xaml.cs",
+     "lines": "316",
+     "symbol": "Restore default settings command",
+     "note": "Settings-window footer item with confirmation (ba80a40)."
     }
    ],
-   "evidence_notes": [
-    "Grep for 'restore default'/'reset settings'/'delete.*ini' in EverythingToolbar/*.cs (source) returned no matches; the toolbar does not reset Everything to defaults."
-   ],
+   "evidence_notes": [],
    "source_file_and_symbol": [
-    "EverythingToolbar.App/ToolbarSettings.cs:7-251 : no reset-to-defaults action."
+    "EverythingToolbar.App/Search/SettingsResetService.cs:12 SettingsResetService",
+    "EverythingToolbar/Settings/SettingsWindow.xaml.cs:316 Restore default settings command"
    ],
    "test_evidence": [],
    "backend_support": "N/A",
-   "frontend_exposure": "NONE",
+   "frontend_exposure": "FULL",
    "ownership": "Frontend",
    "verification_level": [
     "Documentation only",
     "Source verified"
    ],
-   "known_limitations": null,
-   "missing_functionality": "Reset the toolbar's settings to their defaults",
+   "known_limitations": "No live run yet (roadmap phase 9). A restart after the reset was not run live.",
+   "missing_functionality": null,
    "recommended_approach": "Delegation: restore default settings is Everything's documented procedure (exit, delete Everything.ini, restart).",
    "dependencies": [],
    "priority": "P3",
@@ -25522,7 +25603,7 @@
     "implemented": []
    },
    "items": null,
-   "roadmap_phase": 7,
+   "roadmap_phase": null,
    "parity_scope": "everything",
    "duplicate_of": null,
    "backend_detail": null,
@@ -25537,21 +25618,28 @@
       "pass": "supervisor",
       "worker": "supervisor",
       "status": "MISSING"
+     },
+     {
+      "pass": "supervisor",
+      "worker": "supervisor",
+      "status": "FULL"
      }
     ],
     "citation_check": {
-     "verified": 0,
+     "verified": 2,
      "verified-file": 1,
      "name-only": 0,
-     "unverified": 0
+     "unverified": 1
     },
     "first_pass_worker": "ornith software-architect (read-only audit)",
     "first_pass_status": "BACKEND_SUPPORTED",
     "second_pass_correction": null,
     "supervisor_correction": null,
     "confidence": "high",
-    "note": "Restore default settings is Everything's engine/config procedure (delete Everything.ini and restart). The toolbar has no such action for its own settings either. | Supervisor decision 2026-11-27: no reset-to-defaults exists for the toolbar's settings.",
-    "unverified_citations": []
+    "note": "Restore default settings is Everything's engine/config procedure (delete Everything.ini and restart). The toolbar has no such action for its own settings either. | Supervisor decision 2026-11-27: no reset-to-defaults exists for the toolbar's settings. | Supervisor decision 2026-11-29: landed in ba80a40 - Restore default settings resets every option to its default.",
+    "unverified_citations": [
+     "test not found: EverythingToolbar.FuzzySearch.Tests/SettingsResetServiceTests.cs SettingsResetServiceTests"
+    ]
    }
   },
   {

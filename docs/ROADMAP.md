@@ -6,7 +6,7 @@ This roadmap is derived from the feature registry (`docs/everything-1.5-feature-
 
 ## Where the fork stands
 
-Parity with Everything 1.5.0.1424b Beta, measured on 308 applicable features (fork enhancements and justified exclusions are not counted): FULL 54, PARTIAL 117, MISSING 21, BACKEND_SUPPORTED 73, DELEGATED 43, BLOCKED 0, UNKNOWN 0. 171 features are FULL or PARTIAL by source inspection and wait for a live run (phase 9). 212 features need implementation work and are assigned to phases 1 to 8 below.
+Parity with Everything 1.5.0.1424b Beta, measured on 308 applicable features (fork enhancements and justified exclusions are not counted): FULL 56, PARTIAL 120, MISSING 16, BACKEND_SUPPORTED 73, DELEGATED 43, BLOCKED 0, UNKNOWN 0. 176 features are FULL or PARTIAL by source inspection and wait for a live run (phase 9). 210 features need implementation work and are assigned to phases 1 to 8 below.
 
 What exists today: search pass-through for every documented operator, function and modifier (the typed text goes to Everything), match option toggles, the advanced search dialog, filters, the compact popup and the expanded window with tabs, folder, filter and bookmark navigation, a bookmark bar, history and session menus, a twelve-column details view with List, icon and thumbnails modes, column hide/show and reorder with saved layout, export to CSV, TXT and EFU, batch rename, the shell context menu, cut, copy, paste, delete, rename, drag out, the preview pane, themes and a settings window.
 
@@ -49,18 +49,17 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** Every documented search behaviour returns what Everything 1.5 returns for the same text, on both surfaces, and the typo-tolerant layer never changes the results of an exact match.
 
-**Feature IDs (5):** SEARCH-009, SEARCH-037, SEARCH-047, SEARCH-054, SEARCH-055
+**Feature IDs (4):** SEARCH-009, SEARCH-037, SEARCH-054, SEARCH-055
 
-**Existing implementation** (49 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064
+**Existing implementation** (50 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-047; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064
 
 **Remaining work.**
 
-- *Missing (2)*
-  - SEARCH-047 Insert Function dialog (P3, M): A browsable/searchable list of search functions with insert into the search box.
+- *Missing (1)*
   - SEARCH-055 Organize result omissions (P3, M): Any dialog or menu entry to view, add, or remove result omissions (equivalent of Everything's Index > Organize Result Omissions).
 - *Partial (3)*
   - SEARCH-009 Search macros and /define (P2, M): No frontend handling of 1.5 /define, /undef or Macros.csv storage; these are passed through to the backend unchanged.
-  - SEARCH-037 Search modifiers reference (P3, M): No UI for the non-flag modifiers; 1.5-only modifiers are silently skipped on Everything 1.4 (BuildSearchTerm@376-397 gates on GetEverythingVersion).
+  - SEARCH-037 Search modifiers reference (P3, M): A warning when a 1.5-only modifier is used with Everything 1.4.
   - SEARCH-054 Temporary result omissions (P3, M): UI to omit a result temporarily and to clear temporary omissions.
 
 **Dependencies.** Phase 2 for SDK calls; phase 4 for the commands that start from a column header; phase 3 for completion and the Insert Function dialog.
@@ -208,14 +207,13 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Remaining work.**
 
-- *Missing (6)*
+- *Missing (5)*
   - RESULTS-020 Read extended information (P2, M): Optionally, on-disk fallback for extended info when the backend does not return it.
   - RESULTS-015 Underline icon titles (P3, S): Underline icon titles option (always/only on hover) for icon and thumbnail views
   - RESULTS-018 Select special result (P3, S): No way to select the most-run, last-run, top, bottom or random result; only a Run Count column/sort exists.
   - RESULTS-033 Landscape widescreen thumbnails (P3, M): Thumbnail aspect-ratio setting (for example 16:9) for the Thumbnails view
   - RESULTS-035 Thumbnail header, path ellipsis and layout options (P3, M): Thumbnail-view column header; header context menu property list; path ellipsis in the middle
-  - SEARCH-048 Findbar (P3, L): In-result find bar with next/previous match navigation and highlight-all.
-- *Partial (30)*
+- *Partial (31)*
   - PROPERTY-012 Property system (add any property column) (P2, XL): Properties outside the built-in catalogue; an explicit per-property show/hide toggle.
   - PROPERTY-021 Everything built-in properties (P2, M): No column or sort for remaining built-in families such as Dimensions (id 15), Length (18), Title (25), File List Name (12).
   - PROPERTY-028 Property catalogue (P2, XL): prop: search-function support; per-property gathering settings.
@@ -244,8 +242,9 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
   - RESULTS-034 Custom date and time format (P3, S): No setting to customize date/time display format (Everything's customizing#formatting feature is absent); the compact popup never displays dates.
   - RESULTS-036 Medium, large and extra-large icon view modes (P3, M): Medium/extra-large icon view modes and the documented shortcuts (including Ctrl plus mouse wheel between details and thumbnails) are absent.
   - SEARCH-033 Column header search (P3, M): Column-header-triggered property search that appends the column's search function to the current search.
-  - SEARCH-052 Find property duplicates from column header (P3, M): Column-header right-click command to filter duplicates of a chosen property, and the DUPE status-bar restore affordance.
-  - SEARCH-063 Search for property from column header (P3, M): A 'Search for Property' item in BuildHeaderContextMenu (SearchResultsDataView.xaml.cs:296) that pre-fills the advanced search with e.g. a size/date property constraint.
+  - SEARCH-048 Findbar (P3, L): Ctrl+F as the opening key; Shift+F3 for the previous match; highlight-all.
+  - SEARCH-052 Find property duplicates from column header (P3, M): Status-bar affordance to restore the results after a duplicate search.
+  - SEARCH-063 Search for property from column header (P3, M): Pre-filling the Advanced Search dialog with the property constraint.
 - *Backend-supported, not used by the toolbar (10)*
   - PROPERTY-016 Property indexing (P3, S): -
   - PROPERTY-017 Update indexed properties (P3, S): -
@@ -360,25 +359,24 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** The settings window exposes the toolbar settings that correspond to Everything's options, and backend-owned options are reached deliberately: either opened in Everything with a documented route or listed as not applicable.
 
-**Feature IDs (64):** SETTINGS-023, SETTINGS-053, SEARCH-043, SEARCH-057, SETTINGS-001, SETTINGS-002, SETTINGS-003, SETTINGS-004, SETTINGS-005, SETTINGS-006, SETTINGS-007, SETTINGS-008, SETTINGS-009, SETTINGS-010, SETTINGS-011, SETTINGS-012, SETTINGS-013, SETTINGS-014, SETTINGS-015, SETTINGS-016, SETTINGS-017, SETTINGS-018, SETTINGS-019, SETTINGS-020, SETTINGS-021, SETTINGS-022, SETTINGS-024, SETTINGS-025, SETTINGS-027, SETTINGS-028, SETTINGS-029, SETTINGS-030, SETTINGS-031, SETTINGS-032, SETTINGS-033, SETTINGS-034, SETTINGS-035, SETTINGS-036, SETTINGS-037, SETTINGS-038, SETTINGS-039, SETTINGS-040, SETTINGS-041, SETTINGS-042, SETTINGS-043, SETTINGS-044, SETTINGS-045, SETTINGS-046, SETTINGS-047, SETTINGS-048, SETTINGS-049, SETTINGS-050, SETTINGS-051, SETTINGS-052, SETTINGS-054, SETTINGS-055, SETTINGS-056, SETTINGS-057, SETTINGS-058, SETTINGS-060, SETTINGS-061, SETTINGS-064, UI-020, UI-049
+**Feature IDs (63):** SETTINGS-023, SETTINGS-053, SEARCH-043, SEARCH-057, SETTINGS-001, SETTINGS-002, SETTINGS-003, SETTINGS-004, SETTINGS-005, SETTINGS-006, SETTINGS-007, SETTINGS-008, SETTINGS-009, SETTINGS-010, SETTINGS-011, SETTINGS-012, SETTINGS-013, SETTINGS-014, SETTINGS-015, SETTINGS-016, SETTINGS-017, SETTINGS-018, SETTINGS-019, SETTINGS-020, SETTINGS-021, SETTINGS-022, SETTINGS-024, SETTINGS-025, SETTINGS-027, SETTINGS-028, SETTINGS-030, SETTINGS-031, SETTINGS-032, SETTINGS-033, SETTINGS-034, SETTINGS-035, SETTINGS-036, SETTINGS-037, SETTINGS-038, SETTINGS-039, SETTINGS-040, SETTINGS-041, SETTINGS-042, SETTINGS-043, SETTINGS-044, SETTINGS-045, SETTINGS-046, SETTINGS-047, SETTINGS-048, SETTINGS-049, SETTINGS-050, SETTINGS-051, SETTINGS-052, SETTINGS-054, SETTINGS-055, SETTINGS-056, SETTINGS-057, SETTINGS-058, SETTINGS-060, SETTINGS-061, SETTINGS-064, UI-020, UI-049
 
-**Existing implementation** (1 features of the same families are FULL or DELEGATED): SETTINGS-026
+**Existing implementation** (2 features of the same families are FULL or DELEGATED): SETTINGS-026; SETTINGS-029
 
 **Remaining work.**
 
-- *Missing (5)*
-  - SETTINGS-023 Import and Export Settings wizard (P2, S): Export, import and reset for the toolbar's own settings
-  - SETTINGS-027 Edit all settings in Notepad with reload (P3, S): Open settings in editor and reload on file change for the toolbar's settings
+- *Missing (2)*
   - SETTINGS-028 Settings and data backup (P3, S): Backup and restore of the toolbar's settings and store files
-  - SETTINGS-029 Restore default settings (P3, S): Reset the toolbar's settings to their defaults
   - SETTINGS-030 Custom settings filename (P3, S): Custom settings filename or location for the toolbar
-- *Partial (8)*
+- *Partial (10)*
+  - SETTINGS-023 Import and Export Settings wizard (P2, S): Include the bookmark and session stores in the export; a wizard flow.
   - SEARCH-057 Home search (P3, M): A configurable saved home search (query, columns, view) applied when a window/tab opens; only default filter and default sort are restored from settings.
   - SETTINGS-002 UI options tab (P3, S): The toolbar exposes equivalents for a minority of the tab's options; see the owning feature IDs for the gaps.
   - SETTINGS-004 Search options tab (P3, S): Only search-as-you-type has a toolbar equivalent; see the owning feature IDs.
   - SETTINGS-005 Results options tab (P3, S): Only hide-empty-results has a toolbar equivalent; see the owning feature IDs.
   - SETTINGS-009 Keyboard options tab (P3, S): Toolbar shortcut page covers the window hotkey and a few gestures only; see UI-029.
   - SETTINGS-010 History options tab (P3, S): Only the enable toggle has a toolbar equivalent; see BOOKMARK-013 for the retention gaps.
+  - SETTINGS-027 Edit all settings in Notepad with reload (P3, S): Reload the running application when the settings file is saved.
   - SETTINGS-061 Update notification (P3, S): Update check against the fork's own release feed; setting to disable the check
   - UI-020 Index menu commands (P3, L): Index Journal; pause and resume index updates; omit results.
 - *Backend-supported, not used by the toolbar (51)*
@@ -482,9 +480,9 @@ A feature appears in a phase when its status needs work. **MISSING** = not imple
 
 **Objective.** Live acceptance of every FULL and PARTIAL feature on an elevated launcher, then release: version bump, installer and CI.
 
-**Feature IDs (171 awaiting a live run):** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063, UI-001, UI-002, UI-003, UI-005, UI-006, UI-007, UI-008, UI-009, UI-010, UI-012, UI-013, UI-014, UI-015, UI-016, UI-017, UI-018, UI-019, UI-020, UI-021, UI-022, UI-023, UI-024, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-032, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-043, UI-044, UI-045, UI-046, UI-047, UI-048, UI-050, UI-051, UI-052, UI-053, UI-054, UI-055, UI-056, RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036, PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028, ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-017, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028, SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061, BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020, SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
+**Feature IDs (176 awaiting a live run):** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-047, SEARCH-048, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063, UI-001, UI-002, UI-003, UI-005, UI-006, UI-007, UI-008, UI-009, UI-010, UI-012, UI-013, UI-014, UI-015, UI-016, UI-017, UI-018, UI-019, UI-020, UI-021, UI-022, UI-023, UI-024, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-032, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-043, UI-044, UI-045, UI-046, UI-047, UI-048, UI-050, UI-051, UI-052, UI-053, UI-054, UI-055, UI-056, RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036, PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028, ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-017, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028, SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-023, SETTINGS-027, SETTINGS-029, SETTINGS-061, BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020, SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
 
-**Existing implementation** (97 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064; UI-002; UI-009; UI-010; UI-013; UI-033; UI-035; UI-037; UI-043; RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-011; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019; ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-017; ACTION-019; ACTION-026; SETTINGS-026; BOOKMARK-001; BOOKMARK-002; BOOKMARK-008; BOOKMARK-010; SDK-001; SDK-003
+**Existing implementation** (99 features of the same families are FULL or DELEGATED): SEARCH-001; SEARCH-002; SEARCH-003; SEARCH-004; SEARCH-005; SEARCH-006; SEARCH-007; SEARCH-008; SEARCH-010; SEARCH-011; SEARCH-012; SEARCH-013; SEARCH-014; SEARCH-015; SEARCH-016; SEARCH-017; SEARCH-018; SEARCH-019; SEARCH-020; SEARCH-021; SEARCH-022; SEARCH-023; SEARCH-024; SEARCH-025; SEARCH-026; SEARCH-027; SEARCH-028; SEARCH-029; SEARCH-030; SEARCH-031; SEARCH-032; SEARCH-034; SEARCH-036; SEARCH-038; SEARCH-039; SEARCH-040; SEARCH-041; SEARCH-042; SEARCH-044; SEARCH-046; SEARCH-047; SEARCH-050; SEARCH-051; SEARCH-053; SEARCH-058; SEARCH-059; SEARCH-060; SEARCH-061; SEARCH-062; SEARCH-064; UI-002; UI-009; UI-010; UI-013; UI-033; UI-035; UI-037; UI-043; RESULTS-001; RESULTS-005; RESULTS-006; RESULTS-011; RESULTS-021; RESULTS-023; RESULTS-025; RESULTS-027; RESULTS-031; PROPERTY-001; PROPERTY-002; PROPERTY-003; PROPERTY-004; PROPERTY-005; PROPERTY-006; PROPERTY-007; PROPERTY-008; PROPERTY-009; PROPERTY-010; PROPERTY-013; PROPERTY-014; PROPERTY-019; ACTION-001; ACTION-002; ACTION-003; ACTION-004; ACTION-005; ACTION-007; ACTION-010; ACTION-011; ACTION-017; ACTION-019; ACTION-026; SETTINGS-026; SETTINGS-029; BOOKMARK-001; BOOKMARK-002; BOOKMARK-008; BOOKMARK-010; SDK-001; SDK-003
 
 **Dependencies.** The feature phases that produce the FULL and PARTIAL features.
 

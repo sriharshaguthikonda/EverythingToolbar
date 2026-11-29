@@ -311,7 +311,76 @@ UI = {
         "audit_note": DECIDED + "2a76f08 - the rename box preselects the file name only, leaving the extension unselected."},
 }
 
-AREAS = {"results": ("zz-parity-push-results.json", "results", RESULTS), "sdk": ("zz-parity-push-sdk.json", "sdk", SDK), "property": ("zz-parity-push-property.json", "property", PROPERTY), "ui": ("zz-parity-push-ui.json", "ui", UI)}
+SEARCH = {
+    "SEARCH-052": {"implementation_status": "PARTIAL",
+        "implementation_evidence": [
+            E("EverythingToolbar.App/Search/ColumnPropertySearchResolver.cs", 53, "ColumnPropertySearchResolver (dupe: term)", "dupe:<property> term for the chosen column (53e6c97)."),
+            E("EverythingToolbar/Controls/SearchResultsDataView.xaml.cs", 441, "Find Duplicates submenu", "Column header context menu with one entry per current column (53e6c97).")],
+        "test_evidence": [E("EverythingToolbar.FuzzySearch.Tests/ColumnPropertySearchResolverTests.cs", 12, "ColumnPropertySearchResolverTests", "Column property and dupe term tests (53e6c97, 59cdb06).")],
+        "known_limitations": LIMIT + "No way back to the previous results from the status bar; the duplicate search runs in Everything.",
+        "missing_functionality": "Status-bar affordance to restore the results after a duplicate search.",
+        "audit_note": DECIDED + "53e6c97 - Find Duplicates on the column header (the resolver later merged into ColumnPropertySearchResolver, 59cdb06). The restore affordance is still missing."},
+    "SEARCH-063": {"implementation_status": "PARTIAL",
+        "implementation_evidence": [
+            E("EverythingToolbar.App/Search/ColumnPropertySearchResolver.cs", 14, "ColumnPropertySearchResolver", "Canonical property name of a column (59cdb06)."),
+            E("EverythingToolbar/Controls/SearchResultsDataView.xaml.cs", 639, "Search For submenu", "Starts a search restricted to the column's property (59cdb06).")],
+        "test_evidence": [ {"file": "AdvancedSearchQueryTests.cs", "test": "Filename_WithSpace_IsQuoted", "kind": "unit"}, {"file": "AdvancedSearchQueryTests.cs", "test": "DateModifiedBoth_BecomesRange", "kind": "unit"}, E("EverythingToolbar.FuzzySearch.Tests/ColumnPropertySearchResolverTests.cs", 12, "ColumnPropertySearchResolverTests", "Column property term tests (59cdb06).") ],
+        "known_limitations": LIMIT + "Inserts the property prefix into the search box instead of opening a pre-filled Advanced Search dialog.",
+        "missing_functionality": "Pre-filling the Advanced Search dialog with the property constraint.",
+        "audit_note": DECIDED + "59cdb06 - Search For on the column header inserts the property prefix. A pre-filled Advanced Search dialog is still missing."},
+    "SEARCH-047": {"implementation_status": "FULL", "frontend_exposure": "FULL",
+        "implementation_evidence": [
+            E("EverythingToolbar.App/Search/SearchFunctionCatalog.cs", 37, "SearchFunctionCatalog", "Generated catalogue of the 204 documented functions (e6cb134)."),
+            E("EverythingToolbar/App/SearchFunctionDialog.xaml.cs", 15, "SearchFunctionDialog", "Filterable catalogue dialog (e6cb134)."),
+            E("EverythingToolbar/Controls/SearchBox.xaml.cs", 474, "OnInsertFunctionClicked", "Insert Function... inserts the choice at the caret (e6cb134).")],
+        "test_evidence": [E("EverythingToolbar.FuzzySearch.Tests/SearchTextInsertionTests.cs", 14, "SearchTextInsertionTests", "Catalogue and caret insertion tests (e6cb134).")],
+        "known_limitations": LIMIT + "The catalogue is generated from the Everything 1.5 documentation snapshot.",
+        "missing_functionality": None,
+        "audit_note": DECIDED + "e6cb134 - searchable Insert Function dialog over the documented function catalogue."},
+    "SEARCH-037": {"implementation_status": "PARTIAL", "frontend_exposure": "FULL",
+        "implementation_evidence": [
+            E("EverythingToolbar.App/Search/SearchModifierCatalog.cs", 20, "SearchModifierCatalog", "Generated catalogue of the 49 documented modifiers (f6ccc63)."),
+            E("EverythingToolbar/App/SearchModifierDialog.xaml.cs", 15, "SearchModifierDialog", "Searchable modifier reference dialog (540c760)."),
+            E("EverythingToolbar/Controls/SearchBox.xaml.cs", 499, "OnInsertModifierClicked", "Insert Modifier... inserts the choice at the caret (540c760).")],
+        "test_evidence": [E("EverythingToolbar.FuzzySearch.Tests/SearchModifierCatalogTests.cs", 12, "SearchModifierCatalogTests", "Catalogue tests (f6ccc63).")],
+        "known_limitations": LIMIT + "Using a 1.5-only modifier with Everything 1.4 gives no warning.",
+        "missing_functionality": "A warning when a 1.5-only modifier is used with Everything 1.4.",
+        "audit_note": DECIDED + "f6ccc63, 540c760 - Insert Modifier reference dialog over the documented modifiers. The 1.4 warning is still missing."},
+    "SEARCH-048": {"implementation_status": "PARTIAL", "frontend_exposure": "FULL",
+        "implementation_evidence": [
+            E("EverythingToolbar/ExpandedSearchWindow.xaml.cs", 845, "OnFindBarKeyDown", "Enter next match, Shift+Enter previous, Escape closes (54d7e4d)."),
+            E("EverythingToolbar/ExpandedSearchWindow.xaml", 653, "FindBarBox", "Find bar text box in the status row (54d7e4d).")],
+        "test_evidence": [E("EverythingToolbar.FuzzySearch.Tests/FindAndSelectResolverTests.cs", 12, "FindAndSelectResolverTests", "Forward and backward match stepping (59d51ce).")],
+        "known_limitations": LIMIT + "Opens with Ctrl+Alt+F (Ctrl+F still focuses the search box); the previous match is Shift+Enter, not Shift+F3; matches are not highlighted.",
+        "missing_functionality": "Ctrl+F as the opening key; Shift+F3 for the previous match; highlight-all.",
+        "audit_note": DECIDED + "59d51ce, 54d7e4d - find bar with next/previous match navigation. Ctrl+F, Shift+F3 and highlighting are still missing."},
+}
+
+SETTINGS = {
+    "SETTINGS-029": {"implementation_status": "FULL", "frontend_exposure": "FULL",
+        "implementation_evidence": [
+            E("EverythingToolbar.App/Search/SettingsResetService.cs", 12, "SettingsResetService", "Writes every setting back to its declared default (ba80a40)."),
+            E("EverythingToolbar/Settings/SettingsWindow.xaml.cs", 316, "Restore default settings command", "Settings-window footer item with confirmation (ba80a40).")],
+        "test_evidence": [E("EverythingToolbar.FuzzySearch.Tests/SettingsResetServiceTests.cs", 14, "SettingsResetServiceTests", "Reset tests (ba80a40).")],
+        "known_limitations": LIMIT + "A restart after the reset was not run live.",
+        "missing_functionality": None,
+        "audit_note": DECIDED + "ba80a40 - Restore default settings resets every option to its default."},
+    "SETTINGS-027": {"implementation_status": "PARTIAL", "frontend_exposure": "PARTIAL",
+        "implementation_evidence": [E("EverythingToolbar/Settings/SettingsWindow.xaml.cs", 210, "Open settings file command", "Launches Notepad on settings.ini (b512ea0).")],
+        "known_limitations": LIMIT + "Values are read back on reload or restart; nothing reloads the running application when the file is saved.",
+        "missing_functionality": "Reload the running application when the settings file is saved.",
+        "audit_note": DECIDED + "b512ea0 - the raw settings file can be opened in Notepad. The reload on save is still missing."},
+    "SETTINGS-023": {"implementation_status": "PARTIAL", "frontend_exposure": "PARTIAL",
+        "implementation_evidence": [
+            E("EverythingToolbar.Core/Data/SettingsIniValidator.cs", 11, "SettingsIniValidator", "Validates an imported settings file (2ad755f)."),
+            E("EverythingToolbar/Settings/SettingsWindow.xaml.cs", 269, "Export / Import settings commands", "Settings-window footer items (2ad755f).")],
+        "test_evidence": [E("EverythingToolbar.FuzzySearch.Tests/SettingsIniValidatorTests.cs", 11, "SettingsIniValidatorTests", "Validator tests (2ad755f).")],
+        "known_limitations": LIMIT + "Covers the settings file only; bookmarks and sessions are not included.",
+        "missing_functionality": "Include the bookmark and session stores in the export; a wizard flow.",
+        "audit_note": DECIDED + "2ad755f - export and import of the settings file with validation. Stores and a wizard are still missing."},
+}
+
+AREAS = {"results": ("zz-parity-push-results.json", "results", RESULTS), "sdk": ("zz-parity-push-sdk.json", "sdk", SDK), "property": ("zz-parity-push-property.json", "property", PROPERTY), "ui": ("zz-parity-push-ui.json", "ui", UI), "search": ("zz-parity-push-search.json", "search", SEARCH), "settings": ("zz-parity-push-settings.json", "settings", SETTINGS)}
 
 if __name__ == "__main__":
     root = sys.argv[1]

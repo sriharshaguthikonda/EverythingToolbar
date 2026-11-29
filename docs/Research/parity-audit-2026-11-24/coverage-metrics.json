@@ -6,20 +6,20 @@
   "parity_features": 320,
   "parity_features_not_applicable_excluded": 12,
   "parity_applicable": 308,
-  "FULL": 54,
-  "PARTIAL": 117,
-  "MISSING": 21,
+  "FULL": 56,
+  "PARTIAL": 120,
+  "MISSING": 16,
   "BACKEND_SUPPORTED": 73,
   "DELEGATED": 43,
   "BLOCKED": 0,
   "UNKNOWN": 0,
-  "native_full_percent": 17.5,
-  "native_any_percent": 55.5,
-  "accessible_percent": 69.5,
-  "not_accessible": 94,
-  "not_accessible_percent": 30.5,
+  "native_full_percent": 18.2,
+  "native_any_percent": 57.1,
+  "accessible_percent": 71.1,
+  "not_accessible": 89,
+  "not_accessible_percent": 28.9,
   "live_verified": 0,
-  "awaiting_live_acceptance": 171,
+  "awaiting_live_acceptance": 176,
   "with_unit_tests": 73,
   "fork_features_tracked_separately": 29,
   "fork_status_counts": {
@@ -37,9 +37,9 @@
   "by_category": {
    "Search": {
     "applicable": 63,
-    "FULL": 12,
-    "PARTIAL": 10,
-    "MISSING": 3,
+    "FULL": 13,
+    "PARTIAL": 11,
+    "MISSING": 1,
     "BACKEND_SUPPORTED": 1,
     "DELEGATED": 37,
     "BLOCKED": 0,
@@ -47,9 +47,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 21,
-    "native_full_percent": 19.0,
-    "native_any_percent": 34.9,
-    "accessible_percent": 93.7
+    "native_full_percent": 20.6,
+    "native_any_percent": 38.1,
+    "accessible_percent": 96.8
    },
    "Results and sorting": {
     "applicable": 35,
@@ -117,9 +117,9 @@
    },
    "Settings, indexing and backend": {
     "applicable": 61,
-    "FULL": 0,
-    "PARTIAL": 6,
-    "MISSING": 5,
+    "FULL": 1,
+    "PARTIAL": 8,
+    "MISSING": 2,
     "BACKEND_SUPPORTED": 49,
     "DELEGATED": 1,
     "BLOCKED": 0,
@@ -127,9 +127,9 @@
     "UNKNOWN": 0,
     "live_verified": 0,
     "unit_tested": 0,
-    "native_full_percent": 0.0,
-    "native_any_percent": 9.8,
-    "accessible_percent": 11.5
+    "native_full_percent": 1.6,
+    "native_any_percent": 14.8,
+    "accessible_percent": 16.4
    },
    "Bookmarks, filters, sessions and history": {
     "applicable": 20,
@@ -167,33 +167,33 @@
   "by_surface": {
    "compact": {
     "expected": 117,
-    "FULL": 27,
+    "FULL": 28,
     "PARTIAL": 50,
-    "MISSING": 1,
+    "MISSING": 0,
     "BACKEND_SUPPORTED": 3,
     "DELEGATED": 36,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 103,
-    "full_percent": 23.1,
-    "any_percent": 65.8,
-    "accessible_percent": 96.6
+    "full_percent": 23.9,
+    "any_percent": 66.7,
+    "accessible_percent": 97.4
    },
    "expanded": {
     "expected": 223,
-    "FULL": 52,
-    "PARTIAL": 102,
-    "MISSING": 16,
+    "FULL": 53,
+    "PARTIAL": 103,
+    "MISSING": 14,
     "BACKEND_SUPPORTED": 13,
     "DELEGATED": 40,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 0,
     "UNKNOWN": 0,
     "implemented_on_surface": 189,
-    "full_percent": 23.3,
-    "any_percent": 69.1,
-    "accessible_percent": 87.0
+    "full_percent": 23.8,
+    "any_percent": 70.0,
+    "accessible_percent": 87.9
    }
   },
   "backend_owned": {

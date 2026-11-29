@@ -27,28 +27,28 @@ Parity counts exclude the fork's own requirements and enhancements (29 features 
 
 | Measure | Count | Percent of 308 applicable features |
 | --- | ---: | ---: |
-| Fully implemented natively (FULL) | 54 | 17.5% |
-| Implemented natively in whole or part (FULL + PARTIAL) | 171 | 55.5% |
-| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 214 | 69.5% |
-| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 94 | 30.5% |
-| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 171 | 55.5% |
+| Fully implemented natively (FULL) | 56 | 18.2% |
+| Implemented natively in whole or part (FULL + PARTIAL) | 176 | 57.1% |
+| Accessible from the toolbar, native or by deliberate hand-off (FULL + PARTIAL + DELEGATED) | 219 | 71.1% |
+| Not accessible (MISSING + BACKEND_SUPPORTED + BLOCKED + UNKNOWN) | 89 | 28.9% |
+| Awaiting live Windows acceptance (FULL or PARTIAL without a live run) | 176 | 57.1% |
 | With at least one named unit test | 73 | 23.7% |
 
-Status counts: **FULL** 54, **PARTIAL** 117, **MISSING** 21, **BACKEND_SUPPORTED** 73, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
+Status counts: **FULL** 56, **PARTIAL** 120, **MISSING** 16, **BACKEND_SUPPORTED** 73, **DELEGATED** 43, **BLOCKED** 0, **UNKNOWN** 0.
 
 ### Coverage by category
 
 | Category | Applicable | FULL | PARTIAL | MISSING | BACKEND_SUPPORTED | DELEGATED | BLOCKED | UNKNOWN | Native full | Native any | Accessible |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Search | 63 | 12 | 10 | 3 | 1 | 37 | 0 | 0 | 19.0% | 34.9% | 93.7% |
+| Search | 63 | 13 | 11 | 1 | 1 | 37 | 0 | 0 | 20.6% | 38.1% | 96.8% |
 | Results and sorting | 35 | 8 | 21 | 5 | 0 | 1 | 0 | 0 | 22.9% | 82.9% | 85.7% |
 | Properties | 28 | 11 | 5 | 0 | 10 | 2 | 0 | 0 | 39.3% | 57.1% | 64.3% |
 | File operations | 26 | 9 | 9 | 4 | 2 | 2 | 0 | 0 | 34.6% | 69.2% | 76.9% |
 | User interface | 56 | 8 | 45 | 2 | 1 | 0 | 0 | 0 | 14.3% | 94.6% | 94.6% |
-| Settings, indexing and backend | 61 | 0 | 6 | 5 | 49 | 1 | 0 | 0 | 0.0% | 9.8% | 11.5% |
+| Settings, indexing and backend | 61 | 1 | 8 | 2 | 49 | 1 | 0 | 0 | 1.6% | 14.8% | 16.4% |
 | Bookmarks, filters, sessions and history | 20 | 4 | 12 | 2 | 2 | 0 | 0 | 0 | 20.0% | 80.0% | 80.0% |
 | SDK, IPC and command line | 19 | 2 | 9 | 0 | 8 | 0 | 0 | 0 | 10.5% | 57.9% | 57.9% |
-| **Total** | **308** | **54** | **117** | **21** | **73** | **43** | **0** | **0** | **17.5%** | **55.5%** | **69.5%** |
+| **Total** | **308** | **56** | **120** | **16** | **73** | **43** | **0** | **0** | **18.2%** | **57.1%** | **71.1%** |
 
 ### Coverage by surface
 
@@ -56,8 +56,8 @@ Compact is the toolbar popup; expanded is the standalone search window. Each fea
 
 | Surface | Expected | FULL | PARTIAL | MISSING | BACKEND_SUPPORTED | DELEGATED | BLOCKED | UNKNOWN | Native full | Native any | Accessible | Implemented on the surface |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| compact | 117 | 27 | 50 | 1 | 3 | 36 | 0 | 0 | 23.1% | 65.8% | 96.6% | 103 |
-| expanded | 223 | 52 | 102 | 16 | 13 | 40 | 0 | 0 | 23.3% | 69.1% | 87.0% | 189 |
+| compact | 117 | 28 | 50 | 0 | 3 | 36 | 0 | 0 | 23.9% | 66.7% | 97.4% | 103 |
+| expanded | 223 | 53 | 103 | 14 | 13 | 40 | 0 | 0 | 23.8% | 70.0% | 87.9% | 189 |
 
 ### Documented item tables
 
@@ -126,7 +126,7 @@ Features that stand for a family of documented items carry the item count; the i
 | SEARCH-034 | Search weights | 1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs:279-333` | - | - |
 | SEARCH-035 | Slow query handling | 1.5 | PARTIAL | PARTIAL | PARTIAL | Frontend | src, unit | `ExpandedSearchWindow.xaml:520-554` `VirtualizingCollection.cs:37-92` | Progress bar in the status bar for long-running searches; explicit double-click cancel. | 4 |
 | SEARCH-036 | Search functions reference | 1.4+1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src, unit | `EverythingPipeClient.cs:279-333` `AdvancedSearchQuery.cs:38-70` | - | - |
-| SEARCH-037 | Search modifiers reference | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `Filter.cs:34-78` `SearchState.cs:399-425` | No UI for the non-flag modifiers; 1.5-only modifiers are silently skipped on Everything 1.4 (BuildSearchTerm@376-397 gates on GetEverythingVersion). | 1 |
+| SEARCH-037 | Search modifiers reference | 1.4+1.5 | PARTIAL | NATIVE | FULL | Shared | src | `SearchModifierCatalog.cs:20` `SearchModifierDialog.xaml.cs:15` | A warning when a 1.5-only modifier is used with Everything 1.4. | 1 |
 | SEARCH-038 | Global search modifiers | 1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs:279-333` | Typed pass-through. There is no toolbar control for the :: global modifier syntax; the toolbar's own match toggles are applied through GetGlobalModifi… | - |
 | SEARCH-039 | Search commands (1.5) | 1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs:279-333` | Commands that drive Everything's own UI/about dialogs execute in the Everything process, not the toolbar. | - |
 | SEARCH-040 | Search commands (1.4) | 1.4 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs:279-333` | - | - |
@@ -136,12 +136,12 @@ Features that stand for a family of documented items carry the item count; the i
 | SEARCH-044 | Search as you type | 1.4+1.5 | FULL | NATIVE | FULL | Frontend | src | `SearchBox.xaml.cs:147-156` `SearchBox.xaml.cs:175-185` | No debounce delay is applied while typing. | - |
 | SEARCH-045 | Search completion and suggestions | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src | `SearchBox.xaml.cs:163-174` `SearchState.cs:247-249` | Ctrl+Space list of search suggestions; down-arrow suggestion dropdown while typing. | 3 |
 | SEARCH-046 | Advanced Search dialog | 1.4+1.5 | FULL | NATIVE | FULL | Frontend | src, unit | `AdvancedSearchQuery.cs:38-69` `AdvancedSearchQuery.cs:101-107` | - | - |
-| SEARCH-047 | Insert Function dialog | 1.5 | MISSING | NATIVE | NONE | Frontend | src | `SearchCommands.cs:35-120` | A browsable/searchable list of search functions with insert into the search box. | 3 |
-| SEARCH-048 | Findbar | 1.5 | MISSING | NATIVE | NONE | Frontend | src | `SearchWindow.xaml.cs:55-75` | In-result find bar with next/previous match navigation and highlight-all. | 3 |
+| SEARCH-047 | Insert Function dialog | 1.5 | FULL | NATIVE | FULL | Frontend | src | `SearchFunctionCatalog.cs:37` `SearchFunctionDialog.xaml.cs:15` | No live run yet (roadmap phase 9). The catalogue is generated from the Everything 1.5 documentation snapshot. | - |
+| SEARCH-048 | Findbar | 1.5 | PARTIAL | NATIVE | FULL | Frontend | src | `ExpandedSearchWindow.xaml.cs:845` `ExpandedSearchWindow.xaml:653` | Ctrl+F as the opening key; Shift+F3 for the previous match; highlight-all. | 3 |
 | SEARCH-049 | Search builder | 1.5 | NOT_APPLICABLE | UNKNOWN | NONE | Everything backe… | src | `AdvancedSearchQuery.cs` | No search-builder UI exists in the toolbar; the documented Everything 1.5 search builder is still 'In development' upstream, so there is nothing to ex… | - |
 | SEARCH-050 | Content search | 1.4+1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs` | No toolbar UI (menu item, quick filter) specifically for content search; users must type content: manually. IFilter-based extraction is entirely Every… | - |
 | SEARCH-051 | Duplicate detection functions | 1.4+1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs` `EverythingLauncherArguments.cs` | The F5 refresh-when-duplicate note is backend behaviour; the toolbar session refreshes through its own Rebuild path. | - |
-| SEARCH-052 | Find property duplicates from column header | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src | `ExpandedSearchWindow.xaml` `ExpandedSearchWindow.xaml:238` | Column-header right-click command to filter duplicates of a chosen property, and the DUPE status-bar restore affordance. | 4 |
+| SEARCH-052 | Find property duplicates from column header | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src | `ColumnPropertySearchResolver.cs:53` `SearchResultsDataView.xaml.cs:441` | Status-bar affordance to restore the results after a duplicate search. | 4 |
 | SEARCH-053 | Result omissions | 1.4+1.5 | FULL | NATIVE | FULL | Shared | src | `ToolbarSettings.cs` `SearchState.cs` | The toolbar flag is a global request-level flag (also captured per tab/bookmark via SearchTab.cs:59 and SearchBookmark.cs:52), not Everything's Index-… | - |
 | SEARCH-054 | Temporary result omissions | 1.4+1.5 | PARTIAL | NATIVE | PARTIAL | Shared | src | `EverythingPipeClient.cs` `EverythingPipeClient.cs` | UI to omit a result temporarily and to clear temporary omissions. | 3 |
 | SEARCH-055 | Organize result omissions | 1.4+1.5 | MISSING | NATIVE | NONE | Shared | src | `Search.xaml:190-203` `ToolbarSettings.cs` | Any dialog or menu entry to view, add, or remove result omissions (equivalent of Everything's Index > Organize Result Omissions). | 3 |
@@ -152,7 +152,7 @@ Features that stand for a family of documented items carry the item count; the i
 | SEARCH-060 | Combining multiple searches | 1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs` | - | - |
 | SEARCH-061 | Pinyin search modifiers | 1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs` | The pinyin: modifier and the global pinyin advanced setting exist only in Everything 1.5; the toolbar offers no setting to toggle it. | - |
 | SEARCH-062 | Multi-threaded property and content search | 1.5 | DELEGATED | NATIVE | N/A | Everything backe… | src | `EverythingPipeClient.cs` | The /no_incur_seek_penalty_multithreaded=1 command must be typed directly in Everything; the toolbar provides no equivalent. | - |
-| SEARCH-063 | Search for property from column header | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src, unit | `SearchResultsDataView.xaml` `AdvancedSearchQuery.cs` | A 'Search for Property' item in BuildHeaderContextMenu (SearchResultsDataView.xaml.cs:296) that pre-fills the advanced search with e.g. a size/date pr… | 3 |
+| SEARCH-063 | Search for property from column header | 1.5 | PARTIAL | NATIVE | PARTIAL | Frontend | src, unit | `ColumnPropertySearchResolver.cs:14` `SearchResultsDataView.xaml.cs:639` | Pre-filling the Advanced Search dialog with the property constraint. | 3 |
 | SEARCH-064 | Formulas | 1.5 | DELEGATED | NATIVE | DELEGATED | Everything backe… | src | `EverythingPipeClient.cs` | - | - |
 
 ### Results and sorting
@@ -349,13 +349,13 @@ Features that stand for a family of documented items carry the item count; the i
 | SETTINGS-020 | Exclude options tab | 1.4+1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | doc, src | `ToolbarSettings.cs:7-251` | - | 7 |
 | SETTINGS-021 | Plugins options tab | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | doc, src | `ToolbarSettings.cs:7-251` | - | 7 |
 | SETTINGS-022 | Advanced options tab | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | doc, src | `Advanced.xaml` `ToolbarSettings.cs:7-251` | - | 7 |
-| SETTINGS-023 | Import and Export Settings wizard | 1.5 | MISSING | N/A | NONE | Frontend | doc, src | `ToolbarSettings.cs:7-251` | Export, import and reset for the toolbar's own settings | 7 |
+| SETTINGS-023 | Import and Export Settings wizard | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | doc, src | `SettingsIniValidator.cs:11` `SettingsWindow.xaml.cs:269` | Include the bookmark and session stores in the export; a wizard flow. | 7 |
 | SETTINGS-024 | INI settings reference (1.4 keys) | 1.4 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | doc, src | `ToolbarSettings.cs:7-251` | - | 7 |
 | SETTINGS-025 | INI settings new in 1.5 | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | doc, src | `ToolbarSettings.cs:7-251` | - | 7 |
 | SETTINGS-026 | Set a setting from the search box | 1.5 | DELEGATED | NATIVE | DELEGATED | Shared | doc, src | `EverythingSearchLauncher.cs:56` | Works only when typed; no toolbar UI lists or edits settings this way. | - |
-| SETTINGS-027 | Edit all settings in Notepad with reload | 1.5 | MISSING | N/A | NONE | Frontend | doc, src | `ToolbarSettings.cs:7-251` | Open settings in editor and reload on file change for the toolbar's settings | 7 |
+| SETTINGS-027 | Edit all settings in Notepad with reload | 1.5 | PARTIAL | N/A | PARTIAL | Frontend | doc, src | `SettingsWindow.xaml.cs:210` | Reload the running application when the settings file is saved. | 7 |
 | SETTINGS-028 | Settings and data backup | 1.5 | MISSING | N/A | NONE | Frontend | doc, src | `ToolbarSettings.cs:7-251` | Backup and restore of the toolbar's settings and store files | 7 |
-| SETTINGS-029 | Restore default settings | 1.4+1.5 | MISSING | N/A | NONE | Frontend | doc, src | `ToolbarSettings.cs:7-251` | Reset the toolbar's settings to their defaults | 7 |
+| SETTINGS-029 | Restore default settings | 1.4+1.5 | FULL | N/A | FULL | Frontend | doc, src | `SettingsResetService.cs:12` `SettingsWindow.xaml.cs:316` | No live run yet (roadmap phase 9). A restart after the reset was not run live. | - |
 | SETTINGS-030 | Custom settings filename | 1.4+1.5 | MISSING | N/A | NONE | Frontend | doc, src | `EverythingSearchLauncher.cs:23-59` | Custom settings filename or location for the toolbar | 7 |
 | SETTINGS-031 | User.ini | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | doc, src | `ToolbarSettings.cs:7-251` | - | 7 |
 | SETTINGS-032 | Group policies and Policy.ini | 1.5 | BACKEND_SUPPORTED | NATIVE | NONE | Everything backe… | doc, src | `ToolbarSettings.cs:7-251` | - | 7 |
@@ -450,12 +450,12 @@ Features that stand for a family of documented items carry the item count; the i
 
 These features are FULL or PARTIAL by source inspection. None was run in this audit; each needs a live check on an elevated launcher before release.
 
-- **Search:** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063
+- **Search:** SEARCH-008, SEARCH-009, SEARCH-016, SEARCH-017, SEARCH-018, SEARCH-019, SEARCH-020, SEARCH-021, SEARCH-022, SEARCH-023, SEARCH-033, SEARCH-035, SEARCH-037, SEARCH-044, SEARCH-045, SEARCH-046, SEARCH-047, SEARCH-048, SEARCH-052, SEARCH-053, SEARCH-054, SEARCH-056, SEARCH-057, SEARCH-063
 - **Results and sorting:** RESULTS-001, RESULTS-002, RESULTS-003, RESULTS-004, RESULTS-005, RESULTS-006, RESULTS-007, RESULTS-008, RESULTS-009, RESULTS-010, RESULTS-011, RESULTS-012, RESULTS-013, RESULTS-014, RESULTS-016, RESULTS-017, RESULTS-019, RESULTS-021, RESULTS-022, RESULTS-023, RESULTS-024, RESULTS-025, RESULTS-026, RESULTS-027, RESULTS-028, RESULTS-029, RESULTS-030, RESULTS-034, RESULTS-036
 - **Properties:** PROPERTY-001, PROPERTY-002, PROPERTY-003, PROPERTY-004, PROPERTY-005, PROPERTY-006, PROPERTY-007, PROPERTY-008, PROPERTY-009, PROPERTY-010, PROPERTY-011, PROPERTY-012, PROPERTY-014, PROPERTY-015, PROPERTY-021, PROPERTY-028
 - **File operations:** ACTION-001, ACTION-002, ACTION-003, ACTION-004, ACTION-005, ACTION-006, ACTION-007, ACTION-008, ACTION-010, ACTION-011, ACTION-014, ACTION-015, ACTION-017, ACTION-018, ACTION-021, ACTION-025, ACTION-027, ACTION-028
 - **User interface:** UI-001, UI-002, UI-003, UI-005, UI-006, UI-007, UI-008, UI-009, UI-010, UI-012, UI-013, UI-014, UI-015, UI-016, UI-017, UI-018, UI-019, UI-020, UI-021, UI-022, UI-023, UI-024, UI-025, UI-026, UI-027, UI-028, UI-029, UI-030, UI-031, UI-032, UI-033, UI-034, UI-035, UI-036, UI-037, UI-038, UI-039, UI-040, UI-041, UI-042, UI-043, UI-044, UI-045, UI-046, UI-047, UI-048, UI-050, UI-051, UI-052, UI-053, UI-054, UI-055, UI-056
-- **Settings, indexing and backend:** SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-061
+- **Settings, indexing and backend:** SETTINGS-002, SETTINGS-004, SETTINGS-005, SETTINGS-009, SETTINGS-010, SETTINGS-023, SETTINGS-027, SETTINGS-029, SETTINGS-061
 - **Bookmarks, filters, sessions and history:** BOOKMARK-001, BOOKMARK-002, BOOKMARK-004, BOOKMARK-006, BOOKMARK-007, BOOKMARK-008, BOOKMARK-009, BOOKMARK-010, BOOKMARK-012, BOOKMARK-013, BOOKMARK-014, BOOKMARK-015, BOOKMARK-017, BOOKMARK-018, BOOKMARK-019, BOOKMARK-020
 - **SDK, IPC and command line:** SDK-001, SDK-002, SDK-003, SDK-005, SDK-010, SDK-012, SDK-013, SDK-014, SDK-015, SDK-017, SDK-018
 
