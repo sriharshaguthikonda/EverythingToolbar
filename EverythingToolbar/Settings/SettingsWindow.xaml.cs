@@ -227,7 +227,7 @@ namespace EverythingToolbar.Settings
         /// <summary>The Config.Net source of truth for every settings page.</summary>
         private static string SettingsIniPath()
         {
-            return System.IO.Path.Combine(App.Helpers.ConfigPaths.GetConfigDirectory(), "settings.ini");
+            return App.Helpers.ConfigPaths.GetSettingsFilePath();
         }
 
         /// <summary>

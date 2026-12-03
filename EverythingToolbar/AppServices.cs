@@ -255,7 +255,7 @@ namespace EverythingToolbar
             return services.AddSingleton<ISettings>(_ =>
             {
                 var store = new ConfigurationBuilder<IToolbarSettings>()
-                    .UseIniFile(Path.Combine(configDirectory, "settings.ini"))
+                    .UseIniFile(ConfigPaths.GetSettingsFilePath())
                     .Build();
                 return SettingsProxy.Create(store);
             });

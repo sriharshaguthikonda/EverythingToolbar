@@ -51,6 +51,7 @@ EverythingToolbar works seamlessly on Windows 10 and Windows 11. On Windows 11 t
 - Drag and drop files directly from search results
 - Preview files with [QuickLook](https://github.com/QL-Win/QuickLook) or [Seer](http://1218.io/) integration
 - Support for custom Everything [instance names](https://www.voidtools.com/support/everything/multiple_instances/#named_instances)
+- Use an alternative settings file by setting the `EVERYTHINGTOOLBAR_SETTINGS` environment variable to its path (a relative path is taken against `%APPDATA%\EverythingToolbar`)
 
 ### Keyboard Shortcuts
 
