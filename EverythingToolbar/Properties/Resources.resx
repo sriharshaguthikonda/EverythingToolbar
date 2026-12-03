@@ -642,6 +642,12 @@
   <data name="SettingsUiScaleHelp" xml:space="preserve">
     <value>Size of the window's controls and fonts in percent, 50 to 500. Applied when the search window is next activated</value>
   </data>
+  <data name="SettingsExternalFileManager" xml:space="preserve">
+    <value>External file manager command</value>
+  </data>
+  <data name="SettingsExternalFileManagerHelp" xml:space="preserve">
+    <value>Opens the folder in this program instead of Explorer when Open Path is used. Quote a program path that contains spaces. %1 is the selected item, for example: "C:\Tools\FileManager.exe" -select %1</value>
+  </data>
   <data name="SettingsRenameNameOnly" xml:space="preserve">
     <value>Select the file name only when renaming</value>
   </data>

@@ -15,6 +15,7 @@ namespace EverythingToolbar.App.Search
         IFileLauncher fileLauncher,
         IFilePreviewer previewer,
         SearchState searchState,
+        ISettings settings,
         EverythingSearchLauncher launcher
     )
     {
@@ -52,11 +53,30 @@ namespace EverythingToolbar.App.Search
             }
         }
 
+        /// <summary>
+        /// Opens the containing folder with the item selected in the configured external file
+        /// manager, or in Explorer when no command is set (ACTION-016).
+        /// </summary>
         public void OpenPath(SearchResult r)
         {
             try
             {
-                shellDialogs.OpenParentFolderAndSelect(r.FullPathAndFileName);
+                if (
+                    ExternalFileManagerCommand.Build(settings.ExternalFileManagerCommand, r.FullPathAndFileName) is
+                    { } command
+                )
+                {
+                    var startInfo = new System.Diagnostics.ProcessStartInfo(command.FileName, command.Arguments)
+                    {
+                        UseShellExecute = true,
+                    };
+                    _ = System.Diagnostics.Process.Start(startInfo);
+                }
+                else
+                {
+                    shellDialogs.OpenParentFolderAndSelect(r.FullPathAndFileName);
+                }
+
                 everything.IncrementRunCount(r.FullPathAndFileName);
             }
             catch (Exception e)

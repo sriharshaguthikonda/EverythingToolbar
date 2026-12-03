@@ -292,6 +292,10 @@ namespace EverythingToolbar.App
         // UI scale in percent (UI-008): multiplies the zoom, 50 to 500.
         [Option(DefaultValue = 100)]
         int UiScalePercent { get; set; }
+
+        // External file manager command for Open Path (ACTION-016); %1 is the selected item.
+        [Option(DefaultValue = "")]
+        string ExternalFileManagerCommand { get; set; }
     }
 
     public enum SearchResultsViewMode

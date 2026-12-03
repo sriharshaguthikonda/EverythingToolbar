@@ -1759,6 +1759,24 @@ namespace EverythingToolbar.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to External file manager command.
+        /// </summary>
+        public static string SettingsExternalFileManager {
+            get {
+                return ResourceManager.GetString("SettingsExternalFileManager", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Opens the folder in this program instead of Explorer when Open Path is used. Quote a program path that contains spaces. %1 is the selected item, for example: "C:\Tools\FileManager.exe" -select %1.
+        /// </summary>
+        public static string SettingsExternalFileManagerHelp {
+            get {
+                return ResourceManager.GetString("SettingsExternalFileManagerHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Select the file name only when renaming.
         /// </summary>
         public static string SettingsRenameNameOnly {
