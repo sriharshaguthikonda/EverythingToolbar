@@ -177,11 +177,18 @@ namespace EverythingToolbar.App.Services
             return added;
         }
 
-        /// <summary>Blocks until any pending background save has completed (test seam).</summary>
+        /// <summary>
+        /// Blocks until any pending background save has completed (test seam). Throws after
+        /// 30 seconds instead of returning silently: a loaded CI runner once let a test read the
+        /// file before a 5-second wait had really seen the save finish.
+        /// </summary>
         internal void WaitForPendingSave()
         {
             lock (_saveGate)
-                _saveTask.Wait(TimeSpan.FromSeconds(5));
+            {
+                if (!_saveTask.Wait(TimeSpan.FromSeconds(30)))
+                    throw new TimeoutException("A pending search history save did not finish within 30 seconds.");
+            }
         }
 
         /// <summary>Read-only copy of the current history (test seam), oldest to newest.</summary>
