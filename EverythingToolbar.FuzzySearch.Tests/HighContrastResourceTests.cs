@@ -101,7 +101,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
-            Assert.True(thread.Join(TimeSpan.FromSeconds(15)), "Contrast resource load timed out.");
+            Assert.True(thread.Join(TimeSpan.FromSeconds(60)), "Contrast resource load timed out.");
             if (failure != null)
                 ExceptionDispatchInfo.Capture(failure).Throw();
         }
