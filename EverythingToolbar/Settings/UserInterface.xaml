@@ -156,6 +156,21 @@
           BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
           BorderThickness="1 1 1 0"
           CornerRadius="0,0,0,0">
+          <controls:SettingItem Title="{x:Static properties:Resources.SettingsTabTitleFormat}" HelpText="{x:Static properties:Resources.SettingsTabTitleFormatHelp}">
+            <controls:SettingItem.SettingContent>
+              <ui:TextBox
+                MinWidth="280"
+                PlaceholderText="{x:Static properties:Resources.SettingsTabTitleFormatPlaceholder}"
+                Text="{Binding Settings.TabTitleFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </controls:SettingItem.SettingContent>
+          </controls:SettingItem>
+        </Border>
+        <Border
+          Padding="16"
+          Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+          BorderThickness="1 1 1 0"
+          CornerRadius="0,0,0,0">
           <controls:SettingItem Title="{x:Static properties:Resources.SettingsStatusBarFormat}" HelpText="{x:Static properties:Resources.SettingsStatusBarFormatHelp}">
             <controls:SettingItem.SettingContent>
               <ui:TextBox

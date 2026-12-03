@@ -612,6 +612,15 @@
   <data name="SettingsWindowTitleFormatPlaceholder" xml:space="preserve">
     <value>$t$s?{ - $s}</value>
   </data>
+  <data name="SettingsTabTitleFormat" xml:space="preserve">
+    <value>Tab title format</value>
+  </data>
+  <data name="SettingsTabTitleFormatHelp" xml:space="preserve">
+    <value>Text shown on each tab in the same $variables as the window title: $s search, $a filter, $d directory, $v version, $i instance, $t app name. $variable?{text} adds text only while the variable is not empty</value>
+  </data>
+  <data name="SettingsTabTitleFormatPlaceholder" xml:space="preserve">
+    <value>$s</value>
+  </data>
   <data name="SettingsStatusBarFormat" xml:space="preserve">
     <value>Status bar format</value>
   </data>

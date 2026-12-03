@@ -45,6 +45,15 @@ namespace EverythingToolbar.App.Search
         [ObservableProperty]
         private bool _isTabStripVisible;
 
+        // Tab captions (UI-004): the format comes from the TabTitleFormat setting, the context
+        // carries the app-level values every tab shares (version and instance). A tab's own search
+        // and filter are filled in by TabCaptionConverter.
+        [ObservableProperty]
+        private string? _titleFormat;
+
+        [ObservableProperty]
+        private TabTitleFormat.Values _captionContext = new("", "", "", "", "");
+
         public SearchTabManager(SearchState searchState, FilterProvider? filterProvider)
             : this(searchState, filterProvider, DefaultPath()) { }
 

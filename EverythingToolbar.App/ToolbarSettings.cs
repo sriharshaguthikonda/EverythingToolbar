@@ -273,6 +273,10 @@ namespace EverythingToolbar.App
         [Option(DefaultValue = "$t$s?{ - $s}")]
         string WindowTitleFormat { get; set; }
 
+        // Tab title format (UI-004) in the same syntax; empty joins search, filter and directory.
+        [Option(DefaultValue = "")]
+        string TabTitleFormat { get; set; }
+
         // Status bar formats (UI-032): nothing selected, one item selected, several items selected.
         [Option(DefaultValue = "$o objects$query-milliseconds:?{ ($query-milliseconds: ms)}")]
         string StatusBarFormat { get; set; }

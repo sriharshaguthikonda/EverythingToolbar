@@ -206,6 +206,16 @@ namespace EverythingToolbar
         /// <summary>Applies the WindowTitleFormat setting (UI-005); the match flags come from the search state.</summary>
         private void UpdateWindowTitle()
         {
+            // Tab captions (UI-004) refresh wherever the title does.
+            _tabManager.CaptionContext = new App.Search.TabTitleFormat.Values(
+                "",
+                "",
+                "",
+                CurrentVersion(),
+                _settings.InstanceName ?? ""
+            );
+            _tabManager.TitleFormat = _settings.TabTitleFormat;
+
             Title = App.Search.WindowTitleFormat.Render(
                 _settings.WindowTitleFormat,
                 new App.Search.WindowTitleFormat.Values(

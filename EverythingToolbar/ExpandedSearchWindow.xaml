@@ -408,8 +408,14 @@
                   Margin="0 0 6 0"
                   VerticalAlignment="Center"
                   Foreground="{DynamicResource SearchResultFileName}"
-                  Text="{Binding DisplayName}"
-                  TextTrimming="CharacterEllipsis" />
+                  TextTrimming="CharacterEllipsis">
+                  <TextBlock.Text>
+                    <MultiBinding Converter="{c:TabCaptionConverter}">
+                      <Binding Path="." />
+                      <Binding Path="." Source="{markup:Service {x:Type appsearch:SearchTabManager}}" />
+                    </MultiBinding>
+                  </TextBlock.Text>
+                </TextBlock>
                 <Button
                   Click="OnTabCloseClick"
                   Content="&#xE711;"

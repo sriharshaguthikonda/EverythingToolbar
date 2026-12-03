@@ -1668,6 +1668,33 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsWindowTitleFormatPlaceholder", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tab title format.
+        /// </summary>
+        public static string SettingsTabTitleFormat {
+            get {
+                return ResourceManager.GetString("SettingsTabTitleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Text shown on each tab in the same $variables as the window title: $s search, $a filter, $d directory, $v version, $i instance, $t app name. $variable?{text} adds text only while the variable is not empty.
+        /// </summary>
+        public static string SettingsTabTitleFormatHelp {
+            get {
+                return ResourceManager.GetString("SettingsTabTitleFormatHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to $s.
+        /// </summary>
+        public static string SettingsTabTitleFormatPlaceholder {
+            get {
+                return ResourceManager.GetString("SettingsTabTitleFormatPlaceholder", resourceCulture);
+            }
+        }
         /// <summary>
         ///   Looks up a localized string similar to Status bar format.
         /// </summary>
