@@ -1900,6 +1900,69 @@ namespace EverythingToolbar.Properties {
                 return ResourceManager.GetString("SettingsImportSettingsTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Back up settings and data....
+        /// </summary>
+        public static string SettingsBackupSettings {
+            get {
+                return ResourceManager.GetString("SettingsBackupSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Restore backup....
+        /// </summary>
+        public static string SettingsRestoreBackup {
+            get {
+                return ResourceManager.GetString("SettingsRestoreBackup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Settings Backup.
+        /// </summary>
+        public static string SettingsBackupTitle {
+            get {
+                return ResourceManager.GetString("SettingsBackupTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The selected archive is not an EverythingToolbar backup (no valid settings.ini inside)..
+        /// </summary>
+        public static string SettingsBackupInvalid {
+            get {
+                return ResourceManager.GetString("SettingsBackupInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Backed up {0} files to {1}.
+        /// </summary>
+        public static string SettingsBackupDone {
+            get {
+                return ResourceManager.GetString("SettingsBackupDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Replace the current settings and data with the archive's files: {0}? Restart EverythingToolbar afterwards to apply them..
+        /// </summary>
+        public static string SettingsRestoreBackupConfirm {
+            get {
+                return ResourceManager.GetString("SettingsRestoreBackupConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Restored {0} files. Restart EverythingToolbar to apply them..
+        /// </summary>
+        public static string SettingsRestoreBackupDone {
+            get {
+                return ResourceManager.GetString("SettingsRestoreBackupDone", resourceCulture);
+            }
+        }
         
         
         /// <summary>

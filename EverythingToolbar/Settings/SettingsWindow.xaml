@@ -152,6 +152,14 @@
           Content="{x:Static properties:Resources.SettingsImportSettings}"
           Icon="{ui:SymbolIcon ArrowDownload20}" />
         <ui:NavigationViewItem
+          Click="OnBackupSettingsClick"
+          Content="{x:Static properties:Resources.SettingsBackupSettings}"
+          Icon="{ui:SymbolIcon ArrowUpload20}" />
+        <ui:NavigationViewItem
+          Click="OnRestoreBackupClick"
+          Content="{x:Static properties:Resources.SettingsRestoreBackup}"
+          Icon="{ui:SymbolIcon ArrowDownload20}" />
+        <ui:NavigationViewItem
           Click="OnReportABugClicked"
           Content="{x:Static properties:Resources.SettingsReportProblem}"
           Icon="{ui:SymbolIcon Bug24}" />

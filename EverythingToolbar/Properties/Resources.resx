@@ -690,6 +690,27 @@
   <data name="SettingsImportSettingsTitle" xml:space="preserve">
     <value>Import Settings</value>
   </data>
+  <data name="SettingsBackupSettings" xml:space="preserve">
+    <value>Back up settings and data...</value>
+  </data>
+  <data name="SettingsRestoreBackup" xml:space="preserve">
+    <value>Restore backup...</value>
+  </data>
+  <data name="SettingsBackupTitle" xml:space="preserve">
+    <value>Settings Backup</value>
+  </data>
+  <data name="SettingsBackupInvalid" xml:space="preserve">
+    <value>The selected archive is not an EverythingToolbar backup (no valid settings.ini inside).</value>
+  </data>
+  <data name="SettingsBackupDone" xml:space="preserve">
+    <value>Backed up {0} files to {1}</value>
+  </data>
+  <data name="SettingsRestoreBackupConfirm" xml:space="preserve">
+    <value>Replace the current settings and data with the archive's files: {0}? Restart EverythingToolbar afterwards to apply them.</value>
+  </data>
+  <data name="SettingsRestoreBackupDone" xml:space="preserve">
+    <value>Restored {0} files. Restart EverythingToolbar to apply them.</value>
+  </data>
   <data name="SettingsSystemContextMenuDefaultHelp" xml:space="preserve">
     <value>Show the Windows context menu when right-clicking a result</value>
   </data>

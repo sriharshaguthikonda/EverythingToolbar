@@ -297,6 +297,101 @@ namespace EverythingToolbar.Settings
         }
 
         /// <summary>
+        /// Back up settings and data (SETTINGS-028): one zip with settings.ini and the store
+        /// files, written to a user-chosen location.
+        /// </summary>
+        private async void OnBackupSettingsClick(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = Properties.Resources.SettingsBackupTitle,
+                Filter = "ZIP archive (*.zip)|*.zip",
+                DefaultExt = ".zip",
+                FileName = "EverythingToolbar-backup-" + DateTime.Now.ToString("yyyy-MM-dd") + ".zip",
+            };
+            if (dialog.ShowDialog(this) != true)
+                return;
+
+            try
+            {
+                var included = EverythingToolbar.Core.Data.SettingsBackup.Create(
+                    App.Helpers.ConfigPaths.GetConfigDirectory(),
+                    dialog.FileName
+                );
+                await Controls
+                    .FluentMessageBox.CreateRegular(
+                        string.Format(Properties.Resources.SettingsBackupDone, included.Count, dialog.FileName),
+                        Properties.Resources.SettingsBackupTitle
+                    )
+                    .ShowDialogAsync();
+            }
+            catch (Exception ex)
+            {
+                await Controls
+                    .FluentMessageBox.CreateError(ex.Message, Properties.Resources.SettingsBackupTitle)
+                    .ShowDialogAsync();
+            }
+        }
+
+        /// <summary>
+        /// Restore a backup (SETTINGS-028): checks the archive's settings.ini, confirms, then
+        /// writes the archive's settings and store files back into the config directory. Config.Net
+        /// and the stores read them at the next start.
+        /// </summary>
+        private async void OnRestoreBackupClick(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = Properties.Resources.SettingsBackupTitle,
+                Filter = "ZIP archive (*.zip)|*.zip",
+                DefaultExt = ".zip",
+            };
+            if (dialog.ShowDialog(this) != true)
+                return;
+
+            try
+            {
+                if (!EverythingToolbar.Core.Data.SettingsBackup.HasValidSettings(dialog.FileName))
+                {
+                    await Controls
+                        .FluentMessageBox.CreateError(
+                            Properties.Resources.SettingsBackupInvalid,
+                            Properties.Resources.SettingsBackupTitle
+                        )
+                        .ShowDialogAsync();
+                    return;
+                }
+
+                var entries = EverythingToolbar.Core.Data.SettingsBackup.ListEntries(dialog.FileName);
+                var result = await Controls
+                    .FluentMessageBox.CreateYesNo(
+                        string.Format(Properties.Resources.SettingsRestoreBackupConfirm, string.Join(", ", entries)),
+                        Properties.Resources.SettingsBackupTitle
+                    )
+                    .ShowDialogAsync();
+                if (result != Wpf.Ui.Controls.MessageBoxResult.Primary)
+                    return;
+
+                var outcome = EverythingToolbar.Core.Data.SettingsBackup.Restore(
+                    dialog.FileName,
+                    App.Helpers.ConfigPaths.GetConfigDirectory()
+                );
+                await Controls
+                    .FluentMessageBox.CreateRegular(
+                        string.Format(Properties.Resources.SettingsRestoreBackupDone, outcome.Restored.Count),
+                        Properties.Resources.SettingsBackupTitle
+                    )
+                    .ShowDialogAsync();
+            }
+            catch (Exception ex)
+            {
+                await Controls
+                    .FluentMessageBox.CreateError(ex.Message, Properties.Resources.SettingsBackupTitle)
+                    .ShowDialogAsync();
+            }
+        }
+
+        /// <summary>
         /// Restore default settings (SETTINGS-029): confirmed in place, then every declared
         /// setting is written back to its default; the proxy persists the values and the bound
         /// pages update live. A few options (UI language) note that a restart applies them fully.
