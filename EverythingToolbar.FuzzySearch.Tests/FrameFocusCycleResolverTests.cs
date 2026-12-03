@@ -44,5 +44,21 @@ namespace EverythingToolbar.FuzzySearch.Tests
                 FrameFocusCycleResolver.Next(FrameFocusTarget.Results, sidebarVisible: false)
             );
         }
+
+        [Theory]
+        [InlineData(FrameFocusTarget.SearchBox, true, FrameFocusTarget.Results)]
+        [InlineData(FrameFocusTarget.Results, true, FrameFocusTarget.Sidebar)]
+        [InlineData(FrameFocusTarget.Sidebar, true, FrameFocusTarget.SearchBox)]
+        [InlineData(FrameFocusTarget.SearchBox, false, FrameFocusTarget.Results)]
+        [InlineData(FrameFocusTarget.Results, false, FrameFocusTarget.SearchBox)]
+        [InlineData(FrameFocusTarget.Sidebar, false, FrameFocusTarget.SearchBox)]
+        public void PreviousWalksTheCycleBackwards(
+            FrameFocusTarget current,
+            bool sidebarVisible,
+            FrameFocusTarget expected
+        )
+        {
+            Assert.Equal(expected, FrameFocusCycleResolver.Previous(current, sidebarVisible));
+        }
     }
 }

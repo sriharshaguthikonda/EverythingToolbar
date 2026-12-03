@@ -23,5 +23,17 @@ namespace EverythingToolbar.App.Search
             preset = new WindowSizePreset(width, height);
             return true;
         }
+
+        /// <summary>Everything's Alt+1..3 window sizes (UI-006). Null for any other number.</summary>
+        public static WindowSizePreset? FromShortcut(int number)
+        {
+            return number switch
+            {
+                1 => new WindowSizePreset(512, 398),
+                2 => new WindowSizePreset(640, 497),
+                3 => new WindowSizePreset(768, 597),
+                _ => null,
+            };
+        }
     }
 }

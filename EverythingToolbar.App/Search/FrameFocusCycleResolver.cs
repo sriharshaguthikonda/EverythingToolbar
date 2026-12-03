@@ -24,5 +24,16 @@ namespace EverythingToolbar.App.Search
                 FrameFocusTarget.Results or _ => FrameFocusTarget.SearchBox,
             };
         }
+
+        /// <summary>The frame to focus before <paramref name="current"/>; hidden frames are skipped.</summary>
+        public static FrameFocusTarget Previous(FrameFocusTarget current, bool sidebarVisible)
+        {
+            return current switch
+            {
+                FrameFocusTarget.Results => sidebarVisible ? FrameFocusTarget.Sidebar : FrameFocusTarget.SearchBox,
+                FrameFocusTarget.Sidebar => FrameFocusTarget.SearchBox,
+                FrameFocusTarget.SearchBox or _ => FrameFocusTarget.Results,
+            };
+        }
     }
 }

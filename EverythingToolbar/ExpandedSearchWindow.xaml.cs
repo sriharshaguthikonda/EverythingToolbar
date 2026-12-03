@@ -387,7 +387,7 @@ namespace EverythingToolbar
         }
 
         /// <summary>Frame focus cycling (UI-052): Ctrl+Tab walks the window's focusable frames.</summary>
-        private void CycleFrameFocus()
+        private void CycleFrameFocus(bool backwards = false)
         {
             var sidebarVisible = NavigationSidebar.Visibility == Visibility.Visible;
 
@@ -399,7 +399,9 @@ namespace EverythingToolbar
             else
                 current = FrameFocusTarget.Results;
 
-            var next = App.Search.FrameFocusCycleResolver.Next(current, sidebarVisible);
+            var next = backwards
+                ? App.Search.FrameFocusCycleResolver.Previous(current, sidebarVisible)
+                : App.Search.FrameFocusCycleResolver.Next(current, sidebarVisible);
             switch (next)
             {
                 case FrameFocusTarget.SearchBox:
@@ -579,6 +581,40 @@ namespace EverythingToolbar
             if (modifiers == ModifierKeys.Control && e.Key == Key.Tab)
             {
                 CycleFrameFocus();
+                e.Handled = true;
+                return;
+            }
+
+            // Frame focus cycling (UI-052): F6 and Shift+F6 are Everything's cycling keys.
+            if (e.Key == Key.F6 && modifiers is ModifierKeys.None or ModifierKeys.Shift)
+            {
+                CycleFrameFocus(backwards: modifiers == ModifierKeys.Shift);
+                e.Handled = true;
+                return;
+            }
+
+            // Focus the search edit (UI-028 / UI-026): Alt+D and Ctrl+L, as in Everything.
+            // WPF delivers Alt+<key> with e.Key == Key.System and the actual key in e.SystemKey.
+            var key = e.Key == Key.System ? e.SystemKey : e.Key;
+            if ((modifiers == ModifierKeys.Alt && key == Key.D) || (modifiers == ModifierKeys.Control && key == Key.L))
+            {
+                FocusSearchBox();
+                e.Handled = true;
+                return;
+            }
+
+            // Everything Help (UI-025): F1 opens the documentation.
+            if (e.Key == Key.F1 && modifiers == ModifierKeys.None)
+            {
+                OpenEverythingHelp();
+                e.Handled = true;
+                return;
+            }
+
+            // Window sizes (UI-006): Alt+1..3 are Everything's own sizes.
+            if (modifiers == ModifierKeys.Alt && key is >= Key.D1 and <= Key.D3)
+            {
+                ApplyWindowSizeShortcut((int)key - (int)Key.D1 + 1);
                 e.Handled = true;
                 return;
             }
@@ -1302,6 +1338,43 @@ namespace EverythingToolbar
         private void OnNewWindowClick(object sender, RoutedEventArgs e)
         {
             _controller.OpenNewExpandedWindow();
+        }
+
+        /// <summary>Window menu (UI-024): F6 / Shift+F6 walk the window's focusable frames.</summary>
+        private void OnNextFrameClick(object sender, RoutedEventArgs e) => CycleFrameFocus();
+
+        private void OnPreviousFrameClick(object sender, RoutedEventArgs e) => CycleFrameFocus(backwards: true);
+
+        private void OnCloseWindowClick(object sender, RoutedEventArgs e) => Close();
+
+        /// <summary>Tools > Options (UI-023) and Help > About (UI-025): both open the settings window.</summary>
+        private void OnOptionsClick(object sender, RoutedEventArgs e) => new Settings.SettingsWindow().Show();
+
+        public const string EverythingHelpUrl = "https://www.voidtools.com/support/everything/";
+
+        private static void OpenEverythingHelp() =>
+            System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo(EverythingHelpUrl) { UseShellExecute = true }
+            );
+
+        private void OnEverythingHelpClick(object sender, RoutedEventArgs e) => OpenEverythingHelp();
+
+        /// <summary>Alt+1..3 (UI-006): Everything's own window sizes, applied like the View > Window Size presets.</summary>
+        private void ApplyWindowSizeShortcut(int number)
+        {
+            if (App.Search.WindowSizePreset.FromShortcut(number) is not { } preset)
+                return;
+
+            if (WindowState != WindowState.Normal)
+                WindowState = WindowState.Normal;
+
+            WindowStyle = WindowStyle.SingleBorderWindow;
+            _preFullscreenChrome = null;
+            ResizeMode = ResizeMode.CanResize;
+
+            Width = preset.Width;
+            Height = preset.Height;
+            ApplyViewMenuChecks();
         }
 
         internal bool TryHandleNewWindowShortcut(Key key, ModifierKeys modifiers)

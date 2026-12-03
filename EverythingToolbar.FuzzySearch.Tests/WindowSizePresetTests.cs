@@ -26,5 +26,21 @@ namespace EverythingToolbar.FuzzySearch.Tests
         {
             Assert.False(WindowSizePreset.TryParse(value, out _));
         }
+
+        [Theory]
+        [InlineData(1, 512, 398)]
+        [InlineData(2, 640, 497)]
+        [InlineData(3, 768, 597)]
+        public void EverythingShortcutSizes(int number, double width, double height)
+        {
+            Assert.Equal(new WindowSizePreset(width, height), WindowSizePreset.FromShortcut(number));
+        }
+
+        [Fact]
+        public void NoShortcutSizeOutsideAltOneToThree()
+        {
+            Assert.Null(WindowSizePreset.FromShortcut(0));
+            Assert.Null(WindowSizePreset.FromShortcut(4));
+        }
     }
 }

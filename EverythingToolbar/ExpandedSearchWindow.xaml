@@ -226,6 +226,21 @@
             Click="OnWindowSizeClick"
             Header="Large (1400 × 900)"
             Tag="1400,900" />
+          <MenuItem
+            Click="OnWindowSizeClick"
+            Header="512 × 398"
+            InputGestureText="Alt+1"
+            Tag="512,398" />
+          <MenuItem
+            Click="OnWindowSizeClick"
+            Header="640 × 497"
+            InputGestureText="Alt+2"
+            Tag="640,497" />
+          <MenuItem
+            Click="OnWindowSizeClick"
+            Header="768 × 597"
+            InputGestureText="Alt+3"
+            Tag="768,597" />
         </MenuItem>
         <MenuItem Header="Zoom">
           <MenuItem
@@ -331,6 +346,8 @@
           Click="OnAdvancedRenameClick"
           Header="Advanced Rename…" />
         <MenuItem Click="OnFindDuplicateNamesClick" Header="Find Duplicate Names" />
+        <Separator />
+        <MenuItem Click="OnOptionsClick" Header="Options…" />
       </MenuItem>
       <MenuItem Header="Index">
         <MenuItem Click="OnForceRescanClick" Header="Force Rescan" />
@@ -347,7 +364,39 @@
         <Separator />
         <MenuItem Header="(no bookmarks)" IsEnabled="False" />
       </MenuItem>
+      <MenuItem Header="Window">
+        <MenuItem
+          Click="OnNextFrameClick"
+          Header="Next Frame"
+          InputGestureText="F6" />
+        <MenuItem
+          Click="OnPreviousFrameClick"
+          Header="Previous Frame"
+          InputGestureText="Shift+F6" />
+        <Separator />
+        <MenuItem
+          Click="OnNewTabClick"
+          Header="New Tab"
+          InputGestureText="Ctrl+T" />
+        <MenuItem
+          Click="OnCloseTabClick"
+          Header="Close Tab"
+          InputGestureText="Ctrl+W" />
+        <MenuItem
+          Click="OnNewWindowClick"
+          Header="New Window"
+          InputGestureText="Ctrl+N" />
+        <Separator />
+        <MenuItem
+          Click="OnCloseWindowClick"
+          Header="Close Window"
+          InputGestureText="Alt+F4" />
+      </MenuItem>
       <MenuItem Header="Help">
+        <MenuItem
+          Click="OnEverythingHelpClick"
+          Header="Everything Help"
+          InputGestureText="F1" />
         <MenuItem Click="OnAboutClick" Header="About" />
       </MenuItem>
     </Menu>
