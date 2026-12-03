@@ -105,6 +105,28 @@
           Header="Find Bar"
           InputGestureText="Ctrl+Alt+F" />
         <MenuItem Click="OnEditInvertSelectionClick" Header="Invert Selection" />
+        <MenuItem x:Name="EditSelectSpecialMenuItem" Header="Select Special">
+          <MenuItem
+            Click="OnEditSelectSpecialClick"
+            Header="Top Result"
+            Tag="Top" />
+          <MenuItem
+            Click="OnEditSelectSpecialClick"
+            Header="Bottom Result"
+            Tag="Bottom" />
+          <MenuItem
+            Click="OnEditSelectSpecialClick"
+            Header="Most Run"
+            Tag="MostRun" />
+          <MenuItem
+            Click="OnEditSelectSpecialClick"
+            Header="Last Run"
+            Tag="LastRun" />
+          <MenuItem
+            Click="OnEditSelectSpecialClick"
+            Header="Random Result"
+            Tag="Random" />
+        </MenuItem>
         <MenuItem
           Click="OnEditFindNextClick"
           Header="Find Next"

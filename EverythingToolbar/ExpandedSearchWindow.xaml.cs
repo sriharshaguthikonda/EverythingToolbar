@@ -745,6 +745,7 @@ namespace EverythingToolbar
             var selection = ResultsView.GetSelectedResults();
             var canAct = _editOperations.CanActOnSelection(selection);
             EditSelectAllMenuItem.IsEnabled = _searchSession.TotalCount > 0;
+            EditSelectSpecialMenuItem.IsEnabled = _searchSession.TotalCount > 0;
             EditCutMenuItem.IsEnabled = canAct;
             EditCopyMenuItem.IsEnabled = canAct;
             EditCopyNameMenuItem.IsEnabled = canAct;
@@ -776,6 +777,22 @@ namespace EverythingToolbar
         private void OnEditInvertSelectionClick(object sender, RoutedEventArgs e)
         {
             ResultsView.InvertSelection();
+        }
+
+        /// <summary>
+        /// Select special result (RESULTS-018): top, bottom, most-run, last-run or random from
+        /// Edit > Select Special. The kind travels in the menu item's Tag.
+        /// </summary>
+        private void OnEditSelectSpecialClick(object sender, RoutedEventArgs e)
+        {
+            if (
+                sender is not MenuItem { Tag: string kindName }
+                || !Enum.TryParse(kindName, ignoreCase: false, out App.Search.SpecialResultKind kind)
+                || !Enum.IsDefined(kind)
+            )
+                return;
+
+            ResultsView.SelectSpecialResult(kind);
         }
 
         /// <summary>

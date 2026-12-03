@@ -1156,6 +1156,42 @@ namespace EverythingToolbar.Controls
             }
         }
 
+        /// <summary>
+        /// Select special result (RESULTS-018): top, bottom, most-run, last-run or random. Most-run
+        /// and last-run look at the first 10,000 results only, capped like Find and Select so a
+        /// huge result set is not fully forced through the collection.
+        /// </summary>
+        public void SelectSpecialResult(App.Search.SpecialResultKind kind)
+        {
+            var count = ResultsListView.Items.Count;
+            if (count <= 0)
+                return;
+
+            IReadOnlyList<App.Search.SpecialResultCandidate> scanned = kind
+                is App.Search.SpecialResultKind.MostRun
+                    or App.Search.SpecialResultKind.LastRun
+                ? ScanSpecialResultCandidates()
+                : Array.Empty<App.Search.SpecialResultCandidate>();
+
+            var index = App.Search.SpecialResultSelector.Pick(kind, count, scanned);
+            if (index >= 0)
+                SelectResultAt(index);
+        }
+
+        private List<App.Search.SpecialResultCandidate> ScanSpecialResultCandidates()
+        {
+            const int MaxScannedResults = 10000;
+            var count = Math.Min(ResultsListView.Items.Count, MaxScannedResults);
+            var candidates = new List<App.Search.SpecialResultCandidate>(count);
+            for (var i = 0; i < count; i++)
+            {
+                if (ResultsListView.Items[i] is SearchResult result)
+                    candidates.Add(new App.Search.SpecialResultCandidate(i, result.RunCount ?? 0, result.DateRun));
+            }
+
+            return candidates;
+        }
+
         private static bool IsTypeAheadKey(Key key) =>
             key is (>= Key.A and <= Key.Z) or (>= Key.D0 and <= Key.D9) or Key.Space;
 
@@ -1204,6 +1240,8 @@ namespace EverythingToolbar.Controls
             ResultsListView.SelectedIndex = index;
             if (ResultsListView.ItemContainerGenerator.ContainerFromIndex(index) is ListViewItem container)
                 container.BringIntoView();
+            else
+                ResultsListView.ScrollIntoView(ResultsListView.Items[index]);
             FocusSelectedItem();
         }
 
