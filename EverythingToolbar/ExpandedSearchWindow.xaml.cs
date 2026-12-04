@@ -797,6 +797,7 @@ namespace EverythingToolbar
             EditCopyNameMenuItem.IsEnabled = canAct;
             EditCopyPathMenuItem.IsEnabled = canAct;
             EditDeleteMenuItem.IsEnabled = canAct;
+            EditDeletePermanentlyMenuItem.IsEnabled = canAct;
             EditPasteMenuItem.IsEnabled = _editOperations.GetPastePlan(selection).CanPaste;
         }
 
@@ -971,6 +972,12 @@ namespace EverythingToolbar
             _editOperations.Copy(ResultsView.GetSelectedResults());
         }
 
+        /// <summary>Edit > Copy Full Path with Quotes (ACTION-006).</summary>
+        private void OnEditCopyQuotedFullPathClick(object sender, RoutedEventArgs e)
+        {
+            _editOperations.CopyQuotedFullPaths(ResultsView.GetSelectedResults());
+        }
+
         private void OnEditCopyNameClick(object sender, RoutedEventArgs e)
         {
             _editOperations.CopyNames(ResultsView.GetSelectedResults());
@@ -989,6 +996,12 @@ namespace EverythingToolbar
         private void OnEditDeleteClick(object sender, RoutedEventArgs e)
         {
             _editOperations.Delete(ResultsView.GetSelectedResults());
+        }
+
+        /// <summary>Shift+Delete / Edit > Delete Permanently (ACTION-008): the shell asks for confirmation.</summary>
+        private void OnEditDeletePermanentlyClick(object sender, RoutedEventArgs e)
+        {
+            _editOperations.DeletePermanently(ResultsView.GetSelectedResults());
         }
 
         private void OnSortBySubmenuOpened(object sender, RoutedEventArgs e)

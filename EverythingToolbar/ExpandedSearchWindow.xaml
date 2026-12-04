@@ -151,6 +151,7 @@
           Click="OnEditCopyClick"
           Header="Copy"
           InputGestureText="Ctrl+C" />
+        <MenuItem Click="OnEditCopyQuotedFullPathClick" Header="Copy Full Path with Quotes" />
         <MenuItem
           x:Name="EditPasteMenuItem"
           Click="OnEditPasteClick"
@@ -162,6 +163,11 @@
           Click="OnEditDeleteClick"
           Header="Delete"
           InputGestureText="Del" />
+        <MenuItem
+          x:Name="EditDeletePermanentlyMenuItem"
+          Click="OnEditDeletePermanentlyClick"
+          Header="Delete Permanently"
+          InputGestureText="Shift+Del" />
         <MenuItem Click="OnSetFileTimeClick" Header="Set File Time…" />
       </MenuItem>
       <MenuItem Header="View">

@@ -86,6 +86,10 @@ namespace EverythingToolbar.Search
         public void CopyFullPaths(IReadOnlyList<SearchResult?> selection) =>
             SetClipboardText(ClipboardTextBuilder.BuildFullPathLines(selection), "full name and paths");
 
+        /// <summary>Copies the selected full paths and names in double quotes, one per line (ACTION-006).</summary>
+        public void CopyQuotedFullPaths(IReadOnlyList<SearchResult?> selection) =>
+            SetClipboardText(ClipboardTextBuilder.BuildQuotedFullPathLines(selection), "quoted full name and paths");
+
         private void SetClipboardText(string text, string what)
         {
             if (string.IsNullOrEmpty(text))
@@ -111,6 +115,20 @@ namespace EverythingToolbar.Search
 
             Logger.Info("Deleting {0} item(s) to the recycle bin.", paths.Count);
             ReportIfNeeded(_fileOperations.Delete(paths));
+        }
+
+        /// <summary>
+        /// Permanently deletes the selected results via the shell (ACTION-008, Shift+Delete).
+        /// The shell asks its own permanent-delete confirmation; nothing is added on top of it.
+        /// </summary>
+        public void DeletePermanently(IReadOnlyList<SearchResult?> selection)
+        {
+            var paths = ShellContextMenuSelection.BuildPathList(selection);
+            if (paths.Count == 0)
+                return;
+
+            Logger.Info("Permanently deleting {0} item(s).", paths.Count);
+            ReportIfNeeded(_fileOperations.DeletePermanent(paths));
         }
 
         /// <summary>

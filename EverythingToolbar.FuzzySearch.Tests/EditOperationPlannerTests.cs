@@ -125,6 +125,11 @@ namespace EverythingToolbar.FuzzySearch.Tests
             [InlineData(EditFileAction.Paste, System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.Control)]
             [InlineData(EditFileAction.Delete, System.Windows.Input.Key.Delete, System.Windows.Input.ModifierKeys.None)]
             [InlineData(
+                EditFileAction.DeletePermanent,
+                System.Windows.Input.Key.Delete,
+                System.Windows.Input.ModifierKeys.Shift
+            )]
+            [InlineData(
                 EditFileAction.CopyFullPath,
                 System.Windows.Input.Key.C,
                 System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift
@@ -157,7 +162,6 @@ namespace EverythingToolbar.FuzzySearch.Tests
                 System.Windows.Input.Key.C,
                 System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Alt
             )]
-            [InlineData(System.Windows.Input.Key.Delete, System.Windows.Input.ModifierKeys.Shift)]
             [InlineData(System.Windows.Input.Key.W, System.Windows.Input.ModifierKeys.Control)]
             [InlineData(
                 System.Windows.Input.Key.W,
@@ -243,6 +247,23 @@ namespace EverythingToolbar.FuzzySearch.Tests
                     @"C:\keep.txt",
                     EverythingToolbar.Platform.Shell.ClipboardTextBuilder.BuildFullPathLines(selection)
                 );
+            }
+
+            [Fact]
+            public void QuotedFullPathsAreWrappedInDoubleQuotes()
+            {
+                var selection = new SearchResult?[]
+                {
+                    null,
+                    Result(@"C:\a b\one.txt", isFile: true),
+                    Result("", isFile: true),
+                };
+
+                Assert.Equal(
+                    "\"C:\\a b\\one.txt\"",
+                    EverythingToolbar.Platform.Shell.ClipboardTextBuilder.BuildQuotedFullPathLines(selection)
+                );
+                Assert.Equal("", EverythingToolbar.Platform.Shell.ClipboardTextBuilder.BuildQuotedFullPathLines(null));
             }
         }
 

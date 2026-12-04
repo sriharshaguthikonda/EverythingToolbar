@@ -188,6 +188,8 @@ namespace EverythingToolbar.Platform.Shell
     {
         FileOperationResult Delete(IEnumerable<string> paths);
 
+        FileOperationResult DeletePermanent(IEnumerable<string> paths);
+
         FileOperationResult CopyTo(IEnumerable<string> paths, string destinationFolder);
 
         FileOperationResult MoveTo(IEnumerable<string> paths, string destinationFolder);
@@ -206,6 +208,7 @@ namespace EverythingToolbar.Platform.Shell
         Copy,
         Move,
         Delete,
+        DeletePermanent,
         Rename,
     }
 
@@ -252,6 +255,14 @@ namespace EverythingToolbar.Platform.Shell
         /// </summary>
         public FileOperationResult Delete(IEnumerable<string> paths) =>
             Perform(FileOperationKind.Delete, paths?.Select(path => (path, (string?)null)), null);
+
+        /// <summary>
+        /// Permanently deletes the given paths via the shell (ACTION-008, Shift+Delete). The
+        /// session leaves out FOF_ALLOWUNDO for this kind, so the shell asks its own
+        /// "permanently delete?" confirmation and shows its progress UI, like Explorer.
+        /// </summary>
+        public FileOperationResult DeletePermanent(IEnumerable<string> paths) =>
+            Perform(FileOperationKind.DeletePermanent, paths?.Select(path => (path, (string?)null)), null);
 
         /// <summary>Copies the given paths into the destination folder via the shell.</summary>
         public FileOperationResult CopyTo(IEnumerable<string> paths, string destinationFolder) =>
@@ -733,7 +744,10 @@ namespace EverythingToolbar.Platform.Shell
             )
             {
                 _kind = kind;
-                var hr = _operation.SetOperationFlags(FOF_DEFAULT_FOR_MOVE);
+                // Without FOF_ALLOWUNDO a delete is permanent and the shell asks for confirmation.
+                var hr = _operation.SetOperationFlags(
+                    kind == FileOperationKind.DeletePermanent ? FOF_NOCONFIRMMKDIR : FOF_DEFAULT_FOR_MOVE
+                );
                 if (hr < 0)
                 {
                     failureStage = FileOperationFailureStage.SetFlags;

@@ -22,6 +22,24 @@ namespace EverythingToolbar.Platform.Shell
         public static string BuildFullPathLines(IEnumerable<SearchResult?>? selection) =>
             BuildLines(selection, result => result.FullPathAndFileName);
 
+        /// <summary>
+        /// Everything's "Copy Full Path and Name (with quotes)" (ACTION-006): every full path and
+        /// name in double quotes, one per line, ready to paste into a command line.
+        /// </summary>
+        public static string BuildQuotedFullPathLines(IEnumerable<SearchResult?>? selection)
+        {
+            var lines = new List<string>();
+            foreach (var result in selection ?? Array.Empty<SearchResult?>())
+            {
+                if (result == null || string.IsNullOrWhiteSpace(result.FullPathAndFileName))
+                    continue;
+
+                lines.Add("\"" + result.FullPathAndFileName + "\"");
+            }
+
+            return string.Join(Environment.NewLine, lines);
+        }
+
         private static string BuildLines(IEnumerable<SearchResult?>? selection, Func<SearchResult, string> pick)
         {
             if (selection == null)

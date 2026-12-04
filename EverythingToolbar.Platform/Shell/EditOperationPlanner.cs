@@ -14,6 +14,7 @@ namespace EverythingToolbar.Platform.Shell
         Paste,
         Rename,
         Delete,
+        DeletePermanent,
         CopyFullPath,
         CopyPath,
         CopyName,
@@ -103,7 +104,7 @@ namespace EverythingToolbar.Platform.Shell
         /// Gesture table for the Edit actions (Everything semantics): Ctrl+X cut, Ctrl+C copy
         /// files, Ctrl+V paste, Delete recycle-delete, Ctrl+Shift+C copy full name and path,
         /// Ctrl+Shift+N copy names, Ctrl+Shift+P copy folder paths, F2 rename the single selection.
-        /// Everything else, including modified Delete and Shift+modified Ctrl+C, maps to None.
+        /// Shift+Delete deletes permanently; everything else, including other modified Delete and Shift+modified Ctrl+C, maps to None.
         /// </summary>
         public static EditFileAction MapGesture(Key key, ModifierKeys modifiers)
         {
@@ -113,8 +114,16 @@ namespace EverythingToolbar.Platform.Shell
             if (key == Key.F2)
                 return modifiers == ModifierKeys.None ? EditFileAction.Rename : EditFileAction.None;
 
+            // Delete recycles, Shift+Delete deletes permanently (ACTION-008); any other modifier stays None.
             if (key == Key.Delete)
-                return modifiers == ModifierKeys.None ? EditFileAction.Delete : EditFileAction.None;
+            {
+                return modifiers switch
+                {
+                    ModifierKeys.None => EditFileAction.Delete,
+                    ModifierKeys.Shift => EditFileAction.DeletePermanent,
+                    _ => EditFileAction.None,
+                };
+            }
 
             if (key == Key.C && modifiers == ModifierKeys.Control)
                 return EditFileAction.Copy;

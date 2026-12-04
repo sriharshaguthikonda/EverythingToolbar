@@ -283,6 +283,21 @@ namespace EverythingToolbar.FuzzySearch.Tests
             return result!;
         }
 
+        [Fact]
+        public void DeletePermanent_InitializesTheSessionWithThePermanentDeleteKind()
+        {
+            var session = new FakeSession();
+            var service = new FileOperationsService(() => session);
+
+            // Every test in this class runs the shell call on an STA thread (Perform requires it).
+            var result = OnSta(() => service.DeletePermanent(new[] { @"C:\a.txt" }));
+
+            Assert.True(session.InitializeCalled);
+            Assert.Equal(FileOperationKind.DeletePermanent, session.InitializedKind);
+            Assert.True(session.PerformCalled);
+            Assert.True(result.MayHaveChangedFiles);
+        }
+
         private const int E_FAIL = unchecked((int)0x80004005);
 
         private sealed class FakeSession : IFileOperationSession
@@ -301,6 +316,8 @@ namespace EverythingToolbar.FuzzySearch.Tests
 
             public bool InitializeCalled { get; private set; }
 
+            public FileOperationKind? InitializedKind { get; private set; }
+
             public bool AbortQueryCalled { get; private set; }
 
             public bool Disposed { get; private set; }
@@ -315,6 +332,7 @@ namespace EverythingToolbar.FuzzySearch.Tests
             )
             {
                 InitializeCalled = true;
+                InitializedKind = kind;
                 failureStage = InitializeFailureStage;
                 return InitializeHResult;
             }
@@ -354,6 +372,8 @@ namespace EverythingToolbar.FuzzySearch.Tests
             public FakeFileOperationsService(FileOperationResult result) => _result = result;
 
             public FileOperationResult Delete(IEnumerable<string> paths) => _result;
+
+            public FileOperationResult DeletePermanent(IEnumerable<string> paths) => _result;
 
             public FileOperationResult CopyTo(IEnumerable<string> paths, string destinationFolder) => _result;
 

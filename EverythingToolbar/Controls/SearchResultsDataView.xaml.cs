@@ -1118,6 +1118,9 @@ namespace EverythingToolbar.Controls
                 case EditFileAction.Delete:
                     _editOperations.Delete(selection);
                     break;
+                case EditFileAction.DeletePermanent:
+                    _editOperations.DeletePermanently(selection);
+                    break;
                 case EditFileAction.CopyFullPath:
                     _commands.CopySelectedPath();
                     break;
