@@ -2975,5 +2975,41 @@ namespace EverythingToolbar.Properties {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Close window on execute.
+        /// </summary>
+        public static string SettingsCloseWindowOnExecute {
+            get {
+                return ResourceManager.GetString("SettingsCloseWindowOnExecute", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hide the search window after opening a result. Turn off to keep the window open.
+        /// </summary>
+        public static string SettingsCloseWindowOnExecuteHelp {
+            get {
+                return ResourceManager.GetString("SettingsCloseWindowOnExecuteHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Highlight row on mouseover.
+        /// </summary>
+        public static string SettingsHighlightRowOnMouseover {
+            get {
+                return ResourceManager.GetString("SettingsHighlightRowOnMouseover", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Highlight the row under the mouse pointer in the expanded results view.
+        /// </summary>
+        public static string SettingsHighlightRowOnMouseoverHelp {
+            get {
+                return ResourceManager.GetString("SettingsHighlightRowOnMouseoverHelp", resourceCulture);
+            }
+        }
+
     }
 }

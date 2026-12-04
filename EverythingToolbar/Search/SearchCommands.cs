@@ -200,9 +200,13 @@ namespace EverythingToolbar.Search
             var item = target ?? _session.SelectedResult;
             if (item != null)
                 action(item);
-            if (hide)
+            var shouldClose = App.Search.ResultClickPolicy.ShouldCloseAfterExecute(
+                hide,
+                _settings.IsCloseWindowOnExecute
+            );
+            if (shouldClose)
                 _controller.Hide();
-            if (clearSelection)
+            if (clearSelection && shouldClose)
                 _session.ClearSelection();
         }
 

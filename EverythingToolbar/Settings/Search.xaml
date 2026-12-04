@@ -178,11 +178,23 @@
         Padding="16"
         Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
         BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
-        BorderThickness="1 1 1 1"
-        CornerRadius="0, 0, 8, 8">
+        BorderThickness="1 1 1 0"
+        CornerRadius="0">
         <controls:SettingItem Title="{x:Static properties:Resources.SettingsDoubleClickToOpen}" HelpText="{x:Static properties:Resources.SettingsDoubleClickHelp}">
           <controls:SettingItem.SettingContent>
             <ui:ToggleSwitch IsChecked="{Binding Settings.IsDoubleClickToOpen, Mode=TwoWay}" />
+          </controls:SettingItem.SettingContent>
+        </controls:SettingItem>
+      </Border>
+      <Border
+        Padding="16"
+        Background="{ui:ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1 1 1 1"
+        CornerRadius="0, 0, 8, 8">
+        <controls:SettingItem Title="{x:Static properties:Resources.SettingsCloseWindowOnExecute}" HelpText="{x:Static properties:Resources.SettingsCloseWindowOnExecuteHelp}">
+          <controls:SettingItem.SettingContent>
+            <ui:ToggleSwitch IsChecked="{Binding Settings.IsCloseWindowOnExecute, Mode=TwoWay}" />
           </controls:SettingItem.SettingContent>
         </controls:SettingItem>
       </Border>

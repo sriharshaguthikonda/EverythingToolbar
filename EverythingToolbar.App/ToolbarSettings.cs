@@ -90,6 +90,13 @@ namespace EverythingToolbar.App
         [Option(DefaultValue = false)]
         bool IsAlternateRowColorEnabled { get; set; }
 
+        /// <summary>
+        /// Row mouseover highlight (RESULTS-012): highlight the hovered row in the expanded results
+        /// view. Defaults to true (existing behavior).
+        /// </summary>
+        [Option(DefaultValue = true)]
+        bool IsHighlightRowOnMouseover { get; set; }
+
         [Option(DefaultValue = false)]
         bool IsAlwaysOnTopEnabled { get; set; }
 
@@ -155,6 +162,13 @@ namespace EverythingToolbar.App
 
         [Option(DefaultValue = false)]
         bool IsDoubleClickToOpen { get; set; }
+
+        /// <summary>
+        /// Close window on execute (RESULTS-022): hide the search window after opening an item.
+        /// Defaults to true (existing toolbar behavior); turn off to keep the window open.
+        /// </summary>
+        [Option(DefaultValue = true)]
+        bool IsCloseWindowOnExecute { get; set; }
 
         [Option(DefaultValue = false)]
         bool IsHideResultOmissions { get; set; }

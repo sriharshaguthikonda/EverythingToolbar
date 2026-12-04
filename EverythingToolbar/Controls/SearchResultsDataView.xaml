@@ -55,21 +55,26 @@
         </Setter>
         <Style.Triggers>
           <!--
-            Alternate-row shading (RESULTS-011): applied only when enabled in settings and the row
-            is neither hovered nor selected, so hover and selection keep precedence.
+            Alternate-row shading (RESULTS-011): applied when enabled in settings and the row is
+            not selected. The hover highlight (RESULTS-012) comes next and keeps precedence while
+            it is enabled; the selection trigger below overrides both.
           -->
           <MultiDataTrigger>
             <MultiDataTrigger.Conditions>
               <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=(ItemsControl.AlternationIndex)}" Value="1" />
               <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="False" />
-              <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsMouseOver}" Value="False" />
               <Condition Binding="{Binding AlternateRowsActive, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" Value="True" />
             </MultiDataTrigger.Conditions>
             <Setter Property="Background" Value="{DynamicResource SearchResultBackgroundAlternate}" />
           </MultiDataTrigger>
-          <Trigger Property="IsMouseOver" Value="True">
+          <!--  Row mouseover highlight (RESULTS-012): active only when enabled in settings.  -->
+          <MultiDataTrigger>
+            <MultiDataTrigger.Conditions>
+              <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsMouseOver}" Value="True" />
+              <Condition Binding="{Binding HoverHighlightActive, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" Value="True" />
+            </MultiDataTrigger.Conditions>
             <Setter Property="Background" Value="{DynamicResource SearchResultBackgroundHover}" />
-          </Trigger>
+          </MultiDataTrigger>
           <Trigger Property="IsSelected" Value="True">
             <Setter Property="Background" Value="{DynamicResource SearchResultBackgroundActive}" />
           </Trigger>

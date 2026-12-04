@@ -47,6 +47,20 @@ namespace EverythingToolbar.Controls
             set => SetValue(AlternateRowsActiveProperty, value);
         }
 
+        /// <summary>Drives the row-mouseover highlight trigger (RESULTS-012).</summary>
+        public static readonly DependencyProperty HoverHighlightActiveProperty = DependencyProperty.Register(
+            nameof(HoverHighlightActive),
+            typeof(bool),
+            typeof(SearchResultsDataView),
+            new PropertyMetadata(true)
+        );
+
+        public bool HoverHighlightActive
+        {
+            get => (bool)GetValue(HoverHighlightActiveProperty);
+            set => SetValue(HoverHighlightActiveProperty, value);
+        }
+
         private SearchSession _session = null!;
         private SearchState _searchState = null!;
         private SearchCommands _commands = null!;
@@ -140,6 +154,7 @@ namespace EverythingToolbar.Controls
             ResultsListView.SelectionChanged += OnSelectionChanged;
             ResultsListView.PreviewMouseLeftButtonDown += OnResultsListPreviewMouseLeftButtonDown;
             ResultsListView.MouseMove += OnResultsListMouseMove;
+            ResultsListView.PreviewMouseLeftButtonUp += OnResultsListPreviewMouseLeftButtonUp;
 
             _columnVisibility = new Dictionary<GridViewColumn, ColumnVisibilityState>
             {
@@ -254,6 +269,7 @@ namespace EverythingToolbar.Controls
             AttachColumnLayoutTracking();
             ApplyViewMode();
             ApplyAlternateRowsSetting();
+            ApplyHoverHighlightSetting();
             UpdateSortGlyphs();
         }
 
@@ -353,6 +369,8 @@ namespace EverythingToolbar.Controls
                 ApplyViewMode();
             if (e.PropertyName is nameof(ISettings.IsAlternateRowColorEnabled))
                 ApplyAlternateRowsSetting();
+            if (e.PropertyName is nameof(ISettings.IsHighlightRowOnMouseover))
+                ApplyHoverHighlightSetting();
             if (e.PropertyName is nameof(ISettings.DynamicPropertyColumns))
                 ApplyDynamicPropertyColumns();
         }
@@ -360,6 +378,11 @@ namespace EverythingToolbar.Controls
         private void ApplyAlternateRowsSetting()
         {
             AlternateRowsActive = _settings.IsAlternateRowColorEnabled;
+        }
+
+        private void ApplyHoverHighlightSetting()
+        {
+            HoverHighlightActive = _settings.IsHighlightRowOnMouseover;
         }
 
         private void OnSearchStateChanged(object? sender, PropertyChangedEventArgs e)
@@ -986,14 +1009,56 @@ namespace EverythingToolbar.Controls
 
         private void OnListDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            // Double-clicking the Path column opens the folder (RESULTS-023); anywhere else opens the file.
-            if (IsPathColumnCell(e.OriginalSource as DependencyObject))
-            {
-                _commands.OpenSelectedPath(SelectedResult);
-                return;
-            }
+            ExecuteResultClick(SelectedResult, e.OriginalSource as DependencyObject, isDoubleClickEvent: true);
+        }
 
-            _commands.OpenSelected(SelectedResult);
+        private void OnResultsListPreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (_dragStartPoint is null)
+                return;
+
+            _dragStartPoint = null;
+            // The second click of a double-click must not open the item a second time.
+            if (_settings == null || _settings.IsDoubleClickToOpen || e.ClickCount != 1)
+                return;
+
+            var item = FindListViewItem(e.OriginalSource as DependencyObject);
+            if (item?.DataContext is not SearchResult result)
+                return;
+
+            ExecuteResultClick(result, e.OriginalSource as DependencyObject, isDoubleClickEvent: false);
+        }
+
+        private void ExecuteResultClick(SearchResult? result, DependencyObject? source, bool isDoubleClickEvent)
+        {
+            if (result == null || _settings == null)
+                return;
+
+            var modifiers = Keyboard.Modifiers;
+            var action = App.Search.ResultClickPolicy.ResolveClickAction(
+                isDoubleClickToOpen: _settings.IsDoubleClickToOpen,
+                isDoubleClickEvent: isDoubleClickEvent,
+                isPathColumn: IsPathColumnCell(source),
+                altHeld: modifiers == ModifierKeys.Alt,
+                ctrlHeld: modifiers == ModifierKeys.Control,
+                shiftHeld: modifiers == ModifierKeys.Shift
+            );
+
+            switch (action)
+            {
+                case App.Search.ResultOpenAction.ShowProperties:
+                    _commands.ShowSelectedProperties(result);
+                    break;
+                case App.Search.ResultOpenAction.OpenPath:
+                    _commands.OpenSelectedPath(result);
+                    break;
+                case App.Search.ResultOpenAction.ShowInEverything:
+                    _commands.ShowSelectedInEverything(result);
+                    break;
+                case App.Search.ResultOpenAction.Open:
+                    _commands.OpenSelected(result);
+                    break;
+            }
         }
 
         private static bool IsPathColumnCell(DependencyObject? source)
@@ -1272,6 +1337,16 @@ namespace EverythingToolbar.Controls
             if (e.LeftButton != MouseButtonState.Pressed)
             {
                 _dragStartPoint = null;
+                // Single-click mode (RESULTS-014): hovering over a row selects it.
+                if (_settings is { IsDoubleClickToOpen: false })
+                {
+                    var hovered = FindListViewItem(e.OriginalSource as DependencyObject);
+                    if (
+                        hovered?.DataContext is SearchResult hoveredResult
+                        && !ReferenceEquals(ResultsListView.SelectedItem, hoveredResult)
+                    )
+                        ResultsListView.SelectedItem = hoveredResult;
+                }
                 return;
             }
 

@@ -1095,4 +1095,16 @@
   <data name="SearchGroupByMenuHeader" xml:space="preserve">
     <value>Group by</value>
   </data>
+  <data name="SettingsCloseWindowOnExecute" xml:space="preserve">
+    <value>Close window on execute</value>
+  </data>
+  <data name="SettingsCloseWindowOnExecuteHelp" xml:space="preserve">
+    <value>Hide the search window after opening a result. Turn off to keep the window open.</value>
+  </data>
+  <data name="SettingsHighlightRowOnMouseover" xml:space="preserve">
+    <value>Highlight row on mouseover</value>
+  </data>
+  <data name="SettingsHighlightRowOnMouseoverHelp" xml:space="preserve">
+    <value>Highlight the row under the mouse pointer in the expanded results view.</value>
+  </data>
 </root>
