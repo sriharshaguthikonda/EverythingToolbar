@@ -1902,6 +1902,15 @@ namespace EverythingToolbar.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Select the destination folder.
+        /// </summary>
+        public static string BrowseForFolderDescription {
+            get {
+                return ResourceManager.GetString("BrowseForFolderDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Back up settings and data....
         /// </summary>
         public static string SettingsBackupSettings {

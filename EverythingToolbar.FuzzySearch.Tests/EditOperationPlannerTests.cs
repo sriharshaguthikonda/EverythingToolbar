@@ -112,6 +112,52 @@ namespace EverythingToolbar.FuzzySearch.Tests
             }
         }
 
+        public class PlanTransferTo
+        {
+            [Fact]
+            public void CancelledFolderPickerDisables()
+            {
+                var plan = EditOperationPlanner.PlanTransferTo(
+                    new[] { Result(@"C:\a.txt", isFile: true) },
+                    destinationFolder: null
+                );
+                Assert.False(plan.CanTransfer);
+                Assert.Null(plan.DestinationFolder);
+            }
+
+            [Fact]
+            public void BlankDestinationDisables()
+            {
+                Assert.False(
+                    EditOperationPlanner
+                        .PlanTransferTo(new[] { Result(@"C:\a.txt", isFile: true) }, destinationFolder: "   ")
+                        .CanTransfer
+                );
+            }
+
+            [Fact]
+            public void NothingSelectedDisables()
+            {
+                Assert.False(
+                    EditOperationPlanner
+                        .PlanTransferTo(Array.Empty<SearchResult?>(), destinationFolder: @"D:\target")
+                        .CanTransfer
+                );
+            }
+
+            [Fact]
+            public void SelectionAndFolderEnableWithThatFolder()
+            {
+                var plan = EditOperationPlanner.PlanTransferTo(
+                    new[] { Result(@"C:\a.txt", isFile: true), Result(@"C:\b.txt", isFile: true) },
+                    destinationFolder: @"D:\target"
+                );
+
+                Assert.True(plan.CanTransfer);
+                Assert.Equal(@"D:\target", plan.DestinationFolder);
+            }
+        }
+
         public class MapGesture
         {
             [Theory]

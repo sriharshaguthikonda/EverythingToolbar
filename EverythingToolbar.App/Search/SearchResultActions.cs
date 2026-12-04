@@ -54,6 +54,29 @@ namespace EverythingToolbar.App.Search
         }
 
         /// <summary>
+        /// Runs a shell verb on the item (ACTION-027): "play" or "print". The run count is not
+        /// touched — only opening an item counts as a run.
+        /// </summary>
+        public void RunVerb(SearchResult r, string verb)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(
+                    new System.Diagnostics.ProcessStartInfo(r.FullPathAndFileName)
+                    {
+                        Verb = verb,
+                        UseShellExecute = true,
+                    }
+                );
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, "Failed to run the shell verb {0}.", verb);
+                notifier.ShowError("MessageBoxFailedToOpen", e.Message);
+            }
+        }
+
+        /// <summary>
         /// Opens the containing folder with the item selected in the configured external file
         /// manager, or in Explorer when no command is set (ACTION-016).
         /// </summary>

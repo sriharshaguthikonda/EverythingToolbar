@@ -157,6 +157,14 @@
           Click="OnEditPasteClick"
           Header="Paste"
           InputGestureText="Ctrl+V" />
+        <MenuItem
+          x:Name="EditCopyToMenuItem"
+          Click="OnEditCopyToClick"
+          Header="Copy To…" />
+        <MenuItem
+          x:Name="EditMoveToMenuItem"
+          Click="OnEditMoveToClick"
+          Header="Move To…" />
         <Separator />
         <MenuItem
           x:Name="EditDeleteMenuItem"
@@ -338,6 +346,16 @@
         SubmenuOpened="OnToolsSubmenuOpened">
         <MenuItem Click="OnEverythingClick" Header="Everything" />
         <MenuItem Click="OnOpenFileListClick" Header="Open File List in Everything…" />
+        <Separator />
+        <MenuItem
+          x:Name="ToolsPlayMenuItem"
+          Click="OnPlayClick"
+          Header="Play" />
+        <MenuItem
+          x:Name="ToolsPrintMenuItem"
+          Click="OnPrintClick"
+          Header="Print" />
+        <Separator />
         <!--
           Two rename entry points by design: "Batch Rename…" uses the in-app
           BatchRenameEngine + shell IFileOperation (works without Everything running);

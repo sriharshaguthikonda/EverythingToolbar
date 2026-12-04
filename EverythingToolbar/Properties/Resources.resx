@@ -690,6 +690,9 @@
   <data name="SettingsImportSettingsTitle" xml:space="preserve">
     <value>Import Settings</value>
   </data>
+  <data name="BrowseForFolderDescription" xml:space="preserve">
+    <value>Select the destination folder</value>
+  </data>
   <data name="SettingsBackupSettings" xml:space="preserve">
     <value>Back up settings and data...</value>
   </data>

@@ -159,6 +159,12 @@ namespace EverythingToolbar.Search
         public void RunSelectedAsAdmin(SearchResult? target = null) =>
             Act(target, _actions.RunAsAdmin, hide: true, clearSelection: true);
 
+        public void PlaySelected(SearchResult? target = null) =>
+            Act(target, item => _actions.RunVerb(item, "play"), hide: true, clearSelection: false);
+
+        public void PrintSelected(SearchResult? target = null) =>
+            Act(target, item => _actions.RunVerb(item, "print"), hide: true, clearSelection: false);
+
         public void ShowSelectedProperties(SearchResult? target = null) =>
             Act(target, _actions.ShowProperties, hide: true, clearSelection: true);
 

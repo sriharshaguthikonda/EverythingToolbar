@@ -26,6 +26,12 @@ namespace EverythingToolbar.Platform.Shell
         public static readonly PastePlan Disabled = new(false, null);
     }
 
+    /// <summary>Outcome of Copy to… / Move to…: whether to run and the chosen destination folder.</summary>
+    public sealed record TransferPlan(bool CanTransfer, string? DestinationFolder)
+    {
+        public static readonly TransferPlan Disabled = new(false, null);
+    }
+
     /// <summary>
     /// Pure decision helpers for the expanded search window's Edit menu. No COM, no clipboard
     /// access — the clipboard state is passed in, so tests never touch the real Windows clipboard.
@@ -98,6 +104,18 @@ namespace EverythingToolbar.Platform.Shell
                 return PastePlan.Disabled;
 
             return new PastePlan(true, single.FullPathAndFileName);
+        }
+
+        /// <summary>
+        /// Copy to… / Move to… (ACTION-009) run only when something is selected and a destination
+        /// folder was picked; a cancelled folder browser gives a null destination.
+        /// </summary>
+        public static TransferPlan PlanTransferTo(IEnumerable<SearchResult?>? selection, string? destinationFolder)
+        {
+            if (string.IsNullOrWhiteSpace(destinationFolder) || !CanActOnSelection(selection))
+                return TransferPlan.Disabled;
+
+            return new TransferPlan(true, destinationFolder);
         }
 
         /// <summary>

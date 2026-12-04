@@ -131,6 +131,49 @@ namespace EverythingToolbar.Search
             ReportIfNeeded(_fileOperations.DeletePermanent(paths));
         }
 
+        /// <summary>Copy To… (ACTION-009): picks a folder, then copies the selection into it via the shell.</summary>
+        public void CopyToFolder(IReadOnlyList<SearchResult?> selection, System.Windows.Window? owner) =>
+            TransferToFolder(selection, move: false, owner);
+
+        /// <summary>Move To… (ACTION-009): picks a folder, then moves the selection into it via the shell.</summary>
+        public void MoveToFolder(IReadOnlyList<SearchResult?> selection, System.Windows.Window? owner) =>
+            TransferToFolder(selection, move: true, owner);
+
+        private void TransferToFolder(IReadOnlyList<SearchResult?> selection, bool move, System.Windows.Window? owner)
+        {
+            var paths = ShellContextMenuSelection.BuildPathList(selection);
+            if (paths.Count == 0)
+                return;
+
+            var plan = EditOperationPlanner.PlanTransferTo(selection, PickDestinationFolder(paths, owner));
+            if (!plan.CanTransfer || string.IsNullOrEmpty(plan.DestinationFolder))
+                return;
+
+            Logger.Info("{0} {1} item(s) into {2}.", move ? "Moving" : "Copying", paths.Count, plan.DestinationFolder);
+            ReportIfNeeded(
+                move
+                    ? _fileOperations.MoveTo(paths, plan.DestinationFolder)
+                    : _fileOperations.CopyTo(paths, plan.DestinationFolder)
+            );
+        }
+
+        /// <summary>
+        /// The WPF folder browser (.NET 8); null when the user cancels. Owned by the given window
+        /// so it stays in front; starts in the first item's folder for a single item.
+        /// </summary>
+        private static string? PickDestinationFolder(IReadOnlyList<string> paths, System.Windows.Window? owner)
+        {
+            var dialog = new Microsoft.Win32.OpenFolderDialog
+            {
+                Title = EverythingToolbar.Properties.Resources.BrowseForFolderDescription,
+            };
+            if (paths.Count == 1 && System.IO.Path.GetDirectoryName(paths[0]) is { Length: > 0 } initialDirectory)
+                dialog.InitialDirectory = initialDirectory;
+
+            var confirmed = owner == null ? dialog.ShowDialog() : dialog.ShowDialog(owner);
+            return confirmed == true ? dialog.FolderName : null;
+        }
+
         /// <summary>
         /// Renames the selected result (Everything F2 parity): enabled only when EXACTLY one result
         /// is selected — Everything renames one item at a time, multi-select rename belongs to

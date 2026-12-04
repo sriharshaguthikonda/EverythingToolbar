@@ -799,6 +799,8 @@ namespace EverythingToolbar
             EditDeleteMenuItem.IsEnabled = canAct;
             EditDeletePermanentlyMenuItem.IsEnabled = canAct;
             EditPasteMenuItem.IsEnabled = _editOperations.GetPastePlan(selection).CanPaste;
+            EditCopyToMenuItem.IsEnabled = canAct;
+            EditMoveToMenuItem.IsEnabled = canAct;
         }
 
         private void OnEditCutClick(object sender, RoutedEventArgs e)
@@ -991,6 +993,17 @@ namespace EverythingToolbar
         private void OnEditPasteClick(object sender, RoutedEventArgs e)
         {
             _editOperations.Paste(ResultsView.GetSelectedResults());
+        }
+
+        /// <summary>Edit > Copy To… / Move To… (ACTION-009): pick a folder, then transfer the selection into it.</summary>
+        private void OnEditCopyToClick(object sender, RoutedEventArgs e)
+        {
+            _editOperations.CopyToFolder(ResultsView.GetSelectedResults(), this);
+        }
+
+        private void OnEditMoveToClick(object sender, RoutedEventArgs e)
+        {
+            _editOperations.MoveToFolder(ResultsView.GetSelectedResults(), this);
         }
 
         private void OnEditDeleteClick(object sender, RoutedEventArgs e)
@@ -1243,12 +1256,25 @@ namespace EverythingToolbar
             // reflects the live selection.
             ToolsBatchRenameMenuItem.IsEnabled = ResultsView.GetSelectedResults().Count > 0;
             ToolsAdvancedRenameMenuItem.IsEnabled = ResultsView.GetSelectedResults().Count > 0;
+            ToolsPlayMenuItem.IsEnabled = ResultsView.GetSelectedResults().Count > 0;
+            ToolsPrintMenuItem.IsEnabled = ResultsView.GetSelectedResults().Count > 0;
         }
 
         private void OnEverythingClick(object sender, RoutedEventArgs e)
         {
             // No arguments: opens/activates Everything's own main search window.
             _everythingLauncher.Launch();
+        }
+
+        /// <summary>Tools > Play / Print (ACTION-027): shell verbs on the current result.</summary>
+        private void OnPlayClick(object sender, RoutedEventArgs e)
+        {
+            _commands.PlaySelected();
+        }
+
+        private void OnPrintClick(object sender, RoutedEventArgs e)
+        {
+            _commands.PrintSelected();
         }
 
         private void OnOpenFileListClick(object sender, RoutedEventArgs e)
