@@ -51,16 +51,17 @@ namespace EverythingToolbar.Core.Data
             get
             {
                 long dateModified = ((long)DateModified.dwHighDateTime << 32) | (uint)DateModified.dwLowDateTime;
-                return DateTime.FromFileTime(dateModified).ToString("g");
+                return DateTime.FromFileTime(dateModified).ToString(DisplayFormats.DateFormat);
             }
         }
 
         // Format in code rather than a XAML StringFormat: bindings format with the element's
         // Language (fixed en-US), not the thread culture the other date columns use.
-        public string HumanReadableDateCreated => DateCreated?.ToString("g") ?? string.Empty;
-        public string HumanReadableDateAccessed => DateAccessed?.ToString("g") ?? string.Empty;
-        public string HumanReadableDateRecentlyChanged => DateRecentlyChanged?.ToString("g") ?? string.Empty;
-        public string HumanReadableDateRun => DateRun?.ToString("g") ?? string.Empty;
+        public string HumanReadableDateCreated => DateCreated?.ToString(DisplayFormats.DateFormat) ?? string.Empty;
+        public string HumanReadableDateAccessed => DateAccessed?.ToString(DisplayFormats.DateFormat) ?? string.Empty;
+        public string HumanReadableDateRecentlyChanged =>
+            DateRecentlyChanged?.ToString(DisplayFormats.DateFormat) ?? string.Empty;
+        public string HumanReadableDateRun => DateRun?.ToString(DisplayFormats.DateFormat) ?? string.Empty;
         public string HumanReadableAttributes =>
             Attributes is { } value ? ((System.IO.FileAttributes)value).ToString() : string.Empty;
     }

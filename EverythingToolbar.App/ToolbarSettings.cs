@@ -277,6 +277,18 @@ namespace EverythingToolbar.App
         [Option(DefaultValue = "")]
         string TabTitleFormat { get; set; }
 
+        // Size standard (RESULTS-029): 0 = binary 1024 with KB/MB/GB, 1 = IEC KiB/MiB/GiB, 2 = metric 1000 with KB/MB/GB.
+        [Option(DefaultValue = 0)]
+        int SizeStandard { get; set; }
+
+        // Size format (RESULTS-029): 0 = auto, 1 = bytes, 2 = KB, 3 = MB, 4 = GB, 5 = TB.
+        [Option(DefaultValue = 0)]
+        int SizeFormat { get; set; }
+
+        // Date and time format (RESULTS-034): a .NET format string; empty uses the system short date and time.
+        [Option(DefaultValue = "")]
+        string DateFormat { get; set; }
+
         // Status bar formats (UI-032): nothing selected, one item selected, several items selected.
         [Option(DefaultValue = "$o objects$query-milliseconds:?{ ($query-milliseconds: ms)}")]
         string StatusBarFormat { get; set; }

@@ -1696,6 +1696,62 @@ namespace EverythingToolbar.Properties {
             }
         }
         /// <summary>
+        ///   Looks up a localized string similar to Size standard.
+        /// </summary>
+        public static string SettingsSizeStandard {
+            get {
+                return ResourceManager.GetString("SettingsSizeStandard", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to How file sizes are scaled: Binary (KB = 1024), IEC (KiB = 1024) or Metric (KB = 1000). Applies to the next search or refresh.
+        /// </summary>
+        public static string SettingsSizeStandardHelp {
+            get {
+                return ResourceManager.GetString("SettingsSizeStandardHelp", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Size format.
+        /// </summary>
+        public static string SettingsSizeFormat {
+            get {
+                return ResourceManager.GetString("SettingsSizeFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to The unit file sizes are shown in. Auto picks the best fit for each size. Applies to the next search or refresh.
+        /// </summary>
+        public static string SettingsSizeFormatHelp {
+            get {
+                return ResourceManager.GetString("SettingsSizeFormatHelp", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Date and time format.
+        /// </summary>
+        public static string SettingsDateFormat {
+            get {
+                return ResourceManager.GetString("SettingsDateFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to A .NET date and time format string, for example yyyy-MM-dd HH:mm. Empty uses the system short date and time.
+        /// </summary>
+        public static string SettingsDateFormatHelp {
+            get {
+                return ResourceManager.GetString("SettingsDateFormatHelp", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to g.
+        /// </summary>
+        public static string SettingsDateFormatPlaceholder {
+            get {
+                return ResourceManager.GetString("SettingsDateFormatPlaceholder", resourceCulture);
+            }
+        }
+        /// <summary>
         ///   Looks up a localized string similar to Status bar format.
         /// </summary>
         public static string SettingsStatusBarFormat {

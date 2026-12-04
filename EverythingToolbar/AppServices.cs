@@ -31,6 +31,7 @@ namespace EverythingToolbar
 
             _applicationServices = CreateApplicationServices(ConfigPaths.GetConfigDirectory());
             Ioc.Default.ConfigureServices(_applicationServices.PrimaryServices);
+            App.Search.DisplayFormatOptions.Bind(_applicationServices.PrimaryServices.GetRequiredService<ISettings>());
             _applicationServices.StartRuntimeServices();
             AppDomain.CurrentDomain.ProcessExit += OnProcessExit;
         }
